@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=5.6">
+    <link rel="stylesheet" href="style/style.css?v=5.7">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -198,7 +198,18 @@
                                     <input type="number" id="mlp-lr" value="0.05" step="0.01">
                                 </div>
                                 <button id="mlp-train-btn" class="cyber-btn">ENTRAÎNER LE RÉSEAU_</button>
-                                
+
+                                <div class="mlp-training-hud" id="mlp-training-hud">
+                                    <div class="mlp-training-phase" id="mlp-phase-label">PRÊT</div>
+                                    <div class="mlp-progress-track">
+                                        <div class="mlp-progress-fill" id="mlp-progress-fill"></div>
+                                    </div>
+                                    <div class="mlp-training-meta">
+                                        <span id="mlp-progress-text">0 / 3000</span>
+                                        <span id="mlp-progress-pct">0 %</span>
+                                    </div>
+                                </div>
+
                                 <div class="mlp-status">
                                     <p>Epoch: <span id="mlp-epoch-display">0</span></p>
                                     <p>Train Loss (MSE): <span id="mlp-loss-display">—</span></p>
@@ -408,7 +419,7 @@
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script type="module" src="script/mlp/app.js?v=3.3"></script>
+    <script type="module" src="script/mlp/app.js?v=3.4"></script>
     <script src="script/main.js?v=3.2"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>
 </body>

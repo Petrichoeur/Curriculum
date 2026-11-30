@@ -7,6 +7,8 @@ export class NetworkRenderer {
         this._particles = [];
         this._renderedEdges = [];
         this._renderedNodes = [];
+        this._lastWaveAt = 0;
+        this._waveLayer = 0;
         
         this.setupTooltip();
     }
@@ -107,7 +109,7 @@ export class NetworkRenderer {
         this.canvas.addEventListener('mouseleave', () => this.tooltip.classList.remove('visible'));
     }
 
-    draw(isTraining) {
+    draw(isTraining, progress = 0) {
         if (!this.nn) return;
         const rect = this.canvas.getBoundingClientRect();
         if (this.canvas.width !== rect.width || this.canvas.height !== rect.height) {
@@ -119,7 +121,6 @@ export class NetworkRenderer {
         
         this.ctx.globalCompositeOperation = 'source-over';
         this.ctx.clearRect(0, 0, w, h);
-        this.ctx.globalCompositeOperation = 'lighter';
 
         let nL = this.nn.L.length;
         let mx = 55, my = 25;
@@ -145,6 +146,26 @@ export class NetworkRenderer {
             }
             nodes.push(pos);
         }
+
+        // Balayage visuel pendant l'entraînement : rend la progression lisible.
+        if (isTraining) {
+            const bandX = mx + Math.min(1, Math.max(0, progress)) * (w - 2 * mx);
+            const bandW = Math.max(70, w * 0.14);
+            const grad = this.ctx.createLinearGradient(bandX - bandW / 2, 0, bandX + bandW / 2, 0);
+            grad.addColorStop(0, 'rgba(111, 195, 212, 0)');
+            grad.addColorStop(0.5, 'rgba(111, 195, 212, 0.10)');
+            grad.addColorStop(1, 'rgba(111, 195, 212, 0)');
+            this.ctx.fillStyle = grad;
+            this.ctx.fillRect(bandX - bandW / 2, 0, bandW, h);
+            this.ctx.strokeStyle = 'rgba(111, 195, 212, 0.22)';
+            this.ctx.lineWidth = 1;
+            this.ctx.beginPath();
+            this.ctx.moveTo(bandX, 0);
+            this.ctx.lineTo(bandX, h);
+            this.ctx.stroke();
+        }
+
+        this.ctx.globalCompositeOperation = 'lighter';
 
         this.ctx.fillStyle = 'rgba(255,255,255,0.25)';
         this.ctx.font = '8px monospace';
@@ -200,16 +221,13 @@ export class NetworkRenderer {
             }
         }
 
-        if (isTraining && Math.random() < 0.6) {
-            let l = Math.floor(Math.random() * (nL - 1));
-            let i = Math.floor(Math.random() * this.nn.L[l + 1]);
-            let j = Math.floor(Math.random() * this.nn.L[l]);
-            let wVal = this.nn.W[l][i][j];
-            if (Math.abs(wVal) > 0.05) {
-                this._particles.push({
-                    l, i, j, t: 0, speed: 0.01 + Math.random() * 0.015, wVal, trail: [] 
-                });
-            }
+        // Vagues régulières : plus lisibles que des particules purement aléatoires.
+        const now = performance.now();
+        const waveInterval = isTraining ? 760 : 2600;
+        if (!this._lastWaveAt) this._lastWaveAt = now - waveInterval;
+        if (now - this._lastWaveAt >= waveInterval && this._particles.length < 140) {
+            this._lastWaveAt = now;
+            this._spawnWave(isTraining);
         }
 
         for (let p = this._particles.length - 1; p >= 0; p--) {
@@ -272,6 +290,33 @@ export class NetworkRenderer {
         }
         this.drawNode(nodes[nL - 1][0], 'ŷ', null, 16, true);
         this._renderedNodes.push({x: nodes[nL - 1][0].x, y: nodes[nL - 1][0].y, l: nL - 1, i: 0, bias: this.nn.B[nL - 2][0]});
+    }
+
+    _spawnWave(isTraining) {
+        if (!this._renderedEdges || this._renderedEdges.length === 0) return;
+
+        const layers = [...new Set(this._renderedEdges.map(e => e.l))];
+        if (layers.length === 0) return;
+        const layer = layers[this._waveLayer % layers.length];
+        this._waveLayer = (this._waveLayer + 1) % layers.length;
+
+        const edges = this._renderedEdges.filter(e => e.l === layer);
+        if (edges.length === 0) return;
+
+        const maxParticles = isTraining ? 22 : 12;
+        const step = Math.max(1, Math.floor(edges.length / maxParticles));
+        for (let k = 0; k < edges.length; k += step) {
+            const e = edges[k];
+            this._particles.push({
+                l: e.l,
+                i: e.i,
+                j: e.j,
+                t: Math.random() * 0.08,
+                speed: (isTraining ? 0.010 : 0.006) + Math.random() * 0.006,
+                wVal: e.w,
+                trail: []
+            });
+        }
     }
 
     drawEdge(a, b, weight) {

@@ -5352,3 +5352,52 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- MLP Studio : HUD d'entraînement ---------- */
+.mlp-training-hud {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(10, 12, 17, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 6px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.mlp-training-hud.active {
+    border-color: rgba(111, 195, 212, 0.32);
+    background: rgba(12, 16, 22, 0.7);
+}
+
+.mlp-training-phase {
+    font-family: var(--font-tech);
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+    color: #9bd6e0;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.mlp-progress-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.mlp-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #8b7cf6, #6fc3d4);
+    transition: width 0.18s linear;
+}
+
+.mlp-training-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font-family: var(--font-tech);
+    font-size: 0.65rem;
+    color: #8b93a2;
+}

@@ -1,7 +1,7 @@
-import { NeuralNetwork } from './core/NeuralNetwork.js';
-import { DataGenerator } from './core/DataGenerator.js';
-import { NetworkRenderer } from './viz/NetworkRenderer.js';
-import { ChartRenderer } from './viz/ChartRenderer.js';
+import { NeuralNetwork } from './core/NeuralNetwork.js?v=3.4';
+import { DataGenerator } from './core/DataGenerator.js?v=3.4';
+import { NetworkRenderer } from './viz/NetworkRenderer.js?v=3.4';
+import { ChartRenderer } from './viz/ChartRenderer.js?v=3.4';
 
 class MLPStudioApp {
     constructor() {
@@ -14,7 +14,8 @@ class MLPStudioApp {
         
         this.networkViz.setDependencies(this.nn, this.dataGen);
         this.chartViz.setDependencies(this.nn, this.dataGen);
-        
+
+        this.trainingProgress = 0;
         this.isInitialized = false;
     }
 
@@ -91,10 +92,54 @@ class MLPStudioApp {
     }
 
     generateData() {
+        this.cancelTraining();
         this.dataGen.generateData();
         this.nn.initNetwork();
+        this.trainingProgress = 0;
+        if (this.networkViz) {
+            this.networkViz._particles = [];
+            this.networkViz._lastWaveAt = 0;
+            this.networkViz._waveLayer = 0;
+        }
+        this.resetTrainingHud();
         this.updateMetrics();
         this.chartViz.draw();
+    }
+
+    cancelTraining() {
+        if (this._trainRaf) cancelAnimationFrame(this._trainRaf);
+        this._trainRaf = null;
+        if (this.isTraining) {
+            this.isTraining = false;
+            const btn = document.getElementById('mlp-train-btn');
+            if (btn) {
+                btn.textContent = 'ENTRAÎNER LE RÉSEAU_';
+                btn.classList.remove('active');
+            }
+        }
+        const hud = document.getElementById('mlp-training-hud');
+        if (hud) hud.classList.remove('active');
+    }
+
+    updateTrainingHud(done, total, phase) {
+        const safeTotal = Math.max(1, total);
+        const ratio = Math.min(1, Math.max(0, done / safeTotal));
+        const fill = document.getElementById('mlp-progress-fill');
+        const text = document.getElementById('mlp-progress-text');
+        const pct = document.getElementById('mlp-progress-pct');
+        const label = document.getElementById('mlp-phase-label');
+        if (fill) fill.style.width = `${(ratio * 100).toFixed(2)}%`;
+        if (text) text.textContent = `${done} / ${safeTotal}`;
+        if (pct) pct.textContent = `${Math.round(ratio * 100)} %`;
+        if (label) label.textContent = phase;
+    }
+
+    resetTrainingHud() {
+        const input = document.getElementById('mlp-epochs');
+        const epochs = Math.max(50, parseInt(input?.value, 10) || 3000);
+        this.updateTrainingHud(0, epochs, 'PRÊT');
+        const hud = document.getElementById('mlp-training-hud');
+        if (hud) hud.classList.remove('active');
     }
 
     updateStatus() {
@@ -145,46 +190,76 @@ class MLPStudioApp {
     }
 
     startTraining() {
-        if (this.dataGen.normTrain.length === 0) return;
+        if (this.dataGen.normTrain.length === 0 || this.isTraining) return;
 
-        let epochsToRun = parseInt(document.getElementById('mlp-epochs').value) || 3000;
-        let lr = parseFloat(document.getElementById('mlp-lr').value) || 0.05;
+        const epochsInput = document.getElementById('mlp-epochs');
+        const epochsToRun = Math.max(50, parseInt(epochsInput?.value, 10) || 3000);
+        const lr = parseFloat(document.getElementById('mlp-lr')?.value) || 0.05;
 
         this.isTraining = true;
+        this.trainingProgress = 0;
+        this.trainingEpochs = epochsToRun;
         const btn = document.getElementById('mlp-train-btn');
-        btn.textContent = 'ENTRAÎNEMENT EN COURS...';
-        btn.classList.add('active');
+        if (btn) {
+            btn.textContent = 'ENTRAÎNEMENT EN COURS...';
+            btn.classList.add('active');
+        }
+        const hud = document.getElementById('mlp-training-hud');
+        if (hud) hud.classList.add('active');
+        this.updateTrainingHud(0, epochsToRun, 'PASSE AVANT');
 
         let done = 0;
-        const batchSize = 20;
-
-        // updateMetrics() fait 25 forward passes. À chaque frame ça revient à
-        // 1500 passes/seconde pour une valeur que l'œil ne peut pas suivre :
-        // on la throttlie, la loss et le graphique restent à 60fps.
         let lastMetricsAt = 0;
+        let lastChartAt = 0;
+        const startTime = performance.now();
+        // 3000 epochs -> ~12 s ; 1000 -> ~9 s ; 6000 -> ~20 s.
+        const durationMs = Math.min(20000, Math.max(9000, epochsToRun * 4));
+        const phases = ['PASSE AVANT', "CALCUL DE L'ERREUR", 'RÉTROPROPAGATION', 'MISE À JOUR'];
 
         const loop = (now) => {
-            for (let i = 0; i < batchSize && done < epochsToRun; i++) {
-                this.nn.currentLoss = this.nn.trainStep(this.dataGen.normTrain, lr);
-                done++;
-                this.nn.totalEpochs++;
+            const elapsed = now - startTime;
+            const targetDone = Math.min(epochsToRun, Math.floor((elapsed / durationMs) * epochsToRun));
+            let remaining = targetDone - done;
+            // Budget par frame : évite de bloquer le thread principal.
+            let budget = 60;
+            while (remaining > 0 && budget > 0) {
+                const chunk = Math.min(remaining, 12, budget);
+                for (let i = 0; i < chunk; i++) {
+                    this.nn.currentLoss = this.nn.trainStep(this.dataGen.normTrain, lr);
+                    this.nn.totalEpochs++;
+                }
+                done += chunk;
+                remaining -= chunk;
+                budget -= chunk;
             }
 
+            this.trainingProgress = done / epochsToRun;
+            const phase = done >= epochsToRun
+                ? 'TERMINÉ'
+                : phases[Math.floor(elapsed / 1100) % phases.length];
+            this.updateTrainingHud(done, epochsToRun, phase);
             this.updateStatus();
-            if (now - lastMetricsAt > 100) {
+
+            if (now - lastMetricsAt > 120) {
                 lastMetricsAt = now;
                 this.updateMetrics();
             }
-            this.chartViz.draw();
+            if (now - lastChartAt > 50) {
+                lastChartAt = now;
+                this.chartViz.draw();
+            }
 
             if (done < epochsToRun) {
                 this._trainRaf = requestAnimationFrame(loop);
             } else {
                 this.isTraining = false;
                 this._trainRaf = null;
-                btn.textContent = "ENTRAÎNER LE RÉSEAU_";
-                btn.classList.remove('active');
-                // État final exact, au-delà de la throttlisation.
+                this.trainingProgress = 1;
+                if (hud) hud.classList.remove('active');
+                if (btn) {
+                    btn.textContent = "ENTRAÎNER LE RÉSEAU_";
+                    btn.classList.remove('active');
+                }
                 this.updateMetrics();
                 this.chartViz.draw();
             }
@@ -198,7 +273,7 @@ class MLPStudioApp {
             // Inactif si l'onglet est caché ou si la section MLP n'est pas
             // celle affichée : inutile de redessiner hors champ.
             if (document.hidden || !this.isSectionVisible()) return;
-            this.networkViz.draw(this.isTraining);
+            this.networkViz.draw(this.isTraining, this.trainingProgress || 0);
         };
         this._animRaf = requestAnimationFrame(loop);
     }
