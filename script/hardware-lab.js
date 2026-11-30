@@ -64,6 +64,13 @@ class HardwareLabApp {
         this.tooltip = document.getElementById('hw-tooltip');
         if (!this.canvas) return;
 
+        // Le conteneur de l'onglet porte une animation avec transform :
+        // cela ferait de position:fixed un positionnement relatif au panneau.
+        // On sort l'infobulle du flux pour la positionner par rapport au viewport.
+        if (this.tooltip && this.tooltip.parentNode !== document.body) {
+            document.body.appendChild(this.tooltip);
+        }
+
         this.ctx = this.canvas.getContext('2d');
         this.resizeCanvas();
 
@@ -103,24 +110,24 @@ class HardwareLabApp {
         // Explications pédagogiques détaillées pour chaque use case
         this.workloadExplanations = {
             gemm: {
-                winner: 'Vainqueur : GPU (Parallélisme massif SIMT)',
+                winner: 'VAINQUEUR : GPU',
                 speedup: '~8x à 10x plus rapide',
                 badgeClass: 'tag-gpu',
-                reason: "La multiplication matricielle (C = A × B) est un cas idéal de parallélisme massif : chaque coefficient est le produit scalaire indépendant de lignes et colonnes.",
+                reason: "Des milliers de petits calculs indépendants peuvent être lancés en même temps : le GPU est fait pour ça.",
                 architecture: "Le GPU mobilise 256 cœurs SIMT alimentés à 3000 Go/s par sa VRAM HBM3. Attention au goulot PCIe (32 Go/s) : les matrices doivent d'abord être transférées de la RAM vers la VRAM, d'où l'obligation de regrouper en gros batchs."
             },
             pixel: {
-                winner: 'Vainqueur : GPU (Indépendance spatiale)',
+                winner: 'VAINQUEUR : GPU',
                 speedup: '~6x à 8x plus rapide',
                 badgeClass: 'tag-gpu',
-                reason: "Chaque pixel d'une image ou fragment de shader est calculé indépendamment de ses voisins (filtrage 2D, seuillage, convolutions, ray tracing).",
+                reason: "Chaque pixel est indépendant : le GPU peut les traiter tous en parallèle.",
                 architecture: "Les textures sont copiées de la RAM vers la VRAM via le bus PCIe 5.0 (32 Go/s). Une fois chargées, les 256 cœurs appliquent le shader en parallèle sans jamais re-solliciter la mémoire centrale."
             },
             branch: {
-                winner: 'Vainqueur : CPU (Latence & Spéculation)',
+                winner: 'VAINQUEUR : CPU',
                 speedup: '~3x à 4x plus rapide',
                 badgeClass: 'tag-cpu',
-                reason: "Le code décisionnel avec embranchements conditionnels imprévisibles (if / else) casse l'exécution synchrone du GPU et provoque de la 'Warp Divergence'.",
+                reason: "Les décisions imprévisibles favorisent le CPU, qui anticipe beaucoup mieux que le GPU.",
                 architecture: "Le CPU opère directement en RAM (80 Go/s) et L3 (10ns) sans aucun transfert PCIe et anticipe les tests à 96%. Le GPU subit la double peine : latence du transfert PCIe + sérialisation SIMT (50% de cœurs gelés)."
             }
         };
@@ -421,23 +428,20 @@ class HardwareLabApp {
 
         if (verdictEl) {
             if (this.cpu.completed === this.batchSize && this.gpu.completed === this.batchSize) {
-                if (this.workload === 'gemm') {
+                if (this.workload === 'gemm' || this.workload === 'pixel') {
                     const ratio = (this.cpu.timeMs / Math.max(1, this.gpu.timeMs)).toFixed(1);
-                    verdictEl.innerHTML = `<span style="color:var(--neon-purple);">VAINQUEUR : GPU (${ratio}x plus rapide)</span> — Les 256 cœurs SIMT ont calculé les tenseurs en parallèle sur bus HBM3 3000 Go/s, tandis que le CPU a empilé des boucles séquentielles 4 par 4.`;
-                } else if (this.workload === 'pixel') {
-                    const ratio = (this.cpu.timeMs / Math.max(1, this.gpu.timeMs)).toFixed(1);
-                    verdictEl.innerHTML = `<span style="color:var(--neon-purple);">VAINQUEUR : GPU (${ratio}x plus rapide)</span> — Pixels mappés directement sur les 256 cœurs sans dépendance de données, surpassant le streaming séquentiel du CPU.`;
+                    verdictEl.innerHTML = `<span style="color:var(--neon-purple);">VAINQUEUR : GPU (${ratio}x plus rapide)</span>`;
                 } else {
                     const ratio = (this.gpu.timeMs / Math.max(1, this.cpu.timeMs)).toFixed(1);
-                    verdictEl.innerHTML = `<span style="color:var(--neon-cyan);">VAINQUEUR : CPU (${ratio}x plus rapide)</span> — Le Branch Predictor CPU (96% succès) n'a subi aucune bulle de pipeline, tandis que le GPU a divisé son débit par deux (Warp Divergence : 50% de cœurs gelés).`;
+                    verdictEl.innerHTML = `<span style="color:var(--neon-cyan);">VAINQUEUR : CPU (${ratio}x plus rapide)</span>`;
                 }
             } else if (this.cpu.completed === this.batchSize && this.gpu.completed < this.batchSize) {
-                verdictEl.innerHTML = `<span style="color:var(--neon-cyan);">CPU TERMINE 1ER !</span> Le GPU est pénalisé par la Warp Divergence (moitié des cœurs masqués)...`;
+                verdictEl.innerHTML = `<span style="color:var(--neon-cyan);">CPU TERMINE 1ER !</span>`;
             } else if (this.gpu.completed === this.batchSize && this.cpu.completed < this.batchSize) {
-                verdictEl.innerHTML = `<span style="color:var(--neon-purple);">GPU TERMINE 1ER !</span> Les 256 cœurs SIMT ont liquidé le lot, le CPU vide sa file 4 par 4...`;
+                verdictEl.innerHTML = `<span style="color:var(--neon-purple);">GPU TERMINE 1ER !</span>`;
             } else if (this.isRunning) {
                 if (this.gpu.isTransferringPcie) {
-                    verdictEl.innerHTML = `<span style="color:#d8b26a;">TRANSFERT PCIe 5.0 (32 Go/s)</span> — Copie mémoire RAM vers VRAM en cours. Le CPU calcule déjà à 4.5 GHz...`;
+                    verdictEl.innerHTML = `<span style="color:#d8b26a;">TRANSFERT PCIe 5.0 (32 Go/s)</span>`;
                 } else {
                     verdictEl.textContent = "Calcul en cours...";
                 }
@@ -1546,8 +1550,27 @@ class HardwareLabApp {
 
             this.tooltip.innerHTML = html;
             this.tooltip.classList.add('visible');
-            this.tooltip.style.left = `${Math.min(window.innerWidth - 240, e.clientX + 16)}px`;
-            this.tooltip.style.top = `${e.clientY + 16}px`;
+
+            // Positionnement borné : l'infobulle ne doit jamais sortir de l'écran.
+            const margin = 12;
+            const gap = 16;
+            const tipRect = this.tooltip.getBoundingClientRect();
+            const tooltipW = tipRect.width || 240;
+            const tooltipH = tipRect.height || 160;
+            let left = e.clientX + gap;
+            let top = e.clientY + gap;
+
+            if (left + tooltipW > window.innerWidth - margin) {
+                left = e.clientX - tooltipW - gap;
+            }
+            if (top + tooltipH > window.innerHeight - margin) {
+                top = e.clientY - tooltipH - gap;
+            }
+            left = Math.max(margin, Math.min(left, window.innerWidth - tooltipW - margin));
+            top = Math.max(margin, Math.min(top, window.innerHeight - tooltipH - margin));
+
+            this.tooltip.style.left = `${left}px`;
+            this.tooltip.style.top = `${top}px`;
             this.canvas.style.cursor = 'pointer';
         } else {
             this.hideTooltip();

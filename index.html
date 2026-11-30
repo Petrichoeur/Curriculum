@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=5.5">
+    <link rel="stylesheet" href="style/style.css?v=5.6">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -239,20 +239,25 @@
                 <div class="glass-panel hardware-panel">
                     <div class="hw-header">
                         <h1>Hardware Lab <span class="version-tag">CPU vs GPU</span></h1>
-                        <p class="cmd-text">Latence séquentielle (CPU) vs Parallélisme massif SIMT (GPU).</p>
+                        <p class="cmd-text">Le CPU = quelques experts rapides. Le GPU = une armée de petits ouvriers.</p>
                     </div>
 
-                    <div class="hw-summary-pills">
-                        <div class="hw-pill cpu-pill"><strong>CPU (Sprinter)</strong> : 4 cœurs @ 4.5 GHz · Accès direct RAM 80 Go/s</div>
-                        <div class="hw-pill gpu-pill"><strong>GPU (Armée)</strong> : 256 cœurs @ 1.8 GHz · VRAM interne 3000 Go/s</div>
-                        <div class="hw-pill pcie-pill"><strong>Goulot PCIe 5.0 (32 Go/s)</strong> : Tout calcul GPU exige de copier d'abord les données de la RAM vers la VRAM</div>
+                    <div class="hw-summary-pills hw-simple">
+                        <div class="hw-pill cpu-pill">
+                            <strong>CPU (Sprinter)</strong>
+                            <span>Quelques experts polyvalents, très rapides.</span>
+                        </div>
+                        <div class="hw-pill gpu-pill">
+                            <strong>GPU (Armée)</strong>
+                            <span>Des centaines d'ouvriers simples, qui travaillent ensemble.</span>
+                        </div>
                     </div>
 
                     <div class="hw-layout">
-                        <!-- Left Panel: Controls & Telemetry -->
                         <div class="hw-left-panel">
                             <div class="hw-panel-box">
                                 <h3>Charge de calcul</h3>
+                                <p class="hw-intro">Choisissez une tâche, puis lancez la simulation pour voir qui termine en premier.</p>
                                 <div class="hw-workload-selector">
                                     <button class="hw-workload-btn active" data-workload="gemm">
                                         <span class="btn-title">Matrices IA (GEMM)</span>
@@ -269,18 +274,21 @@
                                 </div>
                                 <div class="hw-why-box" id="hw-why-box">
                                     <div class="why-header">
-                                        <span class="why-badge tag-gpu" id="hw-why-badge">Vainqueur : GPU (Parallélisme massif SIMT)</span>
+                                        <span class="why-badge tag-gpu" id="hw-why-badge">VAINQUEUR : GPU</span>
                                         <span class="why-speedup" id="hw-why-speedup">~8x à 10x plus rapide</span>
                                     </div>
                                     <div class="why-content">
                                         <div class="why-row">
                                             <strong class="why-label">Pourquoi ?</strong>
-                                            <span id="hw-why-reason" class="why-text">La multiplication matricielle (C = A × B) est découpée en millions d'opérations d'accumulation indépendantes.</span>
+                                            <span id="hw-why-reason" class="why-text">Des milliers de petits calculs indépendants peuvent être lancés en même temps : le GPU est fait pour ça.</span>
                                         </div>
-                                        <div class="why-row">
-                                            <strong class="why-label">Architecture :</strong>
-                                            <span id="hw-why-tech" class="why-text">256 cœurs SIMT (16 SMs × 16 ALUs) alimentés à 3000 Go/s par le bus HBM3 4096-bit vs boucles séquentielles sur 4 cœurs CPU.</span>
-                                        </div>
+                                        <details class="hw-tech-details">
+                                            <summary>Détails techniques</summary>
+                                            <div class="why-row">
+                                                <strong class="why-label">Architecture :</strong>
+                                                <span id="hw-why-tech" class="why-text">256 cœurs SIMT (16 SMs × 16 ALUs) alimentés à 3000 Go/s par le bus HBM3 4096-bit vs boucles séquentielles sur 4 cœurs CPU.</span>
+                                            </div>
+                                        </details>
                                     </div>
                                 </div>
                                 <div class="hw-guide-banner" id="hw-workload-guide" style="display:none;"></div>
@@ -301,13 +309,13 @@
                                 </div>
                             </div>
 
-                            <!-- Live Telemetry Comparison -->
                             <div class="hw-panel-box hw-telemetry-box">
                                 <h3>Télémétrie</h3>
+                                <p class="hw-intro">La barre montre la progression. Le premier à 100 % a gagné.</p>
                                 <div class="hw-score-cards">
                                     <div class="hw-score-card cpu-border">
                                         <div class="score-header">
-                                            <span class="score-title cpu-color">CPU (4 cœurs)</span>
+                                            <span class="score-title cpu-color">CPU</span>
                                             <span class="score-meta"><span id="hw-cpu-time">0.00s</span> · <strong id="hw-cpu-progress-val">0%</strong></span>
                                         </div>
                                         <div class="hw-progress-bar">
@@ -317,7 +325,7 @@
 
                                     <div class="hw-score-card gpu-border">
                                         <div class="score-header">
-                                            <span class="score-title gpu-color">GPU (256 cœurs)</span>
+                                            <span class="score-title gpu-color">GPU</span>
                                             <span class="score-meta"><span id="hw-gpu-time">0.00s</span> · <strong id="hw-gpu-progress-val">0%</strong></span>
                                         </div>
                                         <div class="hw-progress-bar">
@@ -332,21 +340,12 @@
                             </div>
                         </div>
 
-                        <!-- Right Panel: Visual Architecture & Interactive Canvas -->
                         <div class="hw-right-panel">
                             <div id="hw-tooltip" class="mlp-tooltip"></div>
-                            
+
                             <div class="hw-panel-box viz-box">
                                 <div class="viz-controls-row">
                                     <h3>Architecture &amp; Flux</h3>
-                                    <div class="hw-canvas-actions">
-                                        <button id="hw-canvas-run-btn" class="cyber-btn-small hw-canvas-play-btn">LANCER</button>
-                                        <div class="hw-view-modes">
-                                            <button class="hw-view-btn active" data-view="split">Comparatif</button>
-                                            <button class="hw-view-btn" data-view="cpu">CPU</button>
-                                            <button class="hw-view-btn" data-view="gpu">GPU</button>
-                                        </div>
-                                    </div>
                                 </div>
                                 <div class="viz-legend">
                                     <span class="cpu-legend">● CPU (Séquentiel)</span>
@@ -406,10 +405,10 @@
     <script src="script/i18n.js?v=1.0"></script>
     <script src="script/digital-twin.js?v=3.10"></script>
     <script src="script/projects.js?v=3.2"></script>
-    <script src="script/pedagogy-interactive.js?v=2.5"></script>
+    <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
-    <script src="script/hardware-lab.js?v=3.2"></script>
-    <script type="module" src="script/mlp/app.js?v=3.2"></script>
+    <script src="script/hardware-lab.js?v=3.4"></script>
+    <script type="module" src="script/mlp/app.js?v=3.3"></script>
     <script src="script/main.js?v=3.2"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>
 </body>

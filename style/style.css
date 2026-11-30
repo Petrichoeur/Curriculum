@@ -5285,3 +5285,70 @@ body {
     border-color: rgba(148, 163, 184, 0.14);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
+
+/* ---------- Hardware Lab : lisibilité débutant ---------- */
+#hw-tooltip {
+    position: fixed;
+    max-width: min(320px, calc(100vw - 24px));
+}
+
+.hw-simple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hw-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hw-pill span {
+    color: #aab2bf;
+    font-size: 0.74rem;
+    line-height: 1.35;
+}
+
+.hw-intro {
+    color: #aab2bf;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin: -2px 0 10px;
+}
+
+.hw-tech-details {
+    margin-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding-top: 6px;
+}
+
+.hw-tech-details summary {
+    cursor: pointer;
+    color: #9bd6e0;
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    list-style: none;
+}
+
+.hw-tech-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.hw-tech-details summary::before {
+    content: '▸ ';
+}
+
+.hw-tech-details[open] summary::before {
+    content: '▾ ';
+}
+
+.hw-tech-details .why-row {
+    margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+    .hw-simple {
+        grid-template-columns: 1fr;
+    }
+}
