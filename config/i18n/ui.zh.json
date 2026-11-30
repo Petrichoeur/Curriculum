@@ -445,6 +445,7 @@
     "TRAIN": "TRAIN",
     "ENVOYER": "发送",
     "Poids synaptiques": "突触权重",
+    "Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.": "每个方格 = 一个权重。蓝色：正值 · 粉色：负值 · 亮度：权重强度。",
     "Générateur de Fonction (6 termes)": "函数生成器（6 项）",
     "Générer (100 train + 50 val)": "生成（100 个训练 + 50 个验证）",
     "Fonction aléatoire": "随机函数",

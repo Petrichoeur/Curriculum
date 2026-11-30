@@ -445,6 +445,7 @@
     "TRAIN": "TRAIN",
     "ENVOYER": "送信",
     "Poids synaptiques": "シナプスの重み",
+    "Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.": "各マス = 1つの重み。青：正 · ピンク：負 · 明るさ：重みの強さ。",
     "Générateur de Fonction (6 termes)": "関数ジェネレーター（6項）",
     "Générer (100 train + 50 val)": "生成（100トレイン+50ヴァル）",
     "Fonction aléatoire": "ランダム関数",

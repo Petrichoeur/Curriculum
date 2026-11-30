@@ -445,6 +445,7 @@
     "TRAIN": "TRAIN",
     "ENVOYER": "INVIA",
     "Poids synaptiques": "Pesi sinaptici",
+    "Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.": "Ogni scatola = un peso. Blu: positivo · Rosa: negativo · Intensità: forza.",
     "Générateur de Fonction (6 termes)": "Generatore di funzioni (6 termini)",
     "Générer (100 train + 50 val)": "Genera (100 treni + 50 val)",
     "Fonction aléatoire": "Funzione casuale",

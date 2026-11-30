@@ -5,7 +5,9 @@ export class NetworkRenderer {
         this.tooltip = document.getElementById(tooltipId);
         this.weightCanvas = document.getElementById('mlp-weight-canvas');
         this.weightCtx = this.weightCanvas ? this.weightCanvas.getContext('2d') : null;
+        this.weightTooltip = document.getElementById('mlp-weight-tooltip');
         this._prevW = null;
+        this._weightHit = [];
         this._lastHeatmapAt = 0;
         
         this._particles = [];
@@ -15,6 +17,49 @@ export class NetworkRenderer {
         this._waveLayer = 0;
         
         this.setupTooltip();
+        this.setupWeightTooltip();
+    }
+
+    setupWeightTooltip() {
+        if (!this.weightCanvas) return;
+        this.weightCanvas.addEventListener('mousemove', (e) => this.handleWeightHover(e));
+        this.weightCanvas.addEventListener('mouseleave', () => this.hideWeightTooltip());
+    }
+
+    handleWeightHover(e) {
+        if (!this.weightTooltip || !this._weightHit.length) return;
+        const rect = this.weightCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const hit = this._weightHit.find(c =>
+            x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h
+        );
+        if (!hit) {
+            this.hideWeightTooltip();
+            return;
+        }
+
+        this._hoveredWeight = hit;
+        const value = this.nn.W[hit.l][hit.i][hit.j];
+        this.weightTooltip.textContent =
+            `W${hit.l + 1} · ${hit.i + 1} → ${hit.j + 1} : ${value.toFixed(3)}`;
+        this.weightTooltip.classList.add('visible');
+
+        const strip = this.weightTooltip.parentElement;
+        const stripRect = strip.getBoundingClientRect();
+        const tw = this.weightTooltip.offsetWidth;
+        const th = this.weightTooltip.offsetHeight;
+        let left = e.clientX - stripRect.left + 12;
+        let top = e.clientY - stripRect.top + 12;
+        left = Math.max(4, Math.min(left, stripRect.width - tw - 4));
+        top = Math.max(4, Math.min(top, stripRect.height - th - 4));
+        this.weightTooltip.style.left = `${left}px`;
+        this.weightTooltip.style.top = `${top}px`;
+    }
+
+    hideWeightTooltip() {
+        this._hoveredWeight = null;
+        if (this.weightTooltip) this.weightTooltip.classList.remove('visible');
     }
 
     setDependencies(nn, dataGen) {
@@ -334,7 +379,8 @@ export class NetworkRenderer {
         const nL = this.nn.L.length;
         const groups = nL - 1;
         const gap = 10;
-        const labelH = 11;
+        const labelH = 14;
+        this._weightHit = [];
         const groupW = (w - gap * (groups - 1)) / groups;
         const maxAbs = [];
 
@@ -348,7 +394,7 @@ export class NetworkRenderer {
             maxAbs.push(m);
         }
 
-        ctx.font = '7px monospace';
+        ctx.font = '7.5px monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
 
@@ -363,8 +409,8 @@ export class NetworkRenderer {
             const x0 = l * (groupW + gap) + (groupW - matrixW) / 2;
             const y0 = labelH + (availH - matrixH) / 2;
 
-            ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
-            ctx.fillText(`W${l + 1}`, x0 + matrixW / 2, 1);
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+            ctx.fillText(`W${l + 1} · ${cols}→${rows}`, x0 + matrixW / 2, 1);
 
             for (let i = 0; i < rows; i++) {
                 for (let j = 0; j < cols; j++) {
@@ -372,19 +418,37 @@ export class NetworkRenderer {
                     const rel = Math.min(1, Math.abs(val) / maxAbs[l]);
                     const prev = this._prevW?.[l]?.[i]?.[j];
                     const change = prev == null ? 0 : Math.min(1, Math.abs(val - prev) * 26);
-                    const alpha = val === 0
-                        ? 0.035
-                        : Math.min(0.95, 0.10 + rel * 0.72 + change * 0.14);
-                    ctx.fillStyle = val >= 0
-                        ? `rgba(111, 195, 212, ${alpha})`
-                        : `rgba(224, 122, 122, ${alpha})`;
-                    ctx.fillRect(
-                        x0 + j * cell,
-                        y0 + i * cell,
-                        Math.max(1, cell - 1),
-                        Math.max(1, cell - 1)
-                    );
+                    const alpha = Math.min(0.95, 0.10 + rel * 0.72 + change * 0.14);
+                    ctx.fillStyle = val === 0
+                        ? 'rgba(148, 163, 184, 0.08)'
+                        : val > 0
+                            ? `rgba(111, 195, 212, ${alpha})`
+                            : `rgba(224, 122, 122, ${alpha})`;
+                    const cx = x0 + j * cell;
+                    const cy = y0 + i * cell;
+                    const cw = Math.max(1, cell - 1);
+                    const ch = Math.max(1, cell - 1);
+                    ctx.fillRect(cx, cy, cw, ch);
+
+                    // Contour lumineux : le poids vient de bouger.
+                    if (change > 0.06) {
+                        ctx.strokeStyle = `rgba(240, 238, 255, ${Math.min(0.6, change * 0.55)})`;
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(cx + 0.5, cy + 0.5, cw - 1, ch - 1);
+                    }
+
+                    this._weightHit.push({ x: cx, y: cy, w: cw, h: ch, l, i, j });
                 }
+            }
+        }
+
+        // Met à jour la valeur survolée en direct pendant l'entraînement.
+        if (this._hoveredWeight && this.weightTooltip?.classList.contains('visible')) {
+            const hit = this._hoveredWeight;
+            const value = this.nn.W[hit.l]?.[hit.i]?.[hit.j];
+            if (value != null) {
+                this.weightTooltip.textContent =
+                    `W${hit.l + 1} · ${hit.i + 1} → ${hit.j + 1} : ${value.toFixed(3)}`;
             }
         }
 

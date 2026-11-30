@@ -445,6 +445,7 @@
     "TRAIN": "TRAIN",
     "ENVOYER": "SEND",
     "Poids synaptiques": "Synaptic weights",
+    "Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.": "Each box = a weight. Blue: positive · Pink: negative · Intensity: strength.",
     "Générateur de Fonction (6 termes)": "Function Generator (6 terms)",
     "Générer (100 train + 50 val)": "Generate (100 train + 50 val)",
     "Fonction aléatoire": "Random function",

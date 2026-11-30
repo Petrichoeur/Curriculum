@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=5.9">
+    <link rel="stylesheet" href="style/style.css?v=6.0">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -194,7 +194,7 @@
                                 <h3>Hyperparamètres</h3>
                                 <div class="input-group">
                                     <label for="mlp-epochs">Epochs</label>
-                                    <input type="number" id="mlp-epochs" value="100" min="10" max="20000" step="100">
+                                    <input type="number" id="mlp-epochs" value="1000" min="10" max="20000" step="100">
                                 </div>
                                 <div class="input-group">
                                     <label for="mlp-lr">Learning Rate</label>
@@ -208,7 +208,7 @@
                                         <div class="mlp-progress-fill" id="mlp-progress-fill"></div>
                                     </div>
                                     <div class="mlp-training-meta">
-                                        <span id="mlp-progress-text">0 / 100</span>
+                                        <span id="mlp-progress-text">0 / 1000</span>
                                         <span id="mlp-progress-pct">0 %</span>
                                     </div>
                                 </div>
@@ -242,7 +242,9 @@
                                             <i class="neg"></i>−
                                         </span>
                                     </div>
+                                    <p class="mlp-weight-help">Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.</p>
                                     <canvas id="mlp-weight-canvas" class="mlp-weight-canvas"></canvas>
+                                    <div id="mlp-weight-tooltip" class="mlp-weight-tooltip" role="tooltip"></div>
                                 </div>
                             </div>
                             <div class="mlp-panel-box viz-box">
@@ -432,7 +434,7 @@
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script type="module" src="script/mlp/app.js?v=3.7"></script>
+    <script type="module" src="script/mlp/app.js?v=4.0"></script>
     <script src="script/main.js?v=3.2"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>
 </body>

@@ -92,6 +92,7 @@ EXTRA_STRINGS = [
     'MicroVM jetable (Non-root, sans reseau)',
     'Flux en direct', 'PROD', 'TRAIN', 'ENVOYER',
     'Poids synaptiques',
+    'Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.',
     'Générateur de Fonction (6 termes)',
     'Générer (100 train + 50 val)',
     'Fonction aléatoire',
@@ -431,6 +432,7 @@ MANUAL_OVERRIDES = {
         'Prêt à lancer la simulation.': 'Pronto para iniciar a simulação.',
     },
     'zh': {
+        'Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.': '每个方格 = 一个权重。蓝色：正值 · 粉色：负值 · 亮度：权重强度。',
         'Générateur de Fonction (6 termes)': '函数生成器（6 项）',
         'Validation (50 pts)': '验证（50 个点）',
         'PRÊT': '准备就绪',
@@ -460,6 +462,7 @@ MANUAL_OVERRIDES = {
         'Calcul en cours...': '计算中...', 'Prêt à lancer la simulation.': '准备启动模拟。',
     },
     'ja': {
+        'Chaque case = un poids. Bleu : positif · Rose : négatif · Intensité : force.': '各マス = 1つの重み。青：正 · ピンク：負 · 明るさ：重みの強さ。',
         'Générateur de Fonction (6 termes)': '関数ジェネレーター（6項）',
         'Validation (50 pts)': '検証（50点）',
         'PRÊT': '準備完了',

@@ -1,7 +1,7 @@
-import { NeuralNetwork } from './core/NeuralNetwork.js?v=3.7';
-import { DataGenerator } from './core/DataGenerator.js?v=3.7';
-import { NetworkRenderer } from './viz/NetworkRenderer.js?v=3.7';
-import { ChartRenderer } from './viz/ChartRenderer.js?v=3.7';
+import { NeuralNetwork } from './core/NeuralNetwork.js?v=4.0';
+import { DataGenerator } from './core/DataGenerator.js?v=4.0';
+import { NetworkRenderer } from './viz/NetworkRenderer.js?v=4.0';
+import { ChartRenderer } from './viz/ChartRenderer.js?v=4.0';
 
 class MLPStudioApp {
     constructor() {
