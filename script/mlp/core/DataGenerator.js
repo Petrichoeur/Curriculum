@@ -31,21 +31,36 @@ export class DataGenerator {
     }
 
     termLabel(t) {
-        const m = { x:'x', x2:'x²', x3:'x³', sqrt:'√x', sin:'sin(x)', cos:'cos(x)', inv:'1/(x+1)', const:'' };
+        const m = {
+            x: 'x', x2: 'x²', x3: 'x³', x4: 'x⁴', sqrt: '√x',
+            sin: 'sin(x)', cos: 'cos(x)', sin2: 'sin(2x)', sin3: 'sin(3x)',
+            cos2: 'cos(2x)', exp: 'e^(-(x-5)²/4)', abs: '|x-5|',
+            tanh: 'tanh(x-5)', log: 'log(1+x)', inv: '1/(x+1)',
+            sigmoid: 'σ(x-5)', const: ''
+        };
         return m[t] || '';
     }
 
     evalTerm(type, x) {
         switch (type) {
-            case 'x':     return x;
-            case 'x2':    return x * x;
-            case 'x3':    return x * x * x;
-            case 'sqrt':  return Math.sqrt(Math.max(0, x));
-            case 'sin':   return Math.sin(x);
-            case 'cos':   return Math.cos(x);
-            case 'inv':   return 1 / (x + 1);
-            case 'const': return 1;
-            default:      return 0;
+            case 'x':       return x;
+            case 'x2':      return x * x;
+            case 'x3':      return x * x * x;
+            case 'x4':      return x * x * x * x;
+            case 'sqrt':    return Math.sqrt(Math.max(0, x));
+            case 'sin':     return Math.sin(x);
+            case 'cos':     return Math.cos(x);
+            case 'sin2':    return Math.sin(2 * x);
+            case 'sin3':    return Math.sin(3 * x);
+            case 'cos2':    return Math.cos(2 * x);
+            case 'exp':     return Math.exp(-((x - 5) * (x - 5)) / 4);
+            case 'abs':     return Math.abs(x - 5);
+            case 'tanh':    return Math.tanh(x - 5);
+            case 'log':     return Math.log(1 + x);
+            case 'inv':     return 1 / (x + 1);
+            case 'sigmoid': return 1 / (1 + Math.exp(-(x - 5)));
+            case 'const':   return 1;
+            default:        return 0;
         }
     }
 
@@ -62,8 +77,8 @@ export class DataGenerator {
         this.trainData = [];
         let minY = Infinity, maxY = -Infinity;
         
-        for (let i = 0; i < 50; i++) {
-            let x = (i / 49) * 10;
+        for (let i = 0; i < 100; i++) {
+            let x = (i / 99) * 10;
             let y = this.evalFunc(x);
             this.trainData.push({ x, y });
             if (y < minY) minY = y;
@@ -71,7 +86,7 @@ export class DataGenerator {
         }
 
         this.valData = [];
-        for (let i = 0; i < 25; i++) {
+        for (let i = 0; i < 50; i++) {
             let x = Math.random() * 10;
             let y = this.evalFunc(x);
             this.valData.push({ x, y });

@@ -3,6 +3,10 @@ export class NetworkRenderer {
         this.canvas = document.getElementById(canvasId);
         this.ctx = this.canvas.getContext('2d');
         this.tooltip = document.getElementById(tooltipId);
+        this.weightCanvas = document.getElementById('mlp-weight-canvas');
+        this.weightCtx = this.weightCanvas ? this.weightCanvas.getContext('2d') : null;
+        this._prevW = null;
+        this._lastHeatmapAt = 0;
         
         this._particles = [];
         this._renderedEdges = [];
@@ -111,6 +115,7 @@ export class NetworkRenderer {
 
     draw(isTraining, progress = 0) {
         if (!this.nn) return;
+        const now = performance.now();
         const rect = this.canvas.getBoundingClientRect();
         if (this.canvas.width !== rect.width || this.canvas.height !== rect.height) {
             this.canvas.width = rect.width || 500;
@@ -205,6 +210,18 @@ export class NetworkRenderer {
             }
         }
 
+        // Échelle par couche : les variations relatives de poids restent visibles.
+        const layerMax = [];
+        for (let l = 0; l < nL - 1; l++) {
+            let maxAbs = 1e-6;
+            for (let i = 0; i < this.nn.L[l + 1]; i++) {
+                for (let j = 0; j < this.nn.L[l]; j++) {
+                    maxAbs = Math.max(maxAbs, Math.abs(this.nn.W[l][i][j]));
+                }
+            }
+            layerMax.push(maxAbs);
+        }
+
         this._renderedEdges = []; 
         for (let l = 0; l < nL - 1; l++) {
             for (let i = 0; i < this.nn.L[l + 1]; i++) {
@@ -212,7 +229,9 @@ export class NetworkRenderer {
                 for (let j = 0; j < this.nn.L[l]; j++) {
                     let wVal = this.nn.W[l][i][j];
                     if (wVal !== 0 && isNodeAlive[l][j] && isNodeAlive[l + 1][i]) {
-                        this.drawEdge(nodes[l][j], nodes[l + 1][i], wVal);
+                        const prevW = this._prevW?.[l]?.[i]?.[j];
+                        const delta = prevW == null ? 0 : Math.abs(wVal - prevW);
+                        this.drawEdge(nodes[l][j], nodes[l + 1][i], wVal, layerMax[l], delta);
                         this._renderedEdges.push({
                             a: nodes[l][j], b: nodes[l + 1][i], w: wVal, l, i, j, bias
                         });
@@ -222,7 +241,6 @@ export class NetworkRenderer {
         }
 
         // Vagues régulières : plus lisibles que des particules purement aléatoires.
-        const now = performance.now();
         const waveInterval = isTraining ? 760 : 2600;
         if (!this._lastWaveAt) this._lastWaveAt = now - waveInterval;
         if (now - this._lastWaveAt >= waveInterval && this._particles.length < 140) {
@@ -290,6 +308,88 @@ export class NetworkRenderer {
         }
         this.drawNode(nodes[nL - 1][0], 'ŷ', null, 16, true);
         this._renderedNodes.push({x: nodes[nL - 1][0].x, y: nodes[nL - 1][0].y, l: nL - 1, i: 0, bias: this.nn.B[nL - 2][0]});
+
+        this._drawWeightHeatmap(now);
+    }
+
+    _drawWeightHeatmap(now) {
+        if (!this.weightCanvas || !this.weightCtx) return;
+        if (now - this._lastHeatmapAt < 90) return;
+        this._lastHeatmapAt = now;
+
+        const canvas = this.weightCanvas;
+        const ctx = this.weightCtx;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width || 500));
+        const h = Math.max(1, Math.round(rect.height || 64));
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(10, 12, 17, 0.65)';
+        ctx.fillRect(0, 0, w, h);
+
+        const nL = this.nn.L.length;
+        const groups = nL - 1;
+        const gap = 10;
+        const labelH = 11;
+        const groupW = (w - gap * (groups - 1)) / groups;
+        const maxAbs = [];
+
+        for (let l = 0; l < groups; l++) {
+            let m = 1e-6;
+            for (let i = 0; i < this.nn.L[l + 1]; i++) {
+                for (let j = 0; j < this.nn.L[l]; j++) {
+                    m = Math.max(m, Math.abs(this.nn.W[l][i][j]));
+                }
+            }
+            maxAbs.push(m);
+        }
+
+        ctx.font = '7px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        for (let l = 0; l < groups; l++) {
+            const rows = this.nn.L[l + 1];
+            const cols = this.nn.L[l];
+            const availW = Math.max(4, groupW - 4);
+            const availH = Math.max(4, h - labelH - 4);
+            const cell = Math.max(1, Math.min(availW / cols, availH / rows));
+            const matrixW = cell * cols;
+            const matrixH = cell * rows;
+            const x0 = l * (groupW + gap) + (groupW - matrixW) / 2;
+            const y0 = labelH + (availH - matrixH) / 2;
+
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+            ctx.fillText(`W${l + 1}`, x0 + matrixW / 2, 1);
+
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const val = this.nn.W[l][i][j];
+                    const rel = Math.min(1, Math.abs(val) / maxAbs[l]);
+                    const prev = this._prevW?.[l]?.[i]?.[j];
+                    const change = prev == null ? 0 : Math.min(1, Math.abs(val - prev) * 26);
+                    const alpha = val === 0
+                        ? 0.035
+                        : Math.min(0.95, 0.10 + rel * 0.72 + change * 0.14);
+                    ctx.fillStyle = val >= 0
+                        ? `rgba(111, 195, 212, ${alpha})`
+                        : `rgba(224, 122, 122, ${alpha})`;
+                    ctx.fillRect(
+                        x0 + j * cell,
+                        y0 + i * cell,
+                        Math.max(1, cell - 1),
+                        Math.max(1, cell - 1)
+                    );
+                }
+            }
+        }
+
+        // Snapshot pour calculer les variations au prochain rafraîchissement.
+        this._prevW = this.nn.W.map(layer => layer.map(row => row.slice()));
     }
 
     _spawnWave(isTraining) {
@@ -319,20 +419,33 @@ export class NetworkRenderer {
         }
     }
 
-    drawEdge(a, b, weight) {
-        let absW = Math.abs(weight);
+    drawEdge(a, b, weight, maxAbs = 1, delta = 0) {
+        const absW = Math.abs(weight);
+        const rel = Math.min(1, absW / Math.max(1e-6, maxAbs));
         this.ctx.beginPath();
         this.ctx.moveTo(a.x, a.y);
-        let cpx = (a.x + b.x) / 2;
+        const cpx = (a.x + b.x) / 2;
         this.ctx.bezierCurveTo(cpx, a.y, cpx, b.y, b.x, b.y);
 
-        this.ctx.lineWidth = Math.min(absW * 1.5 + 0.5, 5);
-        let alpha = Math.min(absW * 0.32 + 0.16, 0.62);
+        const lineWidth = Math.max(0.45, 0.45 + Math.pow(rel, 0.7) * 3.6);
+        const alpha = Math.min(0.78, 0.05 + Math.pow(rel, 0.8) * 0.64 + Math.min(0.16, delta * 14));
 
+        this.ctx.lineWidth = lineWidth;
         this.ctx.strokeStyle = weight > 0
             ? `rgba(127,199,212,${alpha})`
             : `rgba(224,122,122,${alpha})`;
         this.ctx.stroke();
+
+        // Fine impulsion animée sur les connexions dont le poids vient de bouger.
+        if (delta > 0.003) {
+            this.ctx.save();
+            this.ctx.setLineDash([2, 7]);
+            this.ctx.lineDashOffset = -(performance.now() / 55) % 9;
+            this.ctx.lineWidth = lineWidth + 0.7;
+            this.ctx.strokeStyle = `rgba(236, 232, 255, ${Math.min(0.30, delta * 10)})`;
+            this.ctx.stroke();
+            this.ctx.restore();
+        }
     }
 
     drawNode(pos, label, bias, r, isIO) {

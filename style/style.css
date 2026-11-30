@@ -5401,3 +5401,58 @@ body {
     font-size: 0.65rem;
     color: #8b93a2;
 }
+
+/* ---------- MLP Studio : actions du générateur ---------- */
+.mlp-builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mlp-builder-actions .cyber-btn-small {
+    flex: 1 1 140px;
+}
+
+/* ---------- MLP Studio : heatmap des poids ---------- */
+.mlp-weight-strip {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.mlp-weight-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-family: var(--font-tech);
+    font-size: 0.63rem;
+    letter-spacing: 0.5px;
+    color: #8b93a2;
+    text-transform: uppercase;
+}
+
+.mlp-weight-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #8b93a2;
+}
+
+.mlp-weight-legend i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    margin-left: 4px;
+}
+
+.mlp-weight-legend .pos { background: #6fc3d4; }
+.mlp-weight-legend .neg { background: #e07a7a; }
+
+.mlp-weight-canvas {
+    display: block;
+    width: 100%;
+    height: 64px;
+}

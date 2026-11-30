@@ -1,7 +1,7 @@
-import { NeuralNetwork } from './core/NeuralNetwork.js?v=3.4';
-import { DataGenerator } from './core/DataGenerator.js?v=3.4';
-import { NetworkRenderer } from './viz/NetworkRenderer.js?v=3.4';
-import { ChartRenderer } from './viz/ChartRenderer.js?v=3.4';
+import { NeuralNetwork } from './core/NeuralNetwork.js?v=3.7';
+import { DataGenerator } from './core/DataGenerator.js?v=3.7';
+import { NetworkRenderer } from './viz/NetworkRenderer.js?v=3.7';
+import { ChartRenderer } from './viz/ChartRenderer.js?v=3.7';
 
 class MLPStudioApp {
     constructor() {
@@ -55,10 +55,19 @@ class MLPStudioApp {
             { val: 'x', label: 'x' },
             { val: 'x2', label: 'x²' },
             { val: 'x3', label: 'x³' },
+            { val: 'x4', label: 'x⁴' },
             { val: 'sqrt', label: '√x' },
             { val: 'sin', label: 'sin(x)' },
             { val: 'cos', label: 'cos(x)' },
+            { val: 'sin2', label: 'sin(2x)' },
+            { val: 'sin3', label: 'sin(3x)' },
+            { val: 'cos2', label: 'cos(2x)' },
+            { val: 'exp', label: 'e^(-(x-5)²/4)' },
+            { val: 'abs', label: '|x-5|' },
+            { val: 'tanh', label: 'tanh(x-5)' },
+            { val: 'log', label: 'log(1+x)' },
             { val: 'inv', label: '1/(x+1)' },
+            { val: 'sigmoid', label: 'σ(x-5)' },
             { val: 'const', label: '1 (const)' }
         ];
 
@@ -66,10 +75,12 @@ class MLPStudioApp {
             { c: 2, f: 'sin' },
             { c: 0.1, f: 'x2' },
             { c: 0, f: 'x' },
+            { c: 0, f: 'x' },
+            { c: 0, f: 'x' },
             { c: 0, f: 'x' }
         ];
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < defaults.length; i++) {
             const div = document.createElement('div');
             div.className = 'mlp-term';
             let opts = funcs.map(f =>
@@ -84,8 +95,35 @@ class MLPStudioApp {
         }
     }
 
+    randomizeTerms() {
+        const terms = Array.from(document.querySelectorAll('.mlp-term'));
+        if (terms.length === 0) return;
+        const funcs = ['x', 'x2', 'x3', 'x4', 'sqrt', 'sin', 'cos', 'sin2', 'sin3', 'cos2', 'exp', 'abs', 'tanh', 'log', 'inv', 'sigmoid', 'const'];
+        const available = [...funcs];
+        const maxActive = Math.min(terms.length, 6);
+        const activeCount = Math.min(maxActive, 3 + Math.floor(Math.random() * 4));
+
+        terms.forEach((el, i) => {
+            const coef = el.querySelector('.term-coef');
+            const select = el.querySelector('.term-func');
+            if (i < activeCount && available.length > 0) {
+                let c = (Math.random() * 3.2) - 1.6;
+                if (Math.abs(c) < 0.25) c = 0.5;
+                coef.value = Math.round(c * 10) / 10;
+                const idx = Math.floor(Math.random() * available.length);
+                select.value = available.splice(idx, 1)[0];
+            } else {
+                coef.value = 0;
+                select.value = 'x';
+            }
+        });
+
+        this.generateData();
+    }
+
     setupUI() {
         document.getElementById('mlp-generate-btn').addEventListener('click', () => this.generateData());
+        document.getElementById('mlp-random-btn')?.addEventListener('click', () => this.randomizeTerms());
         document.getElementById('mlp-train-btn').addEventListener('click', () => {
             if (!this.isTraining) this.startTraining();
         });
@@ -100,6 +138,7 @@ class MLPStudioApp {
             this.networkViz._particles = [];
             this.networkViz._lastWaveAt = 0;
             this.networkViz._waveLayer = 0;
+            this.networkViz._prevW = null;
         }
         this.resetTrainingHud();
         this.updateMetrics();
@@ -213,7 +252,7 @@ class MLPStudioApp {
         let lastChartAt = 0;
         const startTime = performance.now();
         // 3000 epochs -> ~12 s ; 1000 -> ~9 s ; 6000 -> ~20 s.
-        const durationMs = Math.min(20000, Math.max(9000, epochsToRun * 4));
+        const durationMs = Math.min(20000, Math.max(5000, epochsToRun * 4));
         const phases = ['PASSE AVANT', "CALCUL DE L'ERREUR", 'RÉTROPROPAGATION', 'MISE À JOUR'];
 
         const loop = (now) => {

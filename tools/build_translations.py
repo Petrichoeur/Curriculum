@@ -91,6 +91,12 @@ EXTRA_STRINGS = [
     'Sortie cible (x=5) :', '0', '10',
     'MicroVM jetable (Non-root, sans reseau)',
     'Flux en direct', 'PROD', 'TRAIN', 'ENVOYER',
+    'Poids synaptiques',
+    'Générateur de Fonction (6 termes)',
+    'Générer (100 train + 50 val)',
+    'Fonction aléatoire',
+    'Validation (50 pts)',
+
     'PRÊT',
     'PASSE AVANT',
     "CALCUL DE L'ERREUR",
@@ -425,6 +431,8 @@ MANUAL_OVERRIDES = {
         'Prêt à lancer la simulation.': 'Pronto para iniciar a simulação.',
     },
     'zh': {
+        'Générateur de Fonction (6 termes)': '函数生成器（6 项）',
+        'Validation (50 pts)': '验证（50 个点）',
         'PRÊT': '准备就绪',
         'PASSE AVANT': '前向传播',
         'MISE À JOUR': '权重更新',
@@ -452,6 +460,8 @@ MANUAL_OVERRIDES = {
         'Calcul en cours...': '计算中...', 'Prêt à lancer la simulation.': '准备启动模拟。',
     },
     'ja': {
+        'Générateur de Fonction (6 termes)': '関数ジェネレーター（6項）',
+        'Validation (50 pts)': '検証（50点）',
         'PRÊT': '準備完了',
         'PASSE AVANT': '順伝播',
         'MISE À JOUR': '更新',

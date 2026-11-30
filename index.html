@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=5.7">
+    <link rel="stylesheet" href="style/style.css?v=5.9">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -181,9 +181,12 @@
                         <!-- Left Panel: Builder & Controls -->
                         <div class="mlp-left-panel">
                             <div class="mlp-panel-box">
-                                <h3>Générateur de Fonction (4 termes)</h3>
+                                <h3>Générateur de Fonction (6 termes)</h3>
                                 <div id="mlp-terms-container"></div>
-                                <button id="mlp-generate-btn" class="cyber-btn-small">Générer (50 train + 25 val)</button>
+                                <div class="mlp-builder-actions">
+                                    <button id="mlp-generate-btn" class="cyber-btn-small">Générer (100 train + 50 val)</button>
+                                    <button id="mlp-random-btn" class="cyber-btn-small secondary">Fonction aléatoire</button>
+                                </div>
                                 <p class="mlp-status-text" id="mlp-func-display">f(x) = ...</p>
                             </div>
                             
@@ -191,7 +194,7 @@
                                 <h3>Hyperparamètres</h3>
                                 <div class="input-group">
                                     <label for="mlp-epochs">Epochs</label>
-                                    <input type="number" id="mlp-epochs" value="3000" step="500">
+                                    <input type="number" id="mlp-epochs" value="100" min="10" max="20000" step="100">
                                 </div>
                                 <div class="input-group">
                                     <label for="mlp-lr">Learning Rate</label>
@@ -205,7 +208,7 @@
                                         <div class="mlp-progress-fill" id="mlp-progress-fill"></div>
                                     </div>
                                     <div class="mlp-training-meta">
-                                        <span id="mlp-progress-text">0 / 3000</span>
+                                        <span id="mlp-progress-text">0 / 100</span>
                                         <span id="mlp-progress-pct">0 %</span>
                                     </div>
                                 </div>
@@ -217,7 +220,7 @@
                             </div>
 
                             <div class="mlp-panel-box mlp-metrics-box">
-                                <h3>Validation (25 pts)</h3>
+                                <h3>Validation (50 pts)</h3>
                                 <div class="metric-row"><span>NMAE</span><span id="mlp-nmae">—</span></div>
                                 <div class="metric-row"><span>R²</span><span id="mlp-r2">—</span></div>
                                 <div class="metric-row"><span>Max Error</span><span id="mlp-maxerr">—</span></div>
@@ -231,6 +234,16 @@
                             <div class="mlp-panel-box viz-box">
                                 <h3>Topologie du Réseau</h3>
                                 <canvas id="mlp-canvas" class="responsive-canvas"></canvas>
+                                <div class="mlp-weight-strip">
+                                    <div class="mlp-weight-head">
+                                        <span>Poids synaptiques</span>
+                                        <span class="mlp-weight-legend">
+                                            <i class="pos"></i>+
+                                            <i class="neg"></i>−
+                                        </span>
+                                    </div>
+                                    <canvas id="mlp-weight-canvas" class="mlp-weight-canvas"></canvas>
+                                </div>
                             </div>
                             <div class="mlp-panel-box viz-box">
                                 <h3>Approximation de Fonction</h3>
@@ -419,7 +432,7 @@
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script type="module" src="script/mlp/app.js?v=3.4"></script>
+    <script type="module" src="script/mlp/app.js?v=3.7"></script>
     <script src="script/main.js?v=3.2"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>
 </body>
