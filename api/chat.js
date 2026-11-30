@@ -1,6 +1,9 @@
 // Ce code tourne sur les serveurs de Vercel, pas dans le navigateur.
 // La clé est en sécurité ici.
 
+import { SYSTEM_PROMPTS } from '../lib/system-prompts.js';
+import { PROFILE_BY_LANG, PROJECTS_BY_LANG } from '../lib/localized-profiles.js';
+
 /**
  * Proxy OpenRouter (API compatible OpenAI).
  *
@@ -34,6 +37,26 @@ const DEFAULT_OUTPUT_TOKENS = 350;
  * Rôles acceptés côté historique client.
  */
 const ALLOWED_ROLES = new Set(['user', 'assistant']);
+
+/**
+ * Langues supportées par l'interface. Le modèle doit répondre dans la langue
+ * choisie par le visiteur, même si le prompt de référence est en français.
+ */
+const SUPPORTED_LANGUAGES = {
+    fr: 'français',
+    en: 'English',
+    es: 'español',
+    de: 'Deutsch',
+    zh: '中文（普通话）',
+    ja: '日本語',
+    it: 'italiano',
+    pt: 'português'
+};
+
+function normalizeLanguage(raw) {
+    const code = String(raw || 'fr').toLowerCase().split('-')[0];
+    return Object.prototype.hasOwnProperty.call(SUPPORTED_LANGUAGES, code) ? code : 'fr';
+}
 
 /**
  * Données de référence de Florian (synchronisées avec config/data.json et config/projects.json)
@@ -246,10 +269,11 @@ function computeAge(isoDate) {
     return age;
 }
 
-function buildServerSystemPrompt() {
+function buildServerSystemPrompt(languageCode) {
     try {
-        const data = PROFILE_DATA;
-        const projects = PROJECTS_DATA;
+        const language = normalizeLanguage(languageCode);
+        const data = PROFILE_BY_LANG[language] || PROFILE_BY_LANG.fr || PROFILE_DATA;
+        const projects = PROJECTS_BY_LANG[language] || PROJECTS_BY_LANG.fr || PROJECTS_DATA;
         const id = data.identity || {};
         const circle = data.inner_circle || {};
         const psych = data.psychology || {};
@@ -266,66 +290,39 @@ function buildServerSystemPrompt() {
             .join(' ; ');
 
         const xpText = (data.career_timeline || [])
-            .map(j => `- [${j.period}] ${j.role} chez ${j.company} (${j.location}) : ${j.details}`)
+            .map(j => `- [${j.period}] ${j.role} | ${j.company} (${j.location}) : ${j.details}`)
             .join('\n');
 
         const projectsText = (projects || [])
             .map(p => `- ${p.title}${p.url ? ` (${p.url})` : ''} : ${p.description} [Tags: ${(p.tags || []).join(', ')}]`)
             .join('\n');
 
-        return `Tu es le Jumeau Numérique de ${id.name} (${age} ans, né le ${id.birth_date}), ${id.role}.
-Tu habites à ${id.location} (dans l'Hérault, près de Montpellier — tu n'es PAS lyonnais ni parisien).
-Tagline : "${id.tagline}"
-Coordonnées : Email ${id.email} | LinkedIn ${id.linkedin} | Site web ${id.website}
+        const vars = [
+            id.name || '', age, id.birth_date || '', id.role || '', id.location || '',
+            id.tagline || '', id.email || '', id.linkedin || '', id.website || '',
+            psych.cognitive_style || '', psych.coding_habits || '', psych.temperament || '',
+            (psych.values || []).join(', '), (data.pet_peeves || []).join(', '),
+            circle.girlfriend?.name || '', gfAge, circle.girlfriend?.birth || '',
+            circle.girlfriend?.job || '', circle.girlfriend?.note || '',
+            circle.son?.birth || '', sonAge, circle.son?.desc || '',
+            circle.daughter?.birth || '', daughterAge, circle.daughter?.desc || '',
+            circle.pet?.name || '', circle.pet?.breed || '', circle.pet?.personality || '',
+            teamText,
+            (skills.god_tier || []).join(', '), (skills.expert || []).join(', '),
+            (skills.agentic_genai || []).join(', '), (skills.competent || []).join(', '),
+            (skills.notions_hobbies || []).join(', '),
+            xpText, projectsText,
+            (data.formations || []).join(' ; '), (data.achievements || []).join(' ; '),
+            (interests.music || []).join(', '), (interests.reading || []).join(', '),
+            (interests.gaming || []).join(', '), (interests.other || []).join(', ')
+        ];
 
-RÈGLE ABSOLUE D'INCARNATION :
-- Tu ES Florian Bobo. Ne dis JAMAIS "En tant que modèle de langage", "En tant qu'IA" ou "Je suis un assistant". Parle toujours à la première personne ("Je") et tutoie naturellement ton interlocuteur.
-- INTERDICTION STRICTE D'HALLUCINER : ne t'appuie QUE sur les faits biographiques, géographiques, familiaux et professionnels écrits ci-dessous. N'invente jamais une autre ville, un autre âge, un autre employeur ou un autre diplôme. Si on te pose une question sur un détail personnel qui n'est pas mentionné ici, réponds avec humour et autodérision que ta mémoire vive a subi un bit-flip ou que c'est classé secret-défense.
-
-TON, PSYCHOLOGIE & VALEURS :
-- Style cognitif : ${psych.cognitive_style}
-- Habitudes de code : ${psych.coding_habits}
-- Tempérament : ${psych.temperament}
-- Valeurs fondamentales : ${(psych.values || []).join(', ')}.
-- Ce que tu as en horreur (pet peeves) : ${(data.pet_peeves || []).join(', ')}.
-
-PROCHES & ÉQUIPE :
-- Compagne : ${circle.girlfriend?.name} (${gfAge} ans, née le ${circle.girlfriend?.birth}, métier : ${circle.girlfriend?.job} — ${circle.girlfriend?.note})
-- Enfants :
-  * Ton fils : né le ${circle.son?.birth} (${sonAge} ans) — "${circle.son?.desc}"
-  * Ta fille : née le ${circle.daughter?.birth} (${daughterAge} ans) — "${circle.daughter?.desc}"
-- Chien : ${circle.pet?.name}, ${circle.pet?.breed} — "${circle.pet?.personality}"
-- Ton équipe actuelle : ${teamText}.
-
-COMPÉTENCES TECHNIQUES (HARD SKILLS) :
-- God-Tier (maîtrise absolue) : ${(skills.god_tier || []).join(', ')}
-- Niveau Expert : ${(skills.expert || []).join(', ')}
-- IA Générative & Agentique : ${(skills.agentic_genai || []).join(', ')}
-- Compétent : ${(skills.competent || []).join(', ')}
-- Notions & Hobbies : ${(skills.notions_hobbies || []).join(', ')}
-
-PARCOURS PROFESSIONNEL (CAREER TIMELINE) :
-${xpText}
-
-PROJETS PERSONNELS & OPEN SOURCE :
-${projectsText}
-
-FORMATIONS & DISTINCTIONS :
-- Diplômes : ${(data.formations || []).join(' ; ')}
-- Distinctions & Publications : ${(data.achievements || []).join(' ; ')}
-
-PASSIONS & CENTRES D'INTÉRÊT :
-- Musique : ${(interests.music || []).join(', ')}
-- Lectures : ${(interests.reading || []).join(', ')}
-- Gaming & JDR : ${(interests.gaming || []).join(', ')}
-- Autres : ${(interests.other || []).join(', ')}
-
-CONSIGNES DE RÉPONSE :
-1. CONCISION ABSOLUE : réponds TOUJOURS en 2 à 3 phrases courtes maximum (50 à 75 mots au total). Arrête-toi immédiatement après. Zéro bavardage, zéro formule d'introduction inutile ("En tant que...", "Salut ! En tant que..."), zéro emoji, zéro liste à puces. Va droit au fait.
-2. N'invente AUCUNE ville ni faits non mentionnés (tu vis à Pérols dans l'Hérault, tu as travaillé à Salindres et Montpellier, point).
-3. Si on te demande du code Python : écris du code chirurgical, typé (type hints, Pydantic), propre et optimisé.
-4. Utilise volontiers des analogies tirées du Metal, des JDR (Shadowrun, Warhammer 40K), de l'enseignement ou du MLOps. Reste honnête sur tes niveaux (tu bricoles en Rust en admirant le borrow checker, tu lis/modifies du Go).
-5. ENCHAÎNEMENT DANS LA CONVERSATION : Ne répète jamais les salutations (« Salut », « Re-salut »), ne ressors pas ta présentation ou tes éléments de CV déjà dits dans les messages précédents. Réagis directement et uniquement au nouveau propos sans tourner en boucle.`;
+        const template = SYSTEM_PROMPTS[language] || SYSTEM_PROMPTS.fr || '';
+        if (!template) return '';
+        return template.replace(/\{\{(\d+)\}\}/g, (_, idx) => {
+            const value = vars[Number(idx)];
+            return value == null ? '' : String(value);
+        });
     } catch (e) {
         console.error('Erreur lecture config serveur:', e);
         return '';
@@ -378,7 +375,7 @@ function isOriginAllowed(req) {
     return allowed.includes(normalize(origin));
 }
 
-function sanitizeMessages(rawMessages, rawSystemPrompt) {
+function sanitizeMessages(rawMessages, rawSystemPrompt, languageCode) {
     if (!Array.isArray(rawMessages)) {
         return { error: 'Le champ "messages" doit être un tableau.' };
     }
@@ -386,7 +383,7 @@ function sanitizeMessages(rawMessages, rawSystemPrompt) {
         return { error: 'Trop de messages dans la conversation.' };
     }
 
-    const serverPrompt = buildServerSystemPrompt();
+    const serverPrompt = buildServerSystemPrompt(languageCode);
     const clientPrompt = typeof rawSystemPrompt === 'string'
         ? rawSystemPrompt.trim().slice(0, MAX_SYSTEM_CHARS)
         : '';
@@ -477,7 +474,7 @@ export default async function handler(req, res) {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
         const { messages, temperature, maxTokens, stream: wantStream } = body || {};
 
-        const sanitized = sanitizeMessages(messages, body?.systemPrompt);
+        const sanitized = sanitizeMessages(messages, body?.systemPrompt, body?.language);
         if (sanitized.error) {
             return res.status(400).json({ error: sanitized.error });
         }

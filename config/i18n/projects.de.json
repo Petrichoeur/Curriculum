@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Mirza – Agentischer Sprachassistent",
+    "url": "https://mirz-ai.com",
+    "description": "100 % lokaler Agenten-Sprachassistent für Apple Silicon: ASR Nemotron 3.5 (< 200 ms), LLM Qwen 3.8 9B quantisiert über MTPLX Turbo (28–34 tok/s) und TTS Edge/Kokoro, in ~9 GB VRAM. Zweikanaliges Protokoll, das Sprache von dichtem Code, RAG-Speicher und Smolagenten trennt. 14.800 Zeilen Python, 446 Tests.",
+    "tags": [
+      "Python",
+      "Apple Silicon",
+      "MLX",
+      "ASR",
+      "LLM",
+      "TTS",
+      "WebSocket",
+      "RAG",
+      "React"
+    ]
+  },
+  {
+    "title": "Mirza.local – KI-Inferenzstation",
+    "url": "https://github.com/Petrichoeur/mirza.local",
+    "description": "Verwandeln Sie einen Mac Mini in einen kopflosen KI-Inferenzserver, der von einem Linux-Client aus ferngesteuert wird. 16 Befehls-CLI, vollständige WebUI, Grafana + Prometheus-Stack und OpenAI-kompatible API, bereitgestellt von llama-cpp-python auf Metal. Keine Cloud, keine API-Schlüssel, keine Bildschirme erforderlich.",
+    "tags": [
+      "MLOps",
+      "Apple Silicon",
+      "llama.cpp",
+      "Metal",
+      "FastAPI",
+      "Grafana",
+      "Linux",
+      "Open Source"
+    ]
+  },
+  {
+    "title": "Flop-o-Matic",
+    "url": "https://github.com/Petrichoeur/Flop-o-Matic",
+    "description": "Webrechner zur Schätzung der GPU-Anforderungen eines Deep-Learning-Modells durch Kombination von Modellgröße, Quantifizierung und Kontextlänge.",
+    "tags": [
+      "GPU",
+      "LLM",
+      "Quantisierung",
+      "MLOps"
+    ]
+  },
+  {
+    "title": "Neuronales Netz von Grund auf",
+    "url": "https://github.com/Petrichoeur/Neural_Net_from_scratch",
+    "description": "Schrittweise Implementierungsreise neuronaler Netze, vom Perzeptron bis zur Backpropagation, vollständig in Jupyter-Notebooks und ohne Framework. Die Grundlage der auf dieser Website bereitgestellten Bildungsworkshops.",
+    "tags": [
+      "Python",
+      "Numpy",
+      "Jupyter",
+      "Pädagogik",
+      "Open Source"
+    ]
+  },
+  {
+    "title": "GreenGen-Akademie",
+    "url": "https://greengen-academy.iaops.fr",
+    "description": "Bildungsmodul, das sich an die breite Öffentlichkeit richtet, um sich selbst im Hinblick auf die Herausforderungen von Green IT in der KI einzuschätzen.",
+    "tags": [
+      "Green IT",
+      "KI",
+      "Pädagogik"
+    ]
+  },
+  {
+    "title": "Hydra.sh",
+    "url": "https://github.com/orurmedon/hydra.sh",
+    "description": "Web-SSH-Manager der nächsten Generation mit „fotografischem Speicher“. Erfasst ganze Sitzungen und nutzt KI zur Analyse und erweiterten Suche im Bestellverlauf.",
+    "tags": [
+      "Shell",
+      "SSH",
+      "KI",
+      "Open Source"
+    ],
+    "demoVideo": "data/projets/hydrash/demovideohydrash.mp4"
+  }
+]

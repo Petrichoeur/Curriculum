@@ -210,7 +210,9 @@ class MLPStudioApp {
     }
 }
 
-// Bootstrap
+// Bootstrap : attendre le dictionnaire i18n avant de créer l'UI.
 window.addEventListener('DOMContentLoaded', () => {
-    window.MLPStudio = new MLPStudioApp();
+    const boot = () => { window.MLPStudio = new MLPStudioApp(); };
+    if (window.I18n && window.I18n.ready) window.I18n.ready.then(boot).catch(boot);
+    else boot();
 });

@@ -17,7 +17,10 @@ const Projects = {
 
         this.initPromise = (async () => {
             try {
-                const response = await fetch('config/projects.json');
+                const url = window.I18n ? window.I18n.projectsUrl() : 'config/projects.json';
+                const fallback = window.I18n ? window.I18n.projectsFallbackUrl : 'config/projects.json';
+                let response = await fetch(url);
+                if (!response.ok && fallback !== url) response = await fetch(fallback);
                 if (!response.ok) throw new Error("Impossible de charger les projets");
                 this.projects = await response.json();
                 console.log("[Projects] Projets chargés :", this.projects.length);

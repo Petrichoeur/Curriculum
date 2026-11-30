@@ -19,3 +19,6 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+# Traductions : caches locaux et artefacts Python
+tools/i18n_cache*.json
+tools/__pycache__/

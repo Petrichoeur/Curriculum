@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Mirza——代理语音助手",
+    "url": "https://mirz-ai.com",
+    "description": "Apple Silicon 的 100% 本地代理语音助手：ASR Nemotron 3.5（< 200 ms）、LLM Qwen 3.8 9B 通过 MTPLX Turbo（28-34 tok/s）和 TTS Edge/Kokoro 量化，约 9 GB VRAM。双通道协议将语音与密集代码、RAG 内存和 smolagents 分开。 14,800 行 Python，446 个测试。",
+    "tags": [
+      "Python",
+      "Apple Silicon",
+      "MLX",
+      "ASR",
+      "LLM",
+      "TTS",
+      "WebSocket",
+      "RAG",
+      "React"
+    ]
+  },
+  {
+    "title": "Mirza.local — AI 推理站",
+    "url": "https://github.com/Petrichoeur/mirza.local",
+    "description": "将 Mac Mini 转变为无头 AI 推理服务器，通过 Linux 客户端进行远程控制。 Metal 上的 llama-cpp-python 提供 16 个命令 CLI、完整的 WebUI、Grafana + Prometheus 堆栈和 OpenAI 兼容 API。无需云、无需 API 密钥、无需屏幕。",
+    "tags": [
+      "MLOps",
+      "Apple Silicon",
+      "llama.cpp",
+      "Metal",
+      "FastAPI",
+      "Grafana",
+      "Linux",
+      "开源"
+    ]
+  },
+  {
+    "title": "Flop-o-Matic",
+    "url": "https://github.com/Petrichoeur/Flop-o-Matic",
+    "description": "Web 计算器，通过结合模型大小、量化和上下文长度来估计深度学习模型的 GPU 要求。",
+    "tags": [
+      "GPU",
+      "LLM",
+      "量化",
+      "MLOps"
+    ]
+  },
+  {
+    "title": "从头开始的神经网络",
+    "url": "https://github.com/Petrichoeur/Neural_Net_from_scratch",
+    "description": "神经网络的逐步实现之旅，从感知器到反向传播，完全在 Jupyter 笔记本中且没有框架。本网站提供的教育研讨会的基础。",
+    "tags": [
+      "Python",
+      "Numpy",
+      "Jupyter",
+      "教学法",
+      "开源"
+    ]
+  },
+  {
+    "title": "绿色发电学院",
+    "url": "https://greengen-academy.iaops.fr",
+    "description": "教育模块旨在帮助公众评估自己应对人工智能领域绿色 IT 挑战的能力。",
+    "tags": [
+      "绿色IT",
+      "人工智能",
+      "教学法"
+    ]
+  },
+  {
+    "title": "九头蛇",
+    "url": "https://github.com/orurmedon/hydra.sh",
+    "description": "具有“过目不忘”能力的下一代 Web SSH 管理器。捕获整个会话并使用人工智能对订单历史记录进行分析和高级搜索。",
+    "tags": [
+      "Shell",
+      "SSH",
+      "人工智能",
+      "开源"
+    ],
+    "demoVideo": "data/projets/hydrash/demovideohydrash.mp4"
+  }
+]

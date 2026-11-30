@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Mirza — Assistente vocale agente",
+    "url": "https://mirz-ai.com",
+    "description": "Assistente vocale locale al 100% per Apple Silicon: ASR Nemotron 3.5 (< 200 ms), LLM Qwen 3.8 9B quantizzato tramite MTPLX Turbo (28-34 tok/s) e TTS Edge/Kokoro, in ~9 GB di VRAM. Protocollo a doppio canale che separa la voce dal codice denso, dalla memoria RAG e dagli smolagenti. 14.800 righe di Python, 446 test.",
+    "tags": [
+      "Python",
+      "Apple Silicon",
+      "MLX",
+      "ASR",
+      "LLM",
+      "TTS",
+      "WebSocket",
+      "RAG",
+      "React"
+    ]
+  },
+  {
+    "title": "Mirza.local: stazione di inferenza AI",
+    "url": "https://github.com/Petrichoeur/mirza.local",
+    "description": "Trasforma un Mac Mini in un server di inferenza AI headless, controllato in remoto da un client Linux. CLI con 16 comandi, WebUI completa, stack Grafana + Prometheus e API compatibile con OpenAI fornita da llama-cpp-python su Metal. Nessun cloud, nessuna chiave API, nessuna schermata richiesta.",
+    "tags": [
+      "MLOps",
+      "Apple Silicon",
+      "llama.cpp",
+      "Metal",
+      "FastAPI",
+      "Grafana",
+      "Linux",
+      "Open Source"
+    ]
+  },
+  {
+    "title": "Flop-o-Matic",
+    "url": "https://github.com/Petrichoeur/Flop-o-Matic",
+    "description": "Calcolatore Web per stimare i requisiti GPU di un modello di deep learning, combinando dimensioni del modello, quantificazione e lunghezza del contesto.",
+    "tags": [
+      "GPU",
+      "LLM",
+      "Quantizzazione",
+      "MLOps"
+    ]
+  },
+  {
+    "title": "Rete neurale da zero",
+    "url": "https://github.com/Petrichoeur/Neural_Net_from_scratch",
+    "description": "Percorso di implementazione passo passo delle reti neurali, dal perceptron alla backpropagation, interamente in notebook Jupyter e senza framework. La base dei laboratori didattici forniti su questo sito.",
+    "tags": [
+      "Python",
+      "Numpy",
+      "Jupyter",
+      "Pedagogia",
+      "Open Source"
+    ]
+  },
+  {
+    "title": "Accademia GreenGen",
+    "url": "https://greengen-academy.iaops.fr",
+    "description": "Modulo didattico rivolto al grande pubblico per confrontarsi con le sfide del Green IT nell'A.I.",
+    "tags": [
+      "Green IT",
+      "IA",
+      "Pedagogia"
+    ]
+  },
+  {
+    "title": "Hydra.sh",
+    "url": "https://github.com/orurmedon/hydra.sh",
+    "description": "Gestore Web SSH di prossima generazione con \"memoria fotografica\". Cattura intere sessioni e utilizza l'intelligenza artificiale per l'analisi e la ricerca avanzata della cronologia degli ordini.",
+    "tags": [
+      "Shell",
+      "SSH",
+      "IA",
+      "Open Source"
+    ],
+    "demoVideo": "data/projets/hydrash/demovideohydrash.mp4"
+  }
+]

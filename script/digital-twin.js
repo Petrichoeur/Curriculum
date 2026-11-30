@@ -71,7 +71,10 @@ const DigitalTwin = {
 
     fetchProjects: async function () {
         try {
-            const res = await fetch('config/projects.json');
+            const url = window.I18n ? window.I18n.projectsUrl() : 'config/projects.json';
+            const fallback = window.I18n ? window.I18n.projectsFallbackUrl : 'config/projects.json';
+            let res = await fetch(url);
+            if (!res.ok && fallback !== url) res = await fetch(fallback);
             if (res.ok) {
                 this.projects = await res.json();
             }
@@ -423,7 +426,8 @@ const DigitalTwin = {
                     maxTokens: 350,
                     frequencyPenalty: 0.35,
                     presencePenalty: 0.25,
-                    stream: true
+                    stream: true,
+                    language: window.I18n ? window.I18n.lang : 'fr'
                 })
             });
 

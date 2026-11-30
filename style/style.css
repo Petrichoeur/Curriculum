@@ -338,6 +338,61 @@ body {
     text-shadow: 0 0 8px var(--neon-cyan);
 }
 
+/* ---------- SÉLECTEUR DE LANGUE ---------- */
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 0 0 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.lang-label {
+    color: var(--neon-cyan);
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+.lang-switcher select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(0, 243, 255, 0.06);
+    border: 1px solid rgba(0, 243, 255, 0.35);
+    border-radius: 4px;
+    color: #dfe9ff;
+    cursor: pointer;
+    font-family: var(--font-tech);
+    font-size: 0.72rem;
+    letter-spacing: 0.4px;
+    line-height: 1;
+    padding: 6px 26px 6px 8px;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--neon-cyan) 50%),
+        linear-gradient(135deg, var(--neon-cyan) 50%, transparent 50%);
+    background-position:
+        calc(100% - 12px) 50%,
+        calc(100% - 7px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.lang-switcher select:hover,
+.lang-switcher select:focus {
+    background-color: rgba(0, 243, 255, 0.12);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
+    outline: none;
+}
+
+.lang-switcher select option {
+    background: #0b0710;
+    color: #dfe9ff;
+}
+
 .content-wrapper {
     flex: 1;
     padding: 30px;
@@ -1844,6 +1899,16 @@ body {
         min-height: 44px;
         display: flex;
         align-items: center;
+    }
+
+    .lang-switcher {
+        min-height: 44px;
+        padding-bottom: 8px;
+    }
+
+    .lang-switcher select {
+        font-size: 0.68rem;
+        min-height: 34px;
     }
 
     /* ---------- CONTENU ---------- */

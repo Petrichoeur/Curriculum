@@ -1560,7 +1560,9 @@ class HardwareLabApp {
     }
 }
 
-// Bootstrap
+// Bootstrap : attendre le dictionnaire i18n pour traduire aussi les Canvas.
 window.addEventListener('DOMContentLoaded', () => {
-    window.HardwareLab = new HardwareLabApp();
+    const boot = () => { window.HardwareLab = new HardwareLabApp(); };
+    if (window.I18n && window.I18n.ready) window.I18n.ready.then(boot).catch(boot);
+    else boot();
 });

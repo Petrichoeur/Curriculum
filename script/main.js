@@ -7,18 +7,27 @@ let globalConfig = {};
 document.addEventListener("DOMContentLoaded", async () => {
     // 1. Initialiser le visuel (Canvas Aurora)
     initNeuralNetwork();
-    
-    // 2. Charger la configuration
+
+    // 2. Attendre le dictionnaire i18n avant de charger les contenus
+    //    localisés (évite un mélange français / langue choisie).
+    if (window.I18n && window.I18n.ready) {
+        try { await window.I18n.ready; } catch (_) {}
+    }
+
+    // 3. Charger la configuration
     await loadGlobalConfig();
-    
-    // 3. Gérer le routing
+
+    // 4. Gérer le routing
     handleRouting();
     window.addEventListener('hashchange', handleRouting);
 });
 
 async function loadGlobalConfig() {
     try {
-        const response = await fetch('config/data.json');
+        const url = window.I18n ? window.I18n.dataUrl() : 'config/data.json';
+        const fallback = window.I18n ? window.I18n.dataFallbackUrl : 'config/data.json';
+        let response = await fetch(url);
+        if (!response.ok && fallback !== url) response = await fetch(fallback);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         globalConfig = await response.json();
 

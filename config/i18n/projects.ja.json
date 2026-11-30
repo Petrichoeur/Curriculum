@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Mirza — エージェントの音声アシスタント",
+    "url": "https://mirz-ai.com",
+    "description": "Apple Silicon 用の 100% ローカル エージェント音声アシスタント: ASR Nemotron 3.5 (< 200 ms)、MTPLX Turbo (28 ～ 34 tok/s) および TTS Edge/Koko 経由で量子化された LLM Qwen 3.8 9B、約 9 GB の VRAM。音声を高密度コード、RAG メモリ、スモラジェントから分離するデュアルチャネル プロトコル。 14,800 行の Python、446 のテスト。",
+    "tags": [
+      "Python",
+      "Apple Silicon",
+      "MLX",
+      "ASR",
+      "LLM",
+      "TTS",
+      "WebSocket",
+      "RAG",
+      "React"
+    ]
+  },
+  {
+    "title": "Mirza.local — AI 推論ステーション",
+    "url": "https://github.com/Petrichoeur/mirza.local",
+    "description": "Mac Mini をヘッドレス AI 推論サーバーに変換し、Linux クライアントからリモートで制御します。 16 コマンド CLI、完全な WebUI、Grafana + Prometheus スタック、および Metal 上の llama-cpp-python によって提供される OpenAI 互換 API。クラウドも API キーも画面も必要ありません。",
+    "tags": [
+      "MLOps",
+      "Apple Silicon",
+      "llama.cpp",
+      "Metal",
+      "FastAPI",
+      "Grafana",
+      "Linux",
+      "オープンソース"
+    ]
+  },
+  {
+    "title": "フロップ・オ・マティック",
+    "url": "https://github.com/Petrichoeur/Flop-o-Matic",
+    "description": "モデルのサイズ、定量化、コンテキストの長さを組み合わせて、深層学習モデルの GPU 要件を推定するための Web 計算機。",
+    "tags": [
+      "GPU",
+      "LLM",
+      "量子化",
+      "MLOps"
+    ]
+  },
+  {
+    "title": "ゼロからのニューラルネット",
+    "url": "https://github.com/Petrichoeur/Neural_Net_from_scratch",
+    "description": "パーセプトロンからバックプロパゲーションまで、完全に Jupyter ノートブックを使用し、フレームワークを使用せずにニューラル ネットワークを段階的に実装する過程。このサイトで提供される教育ワークショップの基礎。",
+    "tags": [
+      "Python",
+      "Numpy",
+      "Jupyter",
+      "教育学",
+      "オープンソース"
+    ]
+  },
+  {
+    "title": "グリーンジェンアカデミー",
+    "url": "https://greengen-academy.iaops.fr",
+    "description": "一般の人々が AI におけるグリーン IT の課題に対して自分自身を評価することを目的とした教育モジュールです。",
+    "tags": [
+      "グリーンIT",
+      "AI",
+      "教育学"
+    ]
+  },
+  {
+    "title": "ヒドラ.sh",
+    "url": "https://github.com/orurmedon/hydra.sh",
+    "description": "「写真メモリ」を備えた次世代の Web SSH マネージャー。セッション全体をキャプチャし、AI を使用して注文履歴の分析と高度な検索を行います。",
+    "tags": [
+      "Shell",
+      "SSH",
+      "AI",
+      "オープンソース"
+    ],
+    "demoVideo": "data/projets/hydrash/demovideohydrash.mp4"
+  }
+]

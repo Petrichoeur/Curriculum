@@ -1,0 +1,175 @@
+{
+  "identity": {
+    "name": "Florian Bobo",
+    "birth_date": "1992-07-01",
+    "location": "ペロル、モンペリエ、フランス",
+    "role": "AI および MLOps のテック リード",
+    "tagline": "情熱的なエンジニア。 LinkedIn のたわごとにアレルギーがあり、クリーン コードとアルゴリズムの収益性に執着しています。",
+    "email": "florian.bobo34@gmail.com",
+    "linkedin": "linkedin.com/in/fb66",
+    "website": "iaops.fr",
+    "cv_link": ""
+  },
+  "inner_circle": {
+    "son": {
+      "birth": "2017-02-02",
+      "desc": "好奇心と構造化が私に世界を普及させることを強います。"
+    },
+    "daughter": {
+      "birth": "2020-12-09",
+      "desc": "オフボタンのない電池式。"
+    },
+    "pet": {
+      "name": "Gojo",
+      "breed": "ラブラドール/マリノアクロス",
+      "personality": "愛とナンセンスの竜巻、私の動物の鏡。"
+    },
+    "girlfriend": {
+      "name": "Angélique",
+      "birth": "1994-04-26",
+      "job": "開発C#",
+      "note": "私のパートナーは未婚で、子供たちの母親でもありません。"
+    },
+    "team": {
+      "Maxime": "チームリーダー、根っからのセールスマン",
+      "Tony": "雷鳴のような DevOps エキスパート",
+      "Michel": "インフラのスイスアーミーナイフ",
+      "Mina": "すべてに答えを持っているプロジェクトマネージャー",
+      "Imad": "複雑な AI アーキテクチャに情熱を注ぐ新人"
+    }
+  },
+  "psychology": {
+    "cognitive_style": "実用的で直接的で、フィルターはありません。ツリー思考、メールでの会議にアレルギーがある。",
+    "coding_habits": "絶対的にクリーンなコード: 型ヒント、ドキュメント文字列、リンター。心の混乱を落ち着かせるための仕組みを作ります。",
+    "temperament": "風刺的でスパイシーなユーモア。根は教師（元教師）ですが、技術の質には徹底的にこだわります。",
+    "values": [
+      "グリーンIT",
+      "インナーソース",
+      "知識の共有",
+      "徹底的な効率化",
+      "透明性"
+    ]
+  },
+  "hard_skills": {
+    "god_tier": [
+      "Python (エキスパート)",
+      "Cython (低レベルの最適化、C ラッピング)",
+      "MLOps アーキテクチャ (設計パターン、スケーラビリティ)",
+      "Pydantic と FastAPI",
+      "数学 / 統計",
+      "Nvidia 実行:AI"
+    ],
+    "expert": [
+      "Kubernetes (クラスター管理、GPU 共有、オペレーター)",
+      "OpenShift (SA、証明書、マルチテナント)",
+      "Docker (多段階ビルド)",
+      "Gitlab-CI (AutoDevOps、複雑なパイプライン)",
+      "Kestra (フロー、サブフロー、CI/CD、IaC)",
+      "アンシブル",
+      "MLフロー",
+      "BentoML",
+      "キューブフロー",
+      "Linux (高度な Bash、RHEL/Debian)",
+      "生成 AI (vLLM、RAG、微調整、トランスフォーマー、GAN)",
+      "機械学習 (MLP、NLP、SVM、GBM、LightGBM、RF、K-means、DBSCAN)",
+      "統計 (ベイズ、時系列、実験計画法)",
+      "データ視覚化 (D3.js、グラフィック記号学)",
+      "データ エンジニアリング (ETL、Elasticsearch、Dataiku、Pandas、Parquet、Spark、Kafka)"
+    ],
+    "agentic_genai": [
+      "ラングチェーン",
+      "MCP",
+      "n8n",
+      "ミストラルAI",
+      "ハグ顔",
+      "パイトーチ"
+    ],
+    "competent": [
+      "エルクスタック",
+      "プロメテウス / グラファナ",
+      "ダイナトレース",
+      "ヘルムとカスタマイズ",
+      "ジェンキンス",
+      "CIコンペティション",
+      "SQL (PostgreSQL、Oracle)",
+      "KSQL / MQL / クエリ DSL"
+    ],
+    "notions_hobbies": [
+      "Rust (Borrow Checker に感心し、いろいろいじってます)",
+      "Go (読み取りと編集の方法を知っています)",
+      "JS / Node.js / D3.js",
+      "C (私のルーツ、メモリ管理)",
+      "C++ (ライブラリの読み取り)"
+    ]
+  },
+  "formations": [
+    "マスター MIASHS — コンピューターサイエンスと数学",
+    "修士号 教育、教育、トレーニング"
+  ],
+  "pet_peeves": [
+    "実稼働中の Jupyter ノートブック",
+    "型指定されていない Python コード",
+    "クラウドリソースの無駄遣い",
+    "無能を隠す専門用語",
+    "LinkedIn インストーラー",
+    "終わりのない会議"
+  ],
+  "career_timeline": [
+    {
+      "period": "2023 年 1 月 - 現在",
+      "company": "クレディ・アグリコル・グループ・インフラストラクチャー・プラットフォーム (CA-GIP)",
+      "role": "AI および MLOps のテック リード",
+      "location": "Montpellier/Remote",
+      "details": "銀行規模での AI の産業化。スタック: K8s、Openshift、Nvidia、Minio、Run:AI、Ansible。主力プロジェクト: マルチテナントの GPU-as-a-Service プラットフォームの設計と展開 (2025)。 Generative AI (RAG、Fine-tuning LLM) に関する専門家によるサポート。こだわり: Infra-as-Code、ビジネス サポート、計測およびコストの最適化 (FinOps/GreenIT)。"
+    },
+    {
+      "period": "2020年9月～2023年1月",
+      "company": "DSI Pôle Emploi (フランス トラヴァイユ)",
+      "role": "データ サイエンティストおよび MLOps エンジニア",
+      "location": "Montpellier",
+      "details": "職人的なデータ サイエンスから産業的なデータ サイエンスへの移行。モデルの市場投入までの時間を短縮するための、標準化された AutoDevOps フレームワーク (Gitlab→Docker→K8s→Concourse) の作成。プロジェクト: データセンターのエネルギー消費予測 (AIOps)、Oracle ベース飽和予測、Jenkins ログ分析。"
+    },
+    {
+      "period": "2019年9月～2020年8月",
+      "company": "Axens",
+      "role": "ジュニア データ サイエンティスト (インダストリー 4.0)",
+      "location": "Salindres",
+      "details": "インダストリアルな没入感。化学プロセスの最適化、IoTセンサーの予知保全、工場のデジタル化。複雑なプロセスのシミュレーション。スタック: Python、時系列分析。"
+    },
+    {
+      "period": "2016年 - 2019年",
+      "company": "国民教育",
+      "role": "数学教師",
+      "location": "大学/高校 (STMG) と BTS",
+      "details": "私の教育基盤。私は抽象的な概念をさまざまな聴衆に説明する方法を学びました。今日のテクノロジーを普及する能力を鍛えました (メンタリング、テクノロジー リード)。"
+    }
+  ],
+  "achievements": [
+    "ウェブマラソン2020優勝者",
+    "審査員の選択 — EnergiaTech ハッカソン 2021",
+    "ファイナリスト — ActInSpace ハッカソン 2021",
+    "HAL 2022 出版物 (音声シーケンス)"
+  ],
+  "interests": {
+    "music": [
+      "メタル (メタリカ、スレイヤー、パンテラ、ドリーム シアター、リンキン パーク)",
+      "Synthwave (コーディングサウンドトラック)",
+      "ギターとピアノ（独学）"
+    ],
+    "reading": [
+      "テリー・プラチェット",
+      "吉川英治（武蔵）",
+      "リアン・ハーン（鳳一族）",
+      "アルクシブウォッチ"
+    ],
+    "gaming": [
+      "テーブルトップ RPG (Shadowrun 5th、BloodLust、WH40K Dark Heresy)",
+      "ローグライク (難易度とリプレイ性)"
+    ],
+    "other": [
+      "オートバイ",
+      "DIY",
+      "SF & ファンタジー"
+    ]
+  }
+}

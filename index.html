@@ -8,6 +8,15 @@
     <meta name="description" content="Portail interactif IA &amp; MLOps de Florian Bobo : Jumeau Numérique, simulateurs MLP Studio et CPU vs GPU, projets open source et 25 cours de vulgarisation IA.">
     <meta name="author" content="Florian Bobo">
     <link rel="canonical" href="https://www.iaops.fr/">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/?lang=en">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/?lang=es">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/?lang=de">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/?lang=zh">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/?lang=ja">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/?lang=it">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/?lang=pt">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/">
 
     <!-- Open Graph / LinkedIn -->
     <meta property="og:type" content="website">
@@ -104,6 +113,19 @@
             <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
             <a href="#mlp-studio" class="nav-link" data-module="MLPStudio">MLP Studio</a>
             <a href="#hardware-lab" class="nav-link" data-module="HardwareLab">CPU vs GPU</a>
+            <div class="lang-switcher" data-no-i18n>
+                <label for="language-select" class="lang-label">LANG</label>
+                <select id="language-select" aria-label="Language / Langue">
+                    <option value="fr">FR · Français</option>
+                    <option value="en">EN · English</option>
+                    <option value="es">ES · Español</option>
+                    <option value="de">DE · Deutsch</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="it">IT · Italiano</option>
+                    <option value="pt">PT · Português</option>
+                </select>
+            </div>
         </nav>
 
         <div class="content-wrapper">
@@ -381,14 +403,15 @@
         <div id="modal-caption"></div>
     </div>
 
-    <script src="script/digital-twin.js?v=3.9"></script>
-    <script src="script/projects.js?v=3.1"></script>
-    <script src="script/pedagogy-interactive.js?v=2.4"></script>
-    <script src="script/educational.js?v=5.5"></script>
-    <script src="script/hardware-lab.js?v=3.1"></script>
-    <script type="module" src="script/mlp/app.js?v=3.1"></script>
-    <script src="script/main.js?v=3.1"></script>
-    <script src="script/mirza-widget.js?v=2.0"></script>
+    <script src="script/i18n.js?v=1.0"></script>
+    <script src="script/digital-twin.js?v=3.10"></script>
+    <script src="script/projects.js?v=3.2"></script>
+    <script src="script/pedagogy-interactive.js?v=2.5"></script>
+    <script src="script/educational.js?v=5.6"></script>
+    <script src="script/hardware-lab.js?v=3.2"></script>
+    <script type="module" src="script/mlp/app.js?v=3.2"></script>
+    <script src="script/main.js?v=3.2"></script>
+    <script src="script/mirza-widget.js?v=2.1"></script>
 </body>
 
 </html>

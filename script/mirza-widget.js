@@ -39,6 +39,21 @@
         }
     ];
 
+    // Le message d'accueil est affiché dans une zone volontairement exclue de
+    // la traduction automatique (pour ne jamais altérer les réponses de l'IA).
+    // On le localise donc explicitement au moment de l'injection.
+    function getLocalizedWelcome() {
+        return (window.I18n && typeof window.I18n.t === 'function')
+            ? window.I18n.t(CONFIG.defaultWelcome)
+            : CONFIG.defaultWelcome;
+    }
+
+    function tr(text) {
+        return (window.I18n && typeof window.I18n.t === 'function')
+            ? window.I18n.t(text)
+            : text;
+    }
+
     // -------------------------------------------------------------
     // Injection du DOM du widget
     // -------------------------------------------------------------
@@ -48,6 +63,9 @@
         const root = document.createElement('div');
         root.id = 'mirza-widget-root';
         root.className = 'mirza-widget-root';
+
+        const localizedWelcome = getLocalizedWelcome();
+        conversationHistory[0].content = localizedWelcome;
 
         root.innerHTML = `
             <!-- Bouton Lanceur Flottant -->
@@ -83,7 +101,7 @@
                 <div class="mirza-chat-messages" id="mirza-chat-messages">
                     <div class="mirza-msg mirza-msg-assistant">
                         <div class="mirza-msg-meta">MIRZA // SYSTEM</div>
-                        <div class="mirza-msg-body">${escapeHTML(CONFIG.defaultWelcome)}</div>
+                        <div class="mirza-msg-body">${escapeHTML(localizedWelcome)}</div>
                     </div>
                 </div>
 
@@ -247,7 +265,8 @@
                 body: JSON.stringify({
                     messages: conversationHistory,
                     maxTokens: CONFIG.maxTokens,
-                    temperature: CONFIG.temperature
+                    temperature: CONFIG.temperature,
+                    language: window.I18n ? window.I18n.lang : 'fr'
                 })
             });
 
@@ -284,7 +303,7 @@
         const msgDiv = document.createElement('div');
         msgDiv.className = `mirza-msg mirza-msg-${isUser ? 'user' : 'assistant'}`;
 
-        const metaText = isUser ? 'UTILISATEUR' : 'MIRZA // NEMOTRON ULTRA';
+        const metaText = isUser ? tr('UTILISATEUR') : 'MIRZA // NEMOTRON ULTRA';
 
         msgDiv.innerHTML = `
             <div class="mirza-msg-meta">${metaText}</div>
@@ -304,9 +323,9 @@
         div.id = id;
         div.className = 'mirza-msg mirza-msg-assistant mirza-msg-thinking';
         div.innerHTML = `
-            <div class="mirza-msg-meta">MIRZA // TRAITEMENT</div>
+            <div class="mirza-msg-meta">${tr('MIRZA // TRAITEMENT')}</div>
             <div class="mirza-msg-body">
-                <span class="mirza-pulse-text">ACQUISITION NEURONALE</span>
+                <span class="mirza-pulse-text">${tr('ACQUISITION NEURONALE')}</span>
                 <span class="mirza-dot-pulse">...</span>
             </div>
         `;
@@ -518,10 +537,14 @@
         requestAnimationFrame(animLoop);
     }
 
-    // Lancement au chargement du DOM
+    // Lancement au chargement du DOM, après le dictionnaire i18n.
+    const bootWidget = () => {
+        if (window.I18n && window.I18n.ready) window.I18n.ready.then(injectWidgetDOM).catch(injectWidgetDOM);
+        else injectWidgetDOM();
+    };
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectWidgetDOM);
+        document.addEventListener('DOMContentLoaded', bootWidget);
     } else {
-        injectWidgetDOM();
+        bootWidget();
     }
 })();

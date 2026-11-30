@@ -54,7 +54,12 @@ const Educational = {
 
         this.initPromise = (async () => {
             try {
-                const response = await fetch('config/educational.json?v=5.5');
+                const url = window.I18n ? window.I18n.educationalUrl() : 'config/educational.json';
+                const fallback = window.I18n ? window.I18n.educationalFallbackUrl : 'config/educational.json';
+                let response = await fetch(`${url}${url.includes('?') ? '&' : '?'}v=5.6`);
+                if (!response.ok && fallback !== url) {
+                    response = await fetch(`${fallback}${fallback.includes('?') ? '&' : '?'}v=5.6`);
+                }
                 if (!response.ok) throw new Error("Impossible de charger les cours");
                 this.courses = await response.json();
             } catch (error) {
@@ -122,6 +127,7 @@ const Educational = {
 
             filterBar.innerHTML = filterItems.map(f => `
                 <button class="pedagogy-filter-pill ${this.activeFilter === f.id ? 'active' : ''}" 
+                        data-filter="${f.id}"
                         onclick="Educational.setFilter('${f.id}')">
                     ${f.label}
                 </button>
@@ -149,7 +155,7 @@ const Educational = {
             headerEl.innerHTML = `
                 <div class="chapter-header-left">
                     <span class="chapter-num-badge">${ch.num}</span>
-                    <span class="chapter-title-text">${ch.title.replace(/Chapitre \d+ : /, '')}</span>
+                    <span class="chapter-title-text">${ch.title.replace(/^[^:：]+[:：]\s*/, '')}</span>
                 </div>
                 <div class="chapter-header-right">
                     <span class="chapter-count-badge">${ch.courses.length}</span>
@@ -216,11 +222,7 @@ const Educational = {
         const pills = document.querySelectorAll('.pedagogy-filter-pill');
         pills.forEach(p => p.classList.remove('active'));
 
-        const targetPill = Array.from(pills).find(p => {
-            if (filterId === 'ALL') return p.textContent.trim() === 'TOUS';
-            const ch = this.chapters.find(c => c.id === filterId);
-            return ch && p.textContent.trim() === ch.short;
-        });
+        const targetPill = Array.from(pills).find(p => p.dataset.filter === filterId);
         if (targetPill) targetPill.classList.add('active');
 
         this.chapters.forEach(ch => {

@@ -17,6 +17,8 @@ sur Vercel avec une serverless function comme proxy LLM.
 | MLP Studio | `script/mlp/{app.js,core/*,viz/*}` |
 | Backend | `api/chat.js` |
 | Données | `config/{data,educational,projects}.json` |
+| i18n | `script/i18n.js`, `config/i18n/*` |
+| Prompt système localisé | `lib/system-prompts.js`, `lib/localized-profiles.js` |
 
 ## Lancer en local
 
@@ -89,6 +91,46 @@ DataGenerator → NeuralNetwork → NetworkRenderer + ChartRenderer
 Les hyperparamètres (`lrScale`, `l1Lambda`, `pruneInterval`,
 `pruneThreshold`, `protectStrength`, `protectTopK`) sont surchargeables via
 le constructeur `NeuralNetwork(architecture, options)`.
+
+## Internationalisation (i18n)
+
+Le site est disponible en **français, anglais, espagnol, allemand, chinois
+(mandarin simplifié), japonais, italien et portugais**.
+
+- Le sélecteur `LANG` de la barre de navigation enregistre le choix dans
+  `localStorage`. Un paramètre `?lang=en` (ou `es`, `de`, `zh`, `ja`, `it`,
+  `pt`) permet aussi de partager un lien direct dans une langue.
+- `script/i18n.js` traduit les textes statiques, les textes générés par les
+  modules, les attributs (`placeholder`, `title`, `aria-label`, `alt`) et les
+  libellés dessinés dans les Canvas (`fillText` / `strokeText`).
+- Les contenus structurés ont un fichier par langue :
+  `config/i18n/{data,projects,educational}.<lang>.json`.
+- Le prompt système du Jumeau Numérique et les profils envoyés à `/api/chat`
+  sont localisés dans `lib/system-prompts.js` et `lib/localized-profiles.js`.
+
+### Régénérer les traductions
+
+Les traductions sont générées par un pipeline automatique (Google Translate
+public + cache local), puis peuvent être relues/corrigées :
+
+```bash
+# UI + data + projets + cours, pour une ou plusieurs langues
+python3 tools/build_translations.py --targets en,es,de,zh,ja,it,pt
+
+# Prompts système et profils localisés du serveur
+python3 tools/build_system_prompts.py
+```
+
+Pour traduire une seule langue sans les cours :
+
+```bash
+python3 tools/build_translations.py --targets de --skip-educational \
+  --cache tools/i18n_cache.de.json
+```
+
+Le cache `tools/i18n_cache*.json` évite de retraduire les chaînes déjà vues.
+Les fichiers générés peuvent être édités à la main : ils sont statiques et
+versionnés.
 
 ## Sécurité
 
