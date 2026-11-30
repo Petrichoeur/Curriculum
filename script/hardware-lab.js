@@ -437,7 +437,7 @@ class HardwareLabApp {
                 verdictEl.innerHTML = `<span style="color:var(--neon-purple);">GPU TERMINE 1ER !</span> Les 256 cœurs SIMT ont liquidé le lot, le CPU vide sa file 4 par 4...`;
             } else if (this.isRunning) {
                 if (this.gpu.isTransferringPcie) {
-                    verdictEl.innerHTML = `<span style="color:#ffaa00;">TRANSFERT PCIe 5.0 (32 Go/s)</span> — Copie mémoire RAM vers VRAM en cours. Le CPU calcule déjà à 4.5 GHz...`;
+                    verdictEl.innerHTML = `<span style="color:#d8b26a;">TRANSFERT PCIe 5.0 (32 Go/s)</span> — Copie mémoire RAM vers VRAM en cours. Le CPU calcule déjà à 4.5 GHz...`;
                 } else {
                     verdictEl.textContent = "Calcul en cours...";
                 }
@@ -668,11 +668,11 @@ class HardwareLabApp {
         ctx.clearRect(0, 0, w, h);
 
         // Fond sombre cybernétique
-        ctx.fillStyle = 'rgba(8, 7, 16, 0.98)';
+        ctx.fillStyle = 'rgba(12, 14, 20, 0.98)';
         ctx.fillRect(0, 0, w, h);
 
         // Grille cybernétique discrète (1 seul stroke pour 60fps fluide)
-        ctx.strokeStyle = 'rgba(0, 243, 255, 0.025)';
+        ctx.strokeStyle = 'rgba(127, 199, 212, 0.025)';
         ctx.lineWidth = 1;
         const gridSize = 28;
         ctx.beginPath();
@@ -703,7 +703,7 @@ class HardwareLabApp {
 
                 // Badge VS cybernétique
                 ctx.fillStyle = 'rgba(12, 10, 24, 0.96)';
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.4)';
+                ctx.strokeStyle = 'rgba(127, 199, 212, 0.4)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.arc(midX, h * 0.5, 13, 0, Math.PI * 2);
@@ -763,7 +763,7 @@ class HardwareLabApp {
         ctx.fill();
 
         ctx.lineWidth = isActive ? 1.6 : 1;
-        ctx.strokeStyle = isStalled ? '#ffaa00' : color;
+        ctx.strokeStyle = isStalled ? '#d8b26a' : color;
         if (isStalled) {
             ctx.setLineDash([3, 3]);
         }
@@ -781,7 +781,7 @@ class HardwareLabApp {
             ctx.fill();
         }
 
-        ctx.fillStyle = isStalled ? '#ffaa00' : (isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.7)');
+        ctx.fillStyle = isStalled ? '#d8b26a' : (isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.7)');
         const mainFontSize = Math.max(7, Math.min(9.5, r * 0.58));
         ctx.font = `bold ${mainFontSize}px ${fontMono}`;
         ctx.textAlign = 'center';
@@ -790,7 +790,7 @@ class HardwareLabApp {
         ctx.fillText(label, x, labelY);
 
         if (sublabel && r >= 12) {
-            ctx.fillStyle = isStalled ? 'rgba(255, 170, 0, 0.8)' : (isActive ? color : 'rgba(255, 255, 255, 0.45)');
+            ctx.fillStyle = isStalled ? 'rgba(216, 178, 106, 0.8)' : (isActive ? color : 'rgba(255, 255, 255, 0.45)');
             ctx.font = `6.5px ${fontMono}`;
             ctx.textBaseline = 'top';
             ctx.fillText(sublabel, x, y + 2);
@@ -811,7 +811,7 @@ class HardwareLabApp {
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.font = 'bold 9.5px ' + fontMono;
-        ctx.fillStyle = '#00f3ff';
+        ctx.fillStyle = '#7fc7d4';
         const cpuTitle = isSmall ? 'CPU // 4 CŒURS @ 4.5 GHz' : 'CPU // 4 CŒURS SUPERSCALAIRES @ 4.5 GHz';
         ctx.fillText(cpuTitle, c.x, c.y);
 
@@ -821,7 +821,7 @@ class HardwareLabApp {
 
         // Bus mémoire RAM <-> L3
         ctx.save();
-        ctx.strokeStyle = 'rgba(0, 243, 255, 0.4)';
+        ctx.strokeStyle = 'rgba(127, 199, 212, 0.4)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(c.ram.x + c.ram.r, c.ram.y);
@@ -839,7 +839,7 @@ class HardwareLabApp {
 
         ctx.save();
         // Trace principale du Ring Bus
-        ctx.strokeStyle = this.isRunning ? '#00f3ff' : 'rgba(0, 243, 255, 0.25)';
+        ctx.strokeStyle = this.isRunning ? '#7fc7d4' : 'rgba(127, 199, 212, 0.25)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(busLeftX, busY);
@@ -879,7 +879,7 @@ class HardwareLabApp {
             if (isBusy && prog < 0.35) {
                 const t = prog / 0.35;
                 const py = busY + (core.y - busY) * t;
-                ctx.fillStyle = '#00f3ff';
+                ctx.fillStyle = '#7fc7d4';
                 ctx.beginPath();
                 ctx.arc(coreCenterX, py, 2.5, 0, Math.PI * 2);
                 ctx.fill();
@@ -896,12 +896,12 @@ class HardwareLabApp {
 
         // 4. Rendu des puces RAM et L3
         const isBranch = this.workload === 'branch';
-        this.drawGlassNode(ctx, c.ram, 'RAM', 'DDR5', '#00f3ff', this.isRunning, false);
-        this.drawGlassNode(ctx, c.l3, isBranch ? 'PRED' : 'L3', isBranch ? '96%' : '32M', isBranch ? '#00ffaa' : '#00f3ff', this.isRunning, false);
+        this.drawGlassNode(ctx, c.ram, 'RAM', 'DDR5', '#7fc7d4', this.isRunning, false);
+        this.drawGlassNode(ctx, c.l3, isBranch ? 'PRED' : 'L3', isBranch ? '96%' : '32M', isBranch ? '#86c79a' : '#7fc7d4', this.isRunning, false);
 
         if (isBranch) {
             ctx.font = 'bold 7px ' + fontMono;
-            ctx.fillStyle = '#00ffaa';
+            ctx.fillStyle = '#86c79a';
             ctx.textAlign = 'center';
             const branchPredTxt = this.logicalWidth < 400 ? 'PRED: 96% HIT' : 'BRANCH PREDICTOR : 96% HIT (0 BULLE)';
             const predY = this.isStacked() ? (c.l3.y - c.l3.r - 4) : (c.l3.y + c.l3.r + 8);
@@ -921,7 +921,7 @@ class HardwareLabApp {
         ctx.fill();
 
         ctx.lineWidth = isBusy ? 1.5 : 1;
-        ctx.strokeStyle = isBusy ? '#00f3ff' : 'rgba(0, 243, 255, 0.25)';
+        ctx.strokeStyle = isBusy ? '#7fc7d4' : 'rgba(127, 199, 212, 0.25)';
         ctx.stroke();
 
         // En-tête Cœur
@@ -931,19 +931,19 @@ class HardwareLabApp {
         ctx.textBaseline = 'top';
         ctx.fillText(`CŒUR ${index}`, x + w * 0.5, y + 4);
 
-        ctx.fillStyle = isBusy ? '#00f3ff' : 'rgba(0, 243, 255, 0.45)';
+        ctx.fillStyle = isBusy ? '#7fc7d4' : 'rgba(127, 199, 212, 0.45)';
         ctx.font = '6.5px ' + fontMono;
         ctx.fillText('4.5 GHz', x + w * 0.5, y + 14);
 
         // Étage 1 : Queue d'instructions (Fetch & Decode)
         const qY = y + 25;
         const qH = Math.min(20, Math.max(14, h * 0.12));
-        ctx.fillStyle = 'rgba(0, 243, 255, 0.05)';
+        ctx.fillStyle = 'rgba(127, 199, 212, 0.05)';
         ctx.strokeRect(x + 4, qY, w - 8, qH);
         ctx.fillRect(x + 4, qY, w - 8, qH);
 
         // Micro-indicateurs de décodage
-        ctx.fillStyle = isBusy ? '#00f3ff' : 'rgba(255, 255, 255, 0.35)';
+        ctx.fillStyle = isBusy ? '#7fc7d4' : 'rgba(255, 255, 255, 0.35)';
         ctx.font = '6.5px ' + fontMono;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -953,19 +953,19 @@ class HardwareLabApp {
         const aluY = qY + qH + 5;
         const aluH = Math.min(48, Math.max(28, h * 0.28));
         this.drawRoundedRect(ctx, x + 4, aluY, w - 8, aluH, 4);
-        ctx.fillStyle = isBusy ? 'rgba(0, 243, 255, 0.08)' : 'rgba(5, 8, 15, 0.85)';
+        ctx.fillStyle = isBusy ? 'rgba(127, 199, 212, 0.08)' : 'rgba(5, 8, 15, 0.85)';
         ctx.fill();
-        ctx.strokeStyle = isBusy ? 'rgba(0, 243, 255, 0.7)' : 'rgba(0, 243, 255, 0.18)';
+        ctx.strokeStyle = isBusy ? 'rgba(127, 199, 212, 0.7)' : 'rgba(127, 199, 212, 0.18)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
         if (isBusy) {
             // Barre d'énergie laser active
             const pulseW = (w - 16) * ((Math.sin(this.animTime * 14 + index) + 1) * 0.5);
-            ctx.fillStyle = 'rgba(0, 243, 255, 0.35)';
+            ctx.fillStyle = 'rgba(127, 199, 212, 0.35)';
             ctx.fillRect(x + 8, aluY + aluH * 0.5 - 3, pulseW, 6);
 
-            ctx.fillStyle = '#00f3ff';
+            ctx.fillStyle = '#7fc7d4';
             ctx.fillRect(x + 8, aluY + aluH * 0.5 - 1.5, pulseW, 3);
 
             ctx.fillStyle = '#ffffff';
@@ -981,8 +981,8 @@ class HardwareLabApp {
         const l1Y = aluY + aluH + 5;
         const l1H = Math.min(18, Math.max(12, h * 0.1));
         if (l1Y + l1H < y + h - 16) {
-            ctx.fillStyle = 'rgba(0, 243, 255, 0.03)';
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.15)';
+            ctx.fillStyle = 'rgba(127, 199, 212, 0.03)';
+            ctx.strokeStyle = 'rgba(127, 199, 212, 0.15)';
             ctx.strokeRect(x + 4, l1Y, w - 8, l1H);
             ctx.fillRect(x + 4, l1Y, w - 8, l1H);
 
@@ -998,12 +998,12 @@ class HardwareLabApp {
         ctx.fillRect(x + 4, barY, barW, 3.5);
 
         if (isBusy) {
-            ctx.fillStyle = '#00f3ff';
+            ctx.fillStyle = '#7fc7d4';
             ctx.fillRect(x + 4, barY, barW * prog, 3.5);
         }
 
         ctx.font = 'bold 6.5px ' + fontMono;
-        ctx.fillStyle = isBusy ? '#00f3ff' : 'rgba(255, 255, 255, 0.3)';
+        ctx.fillStyle = isBusy ? '#7fc7d4' : 'rgba(255, 255, 255, 0.3)';
         ctx.textBaseline = 'bottom';
         ctx.fillText(isBusy ? 'ACTIF' : 'ATTENTE', x + w * 0.5, barY - 2);
 
@@ -1037,11 +1037,11 @@ class HardwareLabApp {
                 ctx.fill();
 
                 ctx.lineWidth = 1;
-                ctx.strokeStyle = isTransferring ? '#ffaa00' : 'rgba(255, 170, 0, 0.4)';
+                ctx.strokeStyle = isTransferring ? '#d8b26a' : 'rgba(216, 178, 106, 0.4)';
                 ctx.stroke();
 
                 // Lignes de rail internes
-                ctx.strokeStyle = isTransferring ? 'rgba(255, 170, 0, 0.45)' : 'rgba(255, 170, 0, 0.18)';
+                ctx.strokeStyle = isTransferring ? 'rgba(216, 178, 106, 0.45)' : 'rgba(216, 178, 106, 0.18)';
                 ctx.beginPath();
                 ctx.moveTo(startX + 4, channelY - 3);
                 ctx.lineTo(endX - 4, channelY - 3);
@@ -1054,7 +1054,7 @@ class HardwareLabApp {
                     for (let p = 0; p < 5; p++) {
                         const t = (this.animTime * 2.5 + p * 0.2) % 1.0;
                         const px = startX + channelW * t;
-                        ctx.fillStyle = '#ffaa00';
+                        ctx.fillStyle = '#d8b26a';
                         ctx.beginPath();
                         ctx.arc(px, channelY, 3, 0, Math.PI * 2);
                         ctx.fill();
@@ -1075,22 +1075,22 @@ class HardwareLabApp {
                 ctx.fillStyle = 'rgba(12, 9, 6, 0.96)';
                 ctx.fill();
                 ctx.lineWidth = 1.2;
-                ctx.strokeStyle = isTransferring ? '#ffaa00' : 'rgba(255, 170, 0, 0.5)';
+                ctx.strokeStyle = isTransferring ? '#d8b26a' : 'rgba(216, 178, 106, 0.5)';
                 ctx.stroke();
 
                 ctx.font = 'bold 7px ' + fontMono;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 if (isTransferring) {
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.fillText('PCIe 5.0 // TRANSFERT H2D...', w * 0.5, channelY - 3);
                     const barW = badgeW - 14;
-                    ctx.fillStyle = 'rgba(255, 170, 0, 0.2)';
+                    ctx.fillStyle = 'rgba(216, 178, 106, 0.2)';
                     ctx.fillRect((w * 0.5) - barW * 0.5, channelY + 3.5, barW, 2);
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.fillRect((w * 0.5) - barW * 0.5, channelY + 3.5, barW * pcieProg, 2);
                 } else {
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.fillText('BUS PCIe 5.0 // 32 Go/s (GOULOT H2D)', w * 0.5, channelY);
                 }
 
@@ -1114,11 +1114,11 @@ class HardwareLabApp {
                 ctx.fill();
 
                 ctx.lineWidth = 1;
-                ctx.strokeStyle = isTransferring ? 'rgba(255, 170, 0, 0.9)' : 'rgba(255, 170, 0, 0.35)';
+                ctx.strokeStyle = isTransferring ? 'rgba(216, 178, 106, 0.9)' : 'rgba(216, 178, 106, 0.35)';
                 ctx.stroke();
 
                 // Lignes de bus
-                ctx.strokeStyle = isTransferring ? 'rgba(255, 170, 0, 0.5)' : 'rgba(255, 170, 0, 0.18)';
+                ctx.strokeStyle = isTransferring ? 'rgba(216, 178, 106, 0.5)' : 'rgba(216, 178, 106, 0.18)';
                 ctx.beginPath();
                 ctx.moveTo(startX + 4, y - 3);
                 ctx.lineTo(endX - 4, y - 3);
@@ -1130,7 +1130,7 @@ class HardwareLabApp {
                     for (let p = 0; p < 5; p++) {
                         const t = (this.animTime * 2.4 + p * 0.2) % 1.0;
                         const px = startX + trackW * t;
-                        ctx.fillStyle = '#ffaa00';
+                        ctx.fillStyle = '#d8b26a';
                         ctx.beginPath();
                         ctx.arc(px, y, 3.2, 0, Math.PI * 2);
                         ctx.fill();
@@ -1151,22 +1151,22 @@ class HardwareLabApp {
                 ctx.fillStyle = 'rgba(15, 11, 7, 0.96)';
                 ctx.fill();
                 ctx.lineWidth = 1.2;
-                ctx.strokeStyle = isTransferring ? '#ffaa00' : 'rgba(255, 170, 0, 0.5)';
+                ctx.strokeStyle = isTransferring ? '#d8b26a' : 'rgba(216, 178, 106, 0.5)';
                 ctx.stroke();
 
                 ctx.font = 'bold 7px ' + fontMono;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 if (isTransferring) {
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.fillText('PCIe 5.0 // TRANSFERT H2D...', midX, y - 3);
                     const barW = badgeW - 14;
-                    ctx.fillStyle = 'rgba(255, 170, 0, 0.2)';
+                    ctx.fillStyle = 'rgba(216, 178, 106, 0.2)';
                     ctx.fillRect(midX - barW * 0.5, y + 4, barW, 2);
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.fillRect(midX - barW * 0.5, y + 4, barW * pcieProg, 2);
                 } else {
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.fillText('PCIe 5.0 // 32 Go/s (GOULOT)', midX, y);
                 }
 
@@ -1185,21 +1185,21 @@ class HardwareLabApp {
             const midX = (startX + endX) * 0.5;
 
             ctx.save();
-            this.drawGlassNode(ctx, hostRam, 'RAM', 'HOST', '#00f3ff', this.isRunning, false);
+            this.drawGlassNode(ctx, hostRam, 'RAM', 'HOST', '#7fc7d4', this.isRunning, false);
             this._renderedNodes.push({ x: hostRam.x, y: hostRam.y, r: hostRam.r, type: 'cpu-ram' });
 
             this.drawRoundedRect(ctx, startX, y - 9, trackW, 18, 4);
             ctx.fillStyle = isTransferring ? 'rgba(32, 20, 8, 0.95)' : 'rgba(16, 12, 10, 0.85)';
             ctx.fill();
             ctx.lineWidth = 1;
-            ctx.strokeStyle = isTransferring ? '#ffaa00' : 'rgba(255, 170, 0, 0.35)';
+            ctx.strokeStyle = isTransferring ? '#d8b26a' : 'rgba(216, 178, 106, 0.35)';
             ctx.stroke();
 
             if (isTransferring) {
                 for (let p = 0; p < 4; p++) {
                     const t = (this.animTime * 2.2 + p * 0.25) % 1.0;
                     const px = startX + trackW * t;
-                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillStyle = '#d8b26a';
                     ctx.beginPath();
                     ctx.arc(px, y, 3, 0, Math.PI * 2);
                     ctx.fill();
@@ -1219,11 +1219,11 @@ class HardwareLabApp {
             ctx.fillStyle = 'rgba(15, 11, 7, 0.96)';
             ctx.fill();
             ctx.lineWidth = 1.2;
-            ctx.strokeStyle = isTransferring ? '#ffaa00' : 'rgba(255, 170, 0, 0.5)';
+            ctx.strokeStyle = isTransferring ? '#d8b26a' : 'rgba(216, 178, 106, 0.5)';
             ctx.stroke();
 
             ctx.font = 'bold 7px ' + fontMono;
-            ctx.fillStyle = '#ffaa00';
+            ctx.fillStyle = '#d8b26a';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(isTransferring ? 'PCIe // TRANSFERT H2D...' : 'PCIe 5.0 (32 Go/s)', midX, y);
@@ -1246,7 +1246,7 @@ class HardwareLabApp {
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.font = 'bold 9.5px ' + fontMono;
-        ctx.fillStyle = '#e879f9';
+        ctx.fillStyle = '#b28af0';
         const gpuTitle = isSmall ? 'GPU // 16 SMs (256 CŒURS)' : 'GPU // 16 STREAMING MULTIPROCESSORS (256 CŒURS)';
         ctx.fillText(gpuTitle, g.x, g.y);
 
@@ -1256,7 +1256,7 @@ class HardwareLabApp {
 
         // Bus mémoire ultra-large VRAM <-> Warp Scheduler (3000 Go/s)
         ctx.save();
-        ctx.strokeStyle = 'rgba(232, 121, 249, 0.45)';
+        ctx.strokeStyle = 'rgba(178, 138, 240, 0.45)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(g.vram.x + g.vram.r, g.vram.y);
@@ -1266,7 +1266,7 @@ class HardwareLabApp {
         if (this.isRunning && this.gpu.completed < this.batchSize && !this.gpu.isTransferringPcie) {
             const pt = (this.animTime * 3) % 1.0;
             const px = (g.vram.x + g.vram.r) + (g.disp.x - g.disp.r - (g.vram.x + g.vram.r)) * pt;
-            ctx.fillStyle = '#e879f9';
+            ctx.fillStyle = '#b28af0';
             ctx.beginPath();
             ctx.arc(px, g.vram.y, 2.5, 0, Math.PI * 2);
             ctx.fill();
@@ -1300,8 +1300,8 @@ class HardwareLabApp {
         }
 
         // 4. Rendu des nœuds VRAM & Warp Scheduler
-        this.drawGlassNode(ctx, g.vram, 'VRAM', 'HBM3', '#e879f9', this.isRunning, false);
-        this.drawGlassNode(ctx, g.disp, 'WARP', 'SCHED', '#bd00ff', this.isRunning, false);
+        this.drawGlassNode(ctx, g.vram, 'VRAM', 'HBM3', '#b28af0', this.isRunning, false);
+        this.drawGlassNode(ctx, g.disp, 'WARP', 'SCHED', '#8b7cf6', this.isRunning, false);
 
         // 5. Bannière d'état HUD au bas du GPU
         if (this.isRunning && this.gpu.completed < this.batchSize) {
@@ -1312,14 +1312,14 @@ class HardwareLabApp {
             const isNarrow = this.logicalWidth < 440;
 
             if (this.gpu.isTransferringPcie) {
-                ctx.fillStyle = '#ffaa00';
+                ctx.fillStyle = '#d8b26a';
                 ctx.fillText(isNarrow ? 'GOULOT PCIe // CHARGEMENT VRAM (32 Go/s)...' : 'GOULOT PCIe 5.0 // CHARGEMENT DE LA VRAM (32 Go/s)...', bannerCx, bannerY);
             } else if (isBranch) {
-                ctx.fillStyle = '#ffaa00';
+                ctx.fillStyle = '#d8b26a';
                 const branchTxt = isFirstBranch ? 'PHASE 1 : IF (128 CŒURS OFF)' : 'PHASE 2 : ELSE (128 CŒURS OFF)';
                 ctx.fillText(isNarrow ? `DIVERGENCE // ${branchTxt}` : `WARP DIVERGENCE // ${branchTxt}`, bannerCx, bannerY);
             } else {
-                ctx.fillStyle = '#00ffaa';
+                ctx.fillStyle = '#86c79a';
                 ctx.fillText(isNarrow ? 'SIMT // 256 CŒURS EN PARALLÈLE' : 'SIMT LOCKSTEP // 16 SMs × 16 ALUs = 256 CŒURS', bannerCx, bannerY);
             }
         }
@@ -1337,7 +1337,7 @@ class HardwareLabApp {
         ctx.fill();
 
         ctx.lineWidth = isSmActive || isStalled ? 1.4 : 1;
-        ctx.strokeStyle = isStalled ? '#ffaa00' : (isSmActive ? '#00ffaa' : 'rgba(217, 70, 239, 0.3)');
+        ctx.strokeStyle = isStalled ? '#d8b26a' : (isSmActive ? '#86c79a' : 'rgba(217, 70, 239, 0.3)');
         if (isStalled) {
             ctx.setLineDash([2, 2]);
         }
@@ -1348,17 +1348,17 @@ class HardwareLabApp {
         ctx.font = 'bold 6.5px ' + fontMono;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillStyle = isStalled ? '#ffaa00' : (isSmActive ? '#00ffaa' : '#e879f9');
+        ctx.fillStyle = isStalled ? '#d8b26a' : (isSmActive ? '#86c79a' : '#b28af0');
         const smLabel = `SM-${index < 10 ? '0' + index : index}`;
         ctx.fillText(smLabel, x + 3.5, y + 2.5);
 
         ctx.font = 'bold 6px ' + fontMono;
         ctx.textAlign = 'right';
         if (isStalled) {
-            ctx.fillStyle = '#ffaa00';
+            ctx.fillStyle = '#d8b26a';
             ctx.fillText('STALL', x + w - 3.5, y + 2.5);
         } else if (isSmActive) {
-            ctx.fillStyle = '#00ffaa';
+            ctx.fillStyle = '#86c79a';
             ctx.fillText('16 ALUs', x + w - 3.5, y + 2.5);
         } else {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
@@ -1376,7 +1376,7 @@ class HardwareLabApp {
 
         if (isSmActive) {
             // Passe 1 : Halo lumineux vert néon
-            ctx.fillStyle = 'rgba(0, 255, 170, 0.28)';
+            ctx.fillStyle = 'rgba(134, 199, 154, 0.28)';
             ctx.beginPath();
             for (let mr = 0; mr < 4; mr++) {
                 for (let mc = 0; mc < 4; mc++) {
@@ -1389,7 +1389,7 @@ class HardwareLabApp {
             ctx.fill();
 
             // Passe 2 : Cœur émeraude
-            ctx.fillStyle = '#00ffaa';
+            ctx.fillStyle = '#86c79a';
             ctx.beginPath();
             for (let mr = 0; mr < 4; mr++) {
                 for (let mc = 0; mc < 4; mc++) {
@@ -1414,8 +1414,8 @@ class HardwareLabApp {
             }
             ctx.fill();
         } else if (isStalled) {
-            ctx.fillStyle = 'rgba(255, 170, 0, 0.22)';
-            ctx.strokeStyle = '#ffaa00';
+            ctx.fillStyle = 'rgba(216, 178, 106, 0.22)';
+            ctx.strokeStyle = '#d8b26a';
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             for (let mr = 0; mr < 4; mr++) {

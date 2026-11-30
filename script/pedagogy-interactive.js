@@ -202,7 +202,7 @@ const PedagogyInteractive = {
                     shapeStat.style.color = "var(--neon-cyan)";
                 } else {
                     shapeStat.textContent = `Cloche de Gauss parfaite émergée (N=${N})`;
-                    shapeStat.style.color = "#00ff88";
+                    shapeStat.style.color = "#86c79a";
                 }
             }
 
@@ -234,11 +234,11 @@ const PedagogyInteractive = {
             const plotH = height - padTop - padBottom;
 
             // Fond cyberpunk
-            ctx.fillStyle = '#090312';
+            ctx.fillStyle = '#0f1218';
             ctx.fillRect(0, 0, width, height);
 
             // Grille discrète
-            ctx.strokeStyle = 'rgba(189, 0, 255, 0.12)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
             ctx.lineWidth = 1;
             for (let gy = 0; gy <= 4; gy++) {
                 const y = padTop + (plotH * gy) / 4;
@@ -259,23 +259,23 @@ const PedagogyInteractive = {
 
                 // Dégradé néon cyan / violet
                 const grad = ctx.createLinearGradient(0, y, 0, padTop + plotH);
-                grad.addColorStop(0, 'rgba(0, 243, 255, 0.85)');
-                grad.addColorStop(1, 'rgba(189, 0, 255, 0.25)');
+                grad.addColorStop(0, 'rgba(111, 195, 212, 0.55)');
+                grad.addColorStop(1, 'rgba(139, 124, 246, 0.16)');
 
                 ctx.fillStyle = grad;
                 ctx.fillRect(x, y, barW, barH);
 
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.4)';
+                ctx.strokeStyle = 'rgba(111, 195, 212, 0.25)';
                 ctx.strokeRect(x, y, barW, barH);
             }
 
             // Courbe théorique Gaussienne superposée (si N >= 2)
             if (N >= 2 && theoStd > 0) {
                 ctx.beginPath();
-                ctx.strokeStyle = '#bd00ff';
+                ctx.strokeStyle = '#8b7cf6';
                 ctx.lineWidth = 2.5;
-                ctx.shadowColor = '#bd00ff';
-                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#8b7cf6';
+                ctx.shadowBlur = 0;
 
                 const points = 120;
                 let started = false;
@@ -308,7 +308,7 @@ const PedagogyInteractive = {
             }
 
             // Axes
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.6)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(padLeft, padTop);
@@ -331,7 +331,7 @@ const PedagogyInteractive = {
 
             // Marqueur moyenne théorique
             const muX = padLeft + ((source.mu - minX) / (maxX - minX)) * plotW;
-            ctx.strokeStyle = '#00f3ff';
+            ctx.strokeStyle = '#9bd6e0';
             ctx.setLineDash([4, 4]);
             ctx.beginPath();
             ctx.moveTo(muX, padTop);
@@ -339,7 +339,7 @@ const PedagogyInteractive = {
             ctx.stroke();
             ctx.setLineDash([]);
 
-            ctx.fillStyle = '#00f3ff';
+            ctx.fillStyle = '#9bd6e0';
             ctx.font = 'bold 10px "Courier New", monospace';
             ctx.textAlign = 'center';
             ctx.fillText(`μ = ${source.mu.toFixed(2)}`, muX, padTop - 8);
@@ -421,7 +421,7 @@ const PedagogyInteractive = {
                 const absZ = Math.abs(zScore);
                 if (absZ <= 1.0) {
                     zoneStat.textContent = "Dans [μ - σ, μ + σ] (68.27% de la masse)";
-                    zoneStat.style.color = "#00ff88";
+                    zoneStat.style.color = "#86c79a";
                 } else if (absZ <= 2.0) {
                     zoneStat.textContent = "Dans [μ - 2σ, μ + 2σ] (95.45% de la masse)";
                     zoneStat.style.color = "var(--neon-cyan)";
@@ -447,11 +447,11 @@ const PedagogyInteractive = {
             const maxDensity = 1.0; // Échelle verticale fixée à 1.0 pour bien apprécier l'aplatissement
 
             // Fond
-            ctx.fillStyle = '#090312';
+            ctx.fillStyle = '#0f1218';
             ctx.fillRect(0, 0, width, height);
 
             // Grille
-            ctx.strokeStyle = 'rgba(189, 0, 255, 0.12)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
             ctx.lineWidth = 1;
             for (let gy = 0; gy <= 4; gy++) {
                 const y = padTop + (plotH * gy) / 4;
@@ -516,10 +516,10 @@ const PedagogyInteractive = {
 
             // Tracé de la courbe Gaussienne
             ctx.beginPath();
-            ctx.strokeStyle = '#00f3ff';
+            ctx.strokeStyle = '#9bd6e0';
             ctx.lineWidth = 2.5;
-            ctx.shadowColor = '#00f3ff';
-            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#9bd6e0';
+            ctx.shadowBlur = 0;
 
             for (let i = 0; i <= numSteps; i++) {
                 const x = domainMin + (i / numSteps) * (domainMax - domainMin);
@@ -548,7 +548,7 @@ const PedagogyInteractive = {
             const targetCx = xToCanvas(targetX);
             const targetCy = yToCanvas(pdfDensity);
 
-            ctx.strokeStyle = '#ff2a85';
+            ctx.strokeStyle = '#d98aa6';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(targetCx, padTop);
@@ -556,16 +556,16 @@ const PedagogyInteractive = {
             ctx.stroke();
 
             // Point lumineux sur la courbe
-            ctx.fillStyle = '#ff2a85';
-            ctx.shadowColor = '#ff2a85';
-            ctx.shadowBlur = 12;
+            ctx.fillStyle = '#d98aa6';
+            ctx.shadowColor = '#d98aa6';
+            ctx.shadowBlur = 0;
             ctx.beginPath();
             ctx.arc(targetCx, targetCy, 5, 0, Math.PI * 2);
             ctx.fill();
             ctx.shadowBlur = 0;
 
             // Axes
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.6)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(padLeft, padTop);
@@ -588,7 +588,7 @@ const PedagogyInteractive = {
             ctx.fillStyle = 'var(--neon-purple)';
             ctx.fillText(`μ=${mu.toFixed(1)}`, muCx, padTop - 8);
 
-            ctx.fillStyle = '#ff2a85';
+            ctx.fillStyle = '#d98aa6';
             ctx.fillText(`x=${targetX.toFixed(1)}`, targetCx, padTop - 8);
         };
 
@@ -732,7 +732,7 @@ const PedagogyInteractive = {
                     regimeStat.style.color = "var(--neon-cyan)";
                 } else if (k < 3.2) {
                     regimeStat.textContent = "Usure et vieillissement progressif (k > 1)";
-                    regimeStat.style.color = "#00ff88";
+                    regimeStat.style.color = "#86c79a";
                 } else {
                     regimeStat.textContent = "Usure synchronisée quasi-gaussienne (k ≥ 3.4)";
                     regimeStat.style.color = "var(--neon-purple)";
@@ -762,11 +762,11 @@ const PedagogyInteractive = {
             }
 
             // Fond cyberpunk
-            ctx.fillStyle = '#090312';
+            ctx.fillStyle = '#0f1218';
             ctx.fillRect(0, 0, width, height);
 
             // Grille
-            ctx.strokeStyle = 'rgba(189, 0, 255, 0.12)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
             ctx.lineWidth = 1;
             for (let gy = 0; gy <= 4; gy++) {
                 const y = padTop + (plotH * gy) / 4;
@@ -815,11 +815,11 @@ const PedagogyInteractive = {
 
             // Tracé de la courbe principale
             ctx.beginPath();
-            const curveColor = viewMode === 'hazard' ? '#ffb300' : (viewMode === 'survival' ? '#00ff88' : '#00f3ff');
+            const curveColor = viewMode === 'hazard' ? '#ffb300' : (viewMode === 'survival' ? '#86c79a' : '#9bd6e0');
             ctx.strokeStyle = curveColor;
             ctx.lineWidth = 2.5;
             ctx.shadowColor = curveColor;
-            ctx.shadowBlur = 8;
+            ctx.shadowBlur = 0;
 
             for (let i = 0; i <= numSteps; i++) {
                 const t = (i / numSteps) * maxT;
@@ -855,7 +855,7 @@ const PedagogyInteractive = {
             const targetVal = evalFunc(targetT);
             const targetCy = yToCanvas(targetVal);
 
-            ctx.strokeStyle = '#ff2a85';
+            ctx.strokeStyle = '#d98aa6';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(targetCx, padTop);
@@ -863,16 +863,16 @@ const PedagogyInteractive = {
             ctx.stroke();
 
             // Point lumineux au temps t
-            ctx.fillStyle = '#ff2a85';
-            ctx.shadowColor = '#ff2a85';
-            ctx.shadowBlur = 12;
+            ctx.fillStyle = '#d98aa6';
+            ctx.shadowColor = '#d98aa6';
+            ctx.shadowBlur = 0;
             ctx.beginPath();
             ctx.arc(targetCx, targetCy, 5, 0, Math.PI * 2);
             ctx.fill();
             ctx.shadowBlur = 0;
 
             // Axes
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.6)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(padLeft, padTop);
@@ -891,7 +891,7 @@ const PedagogyInteractive = {
             }
             ctx.fillText('Temps de fonctionnement (t en unités arbitraires)', padLeft + plotW / 2, height - 8);
 
-            ctx.fillStyle = '#ff2a85';
+            ctx.fillStyle = '#d98aa6';
             ctx.fillText(`t=${targetT.toFixed(1)}`, targetCx, padTop - 8);
         };
 
@@ -1321,7 +1321,7 @@ const PedagogyInteractive = {
                     h: 46,
                     label: '1. UTILISATEUR',
                     sub: 'Requête & Consigne',
-                    color: '#00f3ff'
+                    color: '#9bd6e0'
                 };
                 nodeHarness = {
                     x: centerX,
@@ -1360,7 +1360,7 @@ const PedagogyInteractive = {
                     h: 70,
                     label: '1. UTILISATEUR',
                     sub: 'Requête & Consigne',
-                    color: '#00f3ff'
+                    color: '#9bd6e0'
                 };
                 nodeHarness = {
                     x: width * 0.50,
@@ -1427,19 +1427,19 @@ const PedagogyInteractive = {
             const wireHarnessSandbox = (currentStep === 4);
             const isBlockedAtHarness = (lastOutcome === 'INJECTION_WHITELIST_BLOCKED');
 
-            drawBus(nodeUser, nodeHarness, wireUserHarness, '#00f3ff');
+            drawBus(nodeUser, nodeHarness, wireUserHarness, '#9bd6e0');
             drawBus(nodeHarness, nodeLlm, wireHarnessLlm, '#a855f7');
             drawBus(nodeHarness, nodeSandbox, wireHarnessSandbox, sandboxEnabled ? '#10b981' : '#ff0055', isBlockedAtHarness);
 
             // Particule active
             if (activeWire && isRunning) {
                 let p1, p2, pColor;
-                if (activeWire === 'user_harness') { p1 = nodeUser; p2 = nodeHarness; pColor = '#00f3ff'; }
+                if (activeWire === 'user_harness') { p1 = nodeUser; p2 = nodeHarness; pColor = '#9bd6e0'; }
                 else if (activeWire === 'harness_llm') { p1 = nodeHarness; p2 = nodeLlm; pColor = '#a855f7'; }
                 else if (activeWire === 'llm_harness') { p1 = nodeLlm; p2 = nodeHarness; pColor = '#d946ef'; }
                 else if (activeWire === 'harness_sandbox') { p1 = nodeHarness; p2 = nodeSandbox; pColor = sandboxEnabled ? '#10b981' : '#ff0055'; }
                 else if (activeWire === 'sandbox_harness') { p1 = nodeSandbox; p2 = nodeHarness; pColor = '#10b981'; }
-                else if (activeWire === 'harness_user') { p1 = nodeHarness; p2 = nodeUser; pColor = '#00f3ff'; }
+                else if (activeWire === 'harness_user') { p1 = nodeHarness; p2 = nodeUser; pColor = '#9bd6e0'; }
 
                 if (p1 && p2) {
                     const cx = p1.x + (p2.x - p1.x) * particleProgress;
@@ -1449,7 +1449,7 @@ const PedagogyInteractive = {
                     ctx.arc(cx, cy, isMobile ? 5 : 6, 0, Math.PI * 2);
                     ctx.fillStyle = pColor;
                     ctx.shadowColor = pColor;
-                    ctx.shadowBlur = 12;
+                    ctx.shadowBlur = 0;
                     ctx.fill();
                     ctx.shadowBlur = 0;
                 }
@@ -1530,7 +1530,7 @@ const PedagogyInteractive = {
             ctx.strokeStyle = 'rgba(189, 0, 255, 0.4)';
             ctx.strokeRect(bannerX - bannerW / 2, bannerY - bannerH / 2, bannerW, bannerH);
 
-            ctx.fillStyle = '#00f3ff';
+            ctx.fillStyle = '#9bd6e0';
             ctx.font = isMobile ? 'bold 8.5px monospace' : '10px monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -1972,7 +1972,7 @@ const PedagogyInteractive = {
             const cy = height / 2;
             const scale = Math.min(width, height) * 0.38;
 
-            ctx.fillStyle = '#090312';
+            ctx.fillStyle = '#0f1218';
             ctx.fillRect(0, 0, width, height);
 
             // Grille cartésienne
@@ -2006,10 +2006,10 @@ const PedagogyInteractive = {
                     const b = sepInfo.b;
 
                     ctx.save();
-                    ctx.strokeStyle = '#00f3ff';
+                    ctx.strokeStyle = '#9bd6e0';
                     ctx.lineWidth = 2.5;
-                    ctx.shadowColor = '#00f3ff';
-                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = '#9bd6e0';
+                    ctx.shadowBlur = 0;
 
                     let p1, p2;
                     if (Math.abs(w2) > 0.001) {
@@ -2052,20 +2052,20 @@ const PedagogyInteractive = {
                 ctx.arc(cpx, cpy, cpr, 0, 2 * Math.PI);
                 ctx.fill();
 
-                ctx.strokeStyle = isSeparable ? '#00f3ff' : '#ff3366';
+                ctx.strokeStyle = isSeparable ? '#9bd6e0' : '#ff3366';
                 ctx.lineWidth = 2.5;
                 if (!isSeparable) ctx.setLineDash([5, 5]);
-                ctx.shadowColor = isSeparable ? '#00f3ff' : '#ff3366';
-                ctx.shadowBlur = 10;
+                ctx.shadowColor = isSeparable ? '#9bd6e0' : '#ff3366';
+                ctx.shadowBlur = 0;
                 ctx.stroke();
                 ctx.restore();
             } else if (currentModel === 'quad') {
                 isSeparable = true;
                 ctx.save();
-                ctx.strokeStyle = '#e879f9';
+                ctx.strokeStyle = '#b28af0';
                 ctx.lineWidth = 2.5;
-                ctx.shadowColor = '#e879f9';
-                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#b28af0';
+                ctx.shadowBlur = 0;
                 ctx.beginPath();
                 ctx.ellipse(cx, cy, scale * 0.75, scale * 0.45, Math.PI / 4, 0, 2 * Math.PI);
                 ctx.stroke();
@@ -2075,10 +2075,10 @@ const PedagogyInteractive = {
             } else if (currentModel === 'knn') {
                 isSeparable = true;
                 ctx.save();
-                ctx.strokeStyle = '#00ffaa';
+                ctx.strokeStyle = '#86c79a';
                 ctx.lineWidth = 1.8;
-                ctx.shadowColor = '#00ffaa';
-                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#86c79a';
+                ctx.shadowBlur = 0;
                 for (let i = 0; i < points.length; i++) {
                     for (let j = i + 1; j < points.length; j++) {
                         if (points[i].label !== points[j].label) {
@@ -2105,7 +2105,7 @@ const PedagogyInteractive = {
                 const px = cx + p.x * scale;
                 const py = cy - p.y * scale;
                 const isPos = (p.label === 1);
-                const ptColor = isPos ? '#00f3ff' : '#e879f9';
+                const ptColor = isPos ? '#9bd6e0' : '#b28af0';
 
                 ctx.save();
                 ctx.fillStyle = isPos ? 'rgba(0, 243, 255, 0.25)' : 'rgba(232, 121, 249, 0.25)';
@@ -2281,7 +2281,7 @@ const PedagogyInteractive = {
         const render = () => {
             const { ctx, width, height } = this.setupCanvasDPR(canvas);
 
-            ctx.fillStyle = '#090312';
+            ctx.fillStyle = '#0f1218';
             ctx.fillRect(0, 0, width, height);
 
             const { meanProd, stdProd, pWeight } = getProdParams();
@@ -2318,10 +2318,10 @@ const PedagogyInteractive = {
             // Distribution Train P (Cyan) - change lors du réentraînement
             ctx.save();
             ctx.fillStyle = 'rgba(0, 243, 255, 0.15)';
-            ctx.strokeStyle = '#00f3ff';
+            ctx.strokeStyle = '#9bd6e0';
             ctx.lineWidth = 2.4;
-            ctx.shadowColor = '#00f3ff';
-            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#9bd6e0';
+            ctx.shadowBlur = 0;
             ctx.beginPath();
             ctx.moveTo(toCanvasX(minX), chartBottom);
             for (let x = minX; x <= maxX; x += 0.05) {
@@ -2339,9 +2339,9 @@ const PedagogyInteractive = {
             // Distribution Prod Q (Magenta pointillé pour le flux de production)
             ctx.save();
             ctx.fillStyle = 'rgba(232, 121, 249, 0.12)';
-            ctx.strokeStyle = '#e879f9';
+            ctx.strokeStyle = '#b28af0';
             ctx.lineWidth = 2.2;
-            ctx.shadowColor = '#e879f9';
+            ctx.shadowColor = '#b28af0';
             ctx.shadowBlur = 6;
             ctx.setLineDash([5, 4]);
             ctx.beginPath();
@@ -2392,9 +2392,9 @@ const PedagogyInteractive = {
 
             // Légende
             ctx.font = '11px monospace';
-            ctx.fillStyle = '#00f3ff';
+            ctx.fillStyle = '#9bd6e0';
             ctx.fillText('■ DISTRIBUTION MODÈLE (TRAIN P)', 70, 28);
-            ctx.fillStyle = '#e879f9';
+            ctx.fillStyle = '#b28af0';
             ctx.fillText('┄ FLUX EN DIRECT (PROD Q)', 310, 28);
 
             // Métriques
@@ -2540,7 +2540,7 @@ const PedagogyInteractive = {
         const render = () => {
             const { ctx, width, height } = this.setupCanvasDPR(canvas);
 
-            ctx.fillStyle = '#090312';
+            ctx.fillStyle = '#0f1218';
             ctx.fillRect(0, 0, width, height);
 
             // Calcul de consommation de base (Red AI, naïve FP16)
@@ -2580,7 +2580,7 @@ const PedagogyInteractive = {
             ctx.strokeStyle = '#ff6633';
             ctx.lineWidth = 2;
             ctx.shadowColor = '#ff6633';
-            ctx.shadowBlur = 12;
+            ctx.shadowBlur = 0;
             ctx.fillRect(bar1X, groundY - maxBarH, barW, maxBarH);
             ctx.strokeRect(bar1X, groundY - maxBarH, barW, maxBarH);
 
@@ -2599,15 +2599,15 @@ const PedagogyInteractive = {
             const optBarH = Math.max(16, maxBarH * (optAnnualMWh / baseAnnualMWh));
             ctx.save();
             ctx.fillStyle = 'rgba(0, 255, 170, 0.25)';
-            ctx.strokeStyle = '#00ffaa';
+            ctx.strokeStyle = '#86c79a';
             ctx.lineWidth = 2.2;
-            ctx.shadowColor = '#00ffaa';
+            ctx.shadowColor = '#86c79a';
             ctx.shadowBlur = 14;
             ctx.fillRect(bar2X, groundY - optBarH, barW, optBarH);
             ctx.strokeRect(bar2X, groundY - optBarH, barW, optBarH);
 
             // Texte Barre 2
-            ctx.fillStyle = '#00ffaa';
+            ctx.fillStyle = '#86c79a';
             ctx.font = 'bold 12px monospace';
             ctx.textAlign = 'center';
             ctx.fillText('GREEN AI (ÉCO)', bar2X + barW / 2, groundY - optBarH - 24);
@@ -2627,7 +2627,7 @@ const PedagogyInteractive = {
 
             // Légende didactique inférieure
             ctx.font = '11px monospace';
-            ctx.fillStyle = '#00ffaa';
+            ctx.fillStyle = '#86c79a';
             ctx.textAlign = 'center';
             ctx.fillText(`GAIN TOTAL ÉNERGÉTIQUE : −${energySavedPct} % // RÉDUCTION CARBONE MASSIVE`, width / 2, height - 16);
 

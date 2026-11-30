@@ -89,7 +89,7 @@ export class NetworkRenderer {
                     <h4>Synapse <span>${closestEdge.w > 0 ? '(Excitatrice)' : '(Inhibitrice)'}</span></h4>
                     <p>Poids : <span class="val">${closestEdge.w.toFixed(4)}</span></p>
                     <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin: 6px 0;">
-                    <p style="color:#00ffff">Cible : H${closestEdge.l+1}-${closestEdge.i}</p>
+                    <p style="color:#7fc7d4">Cible : H${closestEdge.l+1}-${closestEdge.i}</p>
                     <p>Sortie cible (x=5) : <span class="val">${activationResult.toFixed(4)}</span></p>
                 `;
                 this.tooltip.style.left = (e.clientX - rect.left + 20) + 'px';
@@ -238,10 +238,10 @@ export class NetworkRenderer {
                 for(let k = 1; k < pt.trail.length; k++) {
                     this.ctx.lineTo(pt.trail[k].x, pt.trail[k].y);
                 }
-                this.ctx.strokeStyle = pt.wVal > 0 ? '#00ffff' : '#ff005a';
-                this.ctx.lineWidth = 3 + Math.abs(pt.wVal) * 1.5;
+                this.ctx.strokeStyle = pt.wVal > 0 ? '#7fc7d4' : '#e07a7a';
+                this.ctx.lineWidth = 2 + Math.abs(pt.wVal) * 1.2;
                 this.ctx.shadowColor = this.ctx.strokeStyle;
-                this.ctx.shadowBlur = 12;
+                this.ctx.shadowBlur = 0;
                 this.ctx.stroke();
                 this.ctx.shadowBlur = 0;
             }
@@ -249,8 +249,8 @@ export class NetworkRenderer {
             this.ctx.beginPath();
             this.ctx.arc(px, py, 2 + Math.abs(pt.wVal)*1.5, 0, Math.PI * 2);
             this.ctx.fillStyle = '#ffffff'; 
-            this.ctx.shadowColor = pt.wVal > 0 ? '#00ffff' : '#ff005a';
-            this.ctx.shadowBlur = 15;
+            this.ctx.shadowColor = pt.wVal > 0 ? '#7fc7d4' : '#e07a7a';
+            this.ctx.shadowBlur = 0;
             this.ctx.fill();
             this.ctx.shadowBlur = 0;
         }
@@ -282,23 +282,23 @@ export class NetworkRenderer {
         this.ctx.bezierCurveTo(cpx, a.y, cpx, b.y, b.x, b.y);
 
         this.ctx.lineWidth = Math.min(absW * 1.5 + 0.5, 5);
-        let alpha = Math.min(absW * 0.5 + 0.3, 0.95);
+        let alpha = Math.min(absW * 0.32 + 0.16, 0.62);
 
         this.ctx.strokeStyle = weight > 0
-            ? `rgba(0,255,255,${alpha})`
-            : `rgba(255,0,90,${alpha})`;
+            ? `rgba(127,199,212,${alpha})`
+            : `rgba(224,122,122,${alpha})`;
         this.ctx.stroke();
     }
 
     drawNode(pos, label, bias, r, isIO) {
         let color;
         if (isIO) {
-            color = label === 'x' ? '#00d4ff' : '#00ffaa';
+            color = label === 'x' ? '#7fc7d4' : '#86c79a';
         } else {
             let t = bias !== null ? Math.min(Math.abs(bias), 2) / 2 : 0;
             color = bias >= 0
-                ? `rgba(0,${Math.round(200 + 55*t)},255,1)`
-                : `rgba(255,${Math.round(40 + 60*(1-t))},${Math.round(100 + 50*(1-t))},1)`;
+                ? `rgba(${Math.round(100 + 27*t)},${Math.round(180 + 19*t)},${Math.round(195 + 17*t)},1)`
+                : `rgba(${Math.round(200 + 24*t)},${Math.round(110 + 40*(1-t))},${Math.round(122 + 30*(1-t))},1)`;
         }
 
         this.ctx.beginPath();

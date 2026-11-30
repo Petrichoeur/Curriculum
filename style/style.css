@@ -4758,3 +4758,530 @@ body:has(#digital-twin.active) .mirza-widget-root {
 
 
 
+
+/* =========================================================
+   THÈME SOBRE — surcharges de couleurs (desktop & mobile)
+   Objectif : conserver l'identité cyberpunk, mais réduire les
+   néons saturés, les halos et les aplats violets trop agressifs.
+   ========================================================= */
+:root {
+    --neon-purple: #8b7cf6;
+    --neon-cyan: #6fc3d4;
+    --neon-pink: #b28af0;
+    --neon-red: #e07a7a;
+    --bg-dark: #0b0d12;
+    --panel-bg: rgba(18, 20, 28, 0.88);
+    --glass-border: 1px solid rgba(148, 163, 184, 0.16);
+    --text-main: #d6d9e1;
+    --text-muted: #98a1b0;
+    --accent-violet: #8b7cf6;
+    --accent-teal: #6fc3d4;
+    --border-soft: rgba(148, 163, 184, 0.16);
+    --surface-1: rgba(16, 18, 25, 0.9);
+    --surface-2: rgba(22, 25, 34, 0.9);
+}
+
+body {
+    color: var(--text-main);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    background: #090b10;
+    border-right: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow: none;
+}
+
+.sidebar h1 {
+    color: #e8e6ff;
+    text-shadow: none;
+}
+
+.sidebar h2 {
+    color: var(--accent-teal);
+}
+
+.tagline {
+    color: var(--text-muted);
+    border-bottom-color: rgba(148, 163, 184, 0.15);
+}
+
+.social-btn {
+    border-color: rgba(139, 124, 246, 0.45);
+    color: #cfc8ff;
+    background: rgba(139, 124, 246, 0.06);
+}
+
+.social-btn:hover {
+    background: rgba(139, 124, 246, 0.16);
+    color: #fff;
+    box-shadow: none;
+}
+
+.ring-one {
+    border-top-color: var(--accent-teal);
+    border-right-color: var(--accent-violet);
+    box-shadow: none;
+}
+
+.ring-two {
+    border-color: rgba(139, 124, 246, 0.25);
+    opacity: 0.5;
+}
+
+.skill-category h3 {
+    color: #c9cfdb;
+    border-left-color: rgba(111, 195, 212, 0.55);
+    opacity: 0.85;
+}
+
+.skill-ticker-box {
+    background: rgba(10, 12, 17, 0.55);
+    border-color: rgba(148, 163, 184, 0.14);
+}
+
+.ticker-text {
+    color: #9fd8e2;
+    text-shadow: none;
+}
+
+.glitching {
+    color: #d7b7ff;
+    text-shadow: none;
+}
+
+.interests-section {
+    border-color: rgba(224, 122, 122, 0.4);
+    background: rgba(224, 122, 122, 0.04);
+}
+
+.interests-section h3 {
+    color: #e0a0a0;
+}
+
+.interests-section li::before {
+    color: #c98585;
+}
+
+/* ---------- Navigation & langue ---------- */
+.top-nav {
+    background: linear-gradient(to bottom, rgba(11, 13, 18, 0.96), transparent);
+}
+
+.nav-link {
+    color: #8b93a2;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e8eaf0;
+    border-bottom-color: var(--accent-teal);
+    text-shadow: none;
+}
+
+.lang-switcher select {
+    background-color: rgba(111, 195, 212, 0.06);
+    border-color: rgba(111, 195, 212, 0.28);
+    color: #dfe3eb;
+}
+
+.lang-switcher select:hover,
+.lang-switcher select:focus {
+    background-color: rgba(111, 195, 212, 0.1);
+    border-color: var(--accent-teal);
+    box-shadow: none;
+}
+
+.lang-switcher select option {
+    background: #11141b;
+    color: #dfe3eb;
+}
+
+/* ---------- Panneaux & accueil ---------- */
+.glass-panel {
+    background: var(--panel-bg);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-top: 1px solid rgba(139, 124, 246, 0.32);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+}
+
+.glitch-title {
+    color: #f1f2f6;
+    text-shadow: 0 0 10px rgba(139, 124, 246, 0.16);
+}
+
+.neon-subtitle {
+    color: var(--accent-teal);
+}
+
+.intro-btn {
+    background: rgba(139, 124, 246, 0.14);
+    border: 1px solid rgba(139, 124, 246, 0.48);
+    color: #ece9ff;
+    box-shadow: none;
+}
+
+.intro-btn:hover {
+    background: rgba(139, 124, 246, 0.22);
+    border-color: var(--accent-teal);
+    color: #fff;
+    box-shadow: none;
+}
+
+/* ---------- Chat ---------- */
+.chat-header {
+    background: rgba(14, 16, 23, 0.95);
+    border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.chat-header-status {
+    color: var(--accent-teal);
+}
+
+.status-pulse-dot {
+    background: #7fbf8f;
+    box-shadow: none;
+}
+
+.chat-header-model {
+    background: rgba(111, 195, 212, 0.06);
+    border-color: rgba(111, 195, 212, 0.22);
+}
+
+.model-tag-label {
+    color: var(--accent-violet);
+}
+
+.user-msg {
+    background: rgba(139, 124, 246, 0.26);
+    border: 1px solid rgba(139, 124, 246, 0.32);
+}
+
+.system-msg {
+    background: rgba(18, 21, 28, 0.9);
+    border-left-color: var(--accent-teal);
+}
+
+#user-input {
+    background: rgba(20, 23, 31, 0.8);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+#send-btn {
+    background: rgba(139, 124, 246, 0.2);
+    border: 1px solid rgba(139, 124, 246, 0.45);
+    color: #ece9ff;
+}
+
+.loading-container {
+    border-color: rgba(111, 195, 212, 0.32);
+    animation: none;
+}
+
+.loading-text {
+    color: var(--accent-teal);
+}
+
+.loading-bar-fill {
+    background: var(--accent-violet);
+    box-shadow: none;
+}
+
+/* ---------- Projets ---------- */
+.project-card:hover {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    border-color: rgba(111, 195, 212, 0.35);
+    transform: translateY(-3px);
+}
+
+.project-card h3 {
+    color: #cfeef4;
+}
+
+/* ---------- Pédagogie ---------- */
+.pedagogy-menu {
+    background: rgba(13, 15, 21, 0.55);
+    border-right-color: rgba(148, 163, 184, 0.12);
+}
+
+.pedagogy-menu-desktop-header h3 {
+    color: var(--accent-teal);
+}
+
+.pedagogy-total-badge {
+    background: rgba(111, 195, 212, 0.08);
+    border-color: rgba(111, 195, 212, 0.22);
+    color: #a9dbe4;
+}
+
+.pedagogy-filter-pill {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(148, 163, 184, 0.2);
+    color: #b9c0cc;
+}
+
+.pedagogy-filter-pill:hover {
+    color: #fff;
+    border-color: rgba(111, 195, 212, 0.55);
+    background: rgba(111, 195, 212, 0.08);
+    box-shadow: none;
+}
+
+.pedagogy-filter-pill.active {
+    color: #0d1117;
+    background: #9bd6e0;
+    border-color: #9bd6e0;
+    box-shadow: none;
+}
+
+.pedagogy-chapter-group {
+    background: rgba(16, 18, 25, 0.65);
+    border-color: rgba(148, 163, 184, 0.14);
+}
+
+.pedagogy-chapter-group.active-group {
+    border-color: rgba(111, 195, 212, 0.32);
+    box-shadow: none;
+}
+
+.pedagogy-chapter-header {
+    background: rgba(10, 12, 17, 0.55);
+    border-bottom-color: rgba(148, 163, 184, 0.1);
+}
+
+.pedagogy-chapter-header:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.chapter-num-badge {
+    background: rgba(139, 124, 246, 0.12);
+    color: #b9afff;
+    border-color: rgba(139, 124, 246, 0.3);
+}
+
+.chapter-title-text {
+    color: #d6d9e1;
+}
+
+.chapter-chevron {
+    color: #8fd0dc;
+}
+
+.course-btn {
+    color: #969fac;
+}
+
+.course-btn:hover {
+    color: #f0f2f6;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(111, 195, 212, 0.18);
+}
+
+.course-btn.active {
+    border-left: 3px solid var(--accent-violet);
+    border-color: rgba(139, 124, 246, 0.25);
+    color: #fff;
+    background: rgba(139, 124, 246, 0.12);
+    box-shadow: none;
+}
+
+.pedagogy-viewer h2 {
+    text-shadow: none;
+}
+
+/* ---------- Simulateurs pédagogiques ---------- */
+.interactive-sim-card {
+    background: rgba(15, 17, 23, 0.86);
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: none;
+}
+
+.sim-header {
+    border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+
+.sim-badge {
+    color: #93cbd6;
+}
+
+.sim-header h3 {
+    color: #f0f2f6 !important;
+}
+
+.sim-status-pulse {
+    color: #8fbf9a;
+    background: rgba(127, 191, 143, 0.06);
+    border-color: rgba(127, 191, 143, 0.25);
+}
+
+.sim-status-pulse::before {
+    background: #7fbf8f;
+    box-shadow: none;
+}
+
+.sim-controls-grid {
+    background: rgba(10, 12, 17, 0.5);
+    border-color: rgba(148, 163, 184, 0.12);
+}
+
+.sim-val {
+    color: #9bd6e0;
+}
+
+.sim-slider {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.sim-slider::-webkit-slider-thumb {
+    background: #9bd6e0;
+    box-shadow: none;
+}
+
+.sim-select {
+    background: rgba(18, 21, 28, 0.9);
+    border-color: rgba(148, 163, 184, 0.18);
+    color: #dfe3eb;
+}
+
+.sim-pill-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(148, 163, 184, 0.18);
+    color: #aab2bf;
+}
+
+.sim-pill-btn:hover {
+    color: #fff;
+    border-color: rgba(111, 195, 212, 0.5);
+}
+
+.sim-pill-btn.active {
+    background: rgba(111, 195, 212, 0.12);
+    border-color: rgba(111, 195, 212, 0.45);
+    color: #fff;
+    box-shadow: none;
+}
+
+.sim-action-btn {
+    background: rgba(139, 124, 246, 0.16);
+    border-color: rgba(139, 124, 246, 0.45);
+    color: #ece9ff;
+}
+
+.sim-action-btn:hover {
+    background: rgba(139, 124, 246, 0.24);
+    box-shadow: none;
+}
+
+.sim-canvas-wrapper {
+    background: #0f1218;
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: none;
+}
+
+/* ---------- Contenus de cours ---------- */
+.edu-formula {
+    background: rgba(15, 18, 25, 0.8);
+    border-color: rgba(148, 163, 184, 0.14);
+    border-left-color: rgba(111, 195, 212, 0.6);
+    box-shadow: none;
+}
+
+.edu-formula .math-tex {
+    color: #b9e3ea;
+}
+
+.edu-table th {
+    color: #b9afff;
+    border-bottom-color: rgba(139, 124, 246, 0.25);
+}
+
+.edu-inline-link {
+    color: #9bd6e0;
+}
+
+/* ---------- Boutons génériques Hardware / MLP ---------- */
+.cyber-btn {
+    background: rgba(139, 124, 246, 0.18);
+    border: 1px solid rgba(139, 124, 246, 0.48);
+    color: #ece9ff;
+    box-shadow: none;
+}
+
+.cyber-btn:hover {
+    background: rgba(139, 124, 246, 0.26);
+    border-color: var(--accent-teal);
+    color: #fff;
+    box-shadow: none;
+}
+
+.cyber-btn-small {
+    background: rgba(111, 195, 212, 0.08);
+    border: 1px solid rgba(111, 195, 212, 0.32);
+    color: #cdeff5;
+    box-shadow: none;
+}
+
+.cyber-btn-small:hover {
+    background: rgba(111, 195, 212, 0.14);
+    border-color: var(--accent-teal);
+    color: #fff;
+    box-shadow: none;
+}
+
+.hw-workload-btn.active {
+    background: rgba(139, 124, 246, 0.12);
+    border-color: rgba(139, 124, 246, 0.4);
+    box-shadow: none;
+}
+
+.hw-pill {
+    background: rgba(16, 18, 25, 0.7);
+    border-color: rgba(148, 163, 184, 0.14);
+}
+
+/* ---------- Widget Mirza ---------- */
+.mirza-launcher-btn,
+.mirza-chat-window {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.mirza-chat-send {
+    background: rgba(139, 124, 246, 0.18);
+    border-color: rgba(139, 124, 246, 0.4);
+    color: #ece9ff;
+}
+
+.mirza-chat-send:hover:not(:disabled) {
+    background: rgba(139, 124, 246, 0.26);
+    box-shadow: none;
+}
+
+/* ---------- Ajustements mobiles du thème sobre ---------- */
+.pedagogy-mobile-toggle-bar {
+    background: rgba(14, 16, 23, 0.96);
+    border-color: rgba(148, 163, 184, 0.16);
+    box-shadow: none;
+}
+
+.mobile-course-label {
+    color: #93cbd6;
+}
+
+.pedagogy-mobile-menu-btn {
+    background: rgba(139, 124, 246, 0.14);
+    border-color: rgba(139, 124, 246, 0.4);
+    color: #ece9ff;
+    box-shadow: none;
+}
+
+.pedagogy-mobile-menu-btn.active {
+    background: rgba(139, 124, 246, 0.22);
+    box-shadow: none;
+}
+
+.pedagogy-menu-body {
+    background: rgba(13, 15, 21, 0.98);
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}

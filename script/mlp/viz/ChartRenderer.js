@@ -84,15 +84,15 @@ export class ChartRenderer {
             if (first) { this.ctx.moveTo(pt.cx, pt.cy); first = false; }
             else { this.ctx.lineTo(pt.cx, pt.cy); }
         }
-        this.ctx.strokeStyle = 'rgba(255,0,60,0.6)';
+        this.ctx.strokeStyle = 'rgba(224,122,122,0.6)';
         this.ctx.lineWidth = 3.5;
-        this.ctx.shadowColor = 'rgba(255,0,60,0.35)';
-        this.ctx.shadowBlur = 6;
+        this.ctx.shadowColor = 'rgba(224,122,122,0.35)';
+        this.ctx.shadowBlur = 0;
         this.ctx.stroke();
         this.ctx.shadowBlur = 0;
 
         // Training dots (Cyan)
-        this.ctx.fillStyle = 'rgba(0,255,255,0.85)';
+        this.ctx.fillStyle = 'rgba(127,199,212,0.85)';
         for (let i = 0; i < this.dataGen.trainData.length; i++) {
             let pt = toC(this.dataGen.trainData[i].x, this.dataGen.trainData[i].y);
             this.ctx.beginPath();
@@ -101,7 +101,7 @@ export class ChartRenderer {
         }
 
         // Validation dots (Gold)
-        this.ctx.fillStyle = 'rgba(255,215,0,0.85)';
+        this.ctx.fillStyle = 'rgba(216,178,106,0.85)';
         for (let i = 0; i < this.dataGen.valData.length; i++) {
             let pt = toC(this.dataGen.valData[i].x, this.dataGen.valData[i].y);
             this.ctx.beginPath();
