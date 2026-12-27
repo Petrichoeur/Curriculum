@@ -36,6 +36,13 @@
         ultra: 819,
     };
 
+    const PRESETS = {
+        laptop: { platform: "linux", vram: 8, mem: 64, memtype: "ddr4", quant: "UD-Q4_K_XL", ctx: 32768 },
+        gamer: { platform: "linux", vram: 12, mem: 32, memtype: "ddr5", quant: "UD-IQ2_XXS", ctx: 32768 },
+        workstation: { platform: "linux", vram: 24, mem: 64, memtype: "ddr5", quant: "UD-Q4_K_XL", ctx: 65536 },
+        mac: { platform: "mac", vram: 8, mem: 128, memtype: "max", quant: "UD-Q4_K_XL", ctx: 65536 },
+    };
+
     const state = {
         platform: "linux",
         vram: 8,
@@ -200,12 +207,16 @@
         };
     }
 
-    function stepHtml(title, text, code, note) {
+    function stepHtml(title, text, code, meta = {}) {
+        const badge = meta.time ? `<span class="moe-step-time">${meta.time}</span>` : "";
         const codeBlock = code
             ? `<div class="moe-code"><pre><code>${escapeHtml(code)}</code></pre><button type="button" class="moe-copy">Copier</button></div>`
             : "";
-        const noteBlock = note ? `<p class="moe-note">${note}</p>` : "";
-        return `<li class="moe-step"><h3>${title}</h3><p>${text}</p>${codeBlock}${noteBlock}</li>`;
+        const expectedBlock = meta.expected
+            ? `<p class="moe-step-expected"><strong>Attendu :</strong> ${meta.expected}</p>`
+            : "";
+        const noteBlock = meta.note ? `<p class="moe-note">${meta.note}</p>` : "";
+        return `<li class="moe-step-card"><div class="moe-step-head"><h3>${title}</h3>${badge}</div><p>${text}</p>${codeBlock}${expectedBlock}${noteBlock}</li>`;
     }
 
     function renderSteps(s, res) {
@@ -214,6 +225,11 @@
         const q = QUANTS[s.quant];
         const slug = s.quant.toLowerCase();
         const fileGb = fmtNum(q.file, 0);
+        const diskEl = document.getElementById("moe-install-disk");
+        const timeEl = document.getElementById("moe-install-time");
+        if (diskEl) diskEl.textContent = `~${Math.ceil(q.file + 3)} Go libres (NVMe)`;
+        if (timeEl) timeEl.textContent = s.quant === "UD-IQ2_XXS" ? "10 à 15 min (1re fois)" : "20 à 30 min (1re fois)";
+
         const verifyCode =
             `curl http://127.0.0.1:8080/v1/chat/completions \\\n` +
             `  -H "Content-Type: application/json" \\\n` +
@@ -223,55 +239,65 @@
         if (s.platform === "mac") {
             items.push(
                 stepHtml(
-                    "Installer les outils de compilation",
-                    "Une seule fois. Xcode complet n'est pas nécessaire.",
-                    "xcode-select --install"
+                    "Installer les outils de compilation Apple",
+                    "À faire une seule fois (Xcode complet n'est pas nécessaire).",
+                    "xcode-select --install",
+                    { time: "2 min", expected: "Outils en ligne de commande installés." }
                 )
             );
             items.push(
                 stepHtml(
                     "Cloner PolyStrata",
-                    "",
-                    "git clone --depth 1 https://github.com/simplexai-labs/PolyStrata.git\ncd PolyStrata"
+                    "Récupère le dépôt officiel dans un dossier local.",
+                    "git clone --depth 1 https://github.com/simplexai-labs/PolyStrata.git\ncd PolyStrata",
+                    { time: "10 s" }
                 )
             );
             items.push(
                 stepHtml(
                     "Compiler le moteur Metal et télécharger le modèle",
-                    `Environ 7 minutes de compilation, puis ${fileGb} Go de téléchargement.`,
-                    `./setup.sh --family nemochonk --model ${s.quant} \\\n  --context ${s.ctx} --vision no --yes --no-start`
+                    `Compile le moteur pour Apple Silicon puis télécharge les ${fileGb} Go du modèle (reprise automatique si coupure).`,
+                    `./setup.sh --family nemochonk --model ${s.quant} \\\n  --context ${s.ctx} --vision no --yes --no-start`,
+                    { time: "15 à 25 min", expected: `All set. Script généré : run-nemochonk-${slug}.sh` }
                 )
             );
             items.push(
                 stepHtml(
-                    "Démarrer le serveur",
-                    "Le premier chargement prend une à trois minutes et peut figer le bureau le temps de lire le modèle. Les suivants prennent quelques secondes.",
-                    `./terminal/run-nemochonk-${slug}.sh`
+                    "Démarrer le serveur local",
+                    "Le premier chargement prend une à trois minutes. Les suivants ne prennent que quelques secondes.",
+                    `./terminal/run-nemochonk-${slug}.sh`,
+                    { time: "1 à 3 min", expected: "ready: http://127.0.0.1:8080/v1" }
                 )
             );
             items.push(
                 stepHtml(
-                    "Vérifier",
-                    "Le serveur expose une API compatible OpenAI sur le port 8080, et une page de suivi sur http://127.0.0.1:8080/.",
+                    "Vérifier que l'API répond",
+                    "Le serveur expose une API compatible OpenAI sur le port 8080 et une interface web sur http://127.0.0.1:8080/.",
                     verifyCode,
-                    "Je n'ai pas testé sur Mac : les commandes suivent la documentation de PolyStrata."
+                    {
+                        time: "10 s",
+                        expected: "Une réponse JSON contenant le texte généré.",
+                        note: "Je n'ai pas testé sur Mac : les commandes suivent la documentation de PolyStrata.",
+                    }
                 )
             );
         } else {
             if (res.capGb !== null) {
                 items.push(
                     stepHtml(
-                        "Ajouter un swap de 16 Go",
-                        "Sans swap, si la RAM sature pendant le chargement, Linux tue le processus ; avec, il ralentit au lieu de planter. Inutile si vous en avez déjà un (vérifiez avec swapon --show).",
-                        "sudo fallocate -l 16G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile"
+                        "Ajouter un swap de 16 Go (filet de sécurité)",
+                        "Évite que Linux coupe le processus si la RAM sature pendant le chargement initial. Passez cette étape si vous en avez déjà un (swapon --show).",
+                        "sudo fallocate -l 16G /swapfile && sudo chmod 600 /swapfile\nsudo mkswap /swapfile && sudo swapon /swapfile",
+                        { time: "10 s", expected: "16G actifs dans la sortie de swapon --show." }
                     )
                 );
             }
             items.push(
                 stepHtml(
                     "Cloner PolyStrata",
-                    "",
-                    "git clone --depth 1 https://github.com/simplexai-labs/PolyStrata.git\ncd PolyStrata"
+                    "Récupère le dépôt officiel dans un dossier local.",
+                    "git clone --depth 1 https://github.com/simplexai-labs/PolyStrata.git\ncd PolyStrata",
+                    { time: "10 s" }
                 )
             );
             const key = res.capGb !== null ? "--ram-experts-mib" : "--kv";
@@ -281,32 +307,41 @@
                     : `'--kv', 'q8_0'`;
             const step3Text =
                 res.capGb !== null
-                    ? `Le script compile le moteur pour votre GPU (environ 5 minutes), télécharge ${fileGb} Go depuis Hugging Face (un téléchargement interrompu reprend là où il s'était arrêté), puis la dernière ligne ajoute deux options au fichier de configuration : un plafond de ${res.capGb} Go de RAM pour les experts, soit la moitié de vos ${s.mem} Go, et le cache KV compressé. STRATA_UV=1 utilise uv pour l'environnement Python, ce qui évite d'avoir besoin du paquet python3-venv.`
-                    : `Le script compile le moteur pour votre GPU (environ 5 minutes), télécharge ${fileGb} Go depuis Hugging Face (un téléchargement interrompu reprend là où il s'était arrêté), puis la dernière ligne active le cache KV compressé ; avec ${s.mem} Go, aucun plafond de RAM n'est nécessaire. STRATA_UV=1 utilise uv pour l'environnement Python, ce qui évite d'avoir besoin du paquet python3-venv.`;
+                    ? `Compile le moteur CUDA pour votre GPU (~5 min), télécharge ${fileGb} Go (reprise auto), puis ajoute le plafond de ${res.capGb} Go de RAM et le cache KV q8_0 au JSON généré.`
+                    : `Compile le moteur CUDA pour votre GPU (~5 min), télécharge ${fileGb} Go (reprise auto), puis active le cache KV q8_0 (aucun plafond RAM requis avec ${s.mem} Go).`;
             const step3Code =
                 `STRATA_UV=1 ./setup.sh --family nemochonk --model ${s.quant} \\\n` +
                 `  --context ${s.ctx} --vision no --yes --no-start && \\\n` +
-                `python3 -c "import json; p='terminal/strata-nemochonk-${slug}.json'; c=json.load(open(p)); a=c['args']; a += [] if '${key}' in a else [${extra}]; json.dump(c, open(p,'w'), indent=1)"`;
+                `python3 -c "import json; p='terminal/strata-nemochonk-${slug}.json'; \\\n` +
+                `  c=json.load(open(p)); a=c['args']; \\\n` +
+                `  a += [] if '${key}' in a else [${extra}]; \\\n` +
+                `  json.dump(c, open(p,'w'), indent=1)"`;
             items.push(
                 stepHtml(
                     "Installer, télécharger et configurer",
                     step3Text,
                     step3Code,
-                    "Si vous relancez setup.sh plus tard, relancez aussi la dernière ligne : setup réécrit le fichier de configuration."
+                    {
+                        time: "20 à 30 min",
+                        expected: `All set. + options ajoutées dans terminal/strata-nemochonk-${slug}.json`,
+                        note: "STRATA_UV=1 utilise uv pour éviter d'installer python3-venv. Si vous relancez setup.sh plus tard, relancez aussi la commande python3.",
+                    }
                 )
             );
             items.push(
                 stepHtml(
-                    "Démarrer le serveur",
+                    "Démarrer le serveur local",
                     "Le premier chargement prend une à trois minutes et peut figer le bureau le temps de lire le modèle. Les suivants prennent quelques secondes.",
-                    `./terminal/run-nemochonk-${slug}.sh`
+                    `./terminal/run-nemochonk-${slug}.sh`,
+                    { time: "1 à 3 min", expected: "ready: http://127.0.0.1:8080/v1" }
                 )
             );
             items.push(
                 stepHtml(
-                    "Vérifier",
-                    "Le serveur expose une API compatible OpenAI sur le port 8080, et une page de suivi sur http://127.0.0.1:8080/.",
-                    verifyCode
+                    "Vérifier que l'API répond",
+                    "Ouvrez http://127.0.0.1:8080/ dans votre navigateur pour suivre l'état, ou testez directement l'API compatible OpenAI :",
+                    verifyCode,
+                    { time: "10 s", expected: "Une réponse JSON contenant le texte généré." }
                 )
             );
         }
@@ -384,14 +419,14 @@
         if (legendEl) {
             if (isMac) {
                 legendEl.innerHTML =
-                    `<li><i class="vram"></i><strong>Mémoire unifiée (${fmtNum(res.vramSeg)} Go) :</strong> Modèle chargé en mémoire partagée.</li>` +
-                    `<li><i class="disk"></i><strong>Disque (${fmtNum(res.diskSeg)} Go) :</strong> Experts relus depuis le SSD si besoin.</li>`;
+                    `<div class="moe-tier vram"><div class="moe-tier-head"><strong>Mémoire unifiée</strong><span>${fmtNum(res.vramSeg)} Go</span></div><p>Modèle chargé en mémoire partagée Apple Silicon.</p></div>` +
+                    `<div class="moe-tier disk"><div class="moe-tier-head"><strong>Disque SSD</strong><span>${fmtNum(res.diskSeg)} Go</span></div><p>Experts relus depuis le SSD si la mémoire déborde.</p></div>`;
             } else {
-                const ramLabel = res.capGb !== null ? `${fmtNum(res.ramSeg)} Go, plafond ${res.capGb} Go` : `${fmtNum(res.ramSeg)} Go, sans plafond`;
+                const ramTag = res.capGb !== null ? `plafond ${res.capGb} Go` : "sans plafond";
                 legendEl.innerHTML =
-                    `<li><i class="vram"></i><strong>VRAM (${fmtNum(res.vramSeg)} Go) :</strong> Couches denses, cache KV et experts chauds.</li>` +
-                    `<li><i class="ram"></i><strong>RAM (${ramLabel}) :</strong> Experts calculés par le CPU.</li>` +
-                    `<li><i class="disk"></i><strong>Cache disque (${fmtNum(res.diskSeg)} Go) :</strong> Experts rarement appelés, relus depuis le SSD sinon.</li>`;
+                    `<div class="moe-tier vram"><div class="moe-tier-head"><strong>VRAM</strong><span>${fmtNum(res.vramSeg)} Go</span></div><p>Tronc commun, cache KV et experts chauds.</p></div>` +
+                    `<div class="moe-tier ram"><div class="moe-tier-head"><strong>RAM (${ramTag})</strong><span>${fmtNum(res.ramSeg)} Go</span></div><p>Experts calculés sur place par le CPU.</p></div>` +
+                    `<div class="moe-tier disk"><div class="moe-tier-head"><strong>Cache disque</strong><span>${fmtNum(res.diskSeg)} Go</span></div><p>Experts rares, mémoire rendue aux applis.</p></div>`;
             }
         }
 
@@ -467,9 +502,21 @@
             });
         });
 
+        // Preset quick buttons
+        root.querySelectorAll(".moe-preset").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const p = PRESETS[btn.getAttribute("data-preset")];
+                if (!p) return;
+                Object.assign(state, p);
+                root.querySelectorAll(".moe-preset").forEach((b) => b.classList.toggle("active", b === btn));
+                render();
+            });
+        });
+
         // Chip groups
         root.querySelectorAll(".moe-chip").forEach((btn) => {
             btn.addEventListener("click", () => {
+                root.querySelectorAll(".moe-preset").forEach((b) => b.classList.remove("active"));
                 const field = btn.getAttribute("data-field");
                 const raw = btn.getAttribute("data-value");
                 if (field === "platform") {
