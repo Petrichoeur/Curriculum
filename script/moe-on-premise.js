@@ -274,30 +274,27 @@
                     "git clone --depth 1 https://github.com/simplexai-labs/PolyStrata.git\ncd PolyStrata"
                 )
             );
+            const key = res.capGb !== null ? "--ram-experts-mib" : "--kv";
+            const extra =
+                res.capGb !== null
+                    ? `'--ram-experts-mib', '${res.capGb * 1024}', '--kv', 'q8_0'`
+                    : `'--kv', 'q8_0'`;
+            const step3Text =
+                res.capGb !== null
+                    ? `Le script compile le moteur pour votre GPU (environ 5 minutes), télécharge ${fileGb} Go depuis Hugging Face (un téléchargement interrompu reprend là où il s'était arrêté), puis la dernière ligne ajoute deux options au fichier de configuration : un plafond de ${res.capGb} Go de RAM pour les experts, soit la moitié de vos ${s.mem} Go, et le cache KV compressé. STRATA_UV=1 utilise uv pour l'environnement Python, ce qui évite d'avoir besoin du paquet python3-venv.`
+                    : `Le script compile le moteur pour votre GPU (environ 5 minutes), télécharge ${fileGb} Go depuis Hugging Face (un téléchargement interrompu reprend là où il s'était arrêté), puis la dernière ligne active le cache KV compressé ; avec ${s.mem} Go, aucun plafond de RAM n'est nécessaire. STRATA_UV=1 utilise uv pour l'environnement Python, ce qui évite d'avoir besoin du paquet python3-venv.`;
+            const step3Code =
+                `STRATA_UV=1 ./setup.sh --family nemochonk --model ${s.quant} \\\n` +
+                `  --context ${s.ctx} --vision no --yes --no-start && \\\n` +
+                `python3 -c "import json; p='terminal/strata-nemochonk-${slug}.json'; c=json.load(open(p)); a=c['args']; a += [] if '${key}' in a else [${extra}]; json.dump(c, open(p,'w'), indent=1)"`;
             items.push(
                 stepHtml(
-                    "Compiler le moteur et télécharger le modèle",
-                    `Le script compile le moteur pour votre GPU (environ 5 minutes) puis télécharge ${fileGb} Go depuis Hugging Face ; un téléchargement interrompu reprend là où il s'était arrêté. STRATA_UV=1 utilise uv pour créer l'environnement Python, ce qui évite d'avoir besoin du paquet python3-venv.`,
-                    `STRATA_UV=1 ./setup.sh --family nemochonk --model ${s.quant} \\\n  --context ${s.ctx} --vision no --yes --no-start`
+                    "Installer, télécharger et configurer",
+                    step3Text,
+                    step3Code,
+                    "Si vous relancez setup.sh plus tard, relancez aussi la dernière ligne : setup réécrit le fichier de configuration."
                 )
             );
-            if (res.capGb !== null) {
-                items.push(
-                    stepHtml(
-                        "Plafonner la RAM utilisée par les experts",
-                        `Avec ${s.mem} Go, on réserve ${res.capGb} Go aux experts, soit la moitié. Les autres passent par le cache disque de Linux, que le système peut reprendre si une application en a besoin. Ajoutez à la fin de la liste "args" de terminal/strata-nemochonk-${slug}.json :`,
-                        `"--ram-experts-mib", "${res.capGb * 1024}", "--kv", "q8_0"`
-                    )
-                );
-            } else {
-                items.push(
-                    stepHtml(
-                        "Compresser le cache KV",
-                        `Avec ${s.mem} Go, les experts tiennent entièrement en RAM avec plus de 20 Go de marge : pas de plafond nécessaire. Ajoutez à la fin de la liste "args" de terminal/strata-nemochonk-${slug}.json :`,
-                        `"--kv", "q8_0"`
-                    )
-                );
-            }
             items.push(
                 stepHtml(
                     "Démarrer le serveur",
