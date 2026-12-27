@@ -55,6 +55,11 @@ function handleRouting() {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.getElementById(hash).classList.add('active');
 
+    // Empêche la navigation par ancre (#hash) de décaler la racine/sidebar hors écran
+    window.scrollTo(0, 0);
+    const cw = document.querySelector('.content-wrapper');
+    if (cw) cw.scrollTop = 0;
+
     document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
     const activeLink = document.querySelector(`.nav-link[href="#${hash}"]`);
 
