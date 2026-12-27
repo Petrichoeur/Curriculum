@@ -213,10 +213,10 @@
             ? `<div class="moe-code"><pre><code>${escapeHtml(code)}</code></pre><button type="button" class="moe-copy">Copier</button></div>`
             : "";
         const expectedBlock = meta.expected
-            ? `<p class="moe-step-expected"><strong>Attendu :</strong> ${meta.expected}</p>`
+            ? `<p class="moe-step-expected"><span>Attendu :</span> ${meta.expected}</p>`
             : "";
-        const noteBlock = meta.note ? `<p class="moe-note">${meta.note}</p>` : "";
-        return `<li class="moe-step-card"><div class="moe-step-head"><h3>${title}</h3>${badge}</div><p>${text}</p>${codeBlock}${expectedBlock}${noteBlock}</li>`;
+        const noteBlock = meta.note ? `<p class="moe-step-note">${meta.note}</p>` : "";
+        return `<li class="moe-step-item"><div class="moe-step-head"><h3>${title}</h3>${badge}</div><p class="moe-step-desc">${text}</p>${codeBlock}${expectedBlock}${noteBlock}</li>`;
     }
 
     function renderSteps(s, res) {
@@ -389,10 +389,14 @@
         const res = compute(state);
         const verdict = getVerdict(state, res);
 
-        const verdictEl = document.getElementById("moe-verdict");
-        if (verdictEl) {
-            verdictEl.className = `moe-verdict ${verdict.cls}`;
-            verdictEl.innerHTML = `<strong>${verdict.title}</strong><span>${verdict.reason}</span>`;
+        const badgeEl = document.getElementById("moe-status-badge");
+        if (badgeEl) {
+            badgeEl.className = `moe-status-badge ${verdict.cls}`;
+            badgeEl.textContent = verdict.title;
+        }
+        const verdictTextEl = document.getElementById("moe-verdict-text");
+        if (verdictTextEl) {
+            verdictTextEl.textContent = verdict.reason;
         }
 
         const tpsEl = document.getElementById("moe-out-tps");
@@ -419,14 +423,14 @@
         if (legendEl) {
             if (isMac) {
                 legendEl.innerHTML =
-                    `<div class="moe-tier vram"><div class="moe-tier-head"><strong>Mémoire unifiée</strong><span>${fmtNum(res.vramSeg)} Go</span></div><p>Modèle chargé en mémoire partagée Apple Silicon.</p></div>` +
-                    `<div class="moe-tier disk"><div class="moe-tier-head"><strong>Disque SSD</strong><span>${fmtNum(res.diskSeg)} Go</span></div><p>Experts relus depuis le SSD si la mémoire déborde.</p></div>`;
+                    `<li><i class="vram"></i><span>Mémoire unifiée</span><strong>${fmtNum(res.vramSeg)} Go</strong></li>` +
+                    (res.diskSeg > 0.05 ? `<li><i class="disk"></i><span>Disque SSD</span><strong>${fmtNum(res.diskSeg)} Go</strong></li>` : "");
             } else {
-                const ramTag = res.capGb !== null ? `plafond ${res.capGb} Go` : "sans plafond";
+                const ramTag = res.capGb !== null ? `plafond ${res.capGb} Go` : "libre";
                 legendEl.innerHTML =
-                    `<div class="moe-tier vram"><div class="moe-tier-head"><strong>VRAM</strong><span>${fmtNum(res.vramSeg)} Go</span></div><p>Tronc commun, cache KV et experts chauds.</p></div>` +
-                    `<div class="moe-tier ram"><div class="moe-tier-head"><strong>RAM (${ramTag})</strong><span>${fmtNum(res.ramSeg)} Go</span></div><p>Experts calculés sur place par le CPU.</p></div>` +
-                    `<div class="moe-tier disk"><div class="moe-tier-head"><strong>Cache disque</strong><span>${fmtNum(res.diskSeg)} Go</span></div><p>Experts rares, mémoire rendue aux applis.</p></div>`;
+                    `<li><i class="vram"></i><span>VRAM (GPU)</span><strong>${fmtNum(res.vramSeg)} Go</strong></li>` +
+                    `<li><i class="ram"></i><span>RAM (${ramTag})</span><strong>${fmtNum(res.ramSeg)} Go</strong></li>` +
+                    (res.diskSeg > 0.05 ? `<li><i class="disk"></i><span>Cache disque</span><strong>${fmtNum(res.diskSeg)} Go</strong></li>` : "");
             }
         }
 
