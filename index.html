@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=6.5">
+    <link rel="stylesheet" href="style/style.css?v=6.6">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -389,7 +389,7 @@
                 <div class="glass-panel moe-panel">
                     <header class="moe-header">
                         <h1>MoE On Premise <span class="version-tag">Mistral 5 Nano</span></h1>
-                        <p class="moe-lead">J'ai fait tourner Mistral 5 Nano (95 milliards de paramètres, quantifié en 4 bits) sur mon laptop personnel de 2021. Voici les mesures, pourquoi ça fonctionne, et comment l'installer sur votre machine.</p>
+                        <p class="moe-lead">Normalement, un modèle d'IA de 95 milliards de paramètres pèse plus de 50 Go une fois compressé en 4 bits : impossible de le faire entrer dans les 8 Go d'une carte graphique de laptop. J'ai pourtant fait tourner Mistral 5 Nano à 32 tokens/s sur mon laptop personnel de 2021, hors ligne, sans saturer la machine. Voici pourquoi ça fonctionne, mes mesures réelles, et de quoi tester sur votre propre configuration.</p>
                         <p class="moe-spec">i9-11950H · 64 Go DDR4-3200 · RTX A4000 Laptop 8 Go · SSD NVMe · Linux · PolyStrata v0.2.20 · UD-Q4_K_XL</p>
                     </header>
 
@@ -401,7 +401,7 @@
                     </div>
 
                     <div class="moe-view active" id="moe-view-results" role="tabpanel" aria-labelledby="moe-tab-results">
-                        <p class="moe-tldr">En clair : le modèle écrit plus vite qu'on ne lit, sans connexion internet, et le laptop reste utilisable pendant ce temps.</p>
+                        <p class="moe-tldr">Le principe en bref : contrairement à un modèle classique qui mobilise tous ses paramètres à chaque mot, Mistral 5 Nano n'en active que 7 % par token (6,7 milliards sur 95,2). La carte graphique garde le tronc commun très sollicité, pendant que le processeur et la RAM calculent à la volée les quelques spécialistes manquants.</p>
 
                         <div class="moe-block">
                             <h2>Mesures</h2>
@@ -472,23 +472,126 @@
                         </div>
 
                         <div class="moe-block">
-                            <h2>Pourquoi 95 milliards de paramètres tiennent sur 8 Go</h2>
-                            <p>Mistral 5 Nano est un modèle à mélange d'experts (MoE). Chacune de ses 28 couches MoE contient 512 petits réseaux, les experts. Pour chaque token, un routeur n'en active que 10 par couche, plus un expert partagé : 6,7 milliards de paramètres travaillent, sur 95,2 milliards stockés.</p>
-                            <p>Il n'est donc pas nécessaire que tout le modèle soit rapide d'accès, seulement les parties les plus sollicitées. PolyStrata répartit les 53 Go du fichier sur trois niveaux :</p>
+                            <h2>Pourquoi 95 milliards de paramètres tournent à 32 tok/s sur 8 Go</h2>
+                            <p>Dans un modèle classique dit « dense » de 95 milliards de paramètres, il faut relire la totalité des 53 Go de poids pour produire chaque token. Dès que le modèle déborde de la carte graphique vers la RAM, le processeur s'étouffe autour d'un ou deux tokens par seconde.</p>
+                            <p>Mistral 5 Nano contourne ce mur grâce à une architecture à mélange d'experts (MoE). Le modèle associe un tronc commun léger (environ 5 Go) à 512 petits réseaux spécialisés par couche (les experts). Pour chaque token, un aiguilleur (le routeur) n'active que 10 experts sur 512 : seuls 6,7 milliards de paramètres travaillent réellement, et les 88,5 milliards restants ne sont même pas lus.</p>
 
-                            <div class="moe-bar" aria-label="Répartition du modèle sur mon laptop">
+                            <figure class="moe-schema" aria-label="Schéma du parcours d'un token entre GPU, CPU/RAM et cache SSD">
+                                <!-- Version Desktop / Tablette (> 640px) -->
+                                <svg class="moe-svg-desktop" viewBox="0 0 740 295" role="img" aria-label="Parcours d'un token : routage MoE et exécution parallèle GPU et CPU" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <marker id="moe-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+                                        </marker>
+                                        <marker id="moe-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#a855f7"/>
+                                        </marker>
+                                        <marker id="moe-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Bloc 1 : Routeur MoE -->
+                                    <rect x="14" y="68" width="176" height="148" rx="8" fill="rgba(0,243,255,0.06)" stroke="#00f3ff" stroke-width="1.4"/>
+                                    <text x="102" y="93" fill="#00f3ff" font-size="13" font-weight="700" text-anchor="middle">1. ROUTAGE PAR TOKEN</text>
+                                    <text x="102" y="116" fill="#f1f5f9" font-size="13" font-weight="600" text-anchor="middle">95,2B stockés (53 Go)</text>
+                                    <line x1="34" y1="128" x2="170" y2="128" stroke="rgba(148,163,184,0.25)" stroke-width="1"/>
+                                    <text x="102" y="149" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">6,7B actifs (7 %)</text>
+                                    <text x="102" y="169" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Tronc commun +</text>
+                                    <text x="102" y="185" fill="#cbd5e1" font-size="11.5" text-anchor="middle">10 experts / 512 par couche</text>
+                                    <text x="102" y="204" fill="#64748b" font-size="10.5" text-anchor="middle">(502 experts ignorés)</text>
+
+                                    <!-- Flèches de distribution parallèle -->
+                                    <path d="M190,115 L242,68" fill="none" stroke="#00f3ff" stroke-width="1.8" marker-end="url(#moe-arr-c)"/>
+                                    <path d="M190,152 L242,168" fill="none" stroke="#a855f7" stroke-width="1.8" marker-end="url(#moe-arr-p)"/>
+
+                                    <!-- Bloc 2A : Voie GPU VRAM -->
+                                    <rect x="246" y="16" width="292" height="104" rx="8" fill="rgba(0,243,255,0.09)" stroke="#00f3ff" stroke-width="1.5"/>
+                                    <text x="262" y="39" fill="#00f3ff" font-size="13" font-weight="700">2A. GPU · VRAM (7,0 / 8,0 Go · ~384 Go/s)</text>
+                                    <text x="262" y="61" fill="#f1f5f9" font-size="12">• Tronc commun complet (~5 Go : attention, KV q8_0)</text>
+                                    <text x="262" y="81" fill="#f1f5f9" font-size="12">• Cache dynamique des 728 experts les plus chauds</text>
+                                    <text x="262" y="102" fill="#94a3b8" font-size="11">Porte l'essentiel du calcul matriciel et la lecture du prompt</text>
+
+                                    <!-- Bloc 2B : Voie CPU + RAM -->
+                                    <rect x="246" y="132" width="292" height="96" rx="8" fill="rgba(168,85,247,0.10)" stroke="#a855f7" stroke-width="1.5"/>
+                                    <text x="262" y="155" fill="#d8b4fe" font-size="13" font-weight="700">2B. CPU AVX-512 + RAM (32 Go · ~51 Go/s)</text>
+                                    <text x="262" y="177" fill="#f1f5f9" font-size="12">• Calcule sur place les experts actifs hors VRAM</text>
+                                    <text x="262" y="197" fill="#f1f5f9" font-size="12">• Aucun transfert d'expert vers le GPU à chaque token</text>
+                                    <text x="262" y="216" fill="#94a3b8" font-size="11">Exécuté en parallèle pendant que le GPU travaille</text>
+
+                                    <!-- Bloc 2C : Cache SSD -->
+                                    <rect x="246" y="240" width="292" height="42" rx="6" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                                    <text x="392" y="258" fill="#cbd5e1" font-size="11.5" font-weight="600" text-anchor="middle">Réserve : Cache fichiers Linux / SSD NVMe (~10 Go)</text>
+                                    <text x="392" y="274" fill="#94a3b8" font-size="10.5" text-anchor="middle">Experts rares, mémoire rendue automatiquement aux autres applis</text>
+
+                                    <!-- Flèches de fusion -->
+                                    <path d="M538,68 L586,122" fill="none" stroke="#00f3ff" stroke-width="1.8" marker-end="url(#moe-arr-g)"/>
+                                    <path d="M538,176 L586,142" fill="none" stroke="#a855f7" stroke-width="1.8" marker-end="url(#moe-arr-g)"/>
+
+                                    <!-- Bloc 3 : Sortie -->
+                                    <rect x="590" y="88" width="136" height="92" rx="8" fill="rgba(52,211,153,0.10)" stroke="#34d399" stroke-width="1.5"/>
+                                    <text x="658" y="115" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">3. FUSION</text>
+                                    <text x="658" y="140" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">~31,7 tok/s</text>
+                                    <text x="658" y="162" fill="#cbd5e1" font-size="11" text-anchor="middle">~31 ms / token</text>
+                                </svg>
+
+                                <!-- Version Mobile (<= 640px) : empilée, police 1:1 lisible sans zoom -->
+                                <svg class="moe-svg-mobile" viewBox="0 0 340 456" role="img" aria-label="Parcours vertical d'un token entre GPU, CPU/RAM et cache SSD" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <marker id="moe-m-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+                                        </marker>
+                                        <marker id="moe-m-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+                                        </marker>
+                                    </defs>
+
+                                    <rect x="10" y="8" width="320" height="84" rx="8" fill="rgba(0,243,255,0.06)" stroke="#00f3ff" stroke-width="1.4"/>
+                                    <text x="170" y="30" fill="#00f3ff" font-size="12.5" font-weight="700" text-anchor="middle">1. ROUTAGE MoE (PAR TOKEN)</text>
+                                    <text x="170" y="51" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">Seuls 6,7B actifs sur 95,2B (7 %)</text>
+                                    <text x="170" y="72" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Tronc commun + 10 experts / 512 par couche</text>
+
+                                    <line x1="170" y1="92" x2="170" y2="114" stroke="#00f3ff" stroke-width="1.8" marker-end="url(#moe-m-c)"/>
+                                    <text x="170" y="108" fill="#94a3b8" font-size="10.5" text-anchor="end" dx="-10">en parallèle</text>
+
+                                    <rect x="10" y="118" width="320" height="96" rx="8" fill="rgba(0,243,255,0.09)" stroke="#00f3ff" stroke-width="1.5"/>
+                                    <text x="24" y="140" fill="#00f3ff" font-size="12.5" font-weight="700">2A. GPU · VRAM (7,0 / 8,0 Go · 384 Go/s)</text>
+                                    <text x="24" y="162" fill="#f1f5f9" font-size="11.5">• Tronc commun complet (~5 Go + KV q8_0)</text>
+                                    <text x="24" y="182" fill="#f1f5f9" font-size="11.5">• Cache des 728 experts les plus appelés</text>
+                                    <text x="24" y="201" fill="#94a3b8" font-size="10.5">Fait le gros du calcul matriciel et lit le prompt</text>
+
+                                    <rect x="10" y="224" width="320" height="92" rx="8" fill="rgba(168,85,247,0.10)" stroke="#a855f7" stroke-width="1.5"/>
+                                    <text x="24" y="246" fill="#d8b4fe" font-size="12.5" font-weight="700">2B. CPU AVX-512 + RAM (32 Go · 51 Go/s)</text>
+                                    <text x="24" y="268" fill="#f1f5f9" font-size="11.5">• Calcule sur place les experts hors VRAM</text>
+                                    <text x="24" y="288" fill="#f1f5f9" font-size="11.5">• Zéro copie d'expert vers la carte graphique</text>
+                                    <text x="24" y="306" fill="#94a3b8" font-size="10.5">Tourne en même temps que le GPU</text>
+
+                                    <rect x="10" y="326" width="320" height="46" rx="6" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                                    <text x="170" y="346" fill="#cbd5e1" font-size="11.5" font-weight="600" text-anchor="middle">Réserve : Cache Linux / SSD NVMe (~10 Go)</text>
+                                    <text x="170" y="363" fill="#94a3b8" font-size="10.5" text-anchor="middle">Experts rares, RAM libérable pour les autres applis</text>
+
+                                    <line x1="170" y1="374" x2="170" y2="396" stroke="#34d399" stroke-width="1.8" marker-end="url(#moe-m-g)"/>
+
+                                    <rect x="10" y="400" width="320" height="48" rx="8" fill="rgba(52,211,153,0.10)" stroke="#34d399" stroke-width="1.5"/>
+                                    <text x="170" y="422" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">3. FUSION : ~31,7 tok/s (~31 ms / token)</text>
+                                    <text x="170" y="439" fill="#cbd5e1" font-size="11" text-anchor="middle">Le laptop reste fluide (45,5 Go de RAM disponibles)</text>
+                                </svg>
+                                <figcaption>Répartition réelle d'un token sur le laptop : le GPU et le CPU calculent chacun leur part en parallèle, sans saturer le bus PCIe.</figcaption>
+                            </figure>
+
+                            <div class="moe-bar" aria-label="Répartition des 53 Go du fichier sur mon laptop">
                                 <span class="moe-seg vram" style="flex-grow: 7.0;"></span>
                                 <span class="moe-seg ram" style="flex-grow: 32;"></span>
                                 <span class="moe-seg disk" style="flex-grow: 10.4;"></span>
                             </div>
 
                             <ul class="moe-legend">
-                                <li><i class="vram"></i><strong>VRAM (7,0 Go) :</strong> Couches denses, attention, cache KV et les 728 experts les plus appelés (sur 14 336). Calculés par le GPU.</li>
-                                <li><i class="ram"></i><strong>RAM (32 Go réservés) :</strong> Experts calculés directement par le CPU en AVX-512, sans transfert vers la carte graphique.</li>
-                                <li><i class="disk"></i><strong>Cache disque (~10 Go) :</strong> Experts rarement appelés. Linux les garde en cache tant que la mémoire le permet et les relit depuis le SSD sinon.</li>
+                                <li><i class="vram"></i><strong>VRAM (7,0 Go) :</strong> Tronc commun, cache KV compressé et les 728 experts les plus sollicités (sur 14 336), mis à jour dynamiquement au fil du sujet.</li>
+                                <li><i class="ram"></i><strong>RAM (32 Go réservés) :</strong> Experts actifs absents de la VRAM, calculés directement sur place par le CPU en AVX-512.</li>
+                                <li><i class="disk"></i><strong>Cache disque (~10 Go) :</strong> Experts peu fréquents conservés dans le cache fichiers de Linux, que le système rend immédiatement si une autre application demande de la mémoire.</li>
                             </ul>
 
-                            <p>Conséquence directe : à chaque token, de l'ordre de 0,8 Go de poids est lu en RAM par le CPU. C'est la bande passante mémoire (environ 51 Go/s théoriques en DDR4-3200 double canal) qui fixe la vitesse, bien plus que la carte graphique.</p>
+                            <p>Pourquoi on obtient 32 tokens/s (et pas 10) : les deux processeurs travaillent en même temps et aucun des deux n'est accessoire. Sans les 8 Go du GPU pour loger le tronc commun à haute vitesse (~384 Go/s) et encaisser la lecture du prompt, le débit s'effondrerait. Et une fois ce tronc sur le GPU, le CPU n'a plus à lire en RAM que les quelques experts actifs qui n'étaient pas déjà dans le cache VRAM, tout en mutualisant une partie des lectures sur plusieurs tokens grâce à une vérification par petits lots (lookahead). C'est cet équilibre entre couverture VRAM et bande passante RAM (ici ~51 Go/s théoriques en DDR4 double canal) qui fixe la vitesse finale.</p>
                         </div>
 
                         <details class="moe-method">

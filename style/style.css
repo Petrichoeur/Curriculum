@@ -6139,3 +6139,47 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* Schéma SVG d'architecture MoE (Desktop + Mobile empilé) */
+.moe-schema {
+    margin: 6px 0;
+    padding: 14px;
+    background: rgba(8, 6, 16, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.moe-schema svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.moe-svg-mobile {
+    display: none !important;
+}
+
+.moe-schema figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+    .moe-schema {
+        padding: 10px 8px;
+    }
+
+    .moe-svg-desktop {
+        display: none !important;
+    }
+
+    .moe-svg-mobile {
+        display: block !important;
+    }
+}
