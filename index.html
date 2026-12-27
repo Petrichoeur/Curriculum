@@ -113,6 +113,7 @@
             <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
             <a href="#mlp-studio" class="nav-link" data-module="MLPStudio">MLP Studio</a>
             <a href="#hardware-lab" class="nav-link" data-module="HardwareLab">CPU vs GPU</a>
+            <a href="#moe-on-premise" class="nav-link" data-module="MoeOnPremise">MoE On Premise</a>
             <div class="lang-switcher" data-no-i18n>
                 <label for="language-select" class="lang-label">LANG</label>
                 <select id="language-select" aria-label="Language / Langue">
@@ -384,6 +385,233 @@
                 </div>
             </section>
 
+            <section id="moe-on-premise" class="tab-content" data-no-i18n>
+                <div class="glass-panel moe-panel">
+                    <div class="moe-header">
+                        <div class="moe-header-top">
+                            <h1>MoE On Premise <span class="version-tag">Mistral 5 Nano · 95B</span></h1>
+                            <span class="moe-hw-badge">i9-11950H (AVX-512) · 64 Go DDR4-3200 · RTX A4000 8 Go · NVMe</span>
+                        </div>
+                        <p class="cmd-text">Preuve terrain : un modèle MoE français de 95,2B paramètres (6,7B actifs) en Q4 qui tourne localement sur un laptop pro de 2021 — sans cloud, sans cluster H100, avec PolyStrata.</p>
+                    </div>
+
+                    <!-- KPI Cards: Mesures Réelles -->
+                    <div class="moe-kpi-grid">
+                        <div class="moe-kpi-card cyan">
+                            <span class="moe-kpi-label">Decode moyen (Q4)</span>
+                            <strong class="moe-kpi-value">31,65 tok/s</strong>
+                            <span class="moe-kpi-sub">Pic 35,1 tok/s · 6/6 PASS</span>
+                        </div>
+                        <div class="moe-kpi-card purple">
+                            <span class="moe-kpi-label">Prefill 4K / 16K</span>
+                            <strong class="moe-kpi-value">438 / 389 tok/s</strong>
+                            <span class="moe-kpi-sub">Needle 15,4K retrouvé à 100 %</span>
+                        </div>
+                        <div class="moe-kpi-card pink">
+                            <span class="moe-kpi-label">VRAM utilisée</span>
+                            <strong class="moe-kpi-value">7,0 / 8,0 Go</strong>
+                            <span class="moe-kpi-sub">Denses + KV q8_0 + 728 experts</span>
+                        </div>
+                        <div class="moe-kpi-card green">
+                            <span class="moe-kpi-label">RAM disponible</span>
+                            <strong class="moe-kpi-value">45,5 / 60 Go</strong>
+                            <span class="moe-kpi-sub">Plafond 32 Go · Swap 830 Mo</span>
+                        </div>
+                    </div>
+
+                    <!-- Encadré MTP Insight -->
+                    <div class="moe-callout">
+                        <div class="moe-callout-title">Sans MTP vs Avec MTP (Q8_0, 3,29 Gio) sur 8 Go de VRAM</div>
+                        <p>Le garde-fou de PolyStrata désactive MTP par défaut sous 35 % de couverture experts en VRAM. Nous l'avons forcé (<code>STRATA_NEMO_MTP_FORCE=1</code>, <code>--window 2</code>) pour vérifier : <strong>sur texte libre / raisonnement, MTP régresse (−13 % à −16 %)</strong> car le bloc MTP consomme 42 slots d'experts en VRAM. En revanche, sur <strong>sortie structurée</strong> où la prédiction atteint 77–84 % d'acceptation, il accélère légèrement : <strong>JSON +8,5 % (33,1 vs 30,5 tok/s)</strong> et <strong>Code Python +1,8 % (33,5 vs 32,9 tok/s)</strong>.</p>
+                    </div>
+
+                    <!-- Simulateur Interactif -->
+                    <div class="moe-section-block">
+                        <h2>Simulateur de Performance On-Premise</h2>
+                        <p class="moe-section-intro">Estime la faisabilité, la répartition mémoire (VRAM / RAM / NVMe) et la vitesse de <strong>Mistral 5 Nano (NemoChonk-95B-A7B)</strong> avec PolyStrata selon ta machine. Modèle calibré sur notre mesure réelle (RTX A4000 8 Go / DDR4-3200) et les benchmarks officiels PolyStrata (RTX 5060 8 Go, RX 9070 XT 16 Go, M5 Ultra).</p>
+
+                        <div class="moe-presets" id="moe-presets"></div>
+
+                        <div class="moe-sim-grid">
+                            <div class="moe-sim-controls">
+                                <div class="moe-control-group">
+                                    <label for="moe-platform">Plateforme</label>
+                                    <select id="moe-platform">
+                                        <option value="discrete">PC / Linux / Windows (GPU NVIDIA / AMD discret)</option>
+                                        <option value="apple">Apple Silicon (Mémoire unifiée Metal 4)</option>
+                                    </select>
+                                </div>
+
+                                <div class="moe-control-row">
+                                    <div class="moe-control-group" id="moe-vram-wrap">
+                                        <label for="moe-vram">VRAM GPU : <span id="moe-vram-val" class="highlight-val">8 Go</span></label>
+                                        <input type="range" id="moe-vram" min="6" max="96" step="2" value="8">
+                                    </div>
+                                    <div class="moe-control-group">
+                                        <label for="moe-ram">RAM système : <span id="moe-ram-val" class="highlight-val">64 Go</span></label>
+                                        <input type="range" id="moe-ram" min="16" max="256" step="8" value="64">
+                                    </div>
+                                </div>
+
+                                <div class="moe-control-group">
+                                    <label for="moe-ram-type">Type de mémoire / bande passante</label>
+                                    <select id="moe-ram-type">
+                                        <option value="ddr4">DDR4 dual-channel (~51 Go/s théo.)</option>
+                                        <option value="ddr5">DDR5 dual-channel (~90 Go/s théo.)</option>
+                                        <option value="ddr5_quad">DDR5 quad/octa-channel (~200+ Go/s)</option>
+                                        <option value="uma_200">Apple Silicon Pro (~200–273 Go/s)</option>
+                                        <option value="uma_400">Apple Silicon Max (~400–546 Go/s)</option>
+                                        <option value="uma_800">Apple Silicon Ultra (~800+ Go/s)</option>
+                                    </select>
+                                </div>
+
+                                <div class="moe-control-row">
+                                    <div class="moe-control-group">
+                                        <label for="moe-quant">Quantification</label>
+                                        <select id="moe-quant">
+                                            <option value="UD-Q4_K_XL">UD-Q4_K_XL (53,4 Go · MXFP4)</option>
+                                            <option value="MXFP4_MOE">MXFP4_MOE (53,4 Go · AtomicChat)</option>
+                                            <option value="Q4_K_M">Q4_K_M (59,1 Go)</option>
+                                            <option value="UD-IQ2_XXS">UD-IQ2_XXS (24,9 Go · 2-bit)</option>
+                                            <option value="UD-Q8_K_XL">UD-Q8_K_XL (58,0 Go · Dense BF16)</option>
+                                        </select>
+                                    </div>
+                                    <div class="moe-control-group">
+                                        <label for="moe-ctx">Contexte</label>
+                                        <select id="moe-ctx">
+                                            <option value="8192">8K tokens</option>
+                                            <option value="32768" selected>32K tokens</option>
+                                            <option value="65536">64K tokens</option>
+                                            <option value="131072">128K tokens</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="moe-control-row">
+                                    <div class="moe-control-group">
+                                        <label for="moe-ram-cap">Plafond RAM experts</label>
+                                        <select id="moe-ram-cap">
+                                            <option value="auto">Auto</option>
+                                            <option value="24576">24 Go (--ram-experts-mib 24576)</option>
+                                            <option value="32768" selected>32 Go (--ram-experts-mib 32768)</option>
+                                            <option value="49152">48 Go (--ram-experts-mib 49152)</option>
+                                            <option value="-1">Illimité (-1)</option>
+                                        </select>
+                                    </div>
+                                    <div class="moe-control-group moe-toggles">
+                                        <label class="moe-checkbox"><input type="checkbox" id="moe-avx512" checked> CPU AVX-512</label>
+                                        <label class="moe-checkbox"><input type="checkbox" id="moe-mtp"> MTP (--draft-model)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="moe-sim-results">
+                                <div id="moe-verdict" class="moe-verdict ok"></div>
+
+                                <div class="moe-metrics-row">
+                                    <div class="moe-metric">
+                                        <span>Decode estimé</span>
+                                        <strong id="moe-out-decode">—</strong>
+                                        <small id="moe-out-decode-sub">—</small>
+                                    </div>
+                                    <div class="moe-metric">
+                                        <span>Prefill estimé</span>
+                                        <strong id="moe-out-prefill">—</strong>
+                                        <small>lecture prompt</small>
+                                    </div>
+                                    <div class="moe-metric">
+                                        <span>TTFT 4K / 16K</span>
+                                        <strong id="moe-out-ttft">—</strong>
+                                        <small>attente 1er token</small>
+                                    </div>
+                                </div>
+
+                                <div class="moe-mem-bars">
+                                    <div class="moe-bar-block">
+                                        <div class="moe-bar-head"><span>VRAM GPU</span><span id="moe-bar-vram-txt">—</span></div>
+                                        <div class="moe-bar-track"><div id="moe-bar-vram-fill" class="moe-bar-fill cyan"></div></div>
+                                    </div>
+                                    <div class="moe-bar-block">
+                                        <div class="moe-bar-head"><span>RAM experts + OS</span><span id="moe-bar-ram-txt">—</span></div>
+                                        <div class="moe-bar-track"><div id="moe-bar-ram-fill" class="moe-bar-fill purple"></div></div>
+                                    </div>
+                                    <div class="moe-bar-block">
+                                        <div class="moe-bar-head"><span>SSD NVMe (experts froids)</span><span id="moe-bar-ssd-txt">—</span></div>
+                                        <div class="moe-bar-track"><div id="moe-bar-ssd-fill" class="moe-bar-fill pink"></div></div>
+                                    </div>
+                                </div>
+
+                                <div class="moe-code-card">
+                                    <div class="moe-code-head">
+                                        <span>Commande PolyStrata + config générée</span>
+                                        <button type="button" id="moe-copy-btn" class="cyber-btn-small">Copier</button>
+                                    </div>
+                                    <pre><code id="moe-out-cmd"></code></pre>
+                                </div>
+                                <p class="moe-disclaimer">Estimations indicatives basées sur la bande passante mémoire, la couverture VRAM et nos mesures réelles (marge ±20 % selon refroidissement laptop, PCIe et charge système).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau complet des tests -->
+                    <div class="moe-section-block">
+                        <h2>Résultats Complets : Baseline vs MTP</h2>
+                        <div class="moe-table-wrap">
+                            <table class="moe-table" id="moe-bench-table">
+                                <thead>
+                                    <tr>
+                                        <th>Test (max_tokens 1024–1536)</th>
+                                        <th>Baseline (sans MTP)</th>
+                                        <th>MTP forcé (--window 2)</th>
+                                        <th>Delta</th>
+                                        <th>Draft accepté (MTP)</th>
+                                        <th>Vérif</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <p class="moe-footnote">Empreinte après run complet : <strong>Baseline</strong> → 16,7 Gio RAM utilisés (45,5 Gio dispo), 830 Mio swap, 7 035 Mio VRAM (728 experts) · <strong>MTP</strong> → 14,9 Gio RAM utilisés (47,3 Gio dispo), 2,0 Gio swap, 7 131 Mio VRAM (686 experts).</p>
+                    </div>
+
+                    <!-- Modus Operandi -->
+                    <div class="moe-section-block">
+                        <h2>Modus Operandi Reproductible (Linux / Ubuntu)</h2>
+                        <div class="moe-steps-grid">
+                            <div class="moe-step-card">
+                                <span class="moe-step-num">01</span>
+                                <h3>Pourquoi PolyStrata (et pas Colibri) ?</h3>
+                                <p>Colibri (v2.4.0) ne supporte pas encore l'architecture NemoChonk (Mistral 5 Nano) et est pensé pour streamer des modèles de 300 Go à 3 To depuis le SSD (~0,2–1 tok/s). <strong>PolyStrata</strong> supporte nativement <code>--family nemochonk</code>, garde les couches denses en VRAM et exécute les experts hors VRAM en AVX-512 sur le CPU.</p>
+                            </div>
+                            <div class="moe-step-card">
+                                <span class="moe-step-num">02</span>
+                                <h3>Filet de sécurité : Swap 16 Go</h3>
+                                <p>En ext4 sur NVMe, un swapfile évite l'OOM-killer si la RAM monte lors du chargement initial.</p>
+                                <pre><code>sudo fallocate -l 16G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile && sudo swapon /swapfile</code></pre>
+                            </div>
+                            <div class="moe-step-card">
+                                <span class="moe-step-num">03</span>
+                                <h3>Clone & installation (avec uv)</h3>
+                                <p>Sans <code>python3-venv</code> système, <code>STRATA_UV=1</code> force <code>uv</code> sans aucun <code>sudo</code>. Le moteur CUDA est compilé en parallèle avec Ninja pour l'architecture GPU locale (SM86).</p>
+                                <pre><code>git clone --depth 1 https://github.com/simplexai-labs/PolyStrata.git
+cd PolyStrata
+STRATA_UV=1 ./setup.sh --family nemochonk --model UD-Q4_K_XL \
+  --context 32768 --kv q8_0 --vision no --yes --no-start</code></pre>
+                            </div>
+                            <div class="moe-step-card">
+                                <span class="moe-step-num">04</span>
+                                <h3>Plafonner la RAM & activer KV q8_0</h3>
+                                <p>Ajout dans <code>terminal/strata-nemochonk-ud-q4_k_xl.json</code> (clé <code>args</code>) pour garder ~45 Go libres sous Linux et éviter le lag desktop :</p>
+                                <pre><code>"--ram-experts-mib", "32768", "--kv", "q8_0"</code></pre>
+                                <p><em>Piège :</em> <code>ulimit -l</code> étant à 8192 KiB par défaut, on évite <code>STRATA_NEMO_HOST_CACHE_MB</code> (<code>mlock</code>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section id="educational" class="tab-content">
                 <div class="glass-panel pedagogy-panel">
                     <nav class="pedagogy-menu" id="pedagogy-menu">
@@ -434,6 +662,7 @@
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
+    <script src="script/moe-on-premise.js?v=1.0"></script>
     <script type="module" src="script/mlp/app.js?v=4.0"></script>
     <script src="script/main.js?v=3.2"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>

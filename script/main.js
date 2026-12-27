@@ -196,7 +196,7 @@ function initNeuralNetwork() {
     function animate() {
         const isMobile = window.innerWidth < 768;
         const activeTab = document.querySelector('.tab-content.active');
-        if (isMobile && activeTab && (activeTab.id === 'hardware-lab' || activeTab.id === 'mlp-studio')) {
+        if (isMobile && activeTab && (activeTab.id === 'hardware-lab' || activeTab.id === 'mlp-studio' || activeTab.id === 'moe-on-premise')) {
             ctx.clearRect(0, 0, width, height);
             rafId = requestAnimationFrame(animate);
             return;
