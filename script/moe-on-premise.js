@@ -1,7 +1,6 @@
 /* ==========================================================================
-   MoE On Premise — Mistral 5 Nano (NemoChonk-95B-A7B) Simulator & Benchmarks
-   Calibrated on real measurements (RTX A4000 8 GB, i9-11950H AVX-512, 64 GB DDR4-3200)
-   + PolyStrata published benchmarks (RTX 5060 8 GB, RX 9070 XT 16 GB, Apple M5 Ultra).
+   MoE On Premise V2 — Mistral 5 Nano (NemoChonk-95B-A7B)
+   Vulgarisation + Simulateur calibré + Tuto pas à pas (mobile-first)
    ========================================================================== */
 
 (function () {
@@ -10,59 +9,59 @@
     const QUANTS = {
         "UD-Q4_K_XL": {
             label: "UD-Q4_K_XL",
-            fileGb: 53.4,
-            arenaGb: 47.9,
-            vramBaseGb: 5.0, // dense weights + runtime buffers (q8_0 KV added separately)
-            expertBytesFactor: 1.0,
-            bitsNote: "MXFP4 experts · Q8_0 dense",
-        },
-        "MXFP4_MOE": {
-            label: "MXFP4_MOE",
+            humanLabel: "Recommandée — Haute qualité (Q4 · 53 Go)",
             fileGb: 53.4,
             arenaGb: 47.9,
             vramBaseGb: 5.0,
             expertBytesFactor: 1.0,
-            bitsNote: "MXFP4 experts · AtomicChat",
-        },
-        "Q4_K_M": {
-            label: "Q4_K_M",
-            fileGb: 59.1,
-            arenaGb: 55.7,
-            vramBaseGb: 4.5,
-            expertBytesFactor: 1.15,
-            bitsNote: "Q4_K/Q6_K experts & dense",
         },
         "UD-IQ2_XXS": {
             label: "UD-IQ2_XXS",
+            humanLabel: "Légère — Petits PC / 32 Go RAM (2-bit · 25 Go)",
             fileGb: 24.9,
             arenaGb: 20.5,
             vramBaseGb: 4.4,
             expertBytesFactor: 0.44,
-            bitsNote: "2-bit dynamic (qualité réduite)",
+        },
+        "MXFP4_MOE": {
+            label: "MXFP4_MOE",
+            humanLabel: "Alternative haute qualité (MXFP4 · 53 Go)",
+            fileGb: 53.4,
+            arenaGb: 47.9,
+            vramBaseGb: 5.0,
+            expertBytesFactor: 1.0,
+        },
+        "Q4_K_M": {
+            label: "Q4_K_M",
+            humanLabel: "Standard Q4_K_M (59 Go)",
+            fileGb: 59.1,
+            arenaGb: 55.7,
+            vramBaseGb: 4.5,
+            expertBytesFactor: 1.15,
         },
         "UD-Q8_K_XL": {
             label: "UD-Q8_K_XL",
+            humanLabel: "Maximale — Dense BF16 (58 Go · 12 Go VRAM+)",
             fileGb: 58.0,
             arenaGb: 47.9,
             vramBaseGb: 9.2,
             expertBytesFactor: 1.02,
-            bitsNote: "MXFP4 experts · BF16 dense",
         },
     };
 
     const RAM_PROFILES = {
-        ddr4: { label: "DDR4 dual", bwGbs: 51, realFactor: 0.65, cpuPrefillFactor: 1.0, isUma: false },
-        ddr5: { label: "DDR5 dual", bwGbs: 90, realFactor: 0.70, cpuPrefillFactor: 1.25, isUma: false },
-        ddr5_quad: { label: "DDR5 quad/octa", bwGbs: 210, realFactor: 0.72, cpuPrefillFactor: 1.5, isUma: false },
-        uma_200: { label: "Apple Pro", bwGbs: 250, realFactor: 0.78, cpuPrefillFactor: 2.0, isUma: true },
-        uma_400: { label: "Apple Max", bwGbs: 500, realFactor: 0.80, cpuPrefillFactor: 3.4, isUma: true },
-        uma_800: { label: "Apple Ultra", bwGbs: 800, realFactor: 0.82, cpuPrefillFactor: 5.5, isUma: true },
+        ddr4: { label: "DDR4 dual", bwGbs: 51, cpuPrefillFactor: 1.0, isUma: false },
+        ddr5: { label: "DDR5 dual", bwGbs: 90, cpuPrefillFactor: 1.25, isUma: false },
+        ddr5_quad: { label: "DDR5 quad/octa", bwGbs: 210, cpuPrefillFactor: 1.5, isUma: false },
+        uma_200: { label: "Apple Pro", bwGbs: 250, cpuPrefillFactor: 2.0, isUma: true },
+        uma_400: { label: "Apple Max", bwGbs: 500, cpuPrefillFactor: 3.4, isUma: true },
+        uma_800: { label: "Apple Ultra", bwGbs: 800, cpuPrefillFactor: 5.5, isUma: true },
     };
 
     const PRESETS = [
         {
-            name: "Mon Laptop (réel)",
-            sub: "RTX A4000 8G · 64G DDR4",
+            name: "Mon Laptop Pro",
+            sub: "RTX A4000 8 Go · 64 Go",
             platform: "discrete",
             vram: 8,
             ram: 64,
@@ -75,7 +74,7 @@
         },
         {
             name: "PC Gamer",
-            sub: "RTX 4070 12G · 32G DDR5",
+            sub: "RTX 4070 12 Go · 32 Go",
             platform: "discrete",
             vram: 12,
             ram: 32,
@@ -87,8 +86,8 @@
             mtp: false,
         },
         {
-            name: "Workstation",
-            sub: "RTX 4090 24G · 64G DDR5",
+            name: "Gros PC Fixe",
+            sub: "RTX 4090 24 Go · 64 Go",
             platform: "discrete",
             vram: 24,
             ram: 64,
@@ -100,8 +99,8 @@
             mtp: true,
         },
         {
-            name: "Mac Studio M4 Max",
-            sub: "128G Unified Metal 4",
+            name: "Mac Studio / Pro",
+            sub: "128 Go unifiés",
             platform: "apple",
             vram: 96,
             ram: 128,
@@ -114,7 +113,7 @@
         },
         {
             name: "Serveur PME",
-            sub: "2×RTX 3090 48G · 128G",
+            sub: "2×RTX 3090 48 Go · 128 Go",
             platform: "discrete",
             vram: 48,
             ram: 128,
@@ -129,25 +128,25 @@
 
     const BENCH_ROWS = [
         {
-            name: "1. Vulgarisation FR (MoE)",
+            name: "1. Explication FR (MoE)",
             base: "35,1 tok/s",
             mtp: "29,3 tok/s",
             delta: "−16,5 %",
             deltaCls: "neg",
             draft: "179 / 267 (67 %)",
-            check: "PASS (stop)",
+            check: "PASS",
         },
         {
-            name: "2. Raisonnement logique (3 boîtes)",
+            name: "2. Énigme logique (3 boîtes)",
             base: "34,9 tok/s",
             mtp: "30,3 tok/s",
             delta: "−13,2 %",
             deltaCls: "neg",
             draft: "337 / 530 (64 %)",
-            check: "PASS (stop)",
+            check: "PASS",
         },
         {
-            name: "3. Code Python + exécution réelle",
+            name: "3. Code Python (exécuté)",
             base: "32,9 tok/s",
             mtp: "33,5 tok/s",
             delta: "+1,8 %",
@@ -156,34 +155,34 @@
             check: "PASS (exit 0)",
         },
         {
-            name: "4. JSON structuré strict",
+            name: "4. JSON strict valide",
             base: "30,5 tok/s",
             mtp: "33,1 tok/s",
             delta: "+8,5 %",
             deltaCls: "pos",
             draft: "65 / 84 (77 %)",
-            check: "PASS (valide)",
+            check: "PASS",
         },
         {
-            name: "5. Prefill 4K + Needle in Haystack",
-            base: "438,4 / 31,0 tok/s",
-            mtp: "372,7 / 26,1 tok/s",
+            name: "5. Doc 4K + info cachée",
+            base: "438 / 31,0 tok/s",
+            mtp: "373 / 26,1 tok/s",
             delta: "−15,8 % dec",
             deltaCls: "neg",
             draft: "64 / 93 (69 %)",
             check: "PASS (VEGA-7314-M)",
         },
         {
-            name: "6. Prefill 16K + Needle in Haystack",
-            base: "379,4 / 25,5 tok/s",
-            mtp: "389,2 / 25,7 tok/s",
+            name: "6. Doc 16K + info cachée",
+            base: "379 / 25,5 tok/s",
+            mtp: "389 / 25,7 tok/s",
             delta: "+0,8 % dec",
             deltaCls: "pos",
             draft: "69 / 95 (73 %)",
             check: "PASS (AURORA-4829-K)",
         },
         {
-            name: "Moyenne Decode",
+            name: "Moyenne écriture",
             base: "31,65 tok/s",
             mtp: "29,67 tok/s",
             delta: "−6,3 %",
@@ -194,12 +193,15 @@
         },
     ];
 
+    function fmtNum(v, decimals = 1) {
+        return v.toFixed(decimals).replace(".", ",");
+    }
+
     function computeSimulation(cfg) {
         const q = QUANTS[cfg.quant];
         const ramProf = RAM_PROFILES[cfg.ramType];
         const isApple = cfg.platform === "apple";
 
-        // KV cache in q8_0 (~6.1 KB/token approx for 64K ~0.4 GB; fp16 is ~0.8 GB)
         const kvGb = (cfg.ctx / 32768) * 0.28;
         const reserveGb = isApple ? 0.0 : 0.6;
         const mtpOverheadVram = cfg.mtp && !isApple ? 0.2 : 0.0;
@@ -213,7 +215,6 @@
         let ramUsedByModelGb = 0;
 
         if (isApple) {
-            // Unified memory pool holds dense + KV + experts
             vramCapGb = Math.max(4, cfg.ram - osReserveGb);
             const neededGb = q.vramBaseGb + kvGb + q.arenaGb + (cfg.mtp ? 3.3 : 0);
             vramUsedGb = Math.min(vramCapGb, neededGb);
@@ -244,83 +245,67 @@
             ? (cfg.ram - osReserveGb) >= (q.vramBaseGb + kvGb + 4)
             : cfg.vram >= (q.vramBaseGb + kvGb + 0.3);
 
-        // Calibrated decode speed model:
-        // Anchor 1 (measured): RTX A4000 8 GB, DDR4-3200, AVX-512, UD-Q4_K_XL, 32K, cap 32G => ~31.65 tok/s
-        // Anchor 2 (PolyStrata docs): M5 Ultra 256 GB, UD-Q4_K_XL + MTP => ~122 tok/s
         let decodeTps = 0;
         let prefillTps = 0;
 
-        if (!fixedFits) {
-            decodeTps = 0;
-            prefillTps = 0;
-        } else if (isApple) {
-            const bwRatio = ramProf.bwGbs / 800;
-            const quantBoost = 1 / Math.max(0.55, Math.sqrt(q.expertBytesFactor));
-            decodeTps = 96 * bwRatio * quantBoost;
-            if (cfg.mtp) decodeTps *= 1.24;
-            if (ssdRatio > 0.05) decodeTps *= Math.max(0.18, 1 - ssdRatio * 1.4);
-            prefillTps = 2800 * bwRatio * quantBoost;
-        } else {
-            // Discrete GPU + CPU AVX-512 hybrid
-            // At 5% VRAM expert coverage, hit rate on hot experts is ~16% due to MoE Zipf skew.
-            const hotHitRate = Math.min(0.95, 0.10 + Math.pow(vramCoverage, 0.58) * 0.88);
-            const avxFactor = cfg.avx512 ? 1.0 : 0.78;
-            const cpuBwFactor = ramProf.bwGbs / 51;
+        if (fixedFits) {
+            if (isApple) {
+                const bwRatio = ramProf.bwGbs / 800;
+                const quantBoost = 1 / Math.max(0.55, Math.sqrt(q.expertBytesFactor));
+                decodeTps = 96 * bwRatio * quantBoost;
+                if (cfg.mtp) decodeTps *= 1.24;
+                if (ssdRatio > 0.05) decodeTps *= Math.max(0.18, 1 - ssdRatio * 1.4);
+                prefillTps = 2800 * bwRatio * quantBoost;
+            } else {
+                const hotHitRate = Math.min(0.95, 0.10 + Math.pow(vramCoverage, 0.58) * 0.88);
+                const avxFactor = cfg.avx512 ? 1.0 : 0.78;
+                const cpuBwFactor = ramProf.bwGbs / 51;
 
-            // Active experts cost in ms/tok calibrated against 31.65 tok/s baseline (GPU fixed ~11ms, CPU experts ~20.5ms)
-            const gpuFixedMs = 11.2 * (cfg.vram >= 20 ? 0.72 : cfg.vram >= 12 ? 0.88 : 1.0);
-            const cpuExpertMs = (20.5 * q.expertBytesFactor * (1 - hotHitRate)) / (cpuBwFactor * avxFactor);
-            const ssdPenaltyMs = ssdRatio > 0.02 ? (ssdRatio * (cfg.ramCap === "auto" || cfg.ramCap === "-1" ? 95 : 22)) : 0;
+                const gpuFixedMs = 11.2 * (cfg.vram >= 20 ? 0.72 : cfg.vram >= 12 ? 0.88 : 1.0);
+                const cpuExpertMs = (20.5 * q.expertBytesFactor * (1 - hotHitRate)) / (cpuBwFactor * avxFactor);
+                const ssdPenaltyMs = ssdRatio > 0.02 ? (ssdRatio * (cfg.ramCap === "auto" || cfg.ramCap === "-1" ? 95 : 22)) : 0;
 
-            decodeTps = 1000 / Math.max(5.5, gpuFixedMs + cpuExpertMs + ssdPenaltyMs);
-
-            // MTP effect: PolyStrata disables under 35% VRAM coverage because it regresses plain decode (-6% avg)
-            if (cfg.mtp) {
-                if (vramCoverage >= 0.35) {
-                    decodeTps *= 1.18;
-                } else {
-                    decodeTps *= 0.94;
+                decodeTps = 1000 / Math.max(5.5, gpuFixedMs + cpuExpertMs + ssdPenaltyMs);
+                if (cfg.mtp) {
+                    decodeTps *= vramCoverage >= 0.35 ? 1.18 : 0.94;
                 }
-            }
 
-            // Prefill anchored at ~410 tok/s for RTX A4000 8 GB, scaling with VRAM experts & GPU tier
-            const gpuPrefillBoost = cfg.vram >= 40 ? 2.8 : cfg.vram >= 20 ? 1.9 : cfg.vram >= 12 ? 1.3 : 1.0;
-            prefillTps = 410 * gpuPrefillBoost * Math.pow(1 / Math.max(0.5, q.expertBytesFactor), 0.45) * ramProf.cpuPrefillFactor;
-            if (ssdRatio > 0.25) prefillTps *= Math.max(0.35, 1 - ssdRatio * 0.55);
+                const gpuPrefillBoost = cfg.vram >= 40 ? 2.8 : cfg.vram >= 20 ? 1.9 : cfg.vram >= 12 ? 1.3 : 1.0;
+                prefillTps = 410 * gpuPrefillBoost * Math.pow(1 / Math.max(0.5, q.expertBytesFactor), 0.45) * ramProf.cpuPrefillFactor;
+                if (ssdRatio > 0.25) prefillTps *= Math.max(0.35, 1 - ssdRatio * 0.55);
+            }
         }
 
-        // Verdict
         let verdictCls = "ok";
-        let verdictTitle = "Fluide — Recommandé";
+        let verdictTitle = "✅ Ça tourne confortablement";
         let verdictText = "";
 
         if (!fixedFits) {
             verdictCls = "bad";
-            verdictTitle = "Insuffisant — Ne démarre pas";
+            verdictTitle = "❌ Mémoire insuffisante pour démarrer";
             verdictText = isApple
-                ? `Mémoire unifiée trop faible pour ${q.label} (${q.fileGb} Go). Passe à UD-IQ2_XXS ou réduis le contexte.`
-                : `Les couches denses + KV q8_0 (~${(q.vramBaseGb + kvGb).toFixed(1)} Go) dépassent ${cfg.vram} Go de VRAM. Choisis une quant plus petite ou réduis le contexte.`;
+                ? `Ton Mac manque de mémoire unifiée pour cette version (${q.fileGb} Go). Essaie la version « Légère » (25 Go).`
+                : `La carte graphique (${cfg.vram} Go) ne suffit pas pour le cœur du modèle (~${fmtNum(q.vramBaseGb + kvGb)} Go). Choisis une version plus légère.`;
         } else if (decodeTps < 10 || (cfg.ram < 32 && q.fileGb > 40)) {
             verdictCls = "bad";
-            verdictTitle = "Très limité — Swap / SSD intensif";
-            verdictText = `Beaucoup d'experts (${expertsSsdGb.toFixed(1)} Go) devront être lus depuis le NVMe. Privilégie UD-IQ2_XXS (24,9 Go) pour une vraie fluidité.`;
+            verdictTitle = "⚠️ Trop lent (beaucoup de lecture disque)";
+            verdictText = `${fmtNum(expertsSsdGb)} Go du modèle restent sur le disque SSD. Passe sur la version « Légère » (25 Go) pour garder un vrai confort.`;
         } else if (expertsSsdGb > 12 || (!isApple && cfg.vram <= 8 && q.vramBaseGb >= 5)) {
             verdictCls = "warn";
-            verdictTitle = "Jouable (marge serrée)";
+            verdictTitle = "⚠️ Ça passe, mais la marge est serrée";
             verdictText = isApple
-                ? `${expertsSsdGb.toFixed(1)} Go d'experts resteront sur le SSD.`
-                : `La VRAM est bien remplie (${vramUsedGb.toFixed(1)} / ${cfg.vram} Go). Garde un swapfile 16 Go, --kv q8_0 et un plafond RAM (${cfg.ramCap === "-1" ? "32 Go recommandé" : cfg.ramCap === "auto" ? "auto" : (parseInt(cfg.ramCap, 10) / 1024).toFixed(0) + " Go"}).`;
+                ? `Environ ${fmtNum(expertsSsdGb)} Go d'experts devront être lus depuis le SSD.`
+                : `Ta carte graphique est presque pleine (${fmtNum(vramUsedGb)} / ${cfg.vram} Go). Ajoute un swap de 16 Go et plafonne la RAM pour que ton PC reste fluide.`;
         } else {
             verdictText = isApple
-                ? `Le modèle tient confortablement en mémoire unifiée (~${(vramCoverage * 100).toFixed(0)} % des experts en Metal 4).`
-                : `${(vramCoverage * 100).toFixed(0)} % des experts accélérés en VRAM + le reste en RAM. Très bonne expérience locale.`;
+                ? `Le modèle tient confortablement dans ta mémoire unifiée (~${Math.round(vramCoverage * 100)} % accélérés sur Apple Silicon).`
+                : `Excellente config : ${Math.round(vramCoverage * 100)} % des experts dans le GPU et le reste en RAM rapide.`;
         }
 
         if (cfg.mtp && !isApple && vramCoverage < 0.35 && fixedFits) {
-            verdictText += " Note : MTP est désactivé par défaut par PolyStrata sous 35 % de couverture VRAM (gain limité au code/JSON).";
+            verdictText += " Conseil : laisse MTP désactivé (surtout utile au-dessus de 35 % de VRAM).";
         }
 
-        // Generated command
         const args = [
             `--family nemochonk`,
             `--model ${cfg.quant}`,
@@ -337,12 +322,12 @@
         }
         const envPrefix = cfg.mtp && !isApple && vramCoverage < 0.35 ? "STRATA_NEMO_MTP_FORCE=1 " : "";
         const cmdText = [
-            `# 1. Installation PolyStrata`,
+            `# 1. Installer PolyStrata + télécharger le modèle`,
             `STRATA_UV=1 ./setup.sh ${args.join(" ")} --yes --no-start`,
             ``,
-            `# 2. Flags à ajouter dans terminal/strata-nemochonk-*.json ("args"):`,
+            `# 2. Ajouter dans terminal/strata-nemochonk-*.json ("args") :`,
             jsonFlags.join(", "),
-            ...(envPrefix ? [``, `# 3. Forcer MTP sous 35% VRAM :`, `${envPrefix}./run-nemochonk-*.sh`] : []),
+            ...(envPrefix ? [``, `# 3. Forcer MTP sous 35 % de VRAM :`, `${envPrefix}./run-nemochonk-*.sh`] : []),
         ].join("\n");
 
         return {
@@ -355,7 +340,6 @@
             ttft16k: prefillTps > 0 ? 15429 / prefillTps : 0,
             vramUsedGb,
             vramCapGb,
-            expertsVramGb,
             expertsRamGb,
             expertsSsdGb,
             ramUsedByModelGb,
@@ -390,23 +374,19 @@
         document.getElementById("moe-ram-cap").value = p.ramCap;
         document.getElementById("moe-avx512").checked = p.avx512;
         document.getElementById("moe-mtp").checked = p.mtp;
-        render();
+        renderSimulator();
     }
 
-    function fmtNum(v, decimals = 1) {
-        return v.toFixed(decimals).replace(".", ",");
-    }
-
-    function render() {
+    function renderSimulator() {
         const cfg = readForm();
         const isApple = cfg.platform === "apple";
-        document.getElementById("moe-vram-wrap").style.opacity = isApple ? "0.45" : "1";
+        const vramWrap = document.getElementById("moe-vram-wrap");
+        if (vramWrap) vramWrap.style.opacity = isApple ? "0.45" : "1";
         document.getElementById("moe-vram").disabled = isApple;
-        document.getElementById("moe-vram-val").textContent = isApple ? "Unifiée" : `${cfg.vram} Go`;
+        document.getElementById("moe-vram-val").textContent = isApple ? "Partagée" : `${cfg.vram} Go`;
         document.getElementById("moe-ram-val").textContent = `${cfg.ram} Go`;
 
         const res = computeSimulation(cfg);
-
         const verdictEl = document.getElementById("moe-verdict");
         verdictEl.className = `moe-verdict ${res.verdictCls}`;
         verdictEl.innerHTML = `<strong>${res.verdictTitle}</strong><span>${res.verdictText}</span>`;
@@ -417,10 +397,10 @@
             document.getElementById("moe-out-prefill").textContent = "—";
             document.getElementById("moe-out-ttft").textContent = "—";
         } else {
-            const lo = Math.max(1, Math.round(res.decodeTps * 0.85));
-            const hi = Math.round(res.decodeTps * 1.12);
-            document.getElementById("moe-out-decode").textContent = `${lo}–${hi} tok/s`;
-            document.getElementById("moe-out-decode-sub").textContent = `cible ~${fmtNum(res.decodeTps)} tok/s`;
+            const wordsPerSec = Math.round(res.decodeTps * 0.75);
+            const comfort = wordsPerSec >= 18 ? "fluide" : wordsPerSec >= 10 ? "lisible" : "lent";
+            document.getElementById("moe-out-decode").textContent = `~${Math.round(res.decodeTps)} tok/s`;
+            document.getElementById("moe-out-decode-sub").textContent = `≈ ${wordsPerSec} mots/s (${comfort})`;
             document.getElementById("moe-out-prefill").textContent = `~${Math.round(res.prefillTps)} tok/s`;
             document.getElementById("moe-out-ttft").textContent = `${fmtNum(res.ttft4k)}s / ${fmtNum(res.ttft16k)}s`;
         }
@@ -428,19 +408,19 @@
         const vramPct = Math.min(100, (res.vramUsedGb / Math.max(1, res.vramCapGb)) * 100);
         document.getElementById("moe-bar-vram-fill").style.width = `${vramPct.toFixed(1)}%`;
         document.getElementById("moe-bar-vram-txt").textContent =
-            `${fmtNum(res.vramUsedGb)} / ${fmtNum(res.vramCapGb, 0)} Go (${Math.round(res.vramCoverage * 100)}% exp.)`;
+            `${fmtNum(res.vramUsedGb)} / ${fmtNum(res.vramCapGb, 0)} Go (${Math.round(res.vramCoverage * 100)} % exp.)`;
 
         const ramTotalUsed = isApple ? res.vramUsedGb + res.osReserveGb : res.ramUsedByModelGb + res.osReserveGb;
         const ramPct = Math.min(100, (ramTotalUsed / Math.max(1, res.ramTotalGb)) * 100);
         document.getElementById("moe-bar-ram-fill").style.width = `${ramPct.toFixed(1)}%`;
         document.getElementById("moe-bar-ram-txt").textContent = isApple
-            ? `${fmtNum(ramTotalUsed)} / ${res.ramTotalGb} Go (unifiée + OS)`
-            : `${fmtNum(res.expertsRamGb)} Go exp. + ${fmtNum(res.osReserveGb, 0)} Go OS / ${res.ramTotalGb} Go`;
+            ? `${fmtNum(ramTotalUsed)} / ${res.ramTotalGb} Go (unifiée)`
+            : `${fmtNum(res.expertsRamGb)} Go exp. + ${fmtNum(res.osReserveGb, 0)} Go OS`;
 
         const ssdPct = Math.min(100, (res.expertsSsdGb / 50) * 100);
         document.getElementById("moe-bar-ssd-fill").style.width = `${ssdPct.toFixed(1)}%`;
         document.getElementById("moe-bar-ssd-txt").textContent =
-            res.expertsSsdGb > 0.2 ? `${fmtNum(res.expertsSsdGb)} Go en cache fichiers / NVMe` : "0 Go (tout en mémoire)";
+            res.expertsSsdGb > 0.2 ? `${fmtNum(res.expertsSsdGb)} Go sur SSD` : "0 Go (tout en RAM)";
 
         document.getElementById("moe-out-cmd").textContent = res.cmdText;
     }
@@ -451,14 +431,50 @@
         tbody.innerHTML = BENCH_ROWS.map((r) => {
             const trCls = r.isSummary ? ' class="moe-row-summary"' : "";
             return `<tr${trCls}>
-                <td>${r.name}</td>
-                <td>${r.base}</td>
-                <td>${r.mtp}</td>
-                <td class="moe-delta ${r.deltaCls}">${r.delta}</td>
-                <td>${r.draft}</td>
-                <td class="moe-pass">${r.check}</td>
+                <td data-label="Test">${r.name}</td>
+                <td data-label="Sans MTP">${r.base}</td>
+                <td data-label="MTP forcé">${r.mtp}</td>
+                <td data-label="Écart" class="moe-delta ${r.deltaCls}">${r.delta}</td>
+                <td data-label="Draft accepté">${r.draft}</td>
+                <td data-label="Résultat" class="moe-pass">${r.check}</td>
             </tr>`;
         }).join("");
+    }
+
+    function switchSubtab(target) {
+        document.querySelectorAll(".moe-subtab-btn").forEach((btn) => {
+            const active = btn.getAttribute("data-subtab") === target;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".moe-view").forEach((view) => {
+            view.classList.toggle("active", view.id === `moe-view-${target}`);
+        });
+        const cw = document.querySelector(".content-wrapper");
+        if (cw) cw.scrollTop = 0;
+    }
+
+    function wireCopyButtons(root) {
+        root.querySelectorAll("[data-copy-target]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const targetId = btn.getAttribute("data-copy-target");
+                const el = document.getElementById(targetId);
+                if (!el) return;
+                const orig = btn.textContent;
+                try {
+                    await navigator.clipboard.writeText(el.textContent.trim());
+                    btn.textContent = "Copié ✓";
+                    btn.classList.add("copied");
+                    setTimeout(() => {
+                        btn.textContent = orig;
+                        btn.classList.remove("copied");
+                    }, 1800);
+                } catch (_) {
+                    btn.textContent = "Impossible";
+                    setTimeout(() => { btn.textContent = orig; }, 1500);
+                }
+            });
+        });
     }
 
     function init() {
@@ -466,22 +482,32 @@
         const root = document.getElementById("moe-on-premise");
         if (!root) return;
 
-        // Render preset buttons
-        const presetsEl = document.getElementById("moe-presets");
-        PRESETS.forEach((p, idx) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "moe-preset-btn" + (idx === 0 ? " active" : "");
-            btn.innerHTML = `<strong>${p.name}</strong><span>${p.sub}</span>`;
-            btn.addEventListener("click", () => {
-                presetsEl.querySelectorAll(".moe-preset-btn").forEach((b) => b.classList.remove("active"));
-                btn.classList.add("active");
-                applyPreset(p);
-            });
-            presetsEl.appendChild(btn);
+        // Sub-tabs
+        root.querySelectorAll(".moe-subtab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => switchSubtab(btn.getAttribute("data-subtab")));
+        });
+        root.querySelectorAll("[data-goto-subtab]").forEach((btn) => {
+            btn.addEventListener("click", () => switchSubtab(btn.getAttribute("data-goto-subtab")));
         });
 
-        // Wire controls
+        // Presets
+        const presetsEl = document.getElementById("moe-presets");
+        if (presetsEl) {
+            PRESETS.forEach((p, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "moe-preset-btn" + (idx === 0 ? " active" : "");
+                btn.innerHTML = `<strong>${p.name}</strong><span>${p.sub}</span>`;
+                btn.addEventListener("click", () => {
+                    presetsEl.querySelectorAll(".moe-preset-btn").forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    applyPreset(p);
+                });
+                presetsEl.appendChild(btn);
+            });
+        }
+
+        // Simulator controls
         [
             "moe-platform", "moe-vram", "moe-ram", "moe-ram-type",
             "moe-quant", "moe-ctx", "moe-ram-cap", "moe-avx512", "moe-mtp",
@@ -489,29 +515,15 @@
             const el = document.getElementById(id);
             if (!el) return;
             el.addEventListener("input", () => {
-                presetsEl.querySelectorAll(".moe-preset-btn").forEach((b) => b.classList.remove("active"));
-                render();
+                if (presetsEl) presetsEl.querySelectorAll(".moe-preset-btn").forEach((b) => b.classList.remove("active"));
+                renderSimulator();
             });
-            el.addEventListener("change", render);
+            el.addEventListener("change", renderSimulator);
         });
 
-        // Copy button
-        const copyBtn = document.getElementById("moe-copy-btn");
-        if (copyBtn) {
-            copyBtn.addEventListener("click", async () => {
-                const text = document.getElementById("moe-out-cmd").textContent;
-                try {
-                    await navigator.clipboard.writeText(text);
-                    copyBtn.textContent = "Copié !";
-                    setTimeout(() => { copyBtn.textContent = "Copier"; }, 1800);
-                } catch (_) {
-                    copyBtn.textContent = "Erreur";
-                }
-            });
-        }
-
+        wireCopyButtons(root);
         renderBenchTable();
-        render();
+        renderSimulator();
         window.MoeOnPremise.isInitialized = true;
     }
 

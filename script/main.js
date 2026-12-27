@@ -57,6 +57,7 @@ function handleRouting() {
 
     // Empêche la navigation par ancre (#hash) de décaler la racine/sidebar hors écran
     window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
     const cw = document.querySelector('.content-wrapper');
     if (cw) cw.scrollTop = 0;
 
