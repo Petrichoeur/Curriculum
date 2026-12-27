@@ -81,7 +81,7 @@
             ramType: "ddr5",
             quant: "UD-IQ2_XXS",
             ctx: 32768,
-            ramCap: "24576",
+            ramCap: "16384",
             avx512: false,
             mtp: false,
         },
@@ -193,6 +193,14 @@
         },
     ];
 
+    function recommendedRamCapMib(ramGb, isApple, fileGb) {
+        if (isApple || ramGb >= 96 || (ramGb - 16) >= fileGb) return null;
+        if (ramGb <= 32) return 16384;
+        if (ramGb <= 48) return 24576;
+        if (ramGb <= 64) return 32768;
+        return 49152;
+    }
+
     function fmtNum(v, decimals = 1) {
         return v.toFixed(decimals).replace(".", ",");
     }
@@ -229,7 +237,8 @@
             const coldGb = Math.max(0, q.arenaGb - expertsVramGb);
             let capGb = coldGb;
             if (cfg.ramCap === "auto") {
-                capGb = Math.max(8, cfg.ram - osReserveGb - 4);
+                const recMib = recommendedRamCapMib(cfg.ram, false, q.fileGb);
+                capGb = recMib !== null ? recMib / 1024 : coldGb;
             } else if (cfg.ramCap !== "-1") {
                 capGb = parseInt(cfg.ramCap, 10) / 1024;
             }
@@ -306,6 +315,18 @@
             verdictText += " Conseil : laisse MTP désactivé (surtout utile au-dessus de 35 % de VRAM).";
         }
 
+        // Compute coherent RAM cap (never exceed ram - 12 Go for OS)
+        let effectiveCapMib = null;
+        if (!isApple) {
+            const maxSafeMib = Math.max(8192, (cfg.ram - 12) * 1024);
+            if (cfg.ramCap === "auto") {
+                effectiveCapMib = recommendedRamCapMib(cfg.ram, false, q.fileGb);
+            } else if (cfg.ramCap !== "-1") {
+                const requested = parseInt(cfg.ramCap, 10);
+                effectiveCapMib = Math.min(requested, maxSafeMib);
+            }
+        }
+
         const args = [
             `--family nemochonk`,
             `--model ${cfg.quant}`,
@@ -314,16 +335,17 @@
             `--vision no`,
         ];
         const jsonFlags = [`"--kv", "q8_0"`];
-        if (!isApple && cfg.ramCap !== "auto") {
-            jsonFlags.push(`"--ram-experts-mib", "${cfg.ramCap}"`);
+        if (!isApple && effectiveCapMib !== null) {
+            jsonFlags.push(`"--ram-experts-mib", "${effectiveCapMib}"`);
         }
         if (cfg.mtp) {
             jsonFlags.push(`"--draft-model", "mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf"`, `"--window", "2"`);
         }
         const envPrefix = cfg.mtp && !isApple && vramCoverage < 0.35 ? "STRATA_NEMO_MTP_FORCE=1 " : "";
+        const setupPrefix = isApple ? "./setup.sh" : "STRATA_UV=1 ./setup.sh";
         const cmdText = [
             `# 1. Installer PolyStrata + télécharger le modèle`,
-            `STRATA_UV=1 ./setup.sh ${args.join(" ")} --yes --no-start`,
+            `${setupPrefix} ${args.join(" ")} --yes --no-start`,
             ``,
             `# 2. Ajouter dans terminal/strata-nemochonk-*.json ("args") :`,
             jsonFlags.join(", "),
@@ -346,6 +368,9 @@
             osReserveGb,
             ramTotalGb: cfg.ram,
             vramCoverage,
+            effectiveCapMib,
+            isApple,
+            quantSlug: cfg.quant.toLowerCase(),
             cmdText,
         };
     }
@@ -424,6 +449,54 @@
             res.expertsSsdGb > 0.2 ? `${fmtNum(res.expertsSsdGb)} Go sur SSD` : "0 Go (tout en RAM)";
 
         document.getElementById("moe-out-cmd").textContent = res.cmdText;
+        syncTutorial(cfg, res);
+    }
+
+    function syncTutorial(cfg, res) {
+        const q = QUANTS[cfg.quant];
+        const cfgBadge = document.getElementById("moe-tuto-active-cfg");
+        if (cfgBadge) {
+            const plat = res.isApple ? "Mac Apple Silicon" : `PC · ${cfg.vram} Go VRAM`;
+            cfgBadge.textContent = `Adapté à ta config simulateur : ${plat} · ${cfg.ram} Go RAM · ${cfg.quant} (${cfg.ctx / 1024}K)`;
+        }
+
+        const step1Desc = document.getElementById("moe-tuto-step1-desc");
+        if (step1Desc) {
+            if (res.isApple || cfg.ram >= 96) {
+                step1Desc.textContent = res.isApple
+                    ? "Optionnel sur Mac : macOS gère la mémoire unifiée automatiquement (tu peux passer directement à l'étape 2)."
+                    : `Optionnel avec ${cfg.ram} Go de RAM : le modèle tient largement en mémoire, mais un swap reste utile en filet de sécurité sur Linux.`;
+            } else {
+                step1Desc.textContent = `Recommandé avec ${cfg.ram} Go de RAM (${q.fileGb} Go pour ${cfg.quant}) : si la mémoire se remplit d'un coup au chargement, ce fichier de secours évite au PC de couper brutalement le programme.`;
+            }
+        }
+
+        const cmd3 = document.getElementById("moe-cmd-3");
+        if (cmd3) {
+            const prefix = res.isApple ? "./setup.sh" : "STRATA_UV=1 ./setup.sh";
+            cmd3.textContent = `${prefix} \\\n  --family nemochonk --model ${cfg.quant} \\\n  --context ${cfg.ctx} --kv q8_0 --vision no \\\n  --yes --no-start`;
+        }
+
+        const step4Desc = document.getElementById("moe-tuto-step4-desc");
+        const cmd4 = document.getElementById("moe-cmd-4");
+        const jsonName = `terminal/strata-nemochonk-${res.quantSlug}.json`;
+        if (step4Desc && cmd4) {
+            if (res.isApple || res.effectiveCapMib === null) {
+                step4Desc.innerHTML = res.isApple
+                    ? `Sur <strong>Mac (${cfg.ram} Go de mémoire unifiée)</strong>, aucun plafond RAM n'est nécessaire : garde simplement le cache KV compressé dans <code>${jsonName}</code>.`
+                    : `Avec <strong>${cfg.ram} Go de RAM</strong>, tout le modèle tient sans plafond : ajoute uniquement <code>--kv q8_0</code> dans <code>${jsonName}</code>.`;
+                cmd4.textContent = `"--kv", "q8_0"`;
+            } else {
+                const capGb = Math.round(res.effectiveCapMib / 1024);
+                step4Desc.innerHTML = `Pour tes <strong>${cfg.ram} Go de RAM</strong>, un plafond à <strong>${capGb} Go</strong> laisse de la marge à ton navigateur et tes applis. Ouvre <code>${jsonName}</code> et ajoute ces 4 éléments à la fin de <code>"args"</code>.`;
+                cmd4.textContent = `"--ram-experts-mib", "${res.effectiveCapMib}", "--kv", "q8_0"`;
+            }
+        }
+
+        const cmd5 = document.getElementById("moe-cmd-5");
+        if (cmd5) {
+            cmd5.textContent = `cd ~/testMistral/PolyStrata/terminal\n./run-nemochonk-${res.quantSlug}.sh`;
+        }
     }
 
     function renderBenchTable() {

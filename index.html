@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=6.2">
+    <link rel="stylesheet" href="style/style.css?v=6.3">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -558,7 +558,8 @@
                                             <div class="moe-control-group">
                                                 <label for="moe-ram-cap">Plafond RAM experts</label>
                                                 <select id="moe-ram-cap">
-                                                    <option value="auto">Auto</option>
+                                                    <option value="auto">Auto (recommandé)</option>
+                                                    <option value="16384">16 Go (--ram-experts-mib 16384)</option>
                                                     <option value="24576">24 Go (--ram-experts-mib 24576)</option>
                                                     <option value="32768" selected>32 Go (--ram-experts-mib 32768)</option>
                                                     <option value="49152">48 Go (--ram-experts-mib 49152)</option>
@@ -624,6 +625,11 @@
 
                     <!-- VUE 3 : TUTO PAS À PAS -->
                     <div id="moe-view-tutorial" class="moe-view" role="tabpanel">
+                        <div class="moe-tuto-sync-bar" id="moe-tuto-sync-bar">
+                            <span id="moe-tuto-active-cfg">Adapté à ta config simulateur : PC · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL (32K)</span>
+                            <button type="button" class="cyber-btn-small" data-goto-subtab="simulator">Modifier ma config</button>
+                        </div>
+
                         <div class="moe-section-block">
                             <h2>Avant de commencer</h2>
                             <div class="moe-checklist">
@@ -640,7 +646,7 @@
                                     <span class="moe-step-num">1</span>
                                     <div>
                                         <h3>Créer un « airbag mémoire » (Swap 16 Go)</h3>
-                                        <p>Si la mémoire se remplit d'un coup au chargement, ce fichier de secours évite au PC de couper brutalement le programme.</p>
+                                        <p id="moe-tuto-step1-desc">Si la mémoire se remplit d'un coup au chargement, ce fichier de secours évite au PC de couper brutalement le programme.</p>
                                     </div>
                                 </div>
                                 <div class="moe-code-card">
@@ -692,9 +698,14 @@ cd PolyStrata</code></pre>
                                 <div class="moe-tuto-head">
                                     <span class="moe-step-num">4</span>
                                     <div>
-                                        <h3>Garder ton PC fluide (plafond RAM 32 Go)</h3>
-                                        <p>Ouvre le fichier <code>terminal/strata-nemochonk-ud-q4_k_xl.json</code> et ajoute ces 4 éléments à la fin de la liste <code>"args"</code>. Linux gardera ainsi de la RAM libre pour ton navigateur et tes applis.</p>
+                                        <h3>Adapter la mémoire à ta RAM (garder ton PC fluide)</h3>
+                                        <p id="moe-tuto-step4-desc">Ouvre le fichier JSON généré dans <code>terminal/</code> et ajoute ces options à la fin de <code>"args"</code> pour laisser de la RAM libre à ton navigateur et tes applis.</p>
                                     </div>
+                                </div>
+                                <div class="moe-ram-rule">
+                                    <span><strong>32 Go RAM</strong> → <code>16384</code> (16 Go)</span>
+                                    <span><strong>64 Go RAM</strong> → <code>32768</code> (32 Go)</span>
+                                    <span><strong>96 Go+ / Mac</strong> → aucun plafond</span>
                                 </div>
                                 <div class="moe-code-card">
                                     <div class="moe-code-head">
@@ -787,7 +798,7 @@ cd PolyStrata</code></pre>
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script src="script/moe-on-premise.js?v=2.1"></script>
+    <script src="script/moe-on-premise.js?v=2.2"></script>
     <script type="module" src="script/mlp/app.js?v=4.0"></script>
     <script src="script/main.js?v=3.4"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>
