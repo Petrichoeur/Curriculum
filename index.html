@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=6.7">
+    <link rel="stylesheet" href="style/style.css?v=6.8">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -595,22 +595,49 @@
 
                                     <text x="170" y="510" fill="#94a3b8" font-size="10" text-anchor="middle">14× moins de poids lus par token qu'un 95B dense</text>
                                 </svg>
-                                <figcaption>Dense vs MoE : au lieu de relire un bloc monolithique de 53 Go à chaque token, le routeur n'allume que 10 petits experts sur 512 par couche (les cases éteintes ne coûtent ni bande passante ni calcul).</figcaption>
+                                <figcaption>Seuls 10 experts sur 512 s'allument par couche : les 98 % restants ne coûtent ni bande passante ni calcul.</figcaption>
                             </figure>
 
+                            <h3>Où logent les 53 Go sur mon laptop</h3>
                             <div class="moe-bar" aria-label="Répartition des 53 Go du fichier sur mon laptop">
                                 <span class="moe-seg vram" style="flex-grow: 7.0;"></span>
                                 <span class="moe-seg ram" style="flex-grow: 32;"></span>
                                 <span class="moe-seg disk" style="flex-grow: 10.4;"></span>
                             </div>
 
-                            <ul class="moe-legend">
-                                <li><i class="vram"></i><strong>VRAM (7,0 Go) :</strong> Tronc commun, cache KV compressé et les 728 experts les plus sollicités (sur 14 336), mis à jour dynamiquement au fil du sujet.</li>
-                                <li><i class="ram"></i><strong>RAM (32 Go réservés) :</strong> Experts actifs absents de la VRAM, calculés directement sur place par le CPU en AVX-512.</li>
-                                <li><i class="disk"></i><strong>Cache disque (~10 Go) :</strong> Experts peu fréquents conservés dans le cache fichiers de Linux, que le système rend immédiatement si une autre application demande de la mémoire.</li>
-                            </ul>
+                            <div class="moe-tiers">
+                                <div class="moe-tier vram">
+                                    <div class="moe-tier-head"><strong>VRAM · 7,0 Go</strong><span>~384 Go/s</span></div>
+                                    <p>Tronc commun, cache KV et 728 experts chauds sur le GPU.</p>
+                                </div>
+                                <div class="moe-tier ram">
+                                    <div class="moe-tier-head"><strong>RAM · 32 Go</strong><span>~51 Go/s</span></div>
+                                    <p>Experts actifs hors VRAM, calculés sur place par le CPU (AVX-512).</p>
+                                </div>
+                                <div class="moe-tier disk">
+                                    <div class="moe-tier-head"><strong>Cache OS · ~10 Go</strong><span>SSD NVMe</span></div>
+                                    <p>Experts rares en cache Linux, rendus aussitôt si une appli veut de la RAM.</p>
+                                </div>
+                            </div>
 
-                            <p>Pourquoi on obtient 32 tokens/s (et pas 10) : les deux processeurs travaillent en même temps et aucun des deux n'est accessoire. Sans les 8 Go du GPU pour loger le tronc commun à haute vitesse (~384 Go/s) et encaisser la lecture du prompt, le débit s'effondrerait. Et une fois ce tronc sur le GPU, le CPU n'a plus à lire en RAM que les quelques experts actifs qui n'étaient pas déjà dans le cache VRAM, tout en mutualisant une partie des lectures sur plusieurs tokens grâce à une vérification par petits lots (lookahead). C'est cet équilibre entre couverture VRAM et bande passante RAM (ici ~51 Go/s théoriques en DDR4 double canal) qui fixe la vitesse finale.</p>
+                            <h3>Les 3 leviers qui amènent à 32 tok/s</h3>
+                            <div class="moe-levers">
+                                <div class="moe-lever">
+                                    <span class="moe-lever-num">01 · Parallélisme</span>
+                                    <strong>GPU et CPU en même temps</strong>
+                                    <p>Le GPU absorbe le tronc commun et le prompt pendant que le CPU traite ses experts, sans copie sur le bus PCIe.</p>
+                                </div>
+                                <div class="moe-lever">
+                                    <span class="moe-lever-num">02 · Localité</span>
+                                    <strong>Cache GPU auto-adaptatif</strong>
+                                    <p>Un même sujet rappelle souvent les mêmes experts : PolyStrata promeut les plus chauds dans la VRAM en direct.</p>
+                                </div>
+                                <div class="moe-lever">
+                                    <span class="moe-lever-num">03 · Lookahead</span>
+                                    <strong>Lecture mémoire mutualisée</strong>
+                                    <p>Une vérification par petits lots valide régulièrement 2 à 3 tokens en une seule passe mémoire.</p>
+                                </div>
+                            </div>
                         </div>
 
                         <details class="moe-method">

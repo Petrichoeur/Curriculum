@@ -6182,3 +6182,75 @@ body {
         display: block !important;
     }
 }
+
+/* Cartes infographiques aérées (fin de l'onglet Résultats) */
+.moe-tiers,
+.moe-levers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+
+.moe-tier,
+.moe-lever {
+    background: rgba(12, 9, 20, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 6px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.moe-tier.vram { border-top: 2px solid var(--neon-cyan); }
+.moe-tier.ram { border-top: 2px solid #8b5cf6; }
+.moe-tier.disk { border-top: 2px solid rgba(148, 163, 184, 0.5); }
+
+.moe-tier-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.moe-tier-head strong {
+    font-family: var(--font-tech);
+    font-size: 0.82rem;
+    color: #fff;
+}
+
+.moe-tier-head span {
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.moe-tier p,
+.moe-lever p {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.moe-lever-num {
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.moe-lever strong {
+    font-size: 0.88rem;
+    color: #fff;
+}
+
+@media (max-width: 760px) {
+    .moe-tiers,
+    .moe-levers {
+        grid-template-columns: 1fr;
+    }
+}
