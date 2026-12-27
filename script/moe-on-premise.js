@@ -210,7 +210,7 @@
     function stepHtml(title, text, code, meta = {}) {
         const badge = meta.time ? `<span class="moe-step-time">${meta.time}</span>` : "";
         const codeBlock = code
-            ? `<div class="moe-code"><pre><code>${escapeHtml(code)}</code></pre><button type="button" class="moe-copy">Copier</button></div>`
+            ? `<div class="moe-code"><div class="moe-code-head"><span>bash</span><button type="button" class="moe-copy">Copier</button></div><pre><code>${escapeHtml(code)}</code></pre></div>`
             : "";
         const expectedBlock = meta.expected
             ? `<p class="moe-step-expected"><span>Attendu :</span> ${meta.expected}</p>`
@@ -542,14 +542,33 @@
             stepsEl.addEventListener("click", async (ev) => {
                 const btn = ev.target.closest(".moe-copy");
                 if (!btn) return;
-                const code = btn.parentElement.querySelector("code");
+                const code = btn.closest(".moe-code")?.querySelector("code");
                 if (!code) return;
                 const orig = btn.textContent;
+                let ok = false;
                 try {
-                    await navigator.clipboard.writeText(code.textContent);
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(code.textContent);
+                        ok = true;
+                    }
+                } catch (_) {}
+                if (!ok) {
+                    try {
+                        const ta = document.createElement("textarea");
+                        ta.value = code.textContent;
+                        ta.setAttribute("readonly", "");
+                        ta.style.position = "fixed";
+                        ta.style.opacity = "0";
+                        document.body.appendChild(ta);
+                        ta.select();
+                        ok = document.execCommand("copy");
+                        ta.remove();
+                    } catch (_) {}
+                }
+                if (ok) {
                     btn.textContent = "Copié";
                     btn.classList.add("copied");
-                } catch (_) {
+                } else {
                     btn.textContent = "Erreur";
                 }
                 setTimeout(() => {
