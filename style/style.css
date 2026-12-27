@@ -5816,18 +5816,17 @@ body {
 }
 
 .moe-legend li {
-    display: flex;
-    align-items: baseline;
-    gap: 9px;
+    position: relative;
+    padding-left: 19px;
 }
 
 .moe-legend i {
-    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 5px;
     width: 10px;
     height: 10px;
     border-radius: 2px;
-    flex-shrink: 0;
-    transform: translateY(1px);
 }
 
 /* Simulateur par chips */
