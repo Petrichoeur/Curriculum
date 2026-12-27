@@ -389,7 +389,7 @@
                 <div class="glass-panel moe-panel">
                     <header class="moe-header">
                         <h1>MoE On Premise <span class="version-tag">Mistral 5 Nano</span></h1>
-                        <p class="moe-lead">J'ai fait tourner Mistral 5 Nano — 95 milliards de paramètres, quantifié en 4 bits — sur mon laptop pro de 2021. Voici les mesures, pourquoi ça fonctionne, et comment l'installer sur votre machine.</p>
+                        <p class="moe-lead">J'ai fait tourner Mistral 5 Nano (95 milliards de paramètres, quantifié en 4 bits) sur mon laptop pro de 2021. Voici les mesures, pourquoi ça fonctionne, et comment l'installer sur votre machine.</p>
                         <p class="moe-spec">i9-11950H · 64 Go DDR4-3200 · RTX A4000 Laptop 8 Go · SSD NVMe · Linux · PolyStrata v0.2.20 · UD-Q4_K_XL</p>
                     </header>
 
@@ -483,9 +483,9 @@
                             </div>
 
                             <ul class="moe-legend">
-                                <li><i class="vram"></i><strong>VRAM — 7,0 Go.</strong> Couches denses, attention, cache KV et les 728 experts les plus appelés (sur 14 336). Calculés par le GPU.</li>
-                                <li><i class="ram"></i><strong>RAM — 32 Go réservés.</strong> Experts calculés directement par le CPU en AVX-512, sans transfert vers la carte graphique.</li>
-                                <li><i class="disk"></i><strong>Cache disque — ~10 Go.</strong> Experts rarement appelés. Linux les garde en cache tant que la mémoire le permet et les relit depuis le SSD sinon.</li>
+                                <li><i class="vram"></i><strong>VRAM (7,0 Go) :</strong> Couches denses, attention, cache KV et les 728 experts les plus appelés (sur 14 336). Calculés par le GPU.</li>
+                                <li><i class="ram"></i><strong>RAM (32 Go réservés) :</strong> Experts calculés directement par le CPU en AVX-512, sans transfert vers la carte graphique.</li>
+                                <li><i class="disk"></i><strong>Cache disque (~10 Go) :</strong> Experts rarement appelés. Linux les garde en cache tant que la mémoire le permet et les relit depuis le SSD sinon.</li>
                             </ul>
 
                             <p>Conséquence directe : à chaque token, de l'ordre de 0,8 Go de poids est lu en RAM par le CPU. C'est la bande passante mémoire (environ 51 Go/s théoriques en DDR4-3200 double canal) qui fixe la vitesse, bien plus que la carte graphique.</p>
@@ -586,9 +586,9 @@
                             <div class="moe-result">
                                 <p class="moe-verdict warn" id="moe-verdict"></p>
                                 <dl class="moe-stats compact">
-                                    <div><dt id="moe-out-tps">—</dt><dd>génération estimée</dd></div>
-                                    <div><dt id="moe-out-ttft">—</dt><dd>attente sur un prompt de 15 400 tokens</dd></div>
-                                    <div><dt id="moe-out-ram">—</dt><dd>RAM réservée au modèle</dd></div>
+                                    <div><dt id="moe-out-tps">-</dt><dd>génération estimée</dd></div>
+                                    <div><dt id="moe-out-ttft">-</dt><dd>attente sur un prompt de 15 400 tokens</dd></div>
+                                    <div><dt id="moe-out-ram">-</dt><dd>RAM réservée au modèle</dd></div>
                                 </dl>
                                 <div class="moe-bar" id="moe-sim-bar" aria-label="Répartition mémoire estimée">
                                     <span class="moe-seg vram" id="moe-sim-seg-vram"></span>
@@ -643,7 +643,7 @@
                                             <tr><td data-label="Test">Extraction en JSON strict</td><td data-label="Sans MTP" class="num">30,5 tok/s</td><td data-label="MTP forcé" class="num">33,1 tok/s</td><td data-label="Écart" class="num">+8,5 %</td><td data-label="Tokens devinés acceptés" class="num">65 sur 84</td></tr>
                                             <tr><td data-label="Test">Info cachée dans 4 000 tokens</td><td data-label="Sans MTP" class="num">31,0 tok/s</td><td data-label="MTP forcé" class="num">26,1 tok/s</td><td data-label="Écart" class="num">−15,8 %</td><td data-label="Tokens devinés acceptés" class="num">64 sur 93</td></tr>
                                             <tr><td data-label="Test">Info cachée dans 15 400 tokens</td><td data-label="Sans MTP" class="num">25,5 tok/s</td><td data-label="MTP forcé" class="num">25,7 tok/s</td><td data-label="Écart" class="num">+0,8 %</td><td data-label="Tokens devinés acceptés" class="num">69 sur 95</td></tr>
-                                            <tr class="moe-row-avg"><td data-label="Test">Moyenne</td><td data-label="Sans MTP" class="num">31,65 tok/s</td><td data-label="MTP forcé" class="num">29,67 tok/s</td><td data-label="Écart" class="num">−6,3 %</td><td data-label="Tokens devinés acceptés" class="num">—</td></tr>
+                                            <tr class="moe-row-avg"><td data-label="Test">Moyenne</td><td data-label="Sans MTP" class="num">31,65 tok/s</td><td data-label="MTP forcé" class="num">29,67 tok/s</td><td data-label="Écart" class="num">-6,3 %</td><td data-label="Tokens devinés acceptés" class="num">-</td></tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -712,7 +712,7 @@
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script src="script/moe-on-premise.js?v=4.1"></script>
+    <script src="script/moe-on-premise.js?v=4.2"></script>
     <script type="module" src="script/mlp/app.js?v=4.0"></script>
     <script src="script/main.js?v=3.4"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>

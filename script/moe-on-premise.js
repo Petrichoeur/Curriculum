@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MoE On Premise — V3 (carnet de labo)
+   MoE On Premise - V4 (carnet de labo)
    Un seul état pilote le verdict, la répartition mémoire et les commandes.
    ========================================================================== */
 
@@ -81,7 +81,7 @@
                     tps: 0,
                     ttft: 0,
                     cov: 0,
-                    ramText: "—",
+                    ramText: "-",
                 };
             }
             const inMem = Math.min(q.arena, usable - q.base - kv);
@@ -122,7 +122,7 @@
                 tps: 0,
                 ttft: 0,
                 cov: 0,
-                ramText: "—",
+                ramText: "-",
             };
         }
 
@@ -365,13 +365,13 @@
         const ramEl = document.getElementById("moe-out-ram");
 
         if (res.noStart) {
-            if (tpsEl) tpsEl.textContent = "—";
-            if (ttftEl) ttftEl.textContent = "—";
-            if (ramEl) ramEl.textContent = "—";
+            if (tpsEl) tpsEl.textContent = "-";
+            if (ttftEl) ttftEl.textContent = "-";
+            if (ramEl) ramEl.textContent = "-";
         } else {
             const lo = Math.max(1, Math.round(res.tps * 0.8));
             const hi = Math.round(res.tps * 1.15);
-            if (tpsEl) tpsEl.textContent = `${lo}–${hi} tok/s`;
+            if (tpsEl) tpsEl.textContent = `${lo} à ${hi} tok/s`;
             if (ttftEl) ttftEl.textContent = fmtDuration(res.ttft);
             if (ramEl) ramEl.textContent = res.ramText;
         }
@@ -384,14 +384,14 @@
         if (legendEl) {
             if (isMac) {
                 legendEl.innerHTML =
-                    `<li><i class="vram"></i><strong>Mémoire unifiée — ${fmtNum(res.vramSeg)} Go.</strong> Modèle chargé en mémoire partagée.</li>` +
-                    `<li><i class="disk"></i><strong>Disque — ${fmtNum(res.diskSeg)} Go.</strong> Experts relus depuis le SSD si besoin.</li>`;
+                    `<li><i class="vram"></i><strong>Mémoire unifiée (${fmtNum(res.vramSeg)} Go) :</strong> Modèle chargé en mémoire partagée.</li>` +
+                    `<li><i class="disk"></i><strong>Disque (${fmtNum(res.diskSeg)} Go) :</strong> Experts relus depuis le SSD si besoin.</li>`;
             } else {
-                const ramLabel = res.capGb !== null ? `${fmtNum(res.ramSeg)} Go (plafond ${res.capGb} Go)` : `${fmtNum(res.ramSeg)} Go (sans plafond)`;
+                const ramLabel = res.capGb !== null ? `${fmtNum(res.ramSeg)} Go, plafond ${res.capGb} Go` : `${fmtNum(res.ramSeg)} Go, sans plafond`;
                 legendEl.innerHTML =
-                    `<li><i class="vram"></i><strong>VRAM — ${fmtNum(res.vramSeg)} Go.</strong> Couches denses, cache KV et experts chauds.</li>` +
-                    `<li><i class="ram"></i><strong>RAM — ${ramLabel}.</strong> Experts calculés par le CPU.</li>` +
-                    `<li><i class="disk"></i><strong>Cache disque — ${fmtNum(res.diskSeg)} Go.</strong> Experts rarement appelés, relus depuis le SSD sinon.</li>`;
+                    `<li><i class="vram"></i><strong>VRAM (${fmtNum(res.vramSeg)} Go) :</strong> Couches denses, cache KV et experts chauds.</li>` +
+                    `<li><i class="ram"></i><strong>RAM (${ramLabel}) :</strong> Experts calculés par le CPU.</li>` +
+                    `<li><i class="disk"></i><strong>Cache disque (${fmtNum(res.diskSeg)} Go) :</strong> Experts rarement appelés, relus depuis le SSD sinon.</li>`;
             }
         }
 
