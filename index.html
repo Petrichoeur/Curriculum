@@ -403,7 +403,7 @@
                         <div class="moe-analogy-grid">
                             <div class="moe-analogy-card cyan">
                                 <strong>1. Le modèle = 512 spécialistes</strong>
-                                <p>C'est le principe d'un <em>MoE</em> (Mixture-of-Experts) : pour chaque mot généré, seuls <strong>10 spécialistes</strong> travaillent (6,7B paramètres actifs sur 95,2B). Les 502 autres dorment.</p>
+                                <p>C'est le principe d'un <em>MoE</em> (Mixture-of-Experts) : pour chaque token généré, seuls <strong>10 spécialistes</strong> travaillent (6,7B paramètres actifs sur 95,2B). Les 502 autres dorment.</p>
                             </div>
                             <div class="moe-analogy-card purple">
                                 <strong>2. Ta carte graphique = le bureau</strong>
@@ -442,7 +442,7 @@
                                 <div class="moe-kpi-card cyan">
                                     <span class="moe-kpi-label">Vitesse d'écriture</span>
                                     <strong class="moe-kpi-value">~32 tok/s</strong>
-                                    <span class="moe-kpi-sub">≈ 24 mots/s · plus vite que tu ne lis</span>
+                                    <span class="moe-kpi-sub">moyenne 31,65 · pic 35,1 tok/s</span>
                                 </div>
                                 <div class="moe-kpi-card purple">
                                     <span class="moe-kpi-label">Gros doc (15,4K tok)</span>
@@ -464,7 +464,7 @@
 
                         <div class="moe-callout">
                             <div class="moe-callout-title">Le piège du boost « MTP » (pour les curieux)</div>
-                            <p>Le module <strong>MTP</strong> essaie de deviner 2 mots d'avance pour accélérer la génération. Sur une carte de 8 Go, PolyStrata le désactive automatiquement : nous l'avons forcé pour vérifier. Verdict : sur du <strong>texte libre</strong>, il ralentit (−13 % à −16 %) car il prend la place de 42 experts en VRAM. Sur de la <strong>sortie structurée</strong> très prévisible, il accélère légèrement : <strong>JSON +8,5 % (33,1 tok/s)</strong> et <strong>Code Python +1,8 % (33,5 tok/s)</strong>.</p>
+                            <p>Le module <strong>MTP</strong> essaie de deviner 2 tokens d'avance pour accélérer la génération. Sur une carte de 8 Go, PolyStrata le désactive automatiquement : nous l'avons forcé pour vérifier. Verdict : sur du <strong>texte libre</strong>, il ralentit (−13 % à −16 %) car il prend la place de 42 experts en VRAM. Sur de la <strong>sortie structurée</strong> très prévisible, il accélère légèrement : <strong>JSON +8,5 % (33,1 tok/s)</strong> et <strong>Code Python +1,8 % (33,5 tok/s)</strong>.</p>
                         </div>
 
                         <details class="moe-details">
@@ -787,7 +787,7 @@ cd PolyStrata</code></pre>
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script src="script/moe-on-premise.js?v=2.0"></script>
+    <script src="script/moe-on-premise.js?v=2.1"></script>
     <script type="module" src="script/mlp/app.js?v=4.0"></script>
     <script src="script/main.js?v=3.4"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>

@@ -397,10 +397,11 @@
             document.getElementById("moe-out-prefill").textContent = "—";
             document.getElementById("moe-out-ttft").textContent = "—";
         } else {
-            const wordsPerSec = Math.round(res.decodeTps * 0.75);
-            const comfort = wordsPerSec >= 18 ? "fluide" : wordsPerSec >= 10 ? "lisible" : "lent";
+            const lo = Math.max(1, Math.round(res.decodeTps * 0.85));
+            const hi = Math.round(res.decodeTps * 1.12);
+            const comfort = res.decodeTps >= 22 ? "fluide" : res.decodeTps >= 12 ? "lisible" : "lent";
             document.getElementById("moe-out-decode").textContent = `~${Math.round(res.decodeTps)} tok/s`;
-            document.getElementById("moe-out-decode-sub").textContent = `≈ ${wordsPerSec} mots/s (${comfort})`;
+            document.getElementById("moe-out-decode-sub").textContent = `${lo}–${hi} tok/s (${comfort})`;
             document.getElementById("moe-out-prefill").textContent = `~${Math.round(res.prefillTps)} tok/s`;
             document.getElementById("moe-out-ttft").textContent = `${fmtNum(res.ttft4k)}s / ${fmtNum(res.ttft16k)}s`;
         }
