@@ -409,16 +409,64 @@
         renderSteps(state, res);
     }
 
+    const VALID_TABS = ["results", "machine", "install", "limits"];
+
+    function switchTab(name, opts = {}) {
+        if (!VALID_TABS.includes(name)) name = "results";
+        let activeBtn = null;
+        document.querySelectorAll(".moe-tab").forEach((btn) => {
+            const active = btn.getAttribute("data-tab") === name;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+            btn.tabIndex = active ? 0 : -1;
+            if (active) activeBtn = btn;
+        });
+        document.querySelectorAll(".moe-view").forEach((view) => {
+            view.classList.toggle("active", view.id === `moe-view-${name}`);
+        });
+        try {
+            sessionStorage.setItem("moe-tab", name);
+        } catch (_) {}
+        if (opts.focus && activeBtn) activeBtn.focus();
+        const tablist = document.querySelector(".moe-tabs");
+        if (tablist && tablist.getBoundingClientRect().top < 0) {
+            tablist.scrollIntoView({ block: "start" });
+        }
+    }
+
     function init() {
         if (window.MoeOnPremise.isInitialized) return;
         const root = document.getElementById("moe-on-premise");
         if (!root) return;
 
-        // Anchor scroll buttons (never use href="#..." to avoid breaking main.js hash routing)
-        root.querySelectorAll("[data-scroll]").forEach((btn) => {
+        // Tab buttons & keyboard navigation
+        const tablist = root.querySelector(".moe-tabs");
+        if (tablist) {
+            tablist.addEventListener("click", (ev) => {
+                const btn = ev.target.closest(".moe-tab");
+                if (!btn) return;
+                switchTab(btn.getAttribute("data-tab"));
+            });
+            tablist.addEventListener("keydown", (ev) => {
+                const tabs = Array.from(tablist.querySelectorAll(".moe-tab"));
+                const idx = tabs.indexOf(document.activeElement);
+                if (idx === -1) return;
+                let nextIdx = null;
+                if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+                else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+                else if (ev.key === "Home") nextIdx = 0;
+                else if (ev.key === "End") nextIdx = tabs.length - 1;
+                if (nextIdx !== null) {
+                    ev.preventDefault();
+                    switchTab(tabs[nextIdx].getAttribute("data-tab"), { focus: true });
+                }
+            });
+        }
+
+        // Cross-tab navigation buttons
+        root.querySelectorAll("[data-goto-tab]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                const target = document.getElementById(btn.getAttribute("data-scroll"));
-                if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+                switchTab(btn.getAttribute("data-goto-tab"));
             });
         });
 
@@ -464,6 +512,12 @@
         }
 
         render();
+        let saved = "results";
+        try {
+            const v = sessionStorage.getItem("moe-tab");
+            if (v && VALID_TABS.includes(v)) saved = v;
+        } catch (_) {}
+        switchTab(saved);
         window.MoeOnPremise.isInitialized = true;
     }
 

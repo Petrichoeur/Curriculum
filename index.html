@@ -38,7 +38,7 @@
     <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=6.4">
+    <link rel="stylesheet" href="style/style.css?v=6.5">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -389,242 +389,276 @@
                 <div class="glass-panel moe-panel">
                     <header class="moe-header">
                         <h1>MoE On Premise <span class="version-tag">Mistral 5 Nano</span></h1>
-                        <p class="moe-lead">J'ai fait tourner Mistral 5 Nano — 95 milliards de paramètres, quantifié en 4 bits — sur mon portable de travail. Voici les mesures, pourquoi ça fonctionne, et comment l'installer sur votre machine.</p>
+                        <p class="moe-lead">J'ai fait tourner Mistral 5 Nano — 95 milliards de paramètres, quantifié en 4 bits — sur mon laptop pro de 2021. Voici les mesures, pourquoi ça fonctionne, et comment l'installer sur votre machine.</p>
                         <p class="moe-spec">i9-11950H · 64 Go DDR4-3200 · RTX A4000 Laptop 8 Go · SSD NVMe · Linux · PolyStrata v0.2.20 · UD-Q4_K_XL</p>
-                        <nav class="moe-anchors" aria-label="Aller à la section">
-                            <button type="button" data-scroll="moe-s-mesures">Mesures</button>
-                            <button type="button" data-scroll="moe-s-pourquoi">Pourquoi ça tient</button>
-                            <button type="button" data-scroll="moe-s-machine">Votre machine</button>
-                            <button type="button" data-scroll="moe-s-installer">Installer</button>
-                            <button type="button" data-scroll="moe-s-limites">Limites</button>
-                        </nav>
                     </header>
 
-                    <section class="moe-sec" id="moe-s-mesures">
-                        <h2>Mesures</h2>
-                        <p>Six requêtes envoyées à l'API du serveur, en streaming, avec <code>max_tokens</code> entre 1 024 et 1 536 pour que le raisonnement du modèle ne tronque pas la réponse. Chaque réponse est vérifiée automatiquement : code Python exécuté, JSON parsé, information cachée retrouvée dans un document de 4 000 puis 15 400 tokens.</p>
+                    <div class="moe-tabs" role="tablist" aria-label="Sections">
+                        <button type="button" role="tab" class="moe-tab active" id="moe-tab-results" data-tab="results" aria-selected="true" aria-controls="moe-view-results" tabindex="0">Résultats</button>
+                        <button type="button" role="tab" class="moe-tab" id="moe-tab-machine" data-tab="machine" aria-selected="false" aria-controls="moe-view-machine" tabindex="-1">Votre machine</button>
+                        <button type="button" role="tab" class="moe-tab" id="moe-tab-install" data-tab="install" aria-selected="false" aria-controls="moe-view-install" tabindex="-1">Installer</button>
+                        <button type="button" role="tab" class="moe-tab" id="moe-tab-limits" data-tab="limits" aria-selected="false" aria-controls="moe-view-limits" tabindex="-1">Limites</button>
+                    </div>
 
-                        <dl class="moe-stats">
-                            <div><dt>31,7 tok/s</dt><dd>génération, moyenne des 6 tests</dd></div>
-                            <div><dt>438 tok/s</dt><dd>lecture d'un prompt de 4 000 tokens</dd></div>
-                            <div><dt>36 s</dt><dd>attente avant la réponse sur 15 400 tokens</dd></div>
-                            <div><dt>6 / 6</dt><dd>vérifications réussies</dd></div>
-                        </dl>
+                    <div class="moe-view active" id="moe-view-results" role="tabpanel" aria-labelledby="moe-tab-results">
+                        <p class="moe-tldr">En clair : le modèle écrit plus vite qu'on ne lit, sans connexion internet, et le laptop reste utilisable pendant ce temps.</p>
 
-                        <div class="moe-table-wrap">
-                            <table class="moe-table">
-                                <thead>
-                                    <tr>
-                                        <th>Test</th>
-                                        <th>Prompt</th>
-                                        <th>Génération</th>
-                                        <th>Vérification</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td data-label="Test">Expliquer un MoE en 5 phrases</td>
-                                        <td data-label="Prompt" class="num">55 tok</td>
-                                        <td data-label="Génération" class="num">35,1 tok/s</td>
-                                        <td data-label="Vérification">réponse complète</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="Test">Énigme des trois boîtes</td>
-                                        <td data-label="Prompt" class="num">100 tok</td>
-                                        <td data-label="Génération" class="num">34,9 tok/s</td>
-                                        <td data-label="Vérification">bonne boîte identifiée</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="Test">Fonction Python + 4 tests</td>
-                                        <td data-label="Prompt" class="num">87 tok</td>
-                                        <td data-label="Génération" class="num">32,9 tok/s</td>
-                                        <td data-label="Vérification">exécutée, tests OK</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="Test">Extraction en JSON strict</td>
-                                        <td data-label="Prompt" class="num">102 tok</td>
-                                        <td data-label="Génération" class="num">30,5 tok/s</td>
-                                        <td data-label="Vérification">JSON valide, champs exacts</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="Test">Info cachée dans 4 000 tokens</td>
-                                        <td data-label="Prompt" class="num">4 018 tok</td>
-                                        <td data-label="Génération" class="num">31,0 tok/s (lecture 438 tok/s)</td>
-                                        <td data-label="Vérification">retrouvée</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="Test">Info cachée dans 15 400 tokens</td>
-                                        <td data-label="Prompt" class="num">15 429 tok</td>
-                                        <td data-label="Génération" class="num">25,5 tok/s (lecture 379 tok/s)</td>
-                                        <td data-label="Vérification">retrouvée</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="moe-note">Pendant les tests : 7,0 Go de VRAM utilisés sur 8, 16,7 Go de RAM occupés, 45,5 Go encore disponibles, 0,8 Go de swap. Le bureau est resté utilisable.</p>
-                    </section>
+                        <div class="moe-block">
+                            <h2>Mesures</h2>
+                            <p>Six requêtes envoyées à l'API du serveur, en streaming, avec <code>max_tokens</code> entre 1 024 et 1 536 pour que le raisonnement du modèle ne tronque pas la réponse. Chaque réponse est vérifiée automatiquement : code Python exécuté, JSON parsé, information cachée retrouvée dans un document de 4 000 puis 15 400 tokens.</p>
 
-                    <section class="moe-sec" id="moe-s-pourquoi">
-                        <h2>Pourquoi 95 milliards de paramètres tiennent sur 8 Go</h2>
-                        <p>Mistral 5 Nano est un modèle à mélange d'experts (MoE). Chacune de ses 28 couches MoE contient 512 petits réseaux, les experts. Pour chaque token, un routeur n'en active que 10 par couche, plus un expert partagé : 6,7 milliards de paramètres travaillent, sur 95,2 milliards stockés.</p>
-                        <p>Il n'est donc pas nécessaire que tout le modèle soit rapide d'accès, seulement les parties les plus sollicitées. PolyStrata répartit les 53 Go du fichier sur trois niveaux :</p>
-
-                        <div class="moe-bar" aria-label="Répartition du modèle sur mon portable">
-                            <span class="moe-seg vram" style="flex-grow: 7.0;"></span>
-                            <span class="moe-seg ram" style="flex-grow: 32;"></span>
-                            <span class="moe-seg disk" style="flex-grow: 10.4;"></span>
-                        </div>
-
-                        <ul class="moe-legend">
-                            <li><i class="vram"></i><strong>VRAM — 7,0 Go.</strong> Couches denses, attention, cache KV et les 728 experts les plus appelés (sur 14 336). Calculés par le GPU.</li>
-                            <li><i class="ram"></i><strong>RAM — 32 Go réservés.</strong> Experts calculés directement par le CPU en AVX-512, sans transfert vers la carte graphique.</li>
-                            <li><i class="disk"></i><strong>Cache disque — ~10 Go.</strong> Experts rarement appelés. Linux les garde en cache tant que la mémoire le permet et les relit depuis le SSD sinon.</li>
-                        </ul>
-
-                        <p>Conséquence directe : à chaque token, de l'ordre de 0,8 Go de poids est lu en RAM par le CPU. C'est la bande passante mémoire (environ 51 Go/s théoriques en DDR4-3200 double canal) qui fixe la vitesse, bien plus que la carte graphique.</p>
-                    </section>
-
-                    <section class="moe-sec" id="moe-s-machine">
-                        <h2>Votre machine</h2>
-                        <p>Indiquez votre configuration : le verdict, la répartition mémoire et les commandes de la section suivante s'adaptent.</p>
-
-                        <div class="moe-form">
-                            <div class="moe-field">
-                                <span class="moe-field-label">Plateforme</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip active" data-field="platform" data-value="linux" aria-pressed="true">PC Linux</button>
-                                    <button type="button" class="moe-chip" data-field="platform" data-value="mac" aria-pressed="false">Mac Apple Silicon</button>
-                                </div>
-                            </div>
-
-                            <div class="moe-field" id="moe-field-vram">
-                                <span class="moe-field-label">Mémoire de la carte graphique</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip active" data-field="vram" data-value="8" aria-pressed="true">8 Go</button>
-                                    <button type="button" class="moe-chip" data-field="vram" data-value="12" aria-pressed="false">12 Go</button>
-                                    <button type="button" class="moe-chip" data-field="vram" data-value="16" aria-pressed="false">16 Go</button>
-                                    <button type="button" class="moe-chip" data-field="vram" data-value="24" aria-pressed="false">24 Go</button>
-                                    <button type="button" class="moe-chip" data-field="vram" data-value="32" aria-pressed="false">32 Go</button>
-                                    <button type="button" class="moe-chip" data-field="vram" data-value="48" aria-pressed="false">48 Go</button>
-                                </div>
-                            </div>
-
-                            <div class="moe-field">
-                                <span class="moe-field-label" id="moe-mem-label">RAM</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip" data-field="mem" data-value="32" aria-pressed="false">32 Go</button>
-                                    <button type="button" class="moe-chip" data-field="mem" data-value="48" aria-pressed="false">48 Go</button>
-                                    <button type="button" class="moe-chip active" data-field="mem" data-value="64" aria-pressed="true">64 Go</button>
-                                    <button type="button" class="moe-chip" data-field="mem" data-value="96" aria-pressed="false">96 Go</button>
-                                    <button type="button" class="moe-chip" data-field="mem" data-value="128" aria-pressed="false">128 Go</button>
-                                    <button type="button" class="moe-chip" data-field="mem" data-value="192" aria-pressed="false">192 Go</button>
-                                </div>
-                            </div>
-
-                            <div class="moe-field" id="moe-memtype-pc">
-                                <span class="moe-field-label">Type de mémoire</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip active" data-field="memtype" data-value="ddr4" aria-pressed="true">DDR4</button>
-                                    <button type="button" class="moe-chip" data-field="memtype" data-value="ddr5" aria-pressed="false">DDR5</button>
-                                </div>
-                            </div>
-
-                            <div class="moe-field" id="moe-memtype-mac" style="display: none;">
-                                <span class="moe-field-label">Type de puce</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip" data-field="memtype" data-value="pro" aria-pressed="false">M Pro</button>
-                                    <button type="button" class="moe-chip active" data-field="memtype" data-value="max" aria-pressed="true">M Max</button>
-                                    <button type="button" class="moe-chip" data-field="memtype" data-value="ultra" aria-pressed="false">M Ultra</button>
-                                </div>
-                            </div>
-
-                            <div class="moe-field">
-                                <span class="moe-field-label">Version du modèle</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip" data-field="quant" data-value="UD-IQ2_XXS" aria-pressed="false">UD-IQ2_XXS · 25 Go</button>
-                                    <button type="button" class="moe-chip active" data-field="quant" data-value="UD-Q4_K_XL" aria-pressed="true">UD-Q4_K_XL · 53 Go</button>
-                                    <button type="button" class="moe-chip" data-field="quant" data-value="UD-Q8_K_XL" aria-pressed="false">UD-Q8_K_XL · 58 Go</button>
-                                </div>
-                                <p class="moe-hint" id="moe-quant-hint">4 bits : la version que j'ai testée.</p>
-                            </div>
-
-                            <div class="moe-field">
-                                <span class="moe-field-label">Contexte</span>
-                                <div class="moe-chips">
-                                    <button type="button" class="moe-chip active" data-field="ctx" data-value="32768" aria-pressed="true">32K</button>
-                                    <button type="button" class="moe-chip" data-field="ctx" data-value="65536" aria-pressed="false">64K</button>
-                                    <button type="button" class="moe-chip" data-field="ctx" data-value="131072" aria-pressed="false">128K</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="moe-result">
-                            <p class="moe-verdict warn" id="moe-verdict"></p>
-                            <dl class="moe-stats compact">
-                                <div><dt id="moe-out-tps">—</dt><dd>génération estimée</dd></div>
-                                <div><dt id="moe-out-ttft">—</dt><dd>attente sur un prompt de 15 400 tokens</dd></div>
-                                <div><dt id="moe-out-ram">—</dt><dd>RAM réservée au modèle</dd></div>
+                            <dl class="moe-stats">
+                                <div><dt>31,7 tok/s</dt><dd>génération, moyenne des 6 tests</dd></div>
+                                <div><dt>438 tok/s</dt><dd>lecture d'un prompt de 4 000 tokens</dd></div>
+                                <div><dt>36 s</dt><dd>attente avant la réponse sur 15 400 tokens</dd></div>
+                                <div><dt>6 / 6</dt><dd>vérifications réussies</dd></div>
                             </dl>
-                            <div class="moe-bar" id="moe-sim-bar" aria-label="Répartition mémoire estimée">
-                                <span class="moe-seg vram" id="moe-sim-seg-vram"></span>
-                                <span class="moe-seg ram" id="moe-sim-seg-ram"></span>
-                                <span class="moe-seg disk" id="moe-sim-seg-disk"></span>
-                            </div>
-                            <ul class="moe-legend" id="moe-sim-legend"></ul>
+
+                            <p class="moe-note">Pendant les tests : 7,0 Go de VRAM utilisés sur 8, 16,7 Go de RAM occupés, 45,5 Go encore disponibles, 0,8 Go de swap. Le bureau est resté utilisable.</p>
+
                             <details class="moe-method">
-                                <summary>Comment c'est calculé</summary>
-                                <p>Temps par token = partie fixe sur le GPU + experts hors VRAM lus par le CPU (limités par la bande passante RAM) + experts relus depuis le disque. Le modèle est calé sur ma mesure (30 tok/s prédits pour 31,7 mesurés) et sur les chiffres publiés par PolyStrata (RTX 5060 8 Go, Apple M5 Ultra). Une seule machine de référence : comptez ±25 %.</p>
+                                <summary>Les 6 tests en détail</summary>
+                                <div class="moe-table-wrap">
+                                    <table class="moe-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Test</th>
+                                                <th>Prompt</th>
+                                                <th>Génération</th>
+                                                <th>Vérification</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td data-label="Test">Expliquer un MoE en 5 phrases</td>
+                                                <td data-label="Prompt" class="num">55 tok</td>
+                                                <td data-label="Génération" class="num">35,1 tok/s</td>
+                                                <td data-label="Vérification">réponse complète</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Test">Énigme des trois boîtes</td>
+                                                <td data-label="Prompt" class="num">100 tok</td>
+                                                <td data-label="Génération" class="num">34,9 tok/s</td>
+                                                <td data-label="Vérification">bonne boîte identifiée</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Test">Fonction Python + 4 tests</td>
+                                                <td data-label="Prompt" class="num">87 tok</td>
+                                                <td data-label="Génération" class="num">32,9 tok/s</td>
+                                                <td data-label="Vérification">exécutée, tests OK</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Test">Extraction en JSON strict</td>
+                                                <td data-label="Prompt" class="num">102 tok</td>
+                                                <td data-label="Génération" class="num">30,5 tok/s</td>
+                                                <td data-label="Vérification">JSON valide, champs exacts</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Test">Info cachée dans 4 000 tokens</td>
+                                                <td data-label="Prompt" class="num">4 018 tok</td>
+                                                <td data-label="Génération" class="num">31,0 tok/s (lecture 438 tok/s)</td>
+                                                <td data-label="Vérification">retrouvée</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="Test">Info cachée dans 15 400 tokens</td>
+                                                <td data-label="Prompt" class="num">15 429 tok</td>
+                                                <td data-label="Génération" class="num">25,5 tok/s (lecture 379 tok/s)</td>
+                                                <td data-label="Vérification">retrouvée</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </details>
                         </div>
-                    </section>
 
-                    <section class="moe-sec" id="moe-s-installer">
-                        <h2>Installer</h2>
-                        <p class="moe-config-line">Commandes pour : <strong id="moe-cfg-summary">PC Linux · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL · 32K</strong> <button type="button" class="moe-link-btn" data-scroll="moe-s-machine">modifier</button></p>
-                        <ol class="moe-steps" id="moe-steps"></ol>
-                        <p class="moe-note">Windows : PolyStrata annonce le support de Mistral 5 Nano depuis la v0.2.20 via START-HERE.bat. Je ne l'ai pas testé.</p>
-                    </section>
+                        <div class="moe-block">
+                            <h2>Pourquoi 95 milliards de paramètres tiennent sur 8 Go</h2>
+                            <p>Mistral 5 Nano est un modèle à mélange d'experts (MoE). Chacune de ses 28 couches MoE contient 512 petits réseaux, les experts. Pour chaque token, un routeur n'en active que 10 par couche, plus un expert partagé : 6,7 milliards de paramètres travaillent, sur 95,2 milliards stockés.</p>
+                            <p>Il n'est donc pas nécessaire que tout le modèle soit rapide d'accès, seulement les parties les plus sollicitées. PolyStrata répartit les 53 Go du fichier sur trois niveaux :</p>
 
-                    <section class="moe-sec" id="moe-s-limites">
-                        <h2>Ce que j'en retiens</h2>
-                        <h3>Le MTP ralentit sur une petite carte</h3>
-                        <p>Le MTP (multi-token prediction) propose plusieurs tokens d'avance avec un bloc supplémentaire, que le modèle valide ensuite. PolyStrata le désactive automatiquement sous 35 % d'experts en VRAM. Forcé sur ma machine, il fait perdre 13 à 16 % en texte libre, parce que son bloc occupe la place de 42 experts en VRAM. Il ne gagne que sur des sorties très prévisibles : +8,5 % sur du JSON, +1,8 % sur du code.</p>
+                            <div class="moe-bar" aria-label="Répartition du modèle sur mon laptop">
+                                <span class="moe-seg vram" style="flex-grow: 7.0;"></span>
+                                <span class="moe-seg ram" style="flex-grow: 32;"></span>
+                                <span class="moe-seg disk" style="flex-grow: 10.4;"></span>
+                            </div>
+
+                            <ul class="moe-legend">
+                                <li><i class="vram"></i><strong>VRAM — 7,0 Go.</strong> Couches denses, attention, cache KV et les 728 experts les plus appelés (sur 14 336). Calculés par le GPU.</li>
+                                <li><i class="ram"></i><strong>RAM — 32 Go réservés.</strong> Experts calculés directement par le CPU en AVX-512, sans transfert vers la carte graphique.</li>
+                                <li><i class="disk"></i><strong>Cache disque — ~10 Go.</strong> Experts rarement appelés. Linux les garde en cache tant que la mémoire le permet et les relit depuis le SSD sinon.</li>
+                            </ul>
+
+                            <p>Conséquence directe : à chaque token, de l'ordre de 0,8 Go de poids est lu en RAM par le CPU. C'est la bande passante mémoire (environ 51 Go/s théoriques en DDR4-3200 double canal) qui fixe la vitesse, bien plus que la carte graphique.</p>
+                        </div>
 
                         <details class="moe-method">
-                            <summary>Détail des 6 tests avec et sans MTP</summary>
-                            <div class="moe-table-wrap">
-                                <table class="moe-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Test</th>
-                                            <th>Sans MTP</th>
-                                            <th>MTP forcé</th>
-                                            <th>Écart</th>
-                                            <th>Tokens devinés acceptés</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr><td data-label="Test">Expliquer un MoE en 5 phrases</td><td data-label="Sans MTP" class="num">35,1 tok/s</td><td data-label="MTP forcé" class="num">29,3 tok/s</td><td data-label="Écart" class="num">−16,5 %</td><td data-label="Tokens devinés acceptés" class="num">179 sur 267</td></tr>
-                                        <tr><td data-label="Test">Énigme des trois boîtes</td><td data-label="Sans MTP" class="num">34,9 tok/s</td><td data-label="MTP forcé" class="num">30,3 tok/s</td><td data-label="Écart" class="num">−13,2 %</td><td data-label="Tokens devinés acceptés" class="num">337 sur 530</td></tr>
-                                        <tr><td data-label="Test">Fonction Python + 4 tests</td><td data-label="Sans MTP" class="num">32,9 tok/s</td><td data-label="MTP forcé" class="num">33,5 tok/s</td><td data-label="Écart" class="num">+1,8 %</td><td data-label="Tokens devinés acceptés" class="num">415 sur 493</td></tr>
-                                        <tr><td data-label="Test">Extraction en JSON strict</td><td data-label="Sans MTP" class="num">30,5 tok/s</td><td data-label="MTP forcé" class="num">33,1 tok/s</td><td data-label="Écart" class="num">+8,5 %</td><td data-label="Tokens devinés acceptés" class="num">65 sur 84</td></tr>
-                                        <tr><td data-label="Test">Info cachée dans 4 000 tokens</td><td data-label="Sans MTP" class="num">31,0 tok/s</td><td data-label="MTP forcé" class="num">26,1 tok/s</td><td data-label="Écart" class="num">−15,8 %</td><td data-label="Tokens devinés acceptés" class="num">64 sur 93</td></tr>
-                                        <tr><td data-label="Test">Info cachée dans 15 400 tokens</td><td data-label="Sans MTP" class="num">25,5 tok/s</td><td data-label="MTP forcé" class="num">25,7 tok/s</td><td data-label="Écart" class="num">+0,8 %</td><td data-label="Tokens devinés acceptés" class="num">69 sur 95</td></tr>
-                                        <tr class="moe-row-avg"><td data-label="Test">Moyenne</td><td data-label="Sans MTP" class="num">31,65 tok/s</td><td data-label="MTP forcé" class="num">29,67 tok/s</td><td data-label="Écart" class="num">−6,3 %</td><td data-label="Tokens devinés acceptés" class="num">—</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                            <summary>Lexique</summary>
+                            <dl class="moe-glossary">
+                                <dt>Token</dt><dd>Morceau de texte que le modèle lit ou écrit : un mot court, une partie de mot ou un signe de ponctuation.</dd>
+                                <dt>Paramètres</dt><dd>Les nombres appris pendant l'entraînement. Plus il y en a, plus le modèle est capable, et plus il prend de place.</dd>
+                                <dt>Quantification 4 bits</dt><dd>Chaque paramètre est stocké sur 4 bits au lieu de 16 : le fichier est quatre fois plus petit, pour une perte de qualité faible.</dd>
+                                <dt>MoE (mélange d'experts)</dt><dd>Architecture où seule une petite partie du modèle s'active pour chaque token.</dd>
+                                <dt>VRAM</dt><dd>Mémoire de la carte graphique, très rapide mais limitée (8 Go ici).</dd>
+                                <dt>Contexte</dt><dd>Quantité de texte que le modèle garde en tête dans une conversation, en tokens.</dd>
+                            </dl>
                         </details>
 
-                        <h3>Limites</h3>
-                        <ul class="moe-limits">
-                            <li>Modèle en preview. Six tests fonctionnels ne remplacent pas une évaluation de qualité.</li>
-                            <li>Une requête à la fois : c'est un poste de travail, pas un serveur pour une équipe.</li>
-                            <li>Un prompt de 15 000 tokens impose 36 s d'attente. Pour un agent de code qui renvoie souvent de gros contextes, c'est le vrai goulot.</li>
-                            <li>Le modèle raisonne avant de répondre : prévoyez <code>max_tokens ≥ 1 024</code>, ou <code>reasoning_effort</code> à <code>low</code>.</li>
-                            <li>Mesures sur une seule machine : le simulateur extrapole.</li>
-                        </ul>
-                    </section>
+                        <div class="moe-next">
+                            <button type="button" class="moe-next-btn" data-goto-tab="machine">Estimer sur votre machine →</button>
+                        </div>
+                    </div>
+
+                    <div class="moe-view" id="moe-view-machine" role="tabpanel" aria-labelledby="moe-tab-machine">
+                        <div class="moe-block">
+                            <h2>Votre machine</h2>
+                            <p>Indiquez votre configuration : le verdict, la répartition mémoire et les commandes de la section suivante s'adaptent.</p>
+
+                            <div class="moe-form">
+                                <div class="moe-field">
+                                    <span class="moe-field-label">Plateforme</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="platform" data-value="linux" aria-pressed="true">PC Linux</button>
+                                        <button type="button" class="moe-chip" data-field="platform" data-value="mac" aria-pressed="false">Mac Apple Silicon</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field" id="moe-field-vram">
+                                    <span class="moe-field-label">Mémoire de la carte graphique</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="vram" data-value="8" aria-pressed="true">8 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="12" aria-pressed="false">12 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="16" aria-pressed="false">16 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="24" aria-pressed="false">24 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="32" aria-pressed="false">32 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="48" aria-pressed="false">48 Go</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field">
+                                    <span class="moe-field-label" id="moe-mem-label">RAM</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="32" aria-pressed="false">32 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="48" aria-pressed="false">48 Go</button>
+                                        <button type="button" class="moe-chip active" data-field="mem" data-value="64" aria-pressed="true">64 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="96" aria-pressed="false">96 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="128" aria-pressed="false">128 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="192" aria-pressed="false">192 Go</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field" id="moe-memtype-pc">
+                                    <span class="moe-field-label">Type de mémoire</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="memtype" data-value="ddr4" aria-pressed="true">DDR4</button>
+                                        <button type="button" class="moe-chip" data-field="memtype" data-value="ddr5" aria-pressed="false">DDR5</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field" id="moe-memtype-mac" style="display: none;">
+                                    <span class="moe-field-label">Type de puce</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip" data-field="memtype" data-value="pro" aria-pressed="false">M Pro</button>
+                                        <button type="button" class="moe-chip active" data-field="memtype" data-value="max" aria-pressed="true">M Max</button>
+                                        <button type="button" class="moe-chip" data-field="memtype" data-value="ultra" aria-pressed="false">M Ultra</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field">
+                                    <span class="moe-field-label">Version du modèle</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip" data-field="quant" data-value="UD-IQ2_XXS" aria-pressed="false">UD-IQ2_XXS · 25 Go</button>
+                                        <button type="button" class="moe-chip active" data-field="quant" data-value="UD-Q4_K_XL" aria-pressed="true">UD-Q4_K_XL · 53 Go</button>
+                                        <button type="button" class="moe-chip" data-field="quant" data-value="UD-Q8_K_XL" aria-pressed="false">UD-Q8_K_XL · 58 Go</button>
+                                    </div>
+                                    <p class="moe-hint" id="moe-quant-hint">4 bits : la version que j'ai testée.</p>
+                                </div>
+
+                                <div class="moe-field">
+                                    <span class="moe-field-label">Contexte</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="ctx" data-value="32768" aria-pressed="true">32K</button>
+                                        <button type="button" class="moe-chip" data-field="ctx" data-value="65536" aria-pressed="false">64K</button>
+                                        <button type="button" class="moe-chip" data-field="ctx" data-value="131072" aria-pressed="false">128K</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="moe-result">
+                                <p class="moe-verdict warn" id="moe-verdict"></p>
+                                <dl class="moe-stats compact">
+                                    <div><dt id="moe-out-tps">—</dt><dd>génération estimée</dd></div>
+                                    <div><dt id="moe-out-ttft">—</dt><dd>attente sur un prompt de 15 400 tokens</dd></div>
+                                    <div><dt id="moe-out-ram">—</dt><dd>RAM réservée au modèle</dd></div>
+                                </dl>
+                                <div class="moe-bar" id="moe-sim-bar" aria-label="Répartition mémoire estimée">
+                                    <span class="moe-seg vram" id="moe-sim-seg-vram"></span>
+                                    <span class="moe-seg ram" id="moe-sim-seg-ram"></span>
+                                    <span class="moe-seg disk" id="moe-sim-seg-disk"></span>
+                                </div>
+                                <ul class="moe-legend" id="moe-sim-legend"></ul>
+                                <details class="moe-method">
+                                    <summary>Comment c'est calculé</summary>
+                                    <p>Temps par token = partie fixe sur le GPU + experts hors VRAM lus par le CPU (limités par la bande passante RAM) + experts relus depuis le disque. Le modèle est calé sur ma mesure (30 tok/s prédits pour 31,7 mesurés) et sur les chiffres publiés par PolyStrata (RTX 5060 8 Go, Apple M5 Ultra). Une seule machine de référence : comptez ±25 %.</p>
+                                </details>
+                            </div>
+                        </div>
+
+                        <div class="moe-next">
+                            <button type="button" class="moe-next-btn" data-goto-tab="install">Voir les commandes pour cette configuration →</button>
+                        </div>
+                    </div>
+
+                    <div class="moe-view" id="moe-view-install" role="tabpanel" aria-labelledby="moe-tab-install">
+                        <div class="moe-block">
+                            <h2>Installer</h2>
+                            <p class="moe-config-line">Commandes pour : <strong id="moe-cfg-summary">PC Linux · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL · 32K</strong> <button type="button" class="moe-link-btn" data-goto-tab="machine">modifier</button></p>
+                            <ol class="moe-steps" id="moe-steps"></ol>
+                            <p class="moe-note">Windows : PolyStrata annonce le support de Mistral 5 Nano depuis la v0.2.20 via START-HERE.bat. Je ne l'ai pas testé.</p>
+                        </div>
+                    </div>
+
+                    <div class="moe-view" id="moe-view-limits" role="tabpanel" aria-labelledby="moe-tab-limits">
+                        <div class="moe-block">
+                            <h2>Ce que j'en retiens</h2>
+                            <h3>Le MTP ralentit sur une petite carte</h3>
+                            <p>Le MTP (multi-token prediction) propose plusieurs tokens d'avance avec un bloc supplémentaire, que le modèle valide ensuite. PolyStrata le désactive automatiquement sous 35 % d'experts en VRAM. Forcé sur ma machine, il fait perdre 13 à 16 % en texte libre, parce que son bloc occupe la place de 42 experts en VRAM. Il ne gagne que sur des sorties très prévisibles : +8,5 % sur du JSON, +1,8 % sur du code.</p>
+
+                            <details class="moe-method">
+                                <summary>Détail des 6 tests avec et sans MTP</summary>
+                                <div class="moe-table-wrap">
+                                    <table class="moe-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Test</th>
+                                                <th>Sans MTP</th>
+                                                <th>MTP forcé</th>
+                                                <th>Écart</th>
+                                                <th>Tokens devinés acceptés</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td data-label="Test">Expliquer un MoE en 5 phrases</td><td data-label="Sans MTP" class="num">35,1 tok/s</td><td data-label="MTP forcé" class="num">29,3 tok/s</td><td data-label="Écart" class="num">−16,5 %</td><td data-label="Tokens devinés acceptés" class="num">179 sur 267</td></tr>
+                                            <tr><td data-label="Test">Énigme des trois boîtes</td><td data-label="Sans MTP" class="num">34,9 tok/s</td><td data-label="MTP forcé" class="num">30,3 tok/s</td><td data-label="Écart" class="num">−13,2 %</td><td data-label="Tokens devinés acceptés" class="num">337 sur 530</td></tr>
+                                            <tr><td data-label="Test">Fonction Python + 4 tests</td><td data-label="Sans MTP" class="num">32,9 tok/s</td><td data-label="MTP forcé" class="num">33,5 tok/s</td><td data-label="Écart" class="num">+1,8 %</td><td data-label="Tokens devinés acceptés" class="num">415 sur 493</td></tr>
+                                            <tr><td data-label="Test">Extraction en JSON strict</td><td data-label="Sans MTP" class="num">30,5 tok/s</td><td data-label="MTP forcé" class="num">33,1 tok/s</td><td data-label="Écart" class="num">+8,5 %</td><td data-label="Tokens devinés acceptés" class="num">65 sur 84</td></tr>
+                                            <tr><td data-label="Test">Info cachée dans 4 000 tokens</td><td data-label="Sans MTP" class="num">31,0 tok/s</td><td data-label="MTP forcé" class="num">26,1 tok/s</td><td data-label="Écart" class="num">−15,8 %</td><td data-label="Tokens devinés acceptés" class="num">64 sur 93</td></tr>
+                                            <tr><td data-label="Test">Info cachée dans 15 400 tokens</td><td data-label="Sans MTP" class="num">25,5 tok/s</td><td data-label="MTP forcé" class="num">25,7 tok/s</td><td data-label="Écart" class="num">+0,8 %</td><td data-label="Tokens devinés acceptés" class="num">69 sur 95</td></tr>
+                                            <tr class="moe-row-avg"><td data-label="Test">Moyenne</td><td data-label="Sans MTP" class="num">31,65 tok/s</td><td data-label="MTP forcé" class="num">29,67 tok/s</td><td data-label="Écart" class="num">−6,3 %</td><td data-label="Tokens devinés acceptés" class="num">—</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </details>
+
+                            <h3>Limites</h3>
+                            <ul class="moe-limits">
+                                <li>Modèle en preview. Six tests fonctionnels ne remplacent pas une évaluation de qualité.</li>
+                                <li>Une requête à la fois : c'est un poste de travail, pas un serveur pour une équipe.</li>
+                                <li>Un prompt de 15 000 tokens impose 36 s d'attente. Pour un agent de code qui renvoie souvent de gros contextes, c'est le vrai goulot.</li>
+                                <li>Le modèle raisonne avant de répondre : prévoyez <code>max_tokens ≥ 1 024</code>, ou <code>reasoning_effort</code> à <code>low</code>.</li>
+                                <li>Mesures sur une seule machine : le simulateur extrapole.</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -678,7 +712,7 @@
     <script src="script/pedagogy-interactive.js?v=2.6"></script>
     <script src="script/educational.js?v=5.6"></script>
     <script src="script/hardware-lab.js?v=3.4"></script>
-    <script src="script/moe-on-premise.js?v=3.0"></script>
+    <script src="script/moe-on-premise.js?v=4.0"></script>
     <script type="module" src="script/mlp/app.js?v=4.0"></script>
     <script src="script/main.js?v=3.4"></script>
     <script src="script/mirza-widget.js?v=2.1"></script>
