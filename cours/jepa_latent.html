@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.5 Modèles JEPA et espace latent — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Les LLM et les générateurs d’images ou de vidéos sont des modèles génératifs : ils cherchent à prédire chaque mot ou chaque pixel exact. Pourtant, ce n’est…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/jepa_latent.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/jepa_latent.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="5.5 Modèles JEPA et espace latent — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Les LLM et les générateurs d’images ou de vidéos sont des modèles génératifs : ils cherchent à prédire chaque mot ou chaque pixel exact. Pourtant, ce n’est…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="5.5 Modèles JEPA et espace latent — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Les LLM et les générateurs d’images ou de vidéos sont des modèles génératifs : ils cherchent à prédire chaque mot ou chaque pixel exact. Pourtant, ce n’est…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "5.5 Modèles JEPA et espace latent",
+      "description": "Les LLM et les générateurs d’images ou de vidéos sont des modèles génératifs : ils cherchent à prédire chaque mot ou chaque pixel exact. Pourtant, ce n’est…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/jepa_latent.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 5 : Systèmes Avancés, Agents & Nouvelles Frontières",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5.5 Modèles JEPA et espace latent",
+          "item": "https://www.iaops.fr/cours/jepa_latent.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="jepa_latent">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 05</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 05 · Chapitre 5 : Systèmes Avancés, Agents &amp; Nouvelles Frontières</span>
+            </div>
+            <h2>Les modèles JEPA et l’espace latent</h2><p>Les <a href="llm.html" class="edu-inline-link"llm')">LLM</a> et les générateurs d’images ou de vidéos sont des modèles <strong>génératifs</strong> : ils cherchent à prédire chaque mot ou chaque pixel exact. Pourtant, ce n’est pas ainsi que fonctionne notre cerveau. Pour comprendre le monde physique et anticiper les conséquences d’une action, une autre famille d’architectures émerge : les modèles <strong>JEPA</strong> (<em>Joint Embedding Predictive Architecture</em>, proposés par Yann LeCun).</p><h3>D’abord : qu’est-ce que l’espace latent ?</h3><p>Le mot <em>latent</em> signifie « caché ». Lorsqu’un réseau de neurones observe une donnée brute très lourde (une photo de plusieurs millions de pixels, un flux audio), ses couches internes la résument en un vecteur de nombres beaucoup plus compact : c’est une coordonnée dans l’<strong>espace latent</strong> (généralisation des <a href="embedding.html" class="edu-inline-link"embedding')">embeddings</a> à toutes les formes de données).</p><figure class="edu-figure"><svg viewBox="0 0 520 158" role="img" aria-label="Passage de l’espace des données brutes à l’espace latent abstrait" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="20" width="218" height="124" rx="8" class="b-a"/><text x="117" y="42" class="ta" text-anchor="middle">Espace des pixels / mots</text><text x="117" y="66" class="ts" text-anchor="middle">• Chaque feuille qui bouge</text><text x="117" y="84" class="ts" text-anchor="middle">• Reflets exacts sur l’eau</text><text x="117" y="102" class="ts" text-anchor="middle">• Grain et bruit capteur</text><text x="117" y="126" class="ta" text-anchor="middle">Imprévisible et coûteux</text><line x1="228" y1="84" x2="292" y2="84" class="l-g" marker-end="url(#ah-g)"/><text x="260" y="72" class="tg" text-anchor="middle">Encodeur</text><rect x="294" y="20" width="218" height="124" rx="8" class="b-g"/><text x="403" y="42" class="tg" text-anchor="middle">Espace latent (abstrait)</text><text x="403" y="66" class="ts" text-anchor="middle">• Position et vitesse objets</text><text x="403" y="84" class="ts" text-anchor="middle">• Trajectoire du piéton</text><text x="403" y="102" class="ts" text-anchor="middle">• Relations physiques utiles</text><text x="403" y="126" class="tg" text-anchor="middle">Compact et prévisible</text></svg><figcaption>L’encodeur élimine les détails chaotiques pour ne garder que la structure abstraite dans l’espace latent.</figcaption></figure><h3>Pourquoi prédire tous les pixels est une impasse</h3><div class="edu-callout edu-c"><strong>L’exemple des feuilles dans le vent</strong><span>Imaginez que vous filmiez un carrefour bordé d’arbres. Pour prédire les deux prochaines secondes de la vidéo pixel par pixel, un modèle génératif gaspille 95 % de sa puissance de calcul à deviner la position exacte de chaque feuille agitée par le vent — un détail quasi aléatoire et inutile pour savoir si une voiture va griller le feu rouge.</span></div><h3>La réponse de JEPA : prédire dans l’espace abstrait</h3><p>Au lieu de prédire la donnée future <em>y</em> dans l’espace des pixels, JEPA comprime d’abord le présent <em>x</em> et le futur <em>y</em> dans l’espace latent, puis <strong>apprend à prédire la représentation abstraite du futur à partir de la représentation abstraite du présent</strong>.</p><figure class="edu-figure"><svg viewBox="0 0 520 226" role="img" aria-label="Architecture JEPA : prédiction dans l’espace latent" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="14" y="144" width="146" height="42" rx="6" class="b-c"/><text x="87" y="162" class="tc" text-anchor="middle">Contexte observé x</text><text x="87" y="178" class="ts" text-anchor="middle">Début de vidéo</text><line x1="87" y1="142" x2="87" y2="118" class="l-c" marker-end="url(#ah-c)"/><rect x="14" y="80" width="146" height="36" rx="6" class="b-c"/><text x="87" y="103" class="tc" text-anchor="middle">Encodeur contexte</text><line x1="87" y1="78" x2="87" y2="56" class="l-g" marker-end="url(#ah-g)"/><rect x="14" y="18" width="146" height="36" rx="6" class="b-g"/><text x="87" y="41" class="tg" text-anchor="middle">État latent s_x</text><line x1="162" y1="36" x2="188" y2="36" class="l-a" marker-end="url(#ah-a)"/><rect x="190" y="18" width="140" height="36" rx="6" class="b-a"/><text x="260" y="41" class="ta" text-anchor="middle">Prédicteur latent</text><rect x="194" y="82" width="132" height="32" rx="6" class="b-w"/><text x="260" y="103" class="ts" text-anchor="middle">Variable z (aléa)</text><line x1="260" y1="80" x2="260" y2="56" class="l-w" marker-end="url(#ah-w)"/><line x1="332" y1="36" x2="358" y2="36" class="l-a" marker-end="url(#ah-a)"/><rect x="360" y="18" width="146" height="36" rx="6" class="b-g"/><text x="433" y="41" class="tg" text-anchor="middle">État cible s_y</text><line x1="433" y1="78" x2="433" y2="56" class="l-p" marker-end="url(#ah-p)"/><rect x="360" y="80" width="146" height="36" rx="6" class="b-p"/><text x="433" y="103" class="tp" text-anchor="middle">Encodeur cible</text><line x1="433" y1="142" x2="433" y2="118" class="l-p" marker-end="url(#ah-p)"/><rect x="360" y="144" width="146" height="42" rx="6" class="b-p"/><text x="433" y="162" class="tp" text-anchor="middle">Cible future y</text><text x="433" y="178" class="ts" text-anchor="middle">Suite de la vidéo</text><text x="260" y="208" class="ts" text-anchor="middle">Prédiction dans l’espace latent : aucun pixel de y n’est généré</text></svg><figcaption>Architecture JEPA : l’encodeur extrait l’essentiel, et le prédicteur opère uniquement entre états latents.</figcaption></figure><p>Comme plusieurs futurs restent possibles (la voiture peut tourner à gauche ou continuer tout droit), une petite variable latente <strong>z</strong> représente cette incertitude.</p><h3>Modèle génératif contre JEPA</h3><table class="edu-table"><thead><tr><th></th><th>Modèle génératif (LLM, Diffusion)</th><th>Architecture JEPA (I-JEPA, V-JEPA)</th></tr></thead><tbody><tr><td>Ce qui est prédit</td><td>Les tokens ou les pixels bruts</td><td>La représentation abstraite dans l’espace latent</td></tr><tr><td>Détails imprévisibles</td><td>Doit tout reconstruire (texture, bruit)</td><td>Ignorés par l’encodeur</td></tr><tr><td>Objectif principal</td><td>Produire du texte, une image ou une vidéo</td><td>Comprendre la dynamique du monde et planifier</td></tr><tr><td>Efficacité d’apprentissage</td><td>Très gourmand en données et en calcul</td><td>Apprend des concepts visuels et physiques plus vite</td></tr></tbody></table><h3>Le défi technique : éviter l’effondrement (Collapse)</h3><p>Si l’on entraîne simplement deux encodeurs à produire des vecteurs proches, le réseau trouve vite une triche : produire le vecteur <code>[0, 0, 0...]</code> pour absolument toutes les images ! La prédiction devient alors parfaite (0 = 0), mais le modèle n’a rien appris. Les architectures JEPA empêchent cet effondrement en forçant les vecteurs latents à rester variés sur l’ensemble des données et en faisant évoluer l’encodeur cible lentement par moyenne mobile.</p><h3>Vers des « modèles du monde » (World Models)</h3><p>En prédisant dans l’espace latent ce qui va se passer si un robot ou un agent effectue telle action, JEPA vise à doter l’IA d’un <strong>modèle interne du monde</strong> capable de simuler mentalement différentes trajectoires avant d’agir — sans passer par le langage mot à mot.</p>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/jepa_latent">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="mcp.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">5.4 Le protocole MCP (et ses limites)</span></a>
+            <a href="system_one_jev.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">5.6 Modèles System One (type Jev) vs LLM</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

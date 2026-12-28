@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.6 L’entraînement d’un modèle IA — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Utiliser un LLM déjà entraîné s’appelle l’ inférence (voir le cours suivant sur l’inférence et les serveurs d’inférence ). Mais avant de pouvoir répondre à…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/training.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/training.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="2.6 L’entraînement d’un modèle IA — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Utiliser un LLM déjà entraîné s’appelle l’ inférence (voir le cours suivant sur l’inférence et les serveurs d’inférence ). Mais avant de pouvoir répondre à…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.6 L’entraînement d’un modèle IA — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Utiliser un LLM déjà entraîné s’appelle l’ inférence (voir le cours suivant sur l’inférence et les serveurs d’inférence ). Mais avant de pouvoir répondre à…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "2.6 L’entraînement d’un modèle IA",
+      "description": "Utiliser un LLM déjà entraîné s’appelle l’ inférence (voir le cours suivant sur l’inférence et les serveurs d’inférence ). Mais avant de pouvoir répondre à…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/training.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 2 : Fondations du Machine Learning",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2.6 L’entraînement d’un modèle IA",
+          "item": "https://www.iaops.fr/cours/training.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="training">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 02</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 02 · Chapitre 2 : Fondations du Machine Learning</span>
+            </div>
+            <h2>L’entraînement : comment un modèle apprend (et pourquoi ça coûte une fortune)</h2><p>Utiliser un <a href="llm.html" class="edu-inline-link"llm')">LLM</a> déjà entraîné s’appelle l’<strong>inférence</strong> (voir le cours suivant sur <a href="inference_servers.html" class="edu-inline-link"inference_servers')">l’inférence et les serveurs d’inférence</a>). Mais avant de pouvoir répondre à la moindre question, le modèle naît avec des milliards de poids totalement aléatoires : il ne sait sortir que du charabia. L’<strong>entraînement</strong> est le processus industriel qui sculpte ces milliards de paramètres.</p><h3>1. Le moteur mathématique : Forward, Loss, Backprop, Optimiseur</h3><p>Que l’on entraîne un petit réseau ou un LLM géant, la mécanique repose toujours sur une boucle en 4 temps :</p><ol><li><strong>Passe avant (Forward Pass)</strong> : on montre au modèle un texte tronqué (<em>« Le chat chasse la… »</em>) et il prédit les probabilités du mot suivant.</li><li><strong>Fonction de coût (Loss / Cross-Entropy)</strong> : on mesure mathématiquement son erreur par rapport au vrai mot du texte d’origine (<em>« souris »</em>).</li><li><strong>Rétropropagation (Backpropagation)</strong> : en remontant le réseau couche par couche depuis la fin (règle de dérivation en chaîne), on calcule le <strong>gradient</strong> de chaque poids : dans quel sens et de combien faut-il tourner chaque bouton pour réduire l’erreur ?</li><li><strong>Optimiseur (AdamW)</strong> : il met effectivement à jour tous les poids d’un minuscule pas (le <em>learning rate</em>) en tenant compte de l’élan accumulé (<em>momentum</em>).</li></ol><figure class="edu-figure"><svg viewBox="0 0 520 220" role="img" aria-label="Boucle d’entraînement et répartition de la mémoire VRAM entre poids, gradients, optimiseur et activations" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">Boucle d’entraînement d’un réseau de neurones</text><rect x="8" y="28" width="116" height="48" rx="6" class="b-c"/><text x="66" y="49" class="tc" text-anchor="middle">1. Forward</text><text x="66" y="67" class="ts" text-anchor="middle">Prédiction y</text><line x1="126" y1="52" x2="136" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="138" y="28" width="116" height="48" rx="6" class="b-a"/><text x="196" y="49" class="ta" text-anchor="middle">2. Loss</text><text x="196" y="67" class="ts" text-anchor="middle">Calcul erreur</text><line x1="256" y1="52" x2="266" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="268" y="28" width="116" height="48" rx="6" class="b-p"/><text x="326" y="49" class="tp" text-anchor="middle">3. Backprop</text><text x="326" y="67" class="ts" text-anchor="middle">Gradients</text><line x1="386" y1="52" x2="396" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="398" y="28" width="114" height="48" rx="6" class="b-g"/><text x="455" y="49" class="tg" text-anchor="middle">4. Optimiseur</text><text x="455" y="67" class="ts" text-anchor="middle">Maj poids W</text><path d="M455 78 C455 112 66 112 66 78" class="l-g" fill="none" marker-end="url(#ah-g)"/><text x="260" y="132" class="tg" text-anchor="middle">Lot (batch) suivant : les poids W s’affinent pas à pas</text><text x="260" y="158" class="ta" text-anchor="middle">Répartition VRAM en entraînement (4× à 6× plus que l’inférence) :</text><rect x="10" y="168" width="92" height="34" rx="4" class="b-c"/><text x="56" y="189" class="tc" text-anchor="middle">Poids 14G</text><rect x="106" y="168" width="102" height="34" rx="4" class="b-p"/><text x="157" y="189" class="tp" text-anchor="middle">Grad. 14G</text><rect x="212" y="168" width="188" height="34" rx="4" class="b-a"/><text x="306" y="189" class="ta" text-anchor="middle">Optimiseur Adam 56G</text><rect x="404" y="168" width="106" height="34" rx="4" class="b-g"/><text x="457" y="189" class="tg" text-anchor="middle">Activations</text></svg><figcaption>Les 4 étapes d’un pas d’entraînement et l’explosion de la mémoire VRAM nécessaire.</figcaption></figure><h3>2. Pourquoi entraîner consomme 4 à 6 fois plus de VRAM que l’inférence ?</h3><p>En inférence, il suffit de charger les poids du modèle en mémoire (environ 14 Go en FP16 pour un modèle de 7 milliards de paramètres). Mais pendant l’entraînement, la <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">VRAM du GPU</a> doit stocker simultanément :</p><ul><li><strong>Les poids du modèle</strong> (14 Go).</li><li><strong>Les gradients</strong> : un nombre par poids pour savoir comment le modifier (14 Go).</li><li><strong>Les états de l’optimiseur Adam</strong> : l’historique de la moyenne et de la variance de chaque poids en haute précision FP32 (jusqu’à 56 Go !).</li><li><strong>Les activations intermédiaires</strong> : tous les résultats de toutes les couches de la passe avant, qu’il faut garder en mémoire en attendant la passe arrière.</li></ul><p>C’est pour cela qu’un modèle qui tourne sur un seul GPU grand public en inférence exige toute une grappe de serveurs (parallélisme de données, Tensor Parallelism, DeepSpeed ZeRO / FSDP) pour être entraîné de zéro.</p><h3>3. Les 3 grandes phases de la vie d’un LLM</h3><table class="edu-table"><thead><tr><th>Phase</th><th>Données utilisées</th><th>Coût &amp; Durée</th><th>Résultat obtenu</th></tr></thead><tbody><tr><td><strong>1. Pré-entraînement</strong> (Pre-training)</td><td>Des milliers de milliards de mots bruts (web, livres, code)</td><td>Des milliers de GPU pendant des mois (millions d’euros)</td><td>Un « modèle de base » qui complète du texte mais ne sait pas dialoguer</td></tr><tr><td><strong>2. Fine-tuning supervisé</strong> (SFT)</td><td>10 000 à 100 000 exemples de dialogues (Question → Réponse idéale)</td><td>Quelques GPU pendant quelques heures ou jours</td><td>Un assistant qui comprend les consignes et adopte le bon format</td></tr><tr><td><strong>3. Alignement</strong> (RLHF, DPO, GRPO)</td><td>Paires de réponses (Préférée vs Rejetée) ou récompenses vérifiables</td><td>Modéré (heures à jours)</td><td>Un modèle précis, aligné et entraîné au raisonnement</td></tr></tbody></table><h3>4. L’astuce MLOps : le Fine-Tuning léger avec LoRA et QLoRA</h3>
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \left( B \times A \right)">W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \left( B \times A \right)</div>
+    <span class="formula-note">Décomposition de rang faible LoRA : poids de base gelés W₀ et adaptateurs légers B et A de rang r</span>
+</div><div class="edu-callout edu-c"><strong>Principe de LoRA (Low-Rank Adaptation)</strong><span>Au lieu de réécrire les 70 milliards de poids d’un modèle pour lui apprendre le jargon bancaire ou médical, on gèle 100 % du modèle d’origine et on branche sur le côté deux toutes petites matrices A et B (moins de 1 % des poids).</span></div><figure class="edu-figure"><svg viewBox="0 0 520 144" role="img" aria-label="Principe de LoRA : les poids du modèle restent gelés tandis que deux petites matrices de rang faible sont entraînées" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">Fine-tuning LoRA : geler le modèle et entraîner un mini-détour</text><rect x="24" y="38" width="188" height="90" rx="8" class="b-c"/><text x="118" y="72" class="tc" text-anchor="middle">Poids originaux W</text><text x="118" y="92" class="ts" text-anchor="middle">GELÉS (99 % des poids)</text><text x="118" y="110" class="ts" text-anchor="middle">0 gradient stocké</text><rect x="236" y="38" width="128" height="36" rx="6" class="b-a"/><text x="300" y="61" class="ta" text-anchor="middle">Matrice A (r=16)</text><line x1="300" y1="76" x2="300" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="236" y="92" width="128" height="36" rx="6" class="b-a"/><text x="300" y="115" class="ta" text-anchor="middle">Matrice B (r=16)</text><text x="444" y="72" class="tg" text-anchor="middle">Adaptateur LoRA</text><text x="444" y="92" class="ts" text-anchor="middle">&lt; 1 % des poids</text><text x="444" y="110" class="tg" text-anchor="middle">Seul entraîné !</text></svg><figcaption>Avec LoRA / QLoRA, seuls les petits adaptateurs orange sont modifiés : plus besoin de stocker les gradients ni l’optimiseur du modèle géant.</figcaption></figure><p>Avec <strong>QLoRA</strong>, on compresse même le modèle gelé en 4 bits tout en entraînant l’adaptateur LoRA en 16 bits : cela permet de spécialiser un grand modèle sur une seule carte graphique, et d’interchanger plusieurs petits adaptateurs (quelques dizaines de mégaoctets) à la volée sur le même serveur.</p>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/training">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="mlp.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">2.5 Multi-Layer Perceptron (Deep Learning)</span></a>
+            <a href="rnn.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">3.1 RNN et LSTM</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

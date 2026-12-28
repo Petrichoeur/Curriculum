@@ -33,7 +33,7 @@
   {
     "title": "Flop-o-Matic",
     "url": "https://github.com/Petrichoeur/Flop-o-Matic",
-    "description": "Calculadora da Web para estimar os requisitos de GPU de um modelo de aprendizado profundo, combinando tamanho do modelo, quantificação e comprimento do contexto.",
+    "description": "Calculadora da Web para estimar os requisitos de GPU de um modelo de aprendizado profundo, combinando tamanho do modelo, quantização e comprimento do contexto.",
     "tags": [
       "GPU",
       "LLM",
@@ -66,7 +66,7 @@
   {
     "title": "Hidra.sh",
     "url": "https://github.com/orurmedon/hydra.sh",
-    "description": "Gerenciador SSH web de última geração com 'memória fotográfica'. Captura sessões inteiras e usa IA para análise e pesquisa avançada do histórico de pedidos.",
+    "description": "Gerenciador SSH web de última geração com 'memória fotográfica'. Captura sessões inteiras e usa IA para análise e pesquisa avançada do histórico de comandos.",
     "tags": [
       "Shell",
       "SSH",

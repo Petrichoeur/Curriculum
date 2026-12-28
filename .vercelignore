@@ -1,0 +1,6 @@
+tools/
+pedaschem.md
+README.md
+.env.example
+__pycache__/
+*.pyc

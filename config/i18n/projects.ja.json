@@ -66,7 +66,7 @@
   {
     "title": "ヒドラ.sh",
     "url": "https://github.com/orurmedon/hydra.sh",
-    "description": "「写真メモリ」を備えた次世代の Web SSH マネージャー。セッション全体をキャプチャし、AI を使用して注文履歴の分析と高度な検索を行います。",
+    "description": "「写真メモリ」を備えた次世代の Web SSH マネージャー。セッション全体をキャプチャし、AI を使用してコマンド履歴の分析と高度な検索を行います。",
     "tags": [
       "Shell",
       "SSH",

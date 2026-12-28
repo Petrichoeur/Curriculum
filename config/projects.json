@@ -44,7 +44,7 @@
   {
     "title": "Neural Net from scratch",
     "url": "https://github.com/Petrichoeur/Neural_Net_from_scratch",
-    "description": "Parcours de’implémentation pas à pas des réseaux de neurones, du perceptron à la rétropropagation, entièrement en notebooks Jupyter et sans framework. Le socle des ateliers de pédagogie dispensés sur ce site.",
+    "description": "Parcours d'implémentation pas à pas des réseaux de neurones, du perceptron à la rétropropagation, entièrement en notebooks Jupyter et sans framework. Le socle des ateliers de pédagogie dispensés sur ce site.",
     "tags": [
       "Python",
       "Numpy",

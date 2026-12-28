@@ -1,41 +1,23 @@
 {
   "identity": {
     "name": "Florian Bobo",
-    "birth_date": "1992-07-01",
-    "location": "Pérols, Montpellier, França",
+    "location": "Montpellier, França",
     "role": "Líder técnico de IA e MLOps",
     "tagline": "Engenheiro apaixonado. Alérgico às besteiras do LinkedIn, obcecado por Código Limpo e pela lucratividade dos algoritmos.",
-    "email": "florian.bobo34@gmail.com",
     "linkedin": "linkedin.com/in/fb66",
     "website": "iaops.fr",
-    "cv_link": ""
+    "cv_link": "data/cv.pdf",
+    "birth_year": 1992
   },
   "inner_circle": {
-    "son": {
-      "birth": "2017-02-02",
-      "desc": "Curioso e estruturante, obriga-me a popularizar o mundo."
-    },
-    "daughter": {
-      "birth": "2020-12-09",
-      "desc": "Bateria elétrica sem botão de desligar."
-    },
+    "family": "Em um relacionamento com uma desenvolvedora C#, pai de duas crianças curiosas e cheias de energia que me motivam a simplificar conceitos.",
     "pet": {
       "name": "Gojo",
       "breed": "Cruzamento Labrador/Malinois",
       "personality": "Tornado de amor e bobagem — meu espelho animal."
     },
-    "girlfriend": {
-      "name": "Angélique",
-      "birth": "1994-04-26",
-      "job": "Desenvolvedor C#",
-      "note": "Minha companheira, não casada, nem mãe dos meus filhos."
-    },
     "team": {
-      "Maxime": "Líder de esquadrão, vendedor de núcleo",
-      "Tony": "Especialista em DevOps estrondoso",
-      "Michel": "Canivete suíço de infraestrutura",
-      "Mina": "Gerente de projetos que tem a resposta para tudo",
-      "Imad": "Recém-chegado, apaixonado por arquiteturas complexas de IA"
+      "Squad MLOps & DevOps": "Equipe unida de 5 engenheiros (infraestrutura, DevOps, gestão de projetos e arquitetura de IA)"
     }
   },
   "psychology": {

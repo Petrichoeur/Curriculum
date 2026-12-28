@@ -33,7 +33,7 @@
   {
     "title": "Flop-o-Matic",
     "url": "https://github.com/Petrichoeur/Flop-o-Matic",
-    "description": "Webrechner zur Schätzung der GPU-Anforderungen eines Deep-Learning-Modells durch Kombination von Modellgröße, Quantifizierung und Kontextlänge.",
+    "description": "Webrechner zur Schätzung der GPU-Anforderungen eines Deep-Learning-Modells durch Kombination von Modellgröße, Quantisierung und Kontextlänge.",
     "tags": [
       "GPU",
       "LLM",

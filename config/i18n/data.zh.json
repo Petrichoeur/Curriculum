@@ -1,41 +1,23 @@
 {
   "identity": {
     "name": "Florian Bobo",
-    "birth_date": "1992-07-01",
-    "location": "佩罗尔斯, 蒙彼利埃, 法国",
+    "location": "法国蒙彼利埃",
     "role": "AI 和 MLOps 技术主管",
     "tagline": "充满激情的工程师。对 LinkedIn 的废话过敏，痴迷于干净代码和算法的盈利能力。",
-    "email": "florian.bobo34@gmail.com",
     "linkedin": "linkedin.com/in/fb66",
     "website": "iaops.fr",
-    "cv_link": ""
+    "cv_link": "data/cv.pdf",
+    "birth_year": 1992
   },
   "inner_circle": {
-    "son": {
-      "birth": "2017-02-02",
-      "desc": "好奇心和结构化迫使我普及世界。"
-    },
-    "daughter": {
-      "birth": "2020-12-09",
-      "desc": "没有关闭按钮的电池。"
-    },
+    "family": "伴侣是一名 C# 开发者，两个好奇、充满活力的孩子的父亲，他们推动我把复杂概念讲清楚。",
     "pet": {
       "name": "Gojo",
       "breed": "拉布拉多/马里诺犬杂交",
       "personality": "爱与胡言乱语的龙卷风——我的动物镜子。"
     },
-    "girlfriend": {
-      "name": "Angélique",
-      "birth": "1994-04-26",
-      "job": "开发C#",
-      "note": "我的伴侣，未婚，也不是我孩子的母亲。"
-    },
     "team": {
-      "Maxime": "班长，骨子里的推销员",
-      "Tony": "雷霆万钧的 DevOps 专家",
-      "Michel": "基础设施的瑞士军刀",
-      "Mina": "项目经理对一切问题都有答案",
-      "Imad": "新人，对复杂的AI架构充满热情"
+      "Squad MLOps & DevOps": "由 5 名工程师组成的紧密团队（基础设施、DevOps、项目管理和 AI 架构）"
     }
   },
   "psychology": {

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 Le Perceptron — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le Perceptron est l&#x27;ancêtre historique de tous…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/perceptron.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/perceptron.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="2.4 Le Perceptron — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le Perceptron est l&#x27;ancêtre historique de tous…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.4 Le Perceptron — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le Perceptron est l&#x27;ancêtre historique de tous…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "2.4 Le Perceptron",
+      "description": "Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le Perceptron est l'ancêtre historique de tous…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/perceptron.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 2 : Fondations du Machine Learning",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2.4 Le Perceptron",
+          "item": "https://www.iaops.fr/cours/perceptron.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="perceptron">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 02</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 02 · Chapitre 2 : Fondations du Machine Learning</span>
+            </div>
+            <h2>Le Perceptron (1957) : Le Premier Neurone Artificiel</h2>
+<p>Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le <strong>Perceptron</strong> est l'ancêtre historique de tous les réseaux de neurones artificiels. Conçu à l'origine comme une machine physique électromécanique (le Mark I Perceptron), il constitue le modèle élémentaire d'un classifieur linéaire binaire.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogie du jury d'admission</strong>
+    <span>Imaginez un jury d'examen qui évalue un candidat à partir de plusieurs notes numériques <span class="math-tex" data-tex="x_1, x_2, \dots, x_d">x_1, x_2, \dots, x_d</span>. Chaque juré attribue un coefficient d'importance différent à chaque matière (les poids synaptiques <span class="math-tex" data-tex="w_i">w_i</span>). Le jury calcule la moyenne pondérée globale et la compare à un seuil d'admission strict <span class="math-tex" data-tex="b">b</span>. Si le total dépasse le seuil, le candidat est admis (<span class="math-tex" data-tex="+1">+1</span>), sinon il est rejeté (<span class="math-tex" data-tex="0">0</span> ou <span class="math-tex" data-tex="-1">-1</span>).</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Architecture mathématique d'un Perceptron" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="perc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Entrées x_i -->
+    <circle cx="50" cy="45" r="15" class="b-c"/>
+    <text x="50" y="49" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="90" r="15" class="b-c"/>
+    <text x="50" y="94" class="tc" text-anchor="middle">x₂</text>
+    <circle cx="50" cy="135" r="15" class="b-c"/>
+    <text x="50" y="139" class="tc" text-anchor="middle">x_d</text>
+
+    <!-- Connexions pondérées w_i -->
+    <line x1="65" y1="45" x2="190" y2="85" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="55" class="ts" text-anchor="middle">w₁</text>
+    <line x1="65" y1="90" x2="190" y2="90" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="80" class="ts" text-anchor="middle">w₂</text>
+    <line x1="65" y1="135" x2="190" y2="95" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="125" class="ts" text-anchor="middle">w_d</text>
+
+    <!-- Nœud Sommateur -->
+    <circle cx="210" cy="90" r="22" class="b-p"/>
+    <text x="210" y="85" class="tp" text-anchor="middle">∑</text>
+    <text x="210" y="103" class="ts" text-anchor="middle">+ b</text>
+
+    <!-- Connexion vers Fonction d'activation -->
+    <line x1="232" y1="90" x2="280" y2="90" class="l-p" marker-end="url(#perc-arr)"/>
+    <text x="256" y="80" class="ts" text-anchor="middle">z</text>
+
+    <!-- Boîte Fonction d'activation -->
+    <rect x="290" y="65" width="65" height="50" rx="6" class="b-g"/>
+    <path d="M300,105 L322,105 L322,75 L345,75" stroke="#00ffaa" stroke-width="2" fill="none"/>
+
+    <!-- Sortie y_chapeau -->
+    <line x1="355" y1="90" x2="440" y2="90" class="l-g" marker-end="url(#perc-arr)"/>
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="125" class="ts" text-anchor="middle">Classe</text>
+</svg>
+<figcaption>Schéma synoptique du Perceptron : somme pondérée des entrées, addition du biais, et passage par le seuil d'activation.</figcaption>
+</figure>
+
+<h3>1. Formulation mathématique rigoureuse</h3>
+<p>Le calcul opéré par le neurone artificiel s'effectue en deux étapes successives :</p>
+<ol>
+    <li>Calcul de la combinaison linéaire des entrées pondérées par les poids synaptiques, auquel s'additionne un terme de biais scalaire <span class="math-tex" data-tex="b">b</span> :
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b">z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b</div>
+            <span class="formula-note">Potentiel post-synaptique z résultant du produit scalaire entre poids et entrées</span>
+        </div>
+    </li>
+    <li>Application de la fonction de transfert à échelon (fonction de Heaviside) :
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}">\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}</div>
+            <span class="formula-note">Activation de Heaviside produisant une prédiction catégorielle binaire</span>
+        </div>
+    </li>
+</ol>
+
+<h3>2. L'interprétation géométrique : L'hyperplan séparateur</h3>
+<p>Géométriquement, l'équation <span class="math-tex" data-tex="\mathbf{w}^\top \mathbf{x} + b = 0">\mathbf{w}^\top \mathbf{x} + b = 0</span> définit une frontière de décision linéaire (une droite en 2D, un plan en 3D, ou un hyperplan en dimension <span class="math-tex" data-tex="d">d</span>). Le vecteur de poids <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> est orthogonal à cette frontière et pointe directement vers la région de l'espace classée positivement.</p>
+
+<h3>3. L'algorithme d'apprentissage de Rosenblatt</h3>
+<p>Le Perceptron apprend en ajustant ses poids de manière incrémentale à chaque observation <span class="math-tex" data-tex="(\mathbf{x}_k, y_k)">(\mathbf{x}_k, y_k)</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})">\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})</div>
+    <span class="formula-note">Règle de mise à jour du Perceptron avec le taux d'apprentissage η ∈ ]0, 1]</span>
+</div>
+
+<ul>
+    <li>Si la prédiction est exacte (<span class="math-tex" data-tex="\hat{y} = y">\hat{y} = y</span>), l'erreur <span class="math-tex" data-tex="y - \hat{y} = 0">y - \hat{y} = 0</span> : aucun poids n'est modifié.</li>
+    <li>Si le modèle prédit <span class="math-tex" data-tex="0">0</span> au lieu de <span class="math-tex" data-tex="1">1</span>, le vecteur <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> pivote en s'additionnant à <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span> pour rapprocher l'hyperplan du point omis.</li>
+    <li>Si le modèle prédit <span class="math-tex" data-tex="1">1</span> au lieu de <span class="math-tex" data-tex="0">0</span>, le vecteur <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> pivote dans la direction opposée en se soustrayant à <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span>.</li>
+</ul>
+
+<p><strong>Théorème de convergence de Novikoff (1962) :</strong> si les données d'entraînement sont strictement linéairement séparables, l'algorithme converge de manière garantie en un nombre fini d'étapes vers une frontière sans aucune erreur.</p>
+
+<h3>4. La limite historique : L'impossibilité du XOR (1969)</h3>
+<p>En 1969, Marvin Minsky et Seymour Papert publient leur célèbre ouvrage <em>Perceptrons</em>, dans lequel ils démontrent mathématiquement qu'un neurone unique est structurellement incapable d'apprendre la fonction logique <strong>OU Exclusif (XOR)</strong>. Comme les points de classes opposées sont disposés en diagonale, aucune droite continue ne peut les séparer. Cette démonstration entraîna le premier gel majeur des financements de la recherche en IA (le premier « hiver de l'IA »), jusqu'à l'avènement des réseaux multicouches.</p>
+
+
+<div class="edu-callout edu-g">
+    <strong>Ce qu'il faut retenir du Perceptron</strong>
+    <span>Le neurone élémentaire calcule une simple somme pondérée suivie d'un seuil. S'il est élégant et rapide, sa linéarité stricte le condamne à échouer dès que les données ne sont pas séparables par une droite. Pour surmonter cette barrière, il est indispensable d'empiler plusieurs neurones dans un réseau multicouches (MLP) doté de non-linéarités.</span>
+</div>
+
+            
+            <div class="colab-card">
+                <div class="colab-icon"></div>
+                <div class="colab-info"><h4>ENVIRONNEMENT PYTHON DÉTECTÉ</h4><p>Exécuter la simulation interactive.</p></div>
+                <a href="https://colab.research.google.com/github/Petrichoeur/Neural_Net_from_scratch/blob/master/Perceptron_from_scratch.ipynb" target="_blank" rel="noopener noreferrer" class="colab-btn">INITIALISER NOTEBOOK_</a>
+            </div>
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/perceptron">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="DataShift.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">2.3 Data Shift (Dérives de données)</span></a>
+            <a href="mlp.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">2.5 Multi-Layer Perceptron (Deep Learning)</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

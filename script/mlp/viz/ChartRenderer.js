@@ -15,17 +15,20 @@ export class ChartRenderer {
         const rect = this.canvas.getBoundingClientRect();
         const targetW = Math.round(rect.width) || 500;
         const targetH = Math.round(rect.height) || 380;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const physicalW = Math.round(targetW * dpr);
+        const physicalH = Math.round(targetH * dpr);
 
         // Ne réassigner canvas.width/height que si la taille a changé : cette
-        // propriété réalloue le backing store et reset le contexte 2D. Sans ce
-        // garde-fou, on le faisait 60 fois par seconde pendant l'entraînement.
-        if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
-            this.canvas.width = targetW;
-            this.canvas.height = targetH;
+        // propriété réalloue le backing store et reset le contexte 2D.
+        if (this.canvas.width !== physicalW || this.canvas.height !== physicalH) {
+            this.canvas.width = physicalW;
+            this.canvas.height = physicalH;
         }
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const w = this.canvas.width;
-        const h = this.canvas.height;
+        const w = targetW;
+        const h = targetH;
         this.ctx.clearRect(0, 0, w, h);
 
         let px = 45, py = 25;

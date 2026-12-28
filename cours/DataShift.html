@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 Data Shift (Dérives de données) — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/DataShift.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/DataShift.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="2.3 Data Shift (Dérives de données) — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.3 Data Shift (Dérives de données) — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "2.3 Data Shift (Dérives de données)",
+      "description": "En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/DataShift.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 2 : Fondations du Machine Learning",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2.3 Data Shift (Dérives de données)",
+          "item": "https://www.iaops.fr/cours/DataShift.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="DataShift">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 02</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 02 · Chapitre 2 : Fondations du Machine Learning</span>
+            </div>
+            <h2>Data Shift & Dérives de Données</h2>
+<p>En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement calibré. Pourtant, quelques semaines après sa mise en service dans une infrastructure réelle, ses performances s'effondrent souvent sans qu'aucun bug logiciel n'apparaisse dans les logs. C'est le phénomène de <strong>Data Shift</strong>.</p>
+
+<div class="edu-callout edu-a">
+    <strong>L'analogie de la carte météo</strong>
+    <span>Un modèle prédictif est comparable à une carte météo calculée à partir des relevés des dix dernières années. Si le réchauffement climatique altère la circulation des vents ou si une canicule historique survient, la carte devient fausse non pas parce que le calcul était erroné, mais parce que le monde physique réel a changé. L'AIOps a pour mission de mesurer en continu si les données d'aujourd'hui ressemblent encore à celles d'hier.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Les trois types de dérive de données" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Cadre 1: Covariate Shift -->
+    <rect x="15" y="20" width="155" height="140" rx="8" class="b-c"/>
+    <text x="92" y="42" class="tc" text-anchor="middle">1. Covariate Shift</text>
+    <path d="M30,120 Q60,50 92,120" stroke="#00f3ff" stroke-width="1.8" fill="none"/>
+    <path d="M60,120 Q92,70 145,120" stroke="#e879f9" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+    <text x="92" y="138" class="ts" text-anchor="middle">P(X) varie</text>
+    <text x="92" y="152" class="ts" text-anchor="middle">P(Y|X) reste stable</text>
+
+    <!-- Cadre 2: Prior Shift -->
+    <rect x="182" y="20" width="155" height="140" rx="8" class="b-p"/>
+    <text x="260" y="42" class="tp" text-anchor="middle">2. Prior Shift</text>
+    <rect x="200" y="70" width="45" height="50" class="b-c"/>
+    <rect x="275" y="95" width="45" height="25" class="b-p"/>
+    <text x="260" y="138" class="ts" text-anchor="middle">P(Y) varie</text>
+    <text x="260" y="152" class="ts" text-anchor="middle">Proportion des classes</text>
+
+    <!-- Cadre 3: Concept Drift -->
+    <rect x="350" y="20" width="155" height="140" rx="8" class="b-a"/>
+    <text x="427" y="42" class="ta" text-anchor="middle">3. Concept Drift</text>
+    <line x1="370" y1="120" x2="480" y2="60" stroke="#00ffaa" stroke-width="2"/>
+    <line x1="370" y1="60" x2="480" y2="120" stroke="#ffaa00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="427" y="138" class="ts" text-anchor="middle">P(Y|X) change !</text>
+    <text x="427" y="152" class="ts" text-anchor="middle">La loi sous-jacente mute</text>
+</svg>
+<figcaption>Illustration schématique des trois visages de la dérive en production : entrées, cibles ou logique sous-jacente.</figcaption>
+</figure>
+
+<h3>1. Les trois visages de la dérive statistique</h3>
+<p>D'un point de vue probabiliste, un modèle modélise la distribution conjointe <span class="math-tex" data-tex="P(X, Y) = P(X) \cdot P(Y \mid X)">P(X, Y) = P(X) \cdot P(Y \mid X)</span>. La dérive se décline sous trois formes distinctes :</p>
+<ul>
+    <li><strong>Covariate Shift (Dérive des variables explicatives)</strong> : la distribution des entrées <span class="math-tex" data-tex="P(X)">P(X)</span> change, mais la relation causale avec la sortie <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> reste inchangée. <em>Exemple :</em> un modèle d'octroi de crédit entraîné sur des salariés trentenaires reçoit soudainement une majorité de demandes émanant d'étudiants ou de retraités.</li>
+    <li><strong>Prior Probability Shift (Dérive de la cible)</strong> : la proportion a priori des classes <span class="math-tex" data-tex="P(Y)">P(Y)</span> change alors que <span class="math-tex" data-tex="P(X \mid Y)">P(X \mid Y)</span> reste stable. <em>Exemple :</em> lors d'une vague d'attaques cyber ou d'une crise économique, le taux d'événements frauduleux passe brusquement de 0,1 % à 8 % du trafic total.</li>
+    <li><strong>Concept Drift (Dérive de concept)</strong> : c'est la forme la plus insidieuse. La relation intime <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> se modifie elle-même. Un comportement autrefois caractéristique d'un utilisateur légitime devient désormais un vecteur de fraude.</li>
+</ul>
+
+<h3>2. Indicateurs statistiques de détection en temps réel</h3>
+<p>Pour détecter la dérive avant que les utilisateurs ne subissent des erreurs en chaîne, les ingénieurs d'infrastructure utilisent des métriques quantitatives de distance statistique :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)">\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)</div>
+    <span class="formula-note">Indice de Stabilité de Population (PSI) comparant la distribution de référence P à la distribution actuelle Q</span>
+</div>
+
+<p>Le seuil d'interprétation industrielle du <strong>Population Stability Index (PSI)</strong> est universellement normalisé :</p>
+<ul>
+    <li><span class="math-tex" data-tex="\text{PSI} < 0{,}1">\text{PSI} < 0{,}1</span> : distribution parfaitement stable, aucune dérive détectable.</li>
+    <li><span class="math-tex" data-tex="0{,}1 \le \text{PSI} \le 0{,}25">0{,}1 \le \text{PSI} \le 0{,}25</span> : dérive modérée, mise sous surveillance renforcée des prédictions.</li>
+    <li><span class="math-tex" data-tex="\text{PSI} > 0{,}25">\text{PSI} > 0{,}25</span> : dérive significative critique, réentraînement immédiat ou bascule sur modèle de secours.</li>
+</ul>
+
+<h3>3. Stratégies d'ingénierie et de remédiation continue</h3>
+<p>Face à un monde en mutation permanente, plusieurs solutions techniques sont déployées :</p>
+<ul>
+    <li><strong>Fenêtres d'entraînement glissantes (Sliding Windows)</strong> : au lieu d'entraîner sur l'historique complet depuis cinq ans, le modèle est réentraîné régulièrement sur les <span class="math-tex" data-tex="N">N</span> dernières semaines glissantes.</li>
+    <li><strong>Déploiement fantôme (Shadow Deployment)</strong> : un modèle fraîchement réentraîné reçoit en miroir le trafic de production sans agir directement, permettant de comparer en temps réel ses décisions à celles de la version stable.</li>
+    <li><strong>Pondération par l'importance</strong> : rééquilibrer la fonction de perte en multipliant chaque exemple historique par le ratio de vraisemblance <span class="math-tex" data-tex="P_{\text{prod}}(x) / P_{\text{train}}(x)">P_{\text{prod}}(x) / P_{\text{train}}(x)</span>.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-datashift">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // MLOPS_01</span>
+            <h3>SIMULATEUR DE DATA SHIFT & DÉTECTION PSI EN TEMPS RÉEL</h3>
+        </div>
+        <span class="sim-status-pulse">SURVEILLANCE PRODUCTION</span>
+    </div>
+    <p class="sim-desc">
+        Injectez différents scénarios de dérive sur vos données de production et observez la divergence entre la distribution d'apprentissage (Train) et la distribution réelle (Prod). Surveillez l'indice <strong>PSI</strong> (Population Stability Index) et déclenchez les actions de remédiation MLOps.
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>TYPE DE DÉRIVE SIMULÉE :</label>
+            <div class="sim-btn-group" id="ds-drift-type-btns">
+                <button class="sim-pill-btn active" data-drift="covariate">COVARIATE SHIFT</button>
+                <button class="sim-pill-btn" data-drift="prior">PRIOR SHIFT</button>
+                <button class="sim-pill-btn" data-drift="concept">CONCEPT DRIFT</button>
+            </div>
+        </div>
+
+        <div class="sim-control-item">
+            <label>INTENSITÉ DE LA DÉRIVE : <span id="ds-intensity-val" class="sim-val">45 %</span></label>
+            <input type="range" id="ds-intensity-slider" class="sim-slider" min="0" max="100" value="45" step="1">
+        </div>
+
+        <div class="sim-control-item sim-btn-cell">
+            <label>PILOTAGE AIOPS :</label>
+            <div class="sim-btn-group">
+                <button id="ds-retrain-btn" class="sim-action-btn">RÉENTRAÎNER LE MODÈLE</button>
+                <button id="ds-noise-btn" class="sim-action-btn">INJECTER BRUIT PROD</button>
+                <button id="ds-reset-btn" class="sim-action-btn">RÉINITIALISER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="ds-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">INDICE PSI</span>
+            <span id="ds-psi-val" class="sim-metric-val">0.28</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">DIAGNOSTIC STATUT</span>
+            <span id="ds-status-val" class="sim-metric-val">DÉVIATION CRITIQUE</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">PRÉCISION MODÈLE (ACCURACY)</span>
+            <span id="ds-acc-val" class="sim-metric-val">68.4 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">ACTION RECOMMANDÉE</span>
+            <span id="ds-action-val" class="sim-metric-val">RÉENTRAÎNEMENT REQUIS</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>Ce qu'il faut retenir du Data Shift</strong>
+    <span>Déployer un modèle sans surveillance de dérive équivaut à piloter un avion sans altimètre. L'infrastructure de production doit auditer en continu les distances de distribution (PSI, Wasserstein) pour réentraîner les modèles avant que les décisions erronées n'impactent les utilisateurs.</span>
+</div>
+
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/DataShift">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="ensemble_ga.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">2.2 Machine Learning Old School</span></a>
+            <a href="perceptron.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">2.4 Le Perceptron</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/pedagogy-interactive.js?v=3.0"></script>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

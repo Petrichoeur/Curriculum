@@ -1,41 +1,23 @@
 {
   "identity": {
     "name": "Florian Bobo",
-    "birth_date": "1992-07-01",
-    "location": "Pérols, Montpellier, Frankreich",
+    "location": "Montpellier, Frankreich",
     "role": "Technischer Leiter für KI und MLOps",
     "tagline": "Leidenschaftlicher Ingenieur. Allergisch gegen LinkedIn-Bullshit, besessen von Clean Code und der Rentabilität von Algorithmen.",
-    "email": "florian.bobo34@gmail.com",
     "linkedin": "linkedin.com/in/fb66",
     "website": "iaops.fr",
-    "cv_link": ""
+    "cv_link": "data/cv.pdf",
+    "birth_year": 1992
   },
   "inner_circle": {
-    "son": {
-      "birth": "2017-02-02",
-      "desc": "Neugierig und strukturierend, zwingt mich dazu, die Welt populär zu machen."
-    },
-    "daughter": {
-      "birth": "2020-12-09",
-      "desc": "Elektrischer Akku ohne Aus-Taste."
-    },
+    "family": "Mit einer C#-Entwicklerin liiert, Vater von zwei neugierigen, energiegeladenen Kindern, die mich motivieren, Dinge verständlich zu erklären.",
     "pet": {
       "name": "Gojo",
       "breed": "Labrador/Malinois-Kreuzung",
       "personality": "Tornado aus Liebe und Unsinn – mein tierischer Spiegel."
     },
-    "girlfriend": {
-      "name": "Angélique",
-      "birth": "1994-04-26",
-      "job": "Entwickler C#",
-      "note": "Mein Partner, nicht verheiratet, nicht die Mutter meiner Kinder."
-    },
     "team": {
-      "Maxime": "Teamleiter, im Kerne Verkäufer",
-      "Tony": "Donnernder DevOps-Experte",
-      "Michel": "Schweizer Taschenmesser der Infrastruktur",
-      "Mina": "Projektmanager, der auf alles eine Antwort hat",
-      "Imad": "Newcomer, leidenschaftlich für komplexe KI-Architekturen"
+      "Squad MLOps & DevOps": "Eingespieltes Team aus 5 Ingenieuren (Infrastruktur, DevOps, Projektmanagement und KI-Architektur)"
     }
   },
   "psychology": {
@@ -90,7 +72,7 @@
       "Dynatrace",
       "Helm & Anpassung",
       "Jenkins",
-      "CI-Wettbewerb",
+      "Concourse CI",
       "SQL (PostgreSQL, Oracle)",
       "KSQL / MQL / DSL abfragen"
     ],

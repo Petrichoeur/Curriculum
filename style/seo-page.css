@@ -1,0 +1,311 @@
+/* =========================================
+   SEO STATIC PAGES (cours/*.html & moe-on-premise.html)
+   ========================================= */
+
+body.seo-page {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--bg-dark);
+    color: var(--text-main, #e0e0e0);
+}
+
+.seo-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 14px 24px;
+    background: rgba(9, 11, 16, 0.94);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    backdrop-filter: blur(10px);
+}
+
+.seo-brand {
+    font-family: var(--font-tech);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+}
+
+.seo-topbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.seo-topbar-links a {
+    color: #cbd5e1;
+    font-family: var(--font-tech);
+    font-size: 0.76rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.15s ease;
+}
+
+.seo-topbar-links a:hover {
+    color: var(--neon-cyan);
+}
+
+.seo-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+}
+
+.seo-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-family: var(--font-tech);
+    font-size: 0.74rem;
+    color: #94a3b8;
+}
+
+.seo-breadcrumb a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+}
+
+.seo-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.seo-article {
+    background: var(--panel-bg);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
+    padding: 36px 42px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.seo-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.seo-badge {
+    display: inline-block;
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 4px;
+    padding: 3px 8px;
+}
+
+.seo-cta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 32px;
+    padding: 18px 22px;
+    border-radius: 8px;
+    background: rgba(0, 243, 255, 0.06);
+    border: 1px solid rgba(0, 243, 255, 0.25);
+}
+
+.seo-cta-bar p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+}
+
+.seo-cta-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: var(--neon-cyan);
+    color: #05000a;
+    font-family: var(--font-tech);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.seo-cta-btn:hover {
+    background: #fff;
+}
+
+.seo-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.seo-pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: rgba(15, 18, 25, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+}
+
+.seo-pager a:hover {
+    border-color: var(--neon-cyan);
+}
+
+.seo-pager .pager-dir {
+    font-family: var(--font-tech);
+    font-size: 0.68rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.seo-pager .pager-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.seo-pager .pager-next {
+    text-align: right;
+}
+
+/* Catalogue index */
+.seo-catalog-header h1 {
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.seo-catalog-header p {
+    color: #cbd5e1;
+    line-height: 1.65;
+    max-width: 72ch;
+    margin-bottom: 28px;
+}
+
+.seo-chapter-block {
+    margin-bottom: 34px;
+}
+
+.seo-chapter-block h2 {
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+    font-family: var(--font-tech);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.seo-course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+}
+
+.seo-course-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 8px;
+    background: rgba(15, 18, 25, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.seo-course-card:hover {
+    border-color: var(--neon-cyan);
+    transform: translateY(-2px);
+}
+
+.seo-course-card h3 {
+    font-size: 1rem;
+    color: #fff;
+    margin: 0;
+}
+
+.seo-course-card p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.seo-course-card .card-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--font-tech);
+    font-size: 0.72rem;
+    color: var(--neon-cyan);
+}
+
+.seo-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    text-align: center;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.seo-footer a {
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+.seo-footer a:hover {
+    color: var(--neon-cyan);
+}
+
+/* Permalinks dans la SPA */
+.edu-permalink,
+.moe-permalink {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: var(--font-tech);
+    font-size: 0.74rem;
+    color: var(--neon-cyan);
+    text-decoration: none;
+    opacity: 0.88;
+}
+
+.edu-permalink:hover,
+.moe-permalink:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .seo-topbar {
+        padding: 12px 16px;
+    }
+    .seo-article {
+        padding: 20px 16px;
+    }
+    .seo-pager {
+        grid-template-columns: 1fr;
+    }
+    .seo-pager .pager-next {
+        text-align: left;
+    }
+}

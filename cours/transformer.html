@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.3 Architecture Transformer — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Publié en 2017 par Google (« Attention Is All You Need »), le Transformer est la brique de base de ChatGPT, Gemini, Claude et de presque toutes les IA…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/transformer.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/transformer.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="3.3 Architecture Transformer — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Publié en 2017 par Google (« Attention Is All You Need »), le Transformer est la brique de base de ChatGPT, Gemini, Claude et de presque toutes les IA…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.3 Architecture Transformer — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Publié en 2017 par Google (« Attention Is All You Need »), le Transformer est la brique de base de ChatGPT, Gemini, Claude et de presque toutes les IA…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "3.3 Architecture Transformer",
+      "description": "Publié en 2017 par Google (« Attention Is All You Need »), le Transformer est la brique de base de ChatGPT, Gemini, Claude et de presque toutes les IA…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/transformer.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 3 : Architectures Séquentielles & Représentations",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3.3 Architecture Transformer",
+          "item": "https://www.iaops.fr/cours/transformer.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="transformer">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 03</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 03 · Chapitre 3 : Architectures Séquentielles &amp; Représentations</span>
+            </div>
+            <h2>L’architecture Transformer</h2><p>Publié en 2017 par Google (« Attention Is All You Need »), le Transformer est la brique de base de ChatGPT, Gemini, Claude et de presque toutes les IA actuelles. Son idée centrale : remplacer la mémoire séquentielle des RNN (voir <a href="rnn.html" class="edu-inline-link"rnn')">RNN et LSTM</a>) par l’<strong>attention</strong>.</p><h3>Le principe : tout regarder en même temps</h3><div class="edu-callout edu-c"><strong>Analogie</strong><span>Un RNN lit un livre mot à mot sans jamais revenir en arrière. Un Transformer a tout le texte sous les yeux et, pour chaque mot, surligne les autres mots qui l’aident à le comprendre.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 190" role="img" aria-label="Mécanisme d’attention : le mot « elle » regarde « souris »" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="120" width="52" height="28" rx="4" class="b-c"/><text x="34" y="139" class="t" text-anchor="middle">Le</text><rect x="72" y="120" width="52" height="28" rx="4" class="b-c"/><text x="98" y="139" class="t" text-anchor="middle">chat</text><rect x="136" y="120" width="52" height="28" rx="4" class="b-c"/><text x="162" y="139" class="t" text-anchor="middle">a</text><rect x="200" y="120" width="52" height="28" rx="4" class="b-c"/><text x="226" y="139" class="t" text-anchor="middle">mangé</text><rect x="264" y="120" width="52" height="28" rx="4" class="b-c"/><text x="290" y="139" class="t" text-anchor="middle">la</text><rect x="328" y="120" width="52" height="28" rx="4" class="b-c"/><text x="354" y="139" class="t" text-anchor="middle">souris</text><rect x="392" y="120" width="52" height="28" rx="4" class="b-c"/><text x="418" y="139" class="t" text-anchor="middle">car</text><rect x="456" y="120" width="52" height="28" rx="4" class="b-c"/><text x="482" y="139" class="t" text-anchor="middle">elle</text><path d="M482 118 C482 40 354 40 354 116" class="l-g" fill="none" marker-end="url(#ah-g)" stroke-width="3.5"/><path d="M482 118 C482 12 98 12 98 116" class="l-a" fill="none" marker-end="url(#ah-a)" stroke-dasharray="4 4"/><text x="382" y="70" class="tg" text-anchor="middle">fort</text><text x="226" y="24" class="ta" text-anchor="middle">faible</text><text x="260" y="176" class="ts" text-anchor="middle">« elle » regarde tous les mots et se concentre sur « souris »</text></svg><figcaption>L’attention : chaque mot pondère l’importance de tous les autres mots de la phrase.</figcaption></figure><h3>Comment ça marche : Question, Clé, Valeur</h3><p>Chaque mot (son <a href="embedding.html" class="edu-inline-link"embedding')">embedding</a>) produit trois vecteurs :</p><ul><li><strong>Q (Query)</strong> : « que cherche-je ? »</li><li><strong>K (Key)</strong> : « de quoi suis-je l’étiquette ? »</li><li><strong>V (Value)</strong> : « voici mon contenu »</li></ul><p>On compare la Question d’un mot avec les Clés de tous les autres : un score élevé signifie « tu es pertinent pour moi ». Les scores, normalisés par un softmax, servent à calculer une moyenne pondérée des Valeurs.</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V">\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V</div>
+    <span class="formula-note">Attention produit scalaire mise à l'échelle (Scaled Dot-Product Attention)</span>
+</div><p>Le Transformer fait cela avec plusieurs <strong>têtes</strong> en parallèle : l’une peut suivre la grammaire, une autre les références (« elle » = souris), une autre le sujet du verbe.</p><h3>Les autres ingrédients</h3><ul><li><strong>Encodage de position</strong> : comme tout est lu en parallèle, on ajoute à chaque mot une information sur sa place dans la phrase. Sans cela, « le chien mord l’homme » et « l’homme mord le chien » seraient identiques.</li><li><strong>Feed-forward</strong> : un petit MLP appliqué à chaque mot après l’attention (voir le cours MLP).</li><li><strong>Connexions résiduelles et normalisation</strong> : des raccourcis qui stabilisent l’entraînement de dizaines de couches empilées.</li></ul><figure class="edu-figure"><svg viewBox="0 0 440 430" role="img" aria-label="Architecture d’un bloc Transformer" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="100" y="20" width="240" height="30" rx="6" class="b-g"/><text x="220" y="40" class="tg" text-anchor="middle">Probabilités du mot suivant</text><line x1="220" y1="76" x2="220" y2="52" class="l-g" marker-end="url(#ah-g)"/><rect x="130" y="76" width="180" height="28" rx="6" class="b-w"/><text x="220" y="95" class="t" text-anchor="middle">Linéaire + Softmax</text><line x1="220" y1="124" x2="220" y2="106" class="l-w" marker-end="url(#ah-w)"/><rect x="100" y="124" width="240" height="190" rx="10" class="b-c" stroke-dasharray="5 4"/><text x="220" y="142" class="tc" text-anchor="middle">Bloc Transformer (× N)</text><rect x="120" y="152" width="200" height="40" rx="6" class="b-p"/><text x="220" y="177" class="tp" text-anchor="middle">Auto-attention multi-têtes</text><rect x="120" y="202" width="200" height="22" rx="6" class="b-w"/><text x="220" y="218" class="ts" text-anchor="middle">Add &amp; Norm</text><rect x="120" y="234" width="200" height="34" rx="6" class="b-a"/><text x="220" y="256" class="ta" text-anchor="middle">Réseau feed-forward</text><rect x="120" y="278" width="200" height="22" rx="6" class="b-w"/><text x="220" y="294" class="ts" text-anchor="middle">Add &amp; Norm</text><line x1="220" y1="334" x2="220" y2="316" class="l-c" marker-end="url(#ah-c)"/><rect x="120" y="336" width="200" height="26" rx="6" class="b-c"/><text x="220" y="354" class="tc" text-anchor="middle">Embeddings + position</text><line x1="220" y1="392" x2="220" y2="364" class="l-c" marker-end="url(#ah-c)"/><text x="220" y="408" class="t" text-anchor="middle">Le chat dort</text><path d="M110 150 L90 150 L90 212 L110 212" class="l-w" fill="none" stroke-dasharray="3 3"/><text x="46" y="176" class="ts" text-anchor="middle">raccourci</text><text x="46" y="190" class="ts" text-anchor="middle">résiduel</text></svg><figcaption>Un bloc Transformer, empilé N fois (de 12 à plus de 100 selon les modèles).</figcaption></figure><h3>Masque causal : ne pas tricher</h3><p>Pour générer du texte, chaque mot n’a le droit de regarder que les mots <em>précédents</em> : on masque le futur. C’est ce qui rend la génération auto-régressive possible (voir <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</p><h3>Pourquoi il a tout changé</h3><table class="edu-table"><thead><tr><th></th><th>RNN / LSTM</th><th>Transformer</th></tr></thead><tbody><tr><td>Traitement</td><td>Séquentiel</td><td>Parallèle</td></tr><tr><td>Mémoire</td><td>Un seul vecteur compressé</td><td>Accès direct à tous les mots</td></tr><tr><td>Sur GPU</td><td>Mal exploité</td><td>Idéal (voir <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">CPU vs GPU</a>)</td></tr><tr><td>Coût</td><td>Linéaire avec la longueur</td><td>Quadratique avec la longueur</td></tr></tbody></table><p>Le revers : comparer chaque mot à tous les autres coûte N×N. Doubler la longueur du texte quadruple le calcul, d’où la limite de la « fenêtre de contexte ».</p>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/transformer">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="embedding.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">3.2 Embeddings (Espaces vectoriels)</span></a>
+            <a href="llm.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">4.1 Les LLM</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

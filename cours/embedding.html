@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Embeddings (Espaces vectoriels) — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Un réseau de neurones ne sait manipuler que des nombres. Comment lui faire lire du texte ? Première idée naïve : numéroter les mots (chat = 1342, chien =…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/embedding.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/embedding.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="3.2 Embeddings (Espaces vectoriels) — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Un réseau de neurones ne sait manipuler que des nombres. Comment lui faire lire du texte ? Première idée naïve : numéroter les mots (chat = 1342, chien =…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.2 Embeddings (Espaces vectoriels) — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Un réseau de neurones ne sait manipuler que des nombres. Comment lui faire lire du texte ? Première idée naïve : numéroter les mots (chat = 1342, chien =…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "3.2 Embeddings (Espaces vectoriels)",
+      "description": "Un réseau de neurones ne sait manipuler que des nombres. Comment lui faire lire du texte ? Première idée naïve : numéroter les mots (chat = 1342, chien =…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/embedding.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 3 : Architectures Séquentielles & Représentations",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3.2 Embeddings (Espaces vectoriels)",
+          "item": "https://www.iaops.fr/cours/embedding.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="embedding">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 03</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 03 · Chapitre 3 : Architectures Séquentielles &amp; Représentations</span>
+            </div>
+            <h2>L’embedding : donner du sens aux nombres</h2><p>Un réseau de neurones ne sait manipuler que des nombres. Comment lui faire lire du texte ? Première idée naïve : numéroter les mots (chat = 1342, chien = 2871). Problème : ces numéros n’ont aucun sens. Rien n’indique que « chat » et « chien » se ressemblent plus que « chat » et « voiture ».</p><h3>L’idée : une adresse dans l’espace du sens</h3><div class="edu-callout edu-c"><strong>Analogie</strong><span>Chaque mot reçoit des coordonnées, comme une ville sur une carte. Les mots de sens proche sont voisins, les mots sans rapport sont éloignés. Sauf que cette carte a des centaines de dimensions au lieu de deux.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 270" role="img" aria-label="Carte 2D des mots proches ou éloignés par le sens" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><line x1="330" y1="114" x2="330" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="420" y1="114" x2="420" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="338" y1="120" x2="412" y2="120" class="l-a" marker-end="url(#ah-a)"/><line x1="338" y1="50" x2="412" y2="50" class="l-a" marker-end="url(#ah-a)"/><circle cx="330" cy="50" r="6" class="d-p"/><text x="330" y="39" class="t" text-anchor="middle">roi</text><circle cx="420" cy="50" r="6" class="d-p"/><text x="420" y="39" class="t" text-anchor="middle">reine</text><circle cx="330" cy="120" r="6" class="d-c"/><text x="330" y="142" class="t" text-anchor="middle">homme</text><circle cx="420" cy="120" r="6" class="d-c"/><text x="420" y="142" class="t" text-anchor="middle">femme</text><circle cx="90" cy="60" r="6" class="d-g"/><text x="90" y="49" class="t" text-anchor="middle">chat</text><circle cx="50" cy="105" r="6" class="d-g"/><text x="50" y="94" class="t" text-anchor="middle">chien</text><circle cx="140" cy="100" r="6" class="d-g"/><text x="140" y="89" class="t" text-anchor="middle">lion</text><circle cx="90" cy="190" r="6" class="d-a"/><text x="90" y="179" class="t" text-anchor="middle">Paris</text><circle cx="160" cy="215" r="6" class="d-a"/><text x="160" y="204" class="t" text-anchor="middle">Rome</text><circle cx="45" cy="220" r="6" class="d-a"/><text x="45" y="209" class="t" text-anchor="middle">France</text><text x="100" y="20" class="tg" text-anchor="middle">animaux</text><text x="100" y="246" class="ta" text-anchor="middle">géographie</text><text x="375" y="20" class="tp" text-anchor="middle">royauté</text><text x="375" y="160" class="ts" text-anchor="middle">même direction « féminin »</text></svg><figcaption>Carte du sens (réduite à 2 dimensions) : les mots proches par le sens sont proches dans l’espace.</figcaption></figure><h3>Comment ça marche concrètement</h3><p>Un embedding est simplement une <strong>table de correspondance</strong> : pour chaque mot (ou morceau de mot, appelé token), une ligne contenant un vecteur de nombres.</p><figure class="edu-figure"><svg viewBox="0 0 520 140" role="img" aria-label="Table de correspondance entre mots, identifiants et vecteurs" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="60" y="18" class="tc" text-anchor="middle">Mot</text><text x="190" y="18" class="tc" text-anchor="middle">Identifiant</text><text x="380" y="18" class="tc" text-anchor="middle">Vecteur (embedding)</text><rect x="10" y="30" width="500" height="28" rx="4" class="b-c"/><text x="60" y="50" class="t" text-anchor="middle">chat</text><text x="190" y="50" class="ts" text-anchor="middle">1342</text><text x="380" y="50" class="tg" text-anchor="middle">[0.8, -0.2, 0.5, ...]</text><rect x="10" y="66" width="500" height="28" rx="4" class="b-c"/><text x="60" y="86" class="t" text-anchor="middle">chien</text><text x="190" y="86" class="ts" text-anchor="middle">2871</text><text x="380" y="86" class="tg" text-anchor="middle">[0.7, -0.1, 0.6, ...]</text><rect x="10" y="102" width="500" height="28" rx="4" class="b-c"/><text x="60" y="122" class="t" text-anchor="middle">voiture</text><text x="190" y="122" class="ts" text-anchor="middle">905</text><text x="380" y="122" class="tg" text-anchor="middle">[-0.4, 0.9, 0.1, ...]</text></svg><figcaption>Le mot est converti en identifiant, puis en vecteur par simple lecture dans la table.</figcaption></figure><p>Ces vecteurs ne sont pas écrits à la main : ce sont des <strong>poids du réseau</strong>, appris pendant l’entraînement. Les mots qui apparaissent dans des contextes similaires (« le ... mange ») finissent avec des vecteurs voisins. C’est l’idée de Word2Vec (2013) : <em>on reconnaît un mot aux mots qui l’entourent</em>.</p><h3>La propriété surprenante : l’arithmétique des sens</h3><p>Les directions de cet espace portent du sens. Le célèbre exemple :</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}">\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}</div>
+    <span class="formula-note">Arithmétique sémantique dans l'espace vectoriel latent des plongements lexicaux</span>
+</div><p>La différence « roi moins homme » capture la notion de royauté ; ajoutée à « femme », elle donne « reine ».</p><h3>Mesurer la ressemblance</h3><p>On compare deux vecteurs par l’angle qui les sépare (<strong>similarité cosinus</strong>) : 1 = même direction (sens proche), 0 = sans rapport, -1 = opposés. C’est la base de la recherche sémantique et des systèmes RAG.</p><h3>Ce qu’il faut retenir</h3><ul><li>Embedding = convertir un mot en un vecteur qui encode son sens.</li><li>Il est appris, pas programmé.</li><li>C’est la porte d’entrée de tous les modèles de langage (voir <a href="transformer.html" class="edu-inline-link"transformer')">Transformer</a> et <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li><li>Limite : un embedding simple donne un seul vecteur par mot. « Avocat » (fruit) et « avocat » (juriste) sont confondus. Le Transformer corrige cela en ajustant le vecteur selon le contexte.</li></ul>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/embedding">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="rnn.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">3.1 RNN et LSTM</span></a>
+            <a href="transformer.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">3.3 Architecture Transformer</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

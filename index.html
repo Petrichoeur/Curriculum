@@ -5,8 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Florian Bobo - IA &amp; MLOps | Jumeau Numérique, Labo Hardware &amp; Pédagogie</title>
-    <meta name="description" content="Portail interactif IA &amp; MLOps de Florian Bobo : Jumeau Numérique, simulateurs MLP Studio et CPU vs GPU, projets open source et 25 cours de vulgarisation IA.">
+    <meta name="description" content="Portail interactif IA &amp; MLOps de Florian Bobo : Jumeau Numérique, simulateurs MLP Studio et CPU vs GPU, projets open source et 26 cours de vulgarisation IA.">
     <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="canonical" href="https://www.iaops.fr/">
     <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/">
     <link rel="alternate" hreflang="en" href="https://www.iaops.fr/?lang=en">
@@ -24,51 +27,93 @@
     <meta property="og:url" content="https://www.iaops.fr/">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Florian Bobo - IA &amp; MLOps | Jumeau Numérique, Labo Hardware &amp; Pédagogie">
-    <meta property="og:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
+    <meta property="og:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 26 modules de vulgarisation technique.">
     <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
     <meta property="og:image:secure_url" content="https://www.iaops.fr/data/1792676251311.jpg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="2848">
-    <meta property="og:image:height" content="1504">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
     <meta property="og:image:alt" content="Aperçu du portail IA &amp; MLOps de Florian Bobo (iaops.fr)">
 
     <!-- Twitter / X Large Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Florian Bobo - IA &amp; MLOps | Jumeau Numérique, Labo Hardware &amp; Pédagogie">
-    <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 25 modules de vulgarisation technique.">
+    <meta name="twitter:description" content="Portail interactif IA &amp; MLOps : Jumeau Numérique en temps réel, simulateurs CPU vs GPU et MLP Studio, projets open source et 26 modules de vulgarisation technique.">
     <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
 
-    <link rel="stylesheet" href="style/style.css?v=7.1">
-    <!-- KaTeX pour le rendu des formules mathematiques LaTeX -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "name": "Florian Bobo",
+          "jobTitle": "Tech Lead IA & MLOps",
+          "url": "https://www.iaops.fr/",
+          "image": "https://www.iaops.fr/data/profil.jpg",
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Montpellier, France"
+          },
+          "sameAs": [
+            "https://linkedin.com/in/fb66",
+            "https://github.com/Petrichoeur"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "IAOps - Florian Bobo",
+          "url": "https://www.iaops.fr/",
+          "inLanguage": ["fr", "en", "es", "de", "zh", "ja", "it", "pt"]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="style/core.css?v=8.1">
+    <link rel="stylesheet" href="style/mlp.css?v=8.1">
+    <link rel="stylesheet" href="style/hardware.css?v=8.1">
+    <link rel="stylesheet" href="style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="style/mirza.css?v=8.1">
+    <link rel="stylesheet" href="style/theme.css?v=8.1">
+    <link rel="stylesheet" href="style/moe.css?v=8.1">
+    <link rel="stylesheet" href="style/seo-page.css?v=8.1">
+    <!-- KaTeX pour le rendu des formules mathematiques LaTeX (avec SRI) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <aside class="sidebar">
         <div class="profile-section">
             <div class="photo-container">
-                <img src="data/profil.jpg" alt="Florian Bobo" class="profile-pic" loading="lazy">
+                <picture>
+                    <source srcset="data/profil.webp" type="image/webp">
+                    <img src="data/profil.jpg" alt="Florian Bobo" class="profile-pic" width="100" height="100" fetchpriority="high" decoding="async">
+                </picture>
                 <div class="ring-one"></div>
                 <div class="ring-two"></div>
             </div>
-            <!-- Nom, rôle et tagline regroupés : sans ce conteneur, h1 et h2 sont deux
+            <!-- Nom, rôle et tagline regroupés : sans ce conteneur, nom et rôle sont deux
                  flex items distincts de .profile-section, et le bouton LinkedIn
                  ne peut plus s'aligner sur une seule ligne. -->
             <div class="profile-text">
-                <h1 id="name-placeholder" data-text="...">Chargement...</h1>
-                <h2 id="title-placeholder">...</h2>
-                <p id="tagline-placeholder" class="tagline">...</p>
+                <p id="name-placeholder" class="sidebar-name" data-text="Florian Bobo">Florian Bobo</p>
+                <h2 id="title-placeholder">Tech Lead IA &amp; MLOps</h2>
+                <p id="tagline-placeholder" class="tagline">"Ingénieur passionné. Allergique au bullshit linkedin, obsédé par le Clean Code et la rentabilité des algos."</p>
             </div>
 
             <div class="social-links">
-                <a id="linkedin-btn" href="#" target="_blank" class="social-btn" rel="noopener">LinkedIn</a>
-                <a id="cv-btn" href="#" target="_blank" class="social-btn" rel="noopener">CV</a>
+                <a id="linkedin-btn" href="https://linkedin.com/in/fb66" target="_blank" class="social-btn" rel="noopener noreferrer">LinkedIn</a>
+                <a id="cv-btn" href="data/cv.pdf" target="_blank" class="social-btn" rel="noopener noreferrer">CV</a>
             </div>
         </div>
 
-        <div class="info-section" id="bio-text"></div>
+        <div class="info-section" id="bio-text">
+            <div class="bio-line">Localisation : Montpellier, France</div>
+        </div>
 
         <div class="skills-section">
 
@@ -105,9 +150,9 @@
         </div>
     </aside>
 
-    <main class="main-container">
-        <nav class="top-nav">
-            <a href="#home" class="nav-link active">Accueil</a>
+    <main id="main-content" class="main-container">
+        <nav class="top-nav" aria-label="Navigation principale">
+            <a href="#home" class="nav-link active" aria-current="page">Accueil</a>
             <a href="#digital-twin" class="nav-link" data-module="DigitalTwin">Jumeau Numérique</a>
             <a href="#projects" class="nav-link" data-module="Projects">Projets</a>
             <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
@@ -155,21 +200,21 @@
                         </div>
                         <div class="chat-header-model" title="Modèle d'IA actif">
                             <span class="model-tag-label">MODÈLE :</span>
-                            <span id="active-model-display" class="model-tag-value">nvidia/nemotron-3.5-lightning:free</span>
+                            <span id="active-model-display" class="model-tag-value">nvidia/nemotron-3-ultra-550b-a55b:free</span>
                         </div>
                     </div>
                     <div id="chat-window" class="chat-window"></div>
                     <div class="input-area">
-                        <input type="text" id="user-input" placeholder="Parlez avec mon IA..." autocomplete="off">
-                        <button id="send-btn">Envoyer</button>
+                        <input type="text" id="user-input" placeholder="Parlez avec mon IA..." aria-label="Message pour le Jumeau Numérique" autocomplete="off">
+                        <button id="send-btn" type="button">Envoyer</button>
                     </div>
                 </div>
             </section>
 
             <section id="projects" class="tab-content">
                 <div class="glass-panel">
-                    <h2>Mes Projets</h2>
-                    <div id="projects-list">Coming soon...</div>
+                    <h1>Mes Projets</h1>
+                    <div id="projects-list">Chargement des projets...</div>
                 </div>
             </section>
 
@@ -362,7 +407,7 @@
                                 </div>
 
                                 <div class="hw-verdict-banner" id="hw-verdict-box">
-                                    <div id="hw-verdict" class="verdict-text">Prêt à lancer.</div>
+                                    <div id="hw-verdict" class="verdict-text" aria-live="polite">Prêt à lancer.</div>
                                 </div>
                             </div>
                         </div>
@@ -385,13 +430,14 @@
                 </div>
             </section>
 
-            <section id="moe-on-premise" class="tab-content" data-no-i18n>
+            <section id="moe-on-premise" class="tab-content">
                 <div class="glass-panel moe-panel">
                     <header class="moe-header">
                         <span class="moe-eyebrow">Retour d'expérience · Hors ligne</span>
                         <h1>Mistral 5 Nano sur un laptop de 2021</h1>
                         <p class="moe-lead">95 milliards de paramètres qui tournent à 32 tok/s avec seulement 8 Go de VRAM. Voici comment ça marche, ce que j'ai mesuré, et de quoi tester chez vous.</p>
                         <p class="moe-spec">Laptop personnel · RTX A4000 8 Go · 64 Go DDR4 · i9-11950H · Linux · PolyStrata v0.2.20</p>
+                        <a href="moe-on-premise.html" class="moe-permalink">Version article (lien permanent) →</a>
                     </header>
 
                     <div class="moe-tabs" role="tablist" aria-label="Sections">
@@ -709,7 +755,7 @@
                             </div>
 
                             <div class="moe-result-card">
-                                <span class="moe-status-badge warn" id="moe-status-badge">Marge serrée</span>
+                                <span class="moe-status-badge warn" id="moe-status-badge" aria-live="polite">Marge serrée</span>
                                 <div class="moe-big-metric">
                                     <strong id="moe-out-tps">-</strong>
                                     <span>génération estimée</span>
@@ -882,8 +928,8 @@
                                 <span class="mobile-course-label">COURS ACTIF</span>
                                 <span id="mobile-current-title" class="mobile-course-title">1.1 Probabilités & TCL</span>
                             </div>
-                            <button id="pedagogy-mobile-menu-btn" class="pedagogy-mobile-menu-btn" onclick="Educational.toggleMobileMenu()" aria-label="Afficher ou masquer la liste des chapitres">
-                                <span id="mobile-menu-btn-text">CHAPITRES (25)</span>
+                            <button type="button" id="pedagogy-mobile-menu-btn" class="pedagogy-mobile-menu-btn" onclick="Educational.toggleMobileMenu()" aria-label="Afficher ou masquer la liste des cours">
+                                <span id="mobile-menu-btn-text">COURS (26)</span>
                                 <span id="mobile-menu-btn-icon" class="mobile-menu-btn-icon">▼</span>
                             </button>
                         </div>
@@ -892,7 +938,11 @@
                         <div class="pedagogy-menu-body" id="pedagogy-menu-body">
                             <div class="pedagogy-menu-desktop-header">
                                 <h3>MODULES PAR CHAPITRE</h3>
-                                <span class="pedagogy-total-badge">25 COURS</span>
+                                <div class="pedagogy-header-badges">
+                                    <span class="pedagogy-total-badge">26 COURS</span>
+                                    <a href="cours/index.html" class="pedagogy-pdf-link" title="Catalogue complet indexable des 26 cours">INDEX</a>
+                                    <a href="livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer" class="pedagogy-pdf-link" title="Télécharger le livre condensé (PDF)">LIVRE PDF</a>
+                                </div>
                             </div>
                             <div id="pedagogy-filter-bar" class="pedagogy-filter-bar"></div>
                             <div id="pedagogy-list" class="pedagogy-chapters-container"></div>
@@ -909,24 +959,24 @@
     <canvas id="neural-canvas"></canvas>
 
     <div id="slide-modal" class="modal" role="dialog" aria-modal="true" aria-label="Visualisation agrandie">
-        <span class="close-modal" id="modal-close-btn" onclick="Educational.closeModal()" title="Fermer la vue (Échap)">&times;</span>
+        <button type="button" class="close-modal" id="modal-close-btn" onclick="Educational.closeModal()" aria-label="Fermer la vue" title="Fermer la vue (Échap)">&times;</button>
         <img class="modal-content" id="modal-img" alt="Slide Fullscreen" style="display: none;">
         <div class="modal-schema-container edu-figure" id="modal-schema-container" style="display: none;"></div>
-        <a class="modal-prev" id="modal-prev-btn" onclick="Educational.changeModalSlide(-1)">❮</a>
-        <a class="modal-next" id="modal-next-btn" onclick="Educational.changeModalSlide(1)">❯</a>
+        <button type="button" class="modal-prev" id="modal-prev-btn" onclick="Educational.changeModalSlide(-1)" aria-label="Slide précédente">❮</button>
+        <button type="button" class="modal-next" id="modal-next-btn" onclick="Educational.changeModalSlide(1)" aria-label="Slide suivante">❯</button>
         <div id="modal-caption"></div>
     </div>
 
-    <script src="script/i18n.js?v=1.0"></script>
-    <script src="script/digital-twin.js?v=3.10"></script>
-    <script src="script/projects.js?v=3.2"></script>
-    <script src="script/pedagogy-interactive.js?v=2.6"></script>
-    <script src="script/educational.js?v=5.6"></script>
-    <script src="script/hardware-lab.js?v=3.4"></script>
-    <script src="script/moe-on-premise.js?v=5.1"></script>
-    <script type="module" src="script/mlp/app.js?v=4.0"></script>
-    <script src="script/main.js?v=3.4"></script>
-    <script src="script/mirza-widget.js?v=2.1"></script>
+    <script defer src="script/i18n.js?v=2.0"></script>
+    <script defer src="script/digital-twin.js?v=4.0"></script>
+    <script defer src="script/projects.js?v=4.0"></script>
+    <script defer src="script/pedagogy-interactive.js?v=3.0"></script>
+    <script defer src="script/educational.js?v=6.0"></script>
+    <script defer src="script/hardware-lab.js?v=4.0"></script>
+    <script defer src="script/moe-on-premise.js?v=5.2"></script>
+    <script type="module" src="script/mlp/app.js?v=5.0"></script>
+    <script defer src="script/main.js?v=4.0"></script>
+    <script defer src="script/mirza-widget.js?v=3.0"></script>
 </body>
 
 </html>

@@ -1,0 +1,198 @@
+/* ==========================================
+   MLP STUDIO CSS V2
+   ========================================== */
+
+.mlp-panel {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.mlp-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.mlp-left-panel, .mlp-right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mlp-panel-box {
+    background: rgba(10, 10, 15, 0.4);
+    border: var(--glass-border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.mlp-panel-box h3 {
+    margin-top: 0;
+    color: var(--neon-blue);
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 5px;
+}
+
+/* Term Builder */
+#mlp-terms-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.mlp-term {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,0,0,0.3);
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.mlp-term input[type="number"] {
+    width: 60px;
+    background: transparent;
+    border: none;
+    color: var(--neon-pink);
+    border-bottom: 1px solid var(--neon-pink);
+    text-align: center;
+    font-family: var(--font-tech);
+}
+
+.mlp-term select {
+    flex-grow: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 5px;
+    border-radius: 3px;
+    font-family: var(--font-tech);
+}
+.mlp-term select option {
+    background: #111;
+    color: #fff;
+}
+
+.mlp-status-text {
+    margin-top: 15px;
+    font-family: var(--font-tech);
+    color: var(--neon-purple);
+    font-weight: bold;
+    word-break: break-all;
+}
+
+.mlp-status {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 5px;
+    border-left: 3px solid var(--neon-purple);
+    font-family: var(--font-tech);
+    font-size: 0.85em;
+}
+
+#mlp-loss-display {
+    color: var(--neon-red);
+}
+
+.mlp-left-panel {
+    gap: 15px;
+}
+
+.responsive-canvas {
+    width: 100%;
+    /* max-width évite que le canvas n'explose si la feuille de style
+       échoue : le JS relit son propre getBoundingClientRect() pour fixer
+       l'attribut width, ce qui peut causer une croissance incontrôlée */
+    max-width: 100%;
+    height: 380px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.chart-legend {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-family: var(--font-tech);
+    font-size: 0.8em;
+}
+
+.mlp-metrics-box {
+    border-left: 3px solid var(--neon-blue);
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-family: var(--font-tech);
+    font-size: 0.85em;
+}
+
+.metric-row span:last-child {
+    color: var(--neon-blue);
+    font-weight: bold;
+}
+
+.mlp-right-panel {
+    position: relative;
+}
+
+.mlp-tooltip {
+    position: absolute;
+    display: none;
+    background: rgba(10, 10, 15, 0.95);
+    border: 1px solid var(--neon-purple);
+    box-shadow: 0 0 15px rgba(255, 0, 90, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-family: var(--font-tech);
+    font-size: 0.75em;
+    z-index: 100;
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.1s ease;
+    min-width: 180px;
+}
+
+.mlp-tooltip.visible {
+    display: block;
+}
+
+.mlp-tooltip h4 {
+    margin: 0 0 8px 0;
+    color: var(--neon-blue);
+    font-size: 1.1em;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 4px;
+}
+
+.mlp-tooltip p {
+    margin: 4px 0;
+}
+
+.mlp-tooltip .val {
+    color: var(--neon-red);
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .mlp-layout {
+        grid-template-columns: 1fr;
+    }
+    .responsive-canvas {
+        height: 300px;
+    }
+}
+

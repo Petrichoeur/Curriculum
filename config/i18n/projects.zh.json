@@ -66,7 +66,7 @@
   {
     "title": "九头蛇",
     "url": "https://github.com/orurmedon/hydra.sh",
-    "description": "具有“过目不忘”能力的下一代 Web SSH 管理器。捕获整个会话并使用人工智能对订单历史记录进行分析和高级搜索。",
+    "description": "具有“过目不忘”能力的下一代 Web SSH 管理器。捕获整个会话并使用人工智能对命令历史记录进行分析和高级搜索。",
     "tags": [
       "Shell",
       "SSH",

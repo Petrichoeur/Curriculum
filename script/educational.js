@@ -88,16 +88,6 @@ const Educational = {
             // Construction du Menu par Chapitres
             this.renderMenu();
 
-            // Raccourcis clavier pour visionneuse modal
-            document.addEventListener('keydown', (e) => {
-                const modal = document.getElementById('slide-modal');
-                if (modal && modal.style.display === "block") {
-                    if (e.key === "Escape") this.closeModal();
-                    if (e.key === "ArrowRight") this.changeModalSlide(1);
-                    if (e.key === "ArrowLeft") this.changeModalSlide(-1);
-                }
-            });
-
             // Charger le premier cours par défaut
             if (this.courses.length > 0) {
                 this.loadCourse(0);
@@ -117,6 +107,12 @@ const Educational = {
         const filterBar = document.getElementById('pedagogy-filter-bar');
         const listContainer = document.getElementById('pedagogy-list');
         if (!listContainer) return;
+
+        // 0. Compteurs dynamiques (nombre réel de cours dans educational.json)
+        const totalBadge = document.querySelector('.pedagogy-total-badge');
+        if (totalBadge) totalBadge.textContent = `${this.courses.length} COURS`;
+        const mobileBtnText = document.getElementById('mobile-menu-btn-text');
+        if (mobileBtnText) mobileBtnText.textContent = `COURS (${this.courses.length})`;
 
         // 1. Barre de filtres par domaine
         if (filterBar) {
@@ -149,8 +145,16 @@ const Educational = {
             const headerEl = document.createElement('div');
             headerEl.className = 'pedagogy-chapter-header';
             headerEl.setAttribute('role', 'button');
+            headerEl.setAttribute('tabindex', '0');
+            headerEl.setAttribute('aria-controls', `courses-ul-${ch.id}`);
             headerEl.setAttribute('aria-expanded', startCollapsed ? 'false' : 'true');
             headerEl.onclick = () => this.toggleChapter(ch.id);
+            headerEl.onkeydown = (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.toggleChapter(ch.id);
+                }
+            };
 
             headerEl.innerHTML = `
                 <div class="chapter-header-left">
@@ -348,6 +352,8 @@ const Educational = {
                             <img src="${src}" 
                                  class="slide-img ${i === 0 ? 'active' : ''}" 
                                  alt="Slide ${i+1}"
+                                 loading="${i === 0 ? 'eager' : 'lazy'}"
+                                 decoding="async"
                                  onclick="Educational.openModal(${i})"
                                  style="cursor: zoom-in;">
                         `).join('')}
@@ -367,8 +373,15 @@ const Educational = {
                 <div class="colab-card">
                     <div class="colab-icon"></div>
                     <div class="colab-info"><h4>ENVIRONNEMENT PYTHON DÉTECTÉ</h4><p>Exécuter la simulation interactive.</p></div>
-                    <a href="${course.colabLink}" target="_blank" class="colab-btn">INITIALISER NOTEBOOK_</a>
+                    <a href="${course.colabLink}" target="_blank" rel="noopener noreferrer" class="colab-btn">INITIALISER NOTEBOOK_</a>
                 </div>
+            `;
+        }
+
+        // Permalien SEO vers la fiche de lecture statique dédiée
+        if (course.id) {
+            htmlContent += `
+                <p><a class="edu-permalink" href="cours/${encodeURIComponent(course.id)}.html">Fiche de lecture &amp; lien permanent →</a></p>
             `;
         }
 
@@ -403,21 +416,32 @@ const Educational = {
             if (!hasSvgOrImg) return;
 
             fig.style.cursor = 'zoom-in';
+            fig.setAttribute('role', 'button');
+            fig.setAttribute('tabindex', '0');
             fig.setAttribute('title', 'Cliquer pour agrandir le schéma');
+            fig.setAttribute('aria-label', 'Agrandir le schéma pédagogique');
 
             // Ajout du bouton d'agrandissement en haut a gauche s'il n'existe pas encore
             if (!fig.querySelector('.edu-figure-zoom-badge')) {
                 const badge = document.createElement('div');
                 badge.className = 'edu-figure-zoom-badge';
-                badge.setAttribute('aria-label', 'Agrandir le schéma');
-                badge.setAttribute('title', 'Cliquer pour agrandir le schéma');
+                badge.setAttribute('aria-hidden', 'true');
                 badge.innerHTML = `<svg class="edu-zoom-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>`;
                 fig.appendChild(badge);
             }
 
             fig.onclick = (e) => {
                 if (e.target.closest('a, button, input, select')) return;
+                this._lastModalTrigger = fig;
                 this.openSchemaModal(fig);
+            };
+            fig.onkeydown = (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    if (e.target.closest('a, button, input, select')) return;
+                    e.preventDefault();
+                    this._lastModalTrigger = fig;
+                    this.openSchemaModal(fig);
+                }
             };
         });
     },
@@ -512,6 +536,8 @@ const Educational = {
         }
         modal.style.display = 'block';
         document.body.style.overflow = 'hidden';
+        const closeBtn = document.getElementById('modal-close-btn');
+        if (closeBtn) closeBtn.focus();
     },
 
     closeModal: function() {
@@ -525,6 +551,10 @@ const Educational = {
             schemaContainer.style.display = 'none';
         }
         document.body.style.overflow = '';
+        if (this._lastModalTrigger && typeof this._lastModalTrigger.focus === 'function') {
+            this._lastModalTrigger.focus();
+            this._lastModalTrigger = null;
+        }
     },
 
     changeModalSlide: function(n) {
@@ -557,11 +587,12 @@ const Educational = {
             }
         });
 
-        // Fermeture via la touche Échap
+        // Raccourcis clavier (Échap + flèches) en un seul écouteur
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.style.display === 'block') {
-                this.closeModal();
-            }
+            if (modal.style.display !== 'block') return;
+            if (e.key === 'Escape') this.closeModal();
+            else if (e.key === 'ArrowRight') this.changeModalSlide(1);
+            else if (e.key === 'ArrowLeft') this.changeModalSlide(-1);
         });
     },
 

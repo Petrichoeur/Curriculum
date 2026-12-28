@@ -29,7 +29,7 @@ export class NeuralNetwork {
      * et ignorait fanOut.)
      */
     xavier(fanIn, fanOut) {
-        return (Math.random() * 2 - 1) * Math.sqrt(2.0 / (fanIn + fanOut));
+        return (Math.random() * 2 - 1) * Math.sqrt(6.0 / (fanIn + fanOut));
     }
 
     initNetwork() {
@@ -171,7 +171,7 @@ export class NeuralNetwork {
                     if (w === 0) continue; 
                     
                     let gradW = gW[l][i][j] / m;
-                    gradW += this.l1Lambda * w; 
+                    gradW += this.l1Lambda * Math.sign(w); 
 
                     this.mW[l][i][j] = beta1 * this.mW[l][i][j] + (1 - beta1) * gradW;
                     this.vW[l][i][j] = beta2 * this.vW[l][i][j] + (1 - beta2) * gradW * gradW;

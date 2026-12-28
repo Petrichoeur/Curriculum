@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 Multi-Layer Perceptron (Deep Learning) — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Pour surmonter l&#x27;impasse historique de la séparabilité linéaire mise en lumière par le problème du XOR, les chercheurs ont interconnecté plusieurs neurones…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/mlp.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/mlp.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="2.5 Multi-Layer Perceptron (Deep Learning) — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Pour surmonter l&#x27;impasse historique de la séparabilité linéaire mise en lumière par le problème du XOR, les chercheurs ont interconnecté plusieurs neurones…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.5 Multi-Layer Perceptron (Deep Learning) — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Pour surmonter l&#x27;impasse historique de la séparabilité linéaire mise en lumière par le problème du XOR, les chercheurs ont interconnecté plusieurs neurones…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "2.5 Multi-Layer Perceptron (Deep Learning)",
+      "description": "Pour surmonter l'impasse historique de la séparabilité linéaire mise en lumière par le problème du XOR, les chercheurs ont interconnecté plusieurs neurones…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/mlp.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 2 : Fondations du Machine Learning",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2.5 Multi-Layer Perceptron (Deep Learning)",
+          "item": "https://www.iaops.fr/cours/mlp.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="mlp">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 02</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 02 · Chapitre 2 : Fondations du Machine Learning</span>
+            </div>
+            <h2>Multi-Layer Perceptron (MLP) : La Naissance du Deep Learning</h2>
+<p>Pour surmonter l'impasse historique de la séparabilité linéaire mise en lumière par le problème du XOR, les chercheurs ont interconnecté plusieurs neurones au sein d'une architecture en cascade : le <strong>Perceptron Multicouche</strong> (MLP, pour <em>Multi-Layer Perceptron</em>). En intercalant une ou plusieurs couches intermédiaires (les « couches cachées ») dotées de fonctions d'activation non linéaires, le réseau devient capable de déformer l'espace géométrique et de modéliser des frontières de décision d'une complexité arbitraire.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogie de la hiérarchie visuelle</strong>
+    <span>Une couche isolée ne sait tracer qu'une seule droite rigide. Mais lorsque vous enchaînez plusieurs couches, la première décompose les données en segments élémentaires, la couche intermédiaire combine ces segments pour identifier des angles et des polygones, et la couche finale agrège ces formes pour reconnaître des objets complets. La profondeur algorithmique permet l'abstraction hiérarchique du sens.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Architecture en couches d'un Multi-Layer Perceptron" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="mlp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Couche d'entrée -->
+    <circle cx="50" cy="55" r="14" class="b-c"/>
+    <text x="50" y="59" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="125" r="14" class="b-c"/>
+    <text x="50" y="129" class="tc" text-anchor="middle">x₂</text>
+    <text x="50" y="165" class="ts" text-anchor="middle">Entrées</text>
+
+    <!-- Couche Cachée 1 -->
+    <circle cx="180" cy="35" r="14" class="b-p"/>
+    <circle cx="180" cy="90" r="14" class="b-p"/>
+    <circle cx="180" cy="145" r="14" class="b-p"/>
+    <text x="180" y="165" class="ts" text-anchor="middle">Cachée 1 (h¹)</text>
+
+    <!-- Couche Cachée 2 -->
+    <circle cx="320" cy="45" r="14" class="b-p"/>
+    <circle cx="320" cy="90" r="14" class="b-p"/>
+    <circle cx="320" cy="135" r="14" class="b-p"/>
+    <text x="320" y="165" class="ts" text-anchor="middle">Cachée 2 (h²)</text>
+
+    <!-- Sortie -->
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="165" class="ts" text-anchor="middle">Sortie</text>
+
+    <!-- Lignes interconnexions -->
+    <line x1="64" y1="55" x2="166" y2="35" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="55" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="145" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+
+    <line x1="194" y1="90" x2="306" y2="90" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="35" x2="306" y2="45" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="145" x2="306" y2="135" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+
+    <line x1="334" y1="90" x2="444" y2="90" stroke="rgba(0,255,170,0.6)" stroke-width="1.5"/>
+</svg>
+<figcaption>Réseau de neurones profond (Deep MLP) : passage d'un vecteur d'entrée à travers des représentations cachées successives.</figcaption>
+</figure>
+
+<h3>1. Les équations matricielles de la propagation avant (Forward Pass)</h3>
+<p>Pour chaque couche <span class="math-tex" data-tex="l \in \{1, \dots, L\}">l \in \{1, \dots, L\}</span>, le signal est propagé de manière matricielle vectorisée :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)">\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Combinaison linéaire matricielle suivie d'une fonction d'activation non linéaire σ</span>
+</div>
+
+<p>Avec les notations formelles :</p>
+<ul>
+    <li><span class="math-tex" data-tex="\mathbf{a}^{(0)} = \mathbf{x}">\mathbf{a}^{(0)} = \mathbf{x}</span> : le vecteur d'entrée initial.</li>
+    <li><span class="math-tex" data-tex="\mathbf{W}^{(l)}">\mathbf{W}^{(l)}</span> : la matrice des poids synaptiques reliant la couche <span class="math-tex" data-tex="l-1">l-1</span> à la couche <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\mathbf{b}^{(l)}">\mathbf{b}^{(l)}</span> : le vecteur de biais de la couche <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\sigma">\sigma</span> : la fonction d'activation non linéaire élément par élément.</li>
+    <li><span class="math-tex" data-tex="\hat{\mathbf{y}} = \mathbf{a}^{(L)}">\hat{\mathbf{y}} = \mathbf{a}^{(L)}</span> : la prédiction finale émise par la couche de sortie.</li>
+</ul>
+
+<h3>2. Pourquoi la non-linéarité est-elle indispensable ?</h3>
+<p>Si la fonction d'activation <span class="math-tex" data-tex="\sigma">\sigma</span> était une simple fonction linéaire (par exemple l'identité <span class="math-tex" data-tex="\sigma(z) = z">\sigma(z) = z</span>), alors quelle que soit la profondeur du réseau (fût-il composé de mille couches), l'enchaînement de multiplications matricielles se réduirait mathématiquement à une unique transformation linéaire :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)">\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)</div>
+    <span class="formula-note">Preuve d'effondrement linéaire : sans activation non linéaire, 100 couches sont strictement équivalentes à une seule</span>
+</div>
+
+<p>C'est l'introduction de non-linéarités comme <strong>ReLU</strong> (<span class="math-tex" data-tex="\text{ReLU}(z) = \max(0, z)">\text{ReLU}(z) = \max(0, z)</span>), la tangente hyperbolique (<span class="math-tex" data-tex="\tanh">\tanh</span>) ou <strong>GELU</strong> qui permet au réseau de plier et contorsionner l'espace pour envelopper des distributions complexes.</p>
+
+<h3>3. Le moteur de l'apprentissage : La Rétropropagation du Gradient</h3>
+<p>Popularisé par Rumelhart, Hinton et Williams en 1986, l'algorithme de <strong>Backpropagation</strong> applique de façon récursive la règle de dérivation en chaîne (<em>Chain Rule</em>) pour calculer le gradient de l'erreur par rapport à chaque poids individuel :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)">\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Rétropropagation de l'erreur δ depuis la sortie vers l'entrée avec produit d'Hadamard ⊙</span>
+</div>
+
+<p>Chaque matrice de poids est ensuite ajustée par descente de gradient : <span class="math-tex" data-tex="\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}">\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}</span>.</p>
+
+<h3>4. Le Théorème d'Approximation Universelle (Cybenko, 1989)</h3>
+<p>Le théorème fondamental de George Cybenko (étendu par Kurt Hornik en 1991) démontre qu'un réseau MLP muni d'<strong>une seule couche cachée</strong> contenant un nombre suffisant de neurones non linéaires est capable d'approximer n'importe quelle fonction continue sur un ensemble compact avec une précision arbitrairement fine. La profondeur (plusieurs couches successives) permet d'atteindre cette même capacité avec exponentiellement moins de neurones.</p>
+
+<div class="studio-card"><div class="studio-info"><h4>SIMULATION INTERACTIVE DISPONIBLE</h4><p>Expérimentez l'approximation de fonctions en temps réel avec le réseau profond from scratch.</p></div><a href="../#mlp-studio" class="studio-btn">OUVRIR MLP STUDIO_</a></div>
+            
+            <div class="colab-card">
+                <div class="colab-icon"></div>
+                <div class="colab-info"><h4>ENVIRONNEMENT PYTHON DÉTECTÉ</h4><p>Exécuter la simulation interactive.</p></div>
+                <a href="https://colab.research.google.com/github/Petrichoeur/Neural_Net_from_scratch/blob/master/Neural_net_class/Simple_to_use_Neural_net.ipynb" target="_blank" rel="noopener noreferrer" class="colab-btn">INITIALISER NOTEBOOK_</a>
+            </div>
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/mlp">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="perceptron.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">2.4 Le Perceptron</span></a>
+            <a href="training.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">2.6 L’entraînement d’un modèle IA</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

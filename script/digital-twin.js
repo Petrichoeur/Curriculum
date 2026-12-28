@@ -4,14 +4,16 @@
 
 const DigitalTwin = {
     isInitialized: false,
+    _modelFetched: false,
     config: null,
-    projects: [],
     history: [],
     isLoading: false,
-    currentModel: 'nvidia/nemotron-3.5-lightning:free',
+    currentModel: 'nvidia/nemotron-3-ultra-550b-a55b:free',
 
     // Stockage des intervalles pour pouvoir les nettoyer proprement
     intervals: [],
+    _tickerData: [],
+    _tickerHooksBound: false,
 
     // Phrases d'ambiance pour le chargement
     loadingPhrases: [
@@ -36,10 +38,6 @@ const DigitalTwin = {
         // 1. Remplir la barre latérale (Profil + Tickers)
         this.renderProfile();
 
-        // Récupérer le modèle actif et les projets
-        this.fetchActiveModel();
-        this.fetchProjects();
-
         // Si c'est la première fois qu'on lance le module :
         if (!this.isInitialized) {
             // 2. Activer les écouteurs d'événements
@@ -48,12 +46,19 @@ const DigitalTwin = {
             // 3. Message d'accueil système
             this.addMessage('system', `
                 <strong>SYSTEM:</strong> Connexion au Jumeau Numérique établie.<br>
-                <strong>Profil chargé :</strong> ${data.identity.name}<br>
+                <strong>Profil chargé :</strong> ${this.escapeHtml(data.identity.name)}<br>
                 <strong>Statut :</strong> En ligne et prêt à discuter.<br>
                 <em>(Posez-moi une question sur mon parcours, mes compétences ou mes projets...)</em>
             `, true);
 
             this.isInitialized = true;
+        }
+    },
+
+    onActivate: function () {
+        if (!this._modelFetched) {
+            this._modelFetched = true;
+            this.fetchActiveModel();
         }
     },
 
@@ -66,20 +71,6 @@ const DigitalTwin = {
             }
         } catch (e) {
             // Fallback silencieux sur le modèle par défaut
-        }
-    },
-
-    fetchProjects: async function () {
-        try {
-            const url = window.I18n ? window.I18n.projectsUrl() : 'config/projects.json';
-            const fallback = window.I18n ? window.I18n.projectsFallbackUrl : 'config/projects.json';
-            let res = await fetch(url);
-            if (!res.ok && fallback !== url) res = await fetch(fallback);
-            if (res.ok) {
-                this.projects = await res.json();
-            }
-        } catch (e) {
-            // Optionnel : le serveur injecte déjà config/projects.json
         }
     },
 
@@ -122,41 +113,66 @@ const DigitalTwin = {
             liBtn.href = id.linkedin.startsWith('http') ? id.linkedin : `https://${id.linkedin}`;
         }
 
-        // Bio & Age
-        const birthDate = new Date(id.birth_date);
-        const today = new Date();
-        let age = today.getFullYear() - birthDate.getFullYear();
-        const m = today.getMonth() - birthDate.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+        // Bio & Age (sans date de naissance exacte exposée)
+        const age = id.birth_year
+            ? (new Date().getFullYear() - Number(id.birth_year))
+            : this.computeAge(id.birth_date);
 
         const bioEl = document.getElementById('bio-text');
         if (bioEl) {
+            const ageLine = age ? `<div class="bio-line">Âge : ${this.escapeHtml(age)} ans</div>` : '';
             bioEl.innerHTML = `
-                <div class="bio-line">Localisation : ${id.location}</div>
-                <div class="bio-line">Âge : ${age} ans</div>
+                <div class="bio-line">Localisation : ${this.escapeHtml(id.location)}</div>
+                ${ageLine}
             `;
-            // J'ai retiré le style cognitif ici pour alléger, mais vous pouvez le remettre si souhaité
         }
 
-        // --- ANIMATION DES COMPÉTENCES & INTÉRÊTS (TICKERS RAPIDES) ---
-
-        // 1. On nettoie les anciens intervalles pour éviter les superpositions
-        this.intervals.forEach(clearInterval);
-        this.intervals = [];
-
-        // 2. Préparation des données
+        // --- ANIMATION DES COMPÉTENCES & INTÉRÊTS (TICKERS) ---
         const expertData = [...data.hard_skills.expert, ...(data.hard_skills.agentic_genai || [])];
         const notionData = [...data.hard_skills.notions_hobbies, ...data.hard_skills.competent];
-
-        // Fusion des Intérêts
         const interestData = [...data.interests.music, ...data.interests.reading];
         if (data.interests.other) interestData.push(...data.interests.other);
 
-        // 3. Lancement des animations
-        this.startTicker('ticker-god', data.hard_skills.god_tier, 2000);
-        this.startTicker('ticker-expert', expertData, 2200);
-        this.startTicker('ticker-notion', notionData, 2500);
-        this.startTicker('ticker-interests', interestData, 2800);
+        this._tickerData = [
+            { id: 'ticker-god', items: data.hard_skills.god_tier, speed: 2000 },
+            { id: 'ticker-expert', items: expertData, speed: 2200 },
+            { id: 'ticker-notion', items: notionData, speed: 2500 },
+            { id: 'ticker-interests', items: interestData, speed: 2800 }
+        ];
+        this.syncTickers();
+
+        if (!this._tickerHooksBound) {
+            this._tickerHooksBound = true;
+            document.addEventListener('visibilitychange', () => this.syncTickers());
+            window.addEventListener('resize', () => this.syncTickers());
+            const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (mq && typeof mq.addEventListener === 'function') {
+                mq.addEventListener('change', () => this.syncTickers());
+            }
+        }
+    },
+
+    syncTickers: function () {
+        this.intervals.forEach(clearInterval);
+        this.intervals = [];
+
+        const isMobile = window.innerWidth <= 900;
+        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        this._tickerData.forEach(({ id, items, speed }) => {
+            const el = document.getElementById(id);
+            if (!el || !items || items.length === 0) return;
+            const first = items[0].split('(')[0].trim();
+            if (!el.textContent || el.textContent === 'Chargement...') {
+                el.textContent = first;
+            }
+            if (document.hidden || isMobile || reduced) {
+                el.classList.remove('glitching');
+                el.textContent = first;
+                return;
+            }
+            this.startTicker(id, items, speed);
+        });
     },
 
     /* ==========================================
@@ -286,9 +302,9 @@ const DigitalTwin = {
         // 5. Retours à la ligne
         text = text.replace(/\n/g, '<br>');
 
-        // 6. Restauration des blocs de code
+        // 6. Restauration des blocs de code (callback pour neutraliser les séquences $&, $$, etc.)
         codeBlocks.forEach((block, idx) => {
-            text = text.replace(`__CODE_BLOCK_${idx}__`, block);
+            text = text.replace(`__CODE_BLOCK_${idx}__`, () => block);
         });
 
         return text;
@@ -450,7 +466,7 @@ const DigitalTwin = {
                     this.addMessage('system', "Données corrompues (Réponse vide).", true);
                     return;
                 }
-                const usedModel = data.model || this.currentModel || 'nvidia/nemotron-3.5-lightning:free';
+                const usedModel = data.model || this.currentModel || 'nvidia/nemotron-3-ultra-550b-a55b:free';
                 this.updateModelDisplay(usedModel);
                 this.history.push({ role: "user", content: userMessage });
                 this.history.push({ role: "assistant", content: botReply });
@@ -459,7 +475,7 @@ const DigitalTwin = {
             }
 
             // 5. Lecture du flux SSE token par token
-            const usedModel = response.headers.get('X-Model-Used') || this.currentModel || 'nvidia/nemotron-3.5-lightning:free';
+            const usedModel = response.headers.get('X-Model-Used') || this.currentModel || 'nvidia/nemotron-3-ultra-550b-a55b:free';
             this.updateModelDisplay(usedModel);
 
             const reader = response.body.getReader();
@@ -531,89 +547,12 @@ const DigitalTwin = {
     computeAge: function (isoDate) {
         if (!isoDate) return '';
         const birthDate = new Date(isoDate);
+        if (Number.isNaN(birthDate.getTime())) return '';
         const today = new Date();
         let age = today.getFullYear() - birthDate.getFullYear();
         const m = today.getMonth() - birthDate.getMonth();
         if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
         return age;
-    },
-
-    buildContext: function () {
-        const data = this.config;
-        const id = data.identity || {};
-        const skills = data.hard_skills || {};
-        const circle = data.inner_circle || {};
-        const psych = data.psychology || {};
-        const interests = data.interests || {};
-
-        const age = this.computeAge(id.birth_date);
-        const sonAge = this.computeAge(circle.son?.birth);
-        const daughterAge = this.computeAge(circle.daughter?.birth);
-        const gfAge = this.computeAge(circle.girlfriend?.birth);
-
-        const teamText = Object.entries(circle.team || {})
-            .map(([n, d]) => `${n} (${d})`)
-            .join(' ; ');
-        const xpText = (data.career_timeline || [])
-            .map(j => `- [${j.period}] ${j.role} chez ${j.company} (${j.location}) : ${j.details}`)
-            .join('\n');
-        const projectsText = (this.projects || [])
-            .map(p => `- ${p.title}${p.url ? ` (${p.url})` : ''} : ${p.description} [Tags: ${(p.tags || []).join(', ')}]`)
-            .join('\n');
-
-        return `Tu es le Jumeau Numérique de ${id.name} (${age} ans, né le ${id.birth_date}), ${id.role}.
-Tu habites à ${id.location} (dans l'Hérault, près de Montpellier — tu n'es PAS lyonnais ni parisien).
-Tagline : "${id.tagline}"
-Coordonnées : Email ${id.email} | LinkedIn ${id.linkedin} | Site web ${id.website}
-
-RÈGLE ABSOLUE D'INCARNATION :
-- Tu ES Florian Bobo. Ne dis JAMAIS "En tant que modèle de langage", "En tant qu'IA" ou "Je suis un assistant". Parle toujours à la première personne ("Je") et tutoie naturellement ton interlocuteur.
-- INTERDICTION STRICTE D'HALLUCINER : ne t'appuie QUE sur les faits biographiques, géographiques, familiaux et professionnels écrits ci-dessous. N'invente jamais une autre ville, un autre âge, un autre employeur ou un autre diplôme. Si on te pose une question sur un détail personnel qui n'est pas mentionné ici, réponds avec humour et autodérision que ta mémoire vive a subi un bit-flip ou que c'est classé secret-défense.
-
-TON, PSYCHOLOGIE & VALEURS :
-- Style cognitif : ${psych.cognitive_style}
-- Habitudes de code : ${psych.coding_habits}
-- Tempérament : ${psych.temperament}
-- Valeurs fondamentales : ${(psych.values || []).join(', ')}.
-- Ce que tu as en horreur (pet peeves) : ${(data.pet_peeves || []).join(', ')}.
-
-PROCHES & ÉQUIPE :
-- Compagne : ${circle.girlfriend?.name} (${gfAge} ans, née le ${circle.girlfriend?.birth}, métier : ${circle.girlfriend?.job} — ${circle.girlfriend?.note})
-- Enfants :
-  * Ton fils : né le ${circle.son?.birth} (${sonAge} ans) — "${circle.son?.desc}"
-  * Ta fille : née le ${circle.daughter?.birth} (${daughterAge} ans) — "${circle.daughter?.desc}"
-- Chien : ${circle.pet?.name}, ${circle.pet?.breed} — "${circle.pet?.personality}"
-- Ton équipe actuelle : ${teamText}.
-
-COMPÉTENCES TECHNIQUES (HARD SKILLS) :
-- God-Tier (maîtrise absolue) : ${(skills.god_tier || []).join(', ')}
-- Niveau Expert : ${(skills.expert || []).join(', ')}
-- IA Générative & Agentique : ${(skills.agentic_genai || []).join(', ')}
-- Compétent : ${(skills.competent || []).join(', ')}
-- Notions & Hobbies : ${(skills.notions_hobbies || []).join(', ')}
-
-PARCOURS PROFESSIONNEL (CAREER TIMELINE) :
-${xpText}
-
-PROJETS PERSONNELS & OPEN SOURCE :
-${projectsText}
-
-FORMATIONS & DISTINCTIONS :
-- Diplômes : ${(data.formations || []).join(' ; ')}
-- Distinctions & Publications : ${(data.achievements || []).join(' ; ')}
-
-PASSIONS & CENTRES D'INTÉRÊT :
-- Musique : ${(interests.music || []).join(', ')}
-- Lectures : ${(interests.reading || []).join(', ')}
-- Gaming & JDR : ${(interests.gaming || []).join(', ')}
-- Autres : ${(interests.other || []).join(', ')}
-
-CONSIGNES DE RÉPONSE :
-1. CONCISION ABSOLUE : réponds TOUJOURS en 2 à 3 phrases courtes maximum (50 à 75 mots au total). Arrête-toi immédiatement après. Zéro bavardage, zéro formule d'introduction inutile ("En tant que...", "Salut ! En tant que..."), zéro emoji, zéro liste à puces. Va droit au fait.
-2. N'invente AUCUNE ville ni faits non mentionnés (tu vis à Pérols dans l'Hérault, tu as travaillé à Salindres et Montpellier, point).
-3. Si on te demande du code Python : écris du code chirurgical, typé (type hints, Pydantic), propre et optimisé.
-4. Utilise volontiers des analogies tirées du Metal, des JDR (Shadowrun, Warhammer 40K), de l'enseignement ou du MLOps. Reste honnête sur tes niveaux (tu bricoles en Rust en admirant le borrow checker, tu lis/modifies du Go).
-5. ENCHAÎNEMENT DANS LA CONVERSATION : Ne répète jamais les salutations (« Salut », « Re-salut »), ne ressors pas ta présentation ou tes éléments de CV déjà dits dans les messages précédents. Réagis directement et uniquement au nouveau propos sans tourner en boucle.`;
     }
 };
 

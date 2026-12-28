@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistral 5 Nano (95B MoE) sur 8 Go de VRAM : Benchmark &amp; Simulateur — Florian Bobo</title>
+    <meta name="description" content="Retour d&#x27;expérience hors ligne : faire tourner Mistral 5 Nano (95,2B paramètres MoE) à 31,7 tok/s sur un laptop RTX A4000 8 Go avec PolyStrata. Simulateur et commandes d&#x27;installation.">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/moe-on-premise.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/moe-on-premise.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Mistral 5 Nano (95B MoE) sur 8 Go de VRAM : Benchmark &amp; Simulateur — Florian Bobo">
+    <meta property="og:description" content="Retour d&#x27;expérience hors ligne : faire tourner Mistral 5 Nano (95,2B paramètres MoE) à 31,7 tok/s sur un laptop RTX A4000 8 Go avec PolyStrata. Simulateur et commandes d&#x27;installation.">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mistral 5 Nano (95B MoE) sur 8 Go de VRAM : Benchmark &amp; Simulateur — Florian Bobo">
+    <meta name="twitter:description" content="Retour d&#x27;expérience hors ligne : faire tourner Mistral 5 Nano (95,2B paramètres MoE) à 31,7 tok/s sur un laptop RTX A4000 8 Go avec PolyStrata. Simulateur et commandes d&#x27;installation.">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Mistral 5 Nano sur un laptop de 2021 : 95B MoE à 32 tok/s sur 8 Go VRAM",
+      "description": "Retour d'expérience hors ligne : faire tourner Mistral 5 Nano (95,2B paramètres MoE) à 31,7 tok/s sur un laptop RTX A4000 8 Go avec PolyStrata. Simulateur et commandes d'installation.",
+      "url": "https://www.iaops.fr/moe-on-premise.html",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "about": [
+        "Mixture of Experts",
+        "Mistral 5 Nano",
+        "Local LLM Inference",
+        "PolyStrata"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MoE On Premise",
+          "item": "https://www.iaops.fr/moe-on-premise.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="style/core.css?v=8.1">
+    <link rel="stylesheet" href="style/theme.css?v=8.1">
+    <link rel="stylesheet" href="style/moe.css?v=8.1">
+    <link rel="stylesheet" href="style/seo-page.css?v=8.1">
+</head>
+<body class="seo-page">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="">Accueil</a>
+        <a href="cours/index.html">Cours (26)</a>
+        <a href="moe-on-premise.html">MoE On Premise</a>
+        <a href="#mlp-studio">MLP Studio</a>
+        <a href="#hardware-lab">CPU vs GPU</a>
+        <a href="data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="./">Accueil</a><span>/</span>
+            <span>MoE On Premise</span>
+        </nav>
+
+        <section id="moe-on-premise" class="active" style="display:flex; justify-content:center;">
+            
+                <div class="glass-panel moe-panel">
+                    <header class="moe-header">
+                        <span class="moe-eyebrow">Retour d'expérience · Hors ligne</span>
+                        <h1>Mistral 5 Nano sur un laptop de 2021</h1>
+                        <p class="moe-lead">95 milliards de paramètres qui tournent à 32 tok/s avec seulement 8 Go de VRAM. Voici comment ça marche, ce que j'ai mesuré, et de quoi tester chez vous.</p>
+                        <p class="moe-spec">Laptop personnel · RTX A4000 8 Go · 64 Go DDR4 · i9-11950H · Linux · PolyStrata v0.2.20</p>
+                    </header>
+
+                    <div class="moe-tabs" role="tablist" aria-label="Sections">
+                        <button type="button" role="tab" class="moe-tab active" id="moe-tab-results" data-tab="results" aria-selected="true" aria-controls="moe-view-results" tabindex="0">Comprendre</button>
+                        <button type="button" role="tab" class="moe-tab" id="moe-tab-machine" data-tab="machine" aria-selected="false" aria-controls="moe-view-machine" tabindex="-1">Simuler</button>
+                        <button type="button" role="tab" class="moe-tab" id="moe-tab-install" data-tab="install" aria-selected="false" aria-controls="moe-view-install" tabindex="-1">Installer</button>
+                        <button type="button" role="tab" class="moe-tab" id="moe-tab-limits" data-tab="limits" aria-selected="false" aria-controls="moe-view-limits" tabindex="-1">Limites</button>
+                    </div>
+
+                    <div class="moe-view active" id="moe-view-results" role="tabpanel" aria-labelledby="moe-tab-results">
+                        <dl class="moe-hero-stats">
+                            <div>
+                                <dt>31,7 <span>tok/s</span></dt>
+                                <dd>vitesse moyenne mesurée</dd>
+                            </div>
+                            <div>
+                                <dt>7 <span>%</span></dt>
+                                <dd>des paramètres actifs par token</dd>
+                            </div>
+                            <div>
+                                <dt>6 / 6</dt>
+                                <dd>tests fonctionnels réussis</dd>
+                            </div>
+                        </dl>
+
+                        <p class="moe-callout"><strong>L'idée en une phrase :</strong> un modèle classique relit ses 53 Go à chaque token. Mistral 5 Nano utilise un mélange d'experts (MoE) et n'active que 6,7 milliards de paramètres sur 95,2 : le reste dort en mémoire sans rien ralentir.</p>
+
+                        <div class="moe-section">
+                            <div class="moe-section-head">
+                                <h2>Pourquoi ça passe sur 8 Go de VRAM</h2>
+                                <p>Comparaison entre un modèle dense classique et l'architecture MoE de Mistral 5 Nano.</p>
+                            </div>
+
+                            <figure class="moe-schema" aria-label="Schéma comparatif : modèle dense 95B contre architecture MoE à activation sélective">
+                                <svg class="moe-svg-desktop" viewBox="0 0 784 334" role="img" aria-label="Comparaison entre un modèle dense 95B et l'architecture MoE de Mistral 5 Nano" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <marker id="moe-a-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+                                        </marker>
+                                        <marker id="moe-a-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- PANNEAU GAUCHE : DENSE CLASSIQUE -->
+                                    <rect x="12" y="14" width="198" height="286" rx="8" fill="rgba(248,113,113,0.04)" stroke="rgba(248,113,113,0.4)" stroke-width="1.3"/>
+                                    <text x="111" y="36" fill="#f87171" font-size="12" font-weight="700" text-anchor="middle">MODÈLE DENSE (95B)</text>
+                                    <text x="111" y="52" fill="#94a3b8" font-size="10.5" text-anchor="middle">Bloc unique : tout s'active</text>
+                                    <rect x="35" y="64" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="61" y="64" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="87" y="64" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="113" y="64" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="139" y="64" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="165" y="64" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="35" y="90" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="61" y="90" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="87" y="90" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="113" y="90" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="139" y="90" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="165" y="90" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="35" y="116" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="61" y="116" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="87" y="116" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="113" y="116" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="139" y="116" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="165" y="116" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="35" y="142" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="61" y="142" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="87" y="142" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="113" y="142" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="139" y="142" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/><rect x="165" y="142" width="22" height="22" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="1.1"/>
+                                    <text x="111" y="186" fill="#fecaca" font-size="12" font-weight="700" text-anchor="middle">100 % lu à chaque token</text>
+                                    <text x="111" y="203" fill="#cbd5e1" font-size="11" text-anchor="middle">95,2B actifs = 53 Go à brasser</text>
+                                    <line x1="32" y1="218" x2="190" y2="218" stroke="rgba(248,113,113,0.25)" stroke-width="1"/>
+                                    <text x="111" y="240" fill="#fca5a5" font-size="11" text-anchor="middle">Déborde des 8 Go de VRAM</text>
+                                    <rect x="30" y="254" width="162" height="32" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-width="1.1"/>
+                                    <text x="111" y="274" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">~1 à 2 tok/s</text>
+
+                                    <!-- PANNEAU DROIT : ARCHITECTURE MoE -->
+                                    <rect x="224" y="14" width="548" height="286" rx="8" fill="rgba(0,243,255,0.03)" stroke="rgba(0,243,255,0.38)" stroke-width="1.3"/>
+                                    <text x="498" y="36" fill="#00f3ff" font-size="12" font-weight="700" text-anchor="middle">ARCHITECTURE MoE : MISTRAL 5 NANO (SEULS 6,7B ACTIFS / 95,2B PAR TOKEN)</text>
+
+                                    <!-- Tronc commun -->
+                                    <rect x="238" y="84" width="104" height="84" rx="6" fill="rgba(0,243,255,0.10)" stroke="#00f3ff" stroke-width="1.4"/>
+                                    <text x="290" y="106" fill="#00f3ff" font-size="11.5" font-weight="700" text-anchor="middle">Tronc commun</text>
+                                    <text x="290" y="123" fill="#f1f5f9" font-size="10.5" text-anchor="middle">Attention + KV</text>
+                                    <text x="290" y="138" fill="#f1f5f9" font-size="10.5" text-anchor="middle">Expert partagé</text>
+                                    <text x="290" y="157" fill="#34d399" font-size="10" font-weight="600" text-anchor="middle">~5 Go en VRAM</text>
+
+                                    <line x1="342" y1="126" x2="362" y2="126" stroke="#00f3ff" stroke-width="1.6" marker-end="url(#moe-a-c)"/>
+
+                                    <!-- Routeur -->
+                                    <rect x="366" y="96" width="68" height="60" rx="6" fill="rgba(52,211,153,0.11)" stroke="#34d399" stroke-width="1.4"/>
+                                    <text x="400" y="118" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Routeur</text>
+                                    <text x="400" y="134" fill="#f1f5f9" font-size="10.5" text-anchor="middle">Choisit 10</text>
+                                    <text x="400" y="148" fill="#94a3b8" font-size="10" text-anchor="middle">sur 512</text>
+
+                                    <!-- Titre matrice d'experts -->
+                                    <text x="556" y="53" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Matrice de 512 experts par couche (28 couches MoE)</text>
+
+                                    <!-- Câblage du routeur vers les seuls experts élus -->
+                                    <path d="M434,126 C450,126 452,91.0 490,91.0" fill="none" stroke="#00f3ff" stroke-width="1.6" stroke-opacity="0.9"/><path d="M434,126 C450,126 452,135.0 512,135.0" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-opacity="0.9"/><path d="M434,126 C450,126 452,179.0 534,179.0" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-opacity="0.9"/><path d="M434,126 C450,126 452,69.0 578,69.0" fill="none" stroke="#00f3ff" stroke-width="1.6" stroke-opacity="0.9"/><path d="M434,126 C450,126 452,113.0 600,113.0" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-opacity="0.9"/>
+                                    <path d="M508,91.0 C658,91.0 662,126 680,126" fill="none" stroke="#00f3ff" stroke-width="1.6" stroke-opacity="0.9"/><path d="M530,135.0 C658,135.0 662,126 680,126" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-opacity="0.9"/><path d="M552,179.0 C658,179.0 662,126 680,126" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-opacity="0.9"/><path d="M596,69.0 C658,69.0 662,126 680,126" fill="none" stroke="#00f3ff" stroke-width="1.6" stroke-opacity="0.9"/><path d="M618,113.0 C658,113.0 662,126 680,126" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-opacity="0.9"/>
+                                    <rect x="468" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="490" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="512" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="534" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="556" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="600" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="622" y="60" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="468" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="512" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="534" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="556" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="578" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="600" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="622" y="82" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="468" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="490" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="512" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="534" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="556" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="578" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="622" y="104" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="468" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="490" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="534" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="556" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="578" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="600" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="622" y="126" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="468" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="490" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="512" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="534" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="556" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="578" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="600" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="622" y="148" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="468" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="490" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="512" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="556" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="578" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="600" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="622" y="170" width="18" height="18" rx="3" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.22)" stroke-width="1"/><rect x="490" y="82" width="18" height="18" rx="3" fill="rgba(0,243,255,0.34)" stroke="#00f3ff" stroke-width="1.8"/><rect x="512" y="126" width="18" height="18" rx="3" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.8"/><rect x="534" y="170" width="18" height="18" rx="3" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.8"/><rect x="578" y="60" width="18" height="18" rx="3" fill="rgba(0,243,255,0.34)" stroke="#00f3ff" stroke-width="1.8"/><rect x="600" y="104" width="18" height="18" rx="3" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.8"/>
+
+                                    <!-- Somme pondérée Sigma -->
+                                    <circle cx="700" cy="126" r="19" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5"/>
+                                    <text x="700" y="130" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Σ wᵢ</text>
+                                    <line x1="700" y1="145" x2="700" y2="168" stroke="#34d399" stroke-width="1.6" marker-end="url(#moe-a-g)"/>
+
+                                    <rect x="646" y="172" width="114" height="34" rx="5" fill="rgba(52,211,153,0.15)" stroke="#34d399" stroke-width="1.4"/>
+                                    <text x="703" y="193" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">~31,7 tok/s</text>
+
+                                    <!-- Légende visuelle intégrée sous la matrice -->
+                                    <line x1="238" y1="208" x2="756" y2="208" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+
+                                    <rect x="242" y="220" width="13" height="13" rx="2.5" fill="rgba(0,243,255,0.34)" stroke="#00f3ff" stroke-width="1.5"/>
+                                    <text x="262" y="231" fill="#e2e8f0" font-size="11">Experts chauds en VRAM (728 en cache) : calculés directement par le GPU</text>
+
+                                    <rect x="242" y="243" width="13" height="13" rx="2.5" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.5"/>
+                                    <text x="262" y="254" fill="#e2e8f0" font-size="11">Experts actifs hors VRAM : calculés sur place en RAM par le CPU (AVX-512), en parallèle</text>
+
+                                    <rect x="242" y="266" width="13" height="13" rx="2.5" fill="rgba(148,163,184,0.07)" stroke="rgba(148,163,184,0.3)" stroke-width="1.2"/>
+                                    <text x="262" y="277" fill="#94a3b8" font-size="11">502 experts inactifs sur 512 (98 % par couche) : ni lus en mémoire, ni calculés sur ce token</text>
+
+                                    <text x="392" y="321" fill="#94a3b8" font-size="11" text-anchor="middle">Même savoir stocké (95B), mais seuls 7 % des paramètres s'activent par token : le tronc loge dans 8 Go de VRAM.</text>
+                                </svg>
+                                <svg class="moe-svg-mobile" viewBox="0 0 340 536" role="img" aria-label="Comparaison Dense 95B vs architecture MoE Mistral 5 Nano" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- 1. DENSE -->
+                                    <rect x="10" y="8" width="320" height="96" rx="8" fill="rgba(248,113,113,0.05)" stroke="rgba(248,113,113,0.42)" stroke-width="1.3"/>
+                                    <text x="22" y="29" fill="#f87171" font-size="12" font-weight="700">DENSE CLASSIQUE (95B)</text>
+                                    <text x="318" y="29" fill="#ffffff" font-size="12" font-weight="700" text-anchor="end">~1 à 2 tok/s</text>
+                                    <text x="22" y="44" fill="#cbd5e1" font-size="10.5">100 % des blocs lus par token (53 Go &gt; 8 Go VRAM)</text>
+                                    <rect x="24" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="46" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="68" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="90" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="112" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="134" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="156" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="178" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="200" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/><rect x="222" y="52" width="18" height="18" rx="2.5" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="1"/>
+                                    <text x="252" y="65" fill="#fca5a5" font-size="10.5" font-weight="600">× 95,2B</text>
+                                    <text x="22" y="91" fill="#94a3b8" font-size="10">Tout déborde en RAM : le CPU doit tout relire à chaque mot</text>
+
+                                    <!-- 2. MoE -->
+                                    <rect x="10" y="116" width="320" height="412" rx="8" fill="rgba(0,243,255,0.03)" stroke="rgba(0,243,255,0.4)" stroke-width="1.3"/>
+                                    <text x="170" y="138" fill="#00f3ff" font-size="12" font-weight="700" text-anchor="middle">MoE : MISTRAL 5 NANO (6,7B ACTIFS / 95,2B)</text>
+
+                                    <!-- Tronc + Routeur côte à côte -->
+                                    <rect x="22" y="152" width="142" height="58" rx="6" fill="rgba(0,243,255,0.10)" stroke="#00f3ff" stroke-width="1.3"/>
+                                    <text x="93" y="172" fill="#00f3ff" font-size="11.5" font-weight="700" text-anchor="middle">Tronc commun</text>
+                                    <text x="93" y="188" fill="#f1f5f9" font-size="10" text-anchor="middle">Attention + KV (~5 Go)</text>
+                                    <text x="93" y="202" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="middle">100 % en VRAM</text>
+
+                                    <rect x="176" y="152" width="142" height="58" rx="6" fill="rgba(52,211,153,0.11)" stroke="#34d399" stroke-width="1.3"/>
+                                    <text x="247" y="172" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Routeur MoE</text>
+                                    <text x="247" y="188" fill="#f1f5f9" font-size="10" text-anchor="middle">Aiguille vers 10 experts</text>
+                                    <text x="247" y="202" fill="#94a3b8" font-size="9.5" text-anchor="middle">sur 512 par couche</text>
+
+                                    <text x="170" y="223" fill="#cbd5e1" font-size="10" text-anchor="middle">↓ Activation sélective parmi les 512 experts ↓</text>
+
+                                    <path d="M170,224 C170,238 109.5,236 109.5,252" fill="none" stroke="#00f3ff" stroke-width="1.5"/><path d="M170,224 C170,238 133.5,236 133.5,300" fill="none" stroke="#c084fc" stroke-width="1.5"/><path d="M170,224 C170,238 181.5,236 181.5,300" fill="none" stroke="#c084fc" stroke-width="1.5"/><path d="M170,224 C170,238 205.5,236 205.5,276" fill="none" stroke="#00f3ff" stroke-width="1.5"/><path d="M170,224 C170,238 229.5,236 229.5,324" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+                                    <path d="M109.5,271 C109.5,364 170,362 170,376" fill="none" stroke="#00f3ff" stroke-width="1.5"/><path d="M133.5,319 C133.5,364 170,362 170,376" fill="none" stroke="#c084fc" stroke-width="1.5"/><path d="M181.5,319 C181.5,364 170,362 170,376" fill="none" stroke="#c084fc" stroke-width="1.5"/><path d="M205.5,295 C205.5,364 170,362 170,376" fill="none" stroke="#00f3ff" stroke-width="1.5"/><path d="M229.5,343 C229.5,364 170,362 170,376" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+                                    <rect x="76" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="124" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="148" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="172" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="196" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="220" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="244" y="252" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="76" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="100" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="124" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="148" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="172" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="220" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="244" y="276" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="76" y="300" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="100" y="300" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="148" y="300" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="196" y="300" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="220" y="300" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="244" y="300" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="76" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="100" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="124" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="148" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="172" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="196" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="244" y="324" width="19" height="19" rx="3" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.24)" stroke-width="1"/><rect x="100" y="252" width="19" height="19" rx="3" fill="rgba(0,243,255,0.34)" stroke="#00f3ff" stroke-width="1.8"/><rect x="124" y="300" width="19" height="19" rx="3" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.8"/><rect x="172" y="300" width="19" height="19" rx="3" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.8"/><rect x="196" y="276" width="19" height="19" rx="3" fill="rgba(0,243,255,0.34)" stroke="#00f3ff" stroke-width="1.8"/><rect x="220" y="324" width="19" height="19" rx="3" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.8"/>
+
+                                    <!-- Somme + débit -->
+                                    <rect x="64" y="378" width="212" height="36" rx="6" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.4"/>
+                                    <text x="170" y="401" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Σ Somme pondérée : ~31,7 tok/s</text>
+
+                                    <!-- Légende des cases -->
+                                    <rect x="24" y="428" width="12" height="12" rx="2" fill="rgba(0,243,255,0.34)" stroke="#00f3ff" stroke-width="1.5"/>
+                                    <text x="42" y="438" fill="#e2e8f0" font-size="10.5">Expert chaud déjà en VRAM → calculé par le GPU</text>
+
+                                    <rect x="24" y="450" width="12" height="12" rx="2" fill="rgba(168,85,247,0.38)" stroke="#c084fc" stroke-width="1.5"/>
+                                    <text x="42" y="460" fill="#e2e8f0" font-size="10.5">Expert actif en RAM → calculé sur place par le CPU</text>
+
+                                    <rect x="24" y="472" width="12" height="12" rx="2" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.3)" stroke-width="1.1"/>
+                                    <text x="42" y="482" fill="#94a3b8" font-size="10.5">502 experts endormis (98 %) → 0 lecture, 0 calcul</text>
+
+                                    <text x="170" y="510" fill="#94a3b8" font-size="10" text-anchor="middle">14× moins de poids lus par token qu'un 95B dense</text>
+                                </svg>
+                                <figcaption>Seuls 10 experts sur 512 s'allument par couche : les 98 % restants ne coûtent ni bande passante ni calcul.</figcaption>
+                            </figure>
+
+                            <div class="moe-section">
+                                <div class="moe-section-head">
+                                    <h2>Où se rangent les 53 Go sur mon laptop</h2>
+                                    <p>Le bureau reste fluide : 45,5 Go de RAM restent libres pendant l'inférence.</p>
+                                </div>
+                                <div class="moe-bar" aria-label="Répartition des 53 Go du fichier sur mon laptop">
+                                    <span class="moe-seg vram" style="flex-grow: 7.0;"></span>
+                                    <span class="moe-seg ram" style="flex-grow: 32;"></span>
+                                    <span class="moe-seg disk" style="flex-grow: 10.4;"></span>
+                                </div>
+                                <ul class="moe-inline-legend">
+                                    <li><i class="vram"></i><strong>VRAM · 7,0 Go</strong><span>Tronc commun et experts chauds (~384 Go/s)</span></li>
+                                    <li><i class="ram"></i><strong>RAM · 32 Go</strong><span>Experts actifs calculés par le CPU (~51 Go/s)</span></li>
+                                    <li><i class="disk"></i><strong>Cache OS · ~10 Go</strong><span>Experts rares sur SSD NVMe, rendus si besoin</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="moe-accordions">
+                                <details class="moe-acc">
+                                    <summary>Voir le détail des 6 tests mesurés</summary>
+                                    <div class="moe-acc-body">
+                                        <p class="moe-acc-intro">Requêtes envoyées en streaming sur l'API locale (<code>max_tokens</code> 1 024 à 1 536). Lecture 4K : 438 tok/s · attente sur 15 400 tokens : 36 s.</p>
+                                        <div class="moe-table-wrap">
+                                            <table class="moe-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Test</th>
+                                                        <th>Prompt</th>
+                                                        <th>Génération</th>
+                                                        <th>Vérification</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td data-label="Test">Expliquer un MoE en 5 phrases</td><td data-label="Prompt" class="num">55 tok</td><td data-label="Génération" class="num">35,1 tok/s</td><td data-label="Vérification">réponse complète</td></tr>
+                                                    <tr><td data-label="Test">Énigme des trois boîtes</td><td data-label="Prompt" class="num">100 tok</td><td data-label="Génération" class="num">34,9 tok/s</td><td data-label="Vérification">bonne boîte identifiée</td></tr>
+                                                    <tr><td data-label="Test">Fonction Python + 4 tests</td><td data-label="Prompt" class="num">87 tok</td><td data-label="Génération" class="num">32,9 tok/s</td><td data-label="Vérification">exécutée, tests OK</td></tr>
+                                                    <tr><td data-label="Test">Extraction en JSON strict</td><td data-label="Prompt" class="num">102 tok</td><td data-label="Génération" class="num">30,5 tok/s</td><td data-label="Vérification">JSON valide, champs exacts</td></tr>
+                                                    <tr><td data-label="Test">Info cachée dans 4 000 tokens</td><td data-label="Prompt" class="num">4 018 tok</td><td data-label="Génération" class="num">31,0 tok/s</td><td data-label="Vérification">retrouvée (438 tok/s lecture)</td></tr>
+                                                    <tr><td data-label="Test">Info cachée dans 15 400 tokens</td><td data-label="Prompt" class="num">15 429 tok</td><td data-label="Génération" class="num">25,5 tok/s</td><td data-label="Vérification">retrouvée (379 tok/s lecture)</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </details>
+
+                                <details class="moe-acc">
+                                    <summary>Comment PolyStrata atteint 32 tok/s</summary>
+                                    <div class="moe-acc-body">
+                                        <div class="moe-simple-list">
+                                            <div><strong>GPU et CPU en parallèle</strong><p>Le GPU traite le tronc commun pendant que le CPU calcule ses experts directement en RAM (AVX-512), sans aller-retour PCIe.</p></div>
+                                            <div><strong>Cache adaptatif</strong><p>Les experts les plus appelés sur le sujet en cours sont automatiquement promus dans la VRAM.</p></div>
+                                            <div><strong>Lecture mutualisée</strong><p>Le moteur valide régulièrement 2 à 3 tokens en une seule passe mémoire.</p></div>
+                                        </div>
+                                    </div>
+                                </details>
+
+                                <details class="moe-acc">
+                                    <summary>Lexique rapide</summary>
+                                    <div class="moe-acc-body">
+                                        <dl class="moe-glossary">
+                                            <dt>Token</dt><dd>Morceau de texte que le modèle lit ou écrit (un mot court, une partie de mot ou une ponctuation).</dd>
+                                            <dt>Paramètres</dt><dd>Les nombres appris à l'entraînement. Plus il y en a, plus le modèle est capable et volumineux.</dd>
+                                            <dt>Quantification 4 bits</dt><dd>Stockage sur 4 bits au lieu de 16 : fichier quatre fois plus léger pour une perte de qualité faible.</dd>
+                                            <dt>MoE</dt><dd>Mélange d'experts : seule une petite fraction du modèle s'active pour chaque token.</dd>
+                                            <dt>VRAM</dt><dd>Mémoire ultra-rapide de la carte graphique, souvent limitée (8 Go ici).</dd>
+                                            <dt>Contexte</dt><dd>Quantité de texte gardée en mémoire dans une conversation, mesurée en tokens.</dd>
+                                        </dl>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+
+                        <div class="moe-cta-row">
+                            <button type="button" class="moe-primary-btn" data-goto-tab="machine">Simuler sur ma machine →</button>
+                        </div>
+                    </div>
+
+                    <div class="moe-view" id="moe-view-machine" role="tabpanel" aria-labelledby="moe-tab-machine">
+                        <div class="moe-section-head">
+                            <h2>Simuler sur votre machine</h2>
+                            <p>Choisissez un profil ou ajustez vos composants. L'onglet Installer s'adapte automatiquement.</p>
+                        </div>
+
+                        <div class="moe-presets" aria-label="Configurations types">
+                            <button type="button" class="moe-preset active" data-preset="laptop"><strong>Mon laptop 2021</strong><span>8 Go · 64 Go DDR4</span></button>
+                            <button type="button" class="moe-preset" data-preset="gamer"><strong>PC Gamer</strong><span>12 Go · 32 Go DDR5</span></button>
+                            <button type="button" class="moe-preset" data-preset="workstation"><strong>Workstation</strong><span>24 Go · 64 Go DDR5</span></button>
+                            <button type="button" class="moe-preset" data-preset="mac"><strong>Mac Silicon</strong><span>128 Go · M Max</span></button>
+                        </div>
+
+                        <div class="moe-sim-split">
+                            <div class="moe-form">
+                                <div class="moe-field">
+                                    <span class="moe-field-label">Plateforme</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="platform" data-value="linux" aria-pressed="true">PC Linux</button>
+                                        <button type="button" class="moe-chip" data-field="platform" data-value="mac" aria-pressed="false">Mac Apple Silicon</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field" id="moe-field-vram">
+                                    <span class="moe-field-label">Carte graphique (VRAM)</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="vram" data-value="8" aria-pressed="true">8 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="12" aria-pressed="false">12 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="16" aria-pressed="false">16 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="24" aria-pressed="false">24 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="32" aria-pressed="false">32 Go</button>
+                                        <button type="button" class="moe-chip" data-field="vram" data-value="48" aria-pressed="false">48 Go</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field">
+                                    <span class="moe-field-label" id="moe-mem-label">RAM système</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="32" aria-pressed="false">32 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="48" aria-pressed="false">48 Go</button>
+                                        <button type="button" class="moe-chip active" data-field="mem" data-value="64" aria-pressed="true">64 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="96" aria-pressed="false">96 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="128" aria-pressed="false">128 Go</button>
+                                        <button type="button" class="moe-chip" data-field="mem" data-value="192" aria-pressed="false">192 Go</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field" id="moe-memtype-pc">
+                                    <span class="moe-field-label">Type de RAM</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="memtype" data-value="ddr4" aria-pressed="true">DDR4</button>
+                                        <button type="button" class="moe-chip" data-field="memtype" data-value="ddr5" aria-pressed="false">DDR5</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field" id="moe-memtype-mac" style="display: none;">
+                                    <span class="moe-field-label">Puce Apple Silicon</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip" data-field="memtype" data-value="pro" aria-pressed="false">M Pro</button>
+                                        <button type="button" class="moe-chip active" data-field="memtype" data-value="max" aria-pressed="true">M Max</button>
+                                        <button type="button" class="moe-chip" data-field="memtype" data-value="ultra" aria-pressed="false">M Ultra</button>
+                                    </div>
+                                </div>
+
+                                <div class="moe-field">
+                                    <span class="moe-field-label">Version du modèle</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip" data-field="quant" data-value="UD-IQ2_XXS" aria-pressed="false">2 bits · 25 Go</button>
+                                        <button type="button" class="moe-chip active" data-field="quant" data-value="UD-Q4_K_XL" aria-pressed="true">4 bits · 53 Go</button>
+                                        <button type="button" class="moe-chip" data-field="quant" data-value="UD-Q8_K_XL" aria-pressed="false">8 bits · 58 Go</button>
+                                    </div>
+                                    <p class="moe-hint" id="moe-quant-hint">4 bits (UD-Q4_K_XL) : la version que j'ai testée.</p>
+                                </div>
+
+                                <div class="moe-field">
+                                    <span class="moe-field-label">Contexte maximal</span>
+                                    <div class="moe-chips">
+                                        <button type="button" class="moe-chip active" data-field="ctx" data-value="32768" aria-pressed="true">32K</button>
+                                        <button type="button" class="moe-chip" data-field="ctx" data-value="65536" aria-pressed="false">64K</button>
+                                        <button type="button" class="moe-chip" data-field="ctx" data-value="131072" aria-pressed="false">128K</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="moe-result-card">
+                                <span class="moe-status-badge warn" id="moe-status-badge" aria-live="polite">Marge serrée</span>
+                                <div class="moe-big-metric">
+                                    <strong id="moe-out-tps">-</strong>
+                                    <span>génération estimée</span>
+                                </div>
+                                <p class="moe-verdict-text" id="moe-verdict-text"></p>
+
+                                <div class="moe-mini-metrics">
+                                    <div><span>Attente (15,4K tok)</span><strong id="moe-out-ttft">-</strong></div>
+                                    <div><span>RAM réservée</span><strong id="moe-out-ram">-</strong></div>
+                                </div>
+
+                                <div class="moe-bar-group">
+                                    <div class="moe-bar" id="moe-sim-bar" aria-label="Répartition mémoire estimée">
+                                        <span class="moe-seg vram" id="moe-sim-seg-vram"></span>
+                                        <span class="moe-seg ram" id="moe-sim-seg-ram"></span>
+                                        <span class="moe-seg disk" id="moe-sim-seg-disk"></span>
+                                    </div>
+                                    <ul class="moe-compact-legend" id="moe-sim-legend"></ul>
+                                </div>
+
+                                <button type="button" class="moe-primary-btn full" data-goto-tab="install">Voir mes commandes d'installation →</button>
+
+                                <details class="moe-acc subtle">
+                                    <summary>Méthode d'estimation (±25 %)</summary>
+                                    <div class="moe-acc-body">
+                                        <p>Temps par token = part fixe sur le GPU + experts lus en RAM par le CPU + experts relus depuis le disque. Calé sur ma mesure réelle (30 prédits pour 31,7 mesurés) et les repères publiés par PolyStrata.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="moe-view" id="moe-view-install" role="tabpanel" aria-labelledby="moe-tab-install">
+                        <div class="moe-section-head">
+                            <h2>Installer sur votre machine</h2>
+                            <p>Les commandes ci-dessous sont prêtes pour votre configuration choisie dans l'onglet Simuler.</p>
+                        </div>
+
+                        <div class="moe-config-bar">
+                            <div class="moe-config-main">
+                                <span class="moe-config-dot"></span>
+                                <strong id="moe-cfg-summary">PC Linux · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL · 32K</strong>
+                                <button type="button" class="moe-link-btn" data-goto-tab="machine">Modifier</button>
+                            </div>
+                            <div class="moe-config-meta">
+                                <span id="moe-install-disk">~55 Go libres (NVMe)</span>
+                                <span class="moe-sep">·</span>
+                                <span id="moe-install-time">20 à 30 min (1re fois)</span>
+                            </div>
+                        </div>
+
+                        <p class="moe-info-strip"><strong>Bon à savoir :</strong> dans les commandes, <code>nemochonk</code> est simplement le nom de code officiel de Mistral 5 Nano sur Hugging Face (<code>mistralai/NemoChonk-Nano-95B-A7B-Preview</code>).</p>
+
+                        <ol class="moe-timeline" id="moe-steps"></ol>
+
+                        <div class="moe-accordions">
+                            <details class="moe-acc">
+                                <summary>Dépannage rapide</summary>
+                                <div class="moe-acc-body">
+                                    <div class="moe-simple-list">
+                                        <div><strong>Erreur python3-venv ou ensurepip</strong><p>Gardez bien <code>STRATA_UV=1</code> devant <code>./setup.sh</code> pour éviter toute dépendance système.</p></div>
+                                        <div><strong>Le bureau ralentit pendant une réponse</strong><p>Baissez <code>--ram-experts-mib</code> dans le fichier JSON (par exemple <code>24576</code> au lieu de <code>32768</code>), puis relancez.</p></div>
+                                        <div><strong>Supprimer le swap après vos tests</strong><p>Lancez <code>sudo swapoff /swapfile &amp;&amp; sudo rm /swapfile</code> pour récupérer les 16 Go sur le disque.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <p class="moe-note">Windows : PolyStrata annonce le support de Mistral 5 Nano depuis la v0.2.20 via <code>START-HERE.bat</code> (non testé personnellement).</p>
+                    </div>
+
+                    <div class="moe-view" id="moe-view-limits" role="tabpanel" aria-labelledby="moe-tab-limits">
+                        <div class="moe-section-head">
+                            <h2>Ce que ça vaut vraiment en pratique</h2>
+                            <p>Preuve technique solide sur un laptop personnel, mais ce n'est pas un outil magique pour autant.</p>
+                        </div>
+
+                        <div class="moe-fit-grid">
+                            <div class="moe-fit-col good">
+                                <h3>Idéal pour</h3>
+                                <ul>
+                                    <li>Tester un modèle ouvert de 95B hors ligne sur sa propre machine.</li>
+                                    <li>Prototyper, extraire du JSON ou générer du code sans API externe.</li>
+                                    <li>Valider Mistral 5 Nano en PME avant d'investir dans un serveur GPU.</li>
+                                </ul>
+                            </div>
+                            <div class="moe-fit-col bad">
+                                <h3>Pas adapté pour</h3>
+                                <ul>
+                                    <li>Servir plusieurs personnes en même temps (1 requête à la fois).</li>
+                                    <li>Les agents qui renvoient 15 000+ tokens à chaque tour (36 s d'attente).</li>
+                                    <li>Remplacer un modèle frontière sur du raisonnement extrême.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="moe-takeaways">
+                            <div class="moe-takeaway">
+                                <span class="moe-takeaway-num">36 s</span>
+                                <strong>Le long contexte reste lent</strong>
+                                <p>La réponse est fluide (25 à 35 tok/s), mais lire 15 400 tokens demande 36 secondes avant le premier mot généré.</p>
+                            </div>
+                            <div class="moe-takeaway">
+                                <span class="moe-takeaway-num">1 user</span>
+                                <strong>Poste solo, pas serveur d'équipe</strong>
+                                <p>Avec 8 Go de VRAM, on vise une session à la fois. Pour une équipe, il faut un GPU serveur dédié.</p>
+                            </div>
+                            <div class="moe-takeaway">
+                                <span class="moe-takeaway-num">≥ 1 024</span>
+                                <strong>Raisonnement interne verbeux</strong>
+                                <p>Le modèle réfléchit avant de répondre : évitez un <code>max_tokens</code> trop bas ou passez <code>reasoning_effort: "low"</code>.</p>
+                            </div>
+                            <div class="moe-takeaway">
+                                <span class="moe-takeaway-num">±25 %</span>
+                                <strong>Preview et estimation locale</strong>
+                                <p>6 tests vérifient le bon fonctionnement, pas un benchmark complet. Le simulateur extrapole depuis une seule machine.</p>
+                            </div>
+                        </div>
+
+                        <div class="moe-mtp-box">
+                            <div class="moe-mtp-head">
+                                <h3>Accélérateur MTP sur 8 Go : laissez-le coupé</h3>
+                                <p>Son fichier (3,29 Go) chasse 42 experts de la VRAM pour deviner 2 tokens d'avance. Je l'ai forcé pour mesurer l'impact réel.</p>
+                            </div>
+                            <div class="moe-mtp-stats">
+                                <div class="warn"><strong>-13 % à -16 %</strong><span>sur texte libre et raisonnement</span></div>
+                                <div class="ok"><strong>+1,8 % à +8,5 %</strong><span>sur JSON strict et code Python</span></div>
+                            </div>
+                        </div>
+
+                        <div class="moe-accordions">
+                            <details class="moe-acc">
+                                <summary>Voir le tableau complet (Sans MTP vs MTP forcé)</summary>
+                                <div class="moe-acc-body">
+                                    <div class="moe-table-wrap">
+                                        <table class="moe-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Test</th>
+                                                    <th>Sans MTP</th>
+                                                    <th>MTP forcé</th>
+                                                    <th>Écart</th>
+                                                    <th>Tokens acceptés</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td data-label="Test">Expliquer un MoE en 5 phrases</td><td data-label="Sans MTP" class="num">35,1 tok/s</td><td data-label="MTP forcé" class="num">29,3 tok/s</td><td data-label="Écart" class="num">-16,5 %</td><td data-label="Tokens acceptés" class="num">179 / 267</td></tr>
+                                                <tr><td data-label="Test">Énigme des trois boîtes</td><td data-label="Sans MTP" class="num">34,9 tok/s</td><td data-label="MTP forcé" class="num">30,3 tok/s</td><td data-label="Écart" class="num">-13,2 %</td><td data-label="Tokens acceptés" class="num">337 / 530</td></tr>
+                                                <tr><td data-label="Test">Fonction Python + 4 tests</td><td data-label="Sans MTP" class="num">32,9 tok/s</td><td data-label="MTP forcé" class="num">33,5 tok/s</td><td data-label="Écart" class="num">+1,8 %</td><td data-label="Tokens acceptés" class="num">415 / 493</td></tr>
+                                                <tr><td data-label="Test">Extraction en JSON strict</td><td data-label="Sans MTP" class="num">30,5 tok/s</td><td data-label="MTP forcé" class="num">33,1 tok/s</td><td data-label="Écart" class="num">+8,5 %</td><td data-label="Tokens acceptés" class="num">65 / 84</td></tr>
+                                                <tr><td data-label="Test">Info cachée dans 4 000 tokens</td><td data-label="Sans MTP" class="num">31,0 tok/s</td><td data-label="MTP forcé" class="num">26,1 tok/s</td><td data-label="Écart" class="num">-15,8 %</td><td data-label="Tokens acceptés" class="num">64 / 93</td></tr>
+                                                <tr><td data-label="Test">Info cachée dans 15 400 tokens</td><td data-label="Sans MTP" class="num">25,5 tok/s</td><td data-label="MTP forcé" class="num">25,7 tok/s</td><td data-label="Écart" class="num">+0,8 %</td><td data-label="Tokens acceptés" class="num">69 / 95</td></tr>
+                                                <tr class="moe-row-avg"><td data-label="Test">Moyenne</td><td data-label="Sans MTP" class="num">31,65 tok/s</td><td data-label="MTP forcé" class="num">29,67 tok/s</td><td data-label="Écart" class="num">-6,3 %</td><td data-label="Tokens acceptés" class="num">-</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            
+        </section>
+
+        <div class="seo-cta-bar">
+            <p>Découvrez les 26 cours IA &amp; MLOps et les simulateurs CPU vs GPU / MLP Studio.</p>
+            <a class="seo-cta-btn" href="cours/index.html">Explorer les cours →</a>
+        </div>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="script/moe-on-premise.js?v=5.2"></script>
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.MoeOnPremise && typeof window.MoeOnPremise.init === 'function') {
+                window.MoeOnPremise.init();
+            }
+        });
+    </script>
+</body>
+</html>

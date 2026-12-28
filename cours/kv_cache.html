@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.2 Le KV Cache — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Comme on l’a vu dans le cours sur les LLM , un modèle génère sa réponse mot après mot (procédé auto-régressif). À chaque nouveau token, le mécanisme…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/kv_cache.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/kv_cache.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="4.2 Le KV Cache — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Comme on l’a vu dans le cours sur les LLM , un modèle génère sa réponse mot après mot (procédé auto-régressif). À chaque nouveau token, le mécanisme…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.2 Le KV Cache — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Comme on l’a vu dans le cours sur les LLM , un modèle génère sa réponse mot après mot (procédé auto-régressif). À chaque nouveau token, le mécanisme…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "4.2 Le KV Cache",
+      "description": "Comme on l’a vu dans le cours sur les LLM , un modèle génère sa réponse mot après mot (procédé auto-régressif). À chaque nouveau token, le mécanisme…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/kv_cache.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 4 : Grands Modèles de Langage (LLM) & Inférence",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "4.2 Le KV Cache",
+          "item": "https://www.iaops.fr/cours/kv_cache.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="kv_cache">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 04</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 04 · Chapitre 4 : Grands Modèles de Langage (LLM) &amp; Inférence</span>
+            </div>
+            <h2>Le KV Cache : ne jamais recalculer le passé</h2><p>Comme on l’a vu dans le cours sur les <a href="llm.html" class="edu-inline-link"llm')">LLM</a>, un modèle génère sa réponse mot après mot (procédé auto-régressif). À chaque nouveau token, le mécanisme d’attention du <a href="transformer.html" class="edu-inline-link"transformer')">Transformer</a> doit consulter tous les tokens précédents. Sans astuce, cela deviendrait vite horriblement lent.</p><h3>Le problème : un travail répétitif inutile</h3><p>Pour calculer l’attention au 1 000<sup>e</sup> mot, la question <strong>Q</strong> du nouveau mot est comparée aux clés <strong>K</strong> et valeurs <strong>V</strong> des 999 mots précédents. Or, grâce au masque causal (un mot ne regarde jamais vers le futur), les vecteurs K et V des 999 premiers mots <strong>ne changent absolument pas</strong> quand on ajoute le 1 000<sup>e</sup> mot.</p><div class="edu-callout edu-c"><strong>Analogie</strong><span>Imaginez que pour écrire chaque nouvelle phrase d’un roman, vous relisiez et résumiez tous les chapitres précédents depuis la page 1. Le KV Cache consiste à garder vos fiches de lecture sous la main : vous ne faites une nouvelle fiche que pour la phrase que vous venez d’ajouter.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 175" role="img" aria-label="Comparaison de la génération avec et sans KV Cache" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="125" y="20" class="ta" text-anchor="middle">Sans KV Cache (naïf)</text><text x="395" y="20" class="tg" text-anchor="middle">Avec KV Cache (en VRAM)</text><rect x="12" y="36" width="52" height="28" rx="4" class="b-a"/><text x="38" y="55" class="t" text-anchor="middle">Le</text><line x1="38" y1="66" x2="38" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="12" y="94" width="52" height="26" rx="4" class="b-a"/><text x="38" y="112" class="ts" text-anchor="middle">K1 V1</text><rect x="70" y="36" width="52" height="28" rx="4" class="b-a"/><text x="96" y="55" class="t" text-anchor="middle">chat</text><line x1="96" y1="66" x2="96" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="70" y="94" width="52" height="26" rx="4" class="b-a"/><text x="96" y="112" class="ts" text-anchor="middle">K2 V2</text><rect x="128" y="36" width="52" height="28" rx="4" class="b-a"/><text x="154" y="55" class="t" text-anchor="middle">dort</text><line x1="154" y1="66" x2="154" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="128" y="94" width="52" height="26" rx="4" class="b-a"/><text x="154" y="112" class="ts" text-anchor="middle">K3 V3</text><rect x="186" y="36" width="52" height="28" rx="4" class="b-a"/><text x="212" y="55" class="t" text-anchor="middle">bien</text><line x1="212" y1="66" x2="212" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="186" y="94" width="52" height="26" rx="4" class="b-a"/><text x="212" y="112" class="ts" text-anchor="middle">K4 V4</text><text x="125" y="142" class="ta" text-anchor="middle">Recalcule tous les K et V</text><text x="125" y="160" class="ts" text-anchor="middle">à chaque nouveau token</text><rect x="280" y="36" width="52" height="28" rx="4" class="b-c"/><text x="306" y="55" class="t" text-anchor="middle">Le</text><rect x="280" y="94" width="52" height="26" rx="4" class="b-c"/><text x="306" y="112" class="ts" text-anchor="middle">K1 V1</text><rect x="338" y="36" width="52" height="28" rx="4" class="b-c"/><text x="364" y="55" class="t" text-anchor="middle">chat</text><rect x="338" y="94" width="52" height="26" rx="4" class="b-c"/><text x="364" y="112" class="ts" text-anchor="middle">K2 V2</text><rect x="396" y="36" width="52" height="28" rx="4" class="b-c"/><text x="422" y="55" class="t" text-anchor="middle">dort</text><rect x="396" y="94" width="52" height="26" rx="4" class="b-c"/><text x="422" y="112" class="ts" text-anchor="middle">K3 V3</text><rect x="454" y="36" width="52" height="28" rx="4" class="b-g"/><text x="480" y="55" class="t" text-anchor="middle">bien</text><line x1="480" y1="66" x2="480" y2="92" class="l-g" marker-end="url(#ah-g)"/><rect x="454" y="94" width="52" height="26" rx="4" class="b-g"/><text x="480" y="112" class="ts" text-anchor="middle">K4 V4</text><text x="395" y="142" class="tc" text-anchor="middle">K1..K3 et V1..V3 lus en VRAM</text><text x="395" y="160" class="tg" text-anchor="middle">Seul K4 V4 (vert) est calculé</text></svg><figcaption>Sans cache, on recalcule tout à chaque pas. Avec le KV Cache, on garde les K et V passés en VRAM.</figcaption></figure><h3>Les deux temps de l’inférence</h3><p>Grâce au KV Cache, répondre à une question se déroule en deux phases très différentes sur le <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">GPU</a> :</p><figure class="edu-figure"><svg viewBox="0 0 520 130" role="img" aria-label="Les deux phases de l’inférence : Prefill et Decode" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="20" width="236" height="96" rx="8" class="b-p"/><text x="126" y="44" class="tp" text-anchor="middle">1. Prefill (lecture prompt)</text><text x="126" y="66" class="ts" text-anchor="middle">Tous les tokens en parallèle</text><text x="126" y="84" class="ts" text-anchor="middle">Remplit le KV Cache initial</text><text x="126" y="102" class="ta" text-anchor="middle">Limité par le calcul GPU</text><line x1="246" y1="68" x2="274" y2="68" class="l-w" marker-end="url(#ah-w)"/><rect x="276" y="20" width="236" height="96" rx="8" class="b-g"/><text x="394" y="44" class="tg" text-anchor="middle">2. Decode (génération)</text><text x="394" y="66" class="ts" text-anchor="middle">Un seul token généré à la fois</text><text x="394" y="84" class="ts" text-anchor="middle">Relit le KV Cache à chaque pas</text><text x="394" y="102" class="tc" text-anchor="middle">Limité par le débit VRAM</text></svg><figcaption>Prefill calcule tout le prompt d’un coup ; Decode génère ensuite token par token.</figcaption></figure><ul><li><strong>Phase de Prefill (pré-remplissage)</strong> : le modèle lit votre prompt d’un seul bloc. Toutes les matrices sont multipliées en parallèle, les cœurs du GPU tournent à plein régime et remplissent le KV Cache. C’est ce qui détermine le délai avant le premier mot (<em>Time To First Token</em>).</li><li><strong>Phase de Decode (décodage)</strong> : le modèle produit la réponse un token à la fois. Le calcul est minuscule (un seul vecteur Q), mais il faut lire l’intégralité du KV Cache en VRAM à chaque mot. Les cœurs de calcul attendent la mémoire : la vitesse dépend alors de la bande passante de la VRAM.</li></ul><h3>Le revers de la médaille : l’explosion de la mémoire VRAM</h3><p>Le KV Cache échange du temps de calcul contre de la mémoire. Sa taille grandit proportionnellement à :</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Mémoire}_{\text{KV}} = 2 \times n_{\text{couches}} \times n_{\text{têtes}} \times d_{\text{tête}} \times L_{\text{contexte}} \times \text{octets_par_élément}">\text{Mémoire}_{\text{KV}} = 2 \times n_{\text{couches}} \times n_{\text{têtes}} \times d_{\text{tête}} \times L_{\text{contexte}} \times \text{octets_par_élément}</div>
+    <span class="formula-note">Dimensionnement mémoire du cache des clés et valeurs (K et V) lors de la génération</span>
+</div><p>Sur de très longs contextes (100 000 tokens et plus) ou avec beaucoup d’utilisateurs simultanés, le KV Cache finit par occuper <strong>plus de mémoire VRAM que les poids du modèle lui-même</strong> !</p><h3>Comment les architectures récentes réduisent la facture</h3><ul><li><strong>GQA (Grouped-Query Attention)</strong> : plusieurs têtes de question Q se partagent une seule tête K et V (divise la taille du cache par 4 ou 8).</li><li><strong>MLA (Multi-head Latent Attention)</strong> : compresse les vecteurs K et V dans un petit vecteur latent avant de les stocker.</li><li><strong>Quantification du cache</strong> : stocker les K et V en 8 bits ou 4 bits au lieu de 16 bits.</li><li><strong>Prompt Caching</strong> : conserver le KV Cache d’un long prompt système entre deux requêtes pour ne pas repayer la phase de Prefill.</li></ul>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/kv_cache">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="llm.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">4.1 Les LLM</span></a>
+            <a href="inference_servers.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">4.3 Inférence, Serveurs et Continuous Batching</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

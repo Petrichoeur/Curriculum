@@ -77,7 +77,6 @@ class HardwareLabApp {
         this.setupUI();
         this.setupEventListeners();
         this.resetSimulation();
-        this.startRenderLoop();
 
         this.isInitialized = true;
     }
@@ -212,8 +211,10 @@ class HardwareLabApp {
         } else if (this.isPaused) {
             this.isPaused = false;
             this.updateStartButtons();
+            this.startRenderLoop();
         } else {
             this.isPaused = true;
+            this.stopRenderLoop();
             this.updateStartButtons();
         }
     }
@@ -273,6 +274,7 @@ class HardwareLabApp {
     }
 
     resetSimulation() {
+        this.stopRenderLoop();
         this.isRunning = false;
         this.isPaused = false;
 
@@ -301,6 +303,7 @@ class HardwareLabApp {
         this.gpu.isTransferringPcie = true;
         this.gpu.pcieProgress = 0;
         this.updateStartButtons();
+        this.startRenderLoop();
     }
 
     update(dt) {
@@ -385,6 +388,7 @@ class HardwareLabApp {
         if (this.cpu.completed >= this.batchSize && this.gpu.completed >= this.batchSize) {
             this.isRunning = false;
             this.isPaused = false;
+            this.stopRenderLoop();
             this.updateStartButtons();
         }
     }
@@ -451,16 +455,28 @@ class HardwareLabApp {
         }
     }
 
+    stopRenderLoop() {
+        if (this.animRaf) {
+            cancelAnimationFrame(this.animRaf);
+            this.animRaf = null;
+        }
+    }
+
     startRenderLoop() {
+        if (this.animRaf) return;
         let lastTime = performance.now();
         const loop = (now) => {
+            this.animRaf = null;
+            if (!this.isRunning || this.isPaused || document.hidden) {
+                this.draw();
+                return;
+            }
             const dt = Math.min(0.1, Math.max(0.001, (now - lastTime) / 1000));
             lastTime = now;
             const section = document.getElementById('hardware-lab');
             const isVisible = section && section.classList.contains('active');
             if (isVisible) {
-                this.animTime += (this.isRunning && !this.isPaused ? 1.4 * this.clockMultiplier * dt : 0.5 * dt);
-                // Redimensionnement uniquement en cas de changement effectif de dimension
+                this.animTime += 1.4 * this.clockMultiplier * dt;
                 if (this.canvas) {
                     const cw = Math.round(this.canvas.clientWidth);
                     const ch = Math.round(this.canvas.clientHeight);
@@ -471,7 +487,9 @@ class HardwareLabApp {
                 this.update(dt);
                 this.draw();
             }
-            this.animRaf = requestAnimationFrame(loop);
+            if (this.isRunning && !this.isPaused) {
+                this.animRaf = requestAnimationFrame(loop);
+            }
         };
         this.animRaf = requestAnimationFrame(loop);
     }

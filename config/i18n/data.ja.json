@@ -1,41 +1,23 @@
 {
   "identity": {
     "name": "Florian Bobo",
-    "birth_date": "1992-07-01",
-    "location": "ペロル、モンペリエ、フランス",
+    "location": "フランス・モンペリエ",
     "role": "AI および MLOps のテック リード",
     "tagline": "情熱的なエンジニア。 LinkedIn のたわごとにアレルギーがあり、クリーン コードとアルゴリズムの収益性に執着しています。",
-    "email": "florian.bobo34@gmail.com",
     "linkedin": "linkedin.com/in/fb66",
     "website": "iaops.fr",
-    "cv_link": ""
+    "cv_link": "data/cv.pdf",
+    "birth_year": 1992
   },
   "inner_circle": {
-    "son": {
-      "birth": "2017-02-02",
-      "desc": "好奇心と構造化が私に世界を普及させることを強います。"
-    },
-    "daughter": {
-      "birth": "2020-12-09",
-      "desc": "オフボタンのない電池式。"
-    },
+    "family": "パートナーはC#開発者で、好奇心旺盛で元気な2人の子どもの父。分かりやすく説明する力を鍛えてくれます。",
     "pet": {
       "name": "Gojo",
       "breed": "ラブラドール/マリノアクロス",
       "personality": "愛とナンセンスの竜巻、私の動物の鏡。"
     },
-    "girlfriend": {
-      "name": "Angélique",
-      "birth": "1994-04-26",
-      "job": "開発C#",
-      "note": "私のパートナーは未婚で、子供たちの母親でもありません。"
-    },
     "team": {
-      "Maxime": "チームリーダー、根っからのセールスマン",
-      "Tony": "雷鳴のような DevOps エキスパート",
-      "Michel": "インフラのスイスアーミーナイフ",
-      "Mina": "すべてに答えを持っているプロジェクトマネージャー",
-      "Imad": "複雑な AI アーキテクチャに情熱を注ぐ新人"
+      "Squad MLOps & DevOps": "インフラ、DevOps、プロジェクト管理、AIアーキテクチャを担当する5名の緊密なエンジニアチーム"
     }
   },
   "psychology": {

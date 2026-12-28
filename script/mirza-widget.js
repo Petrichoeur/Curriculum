@@ -31,13 +31,9 @@
 
     let isOpen = false;
     let isThinking = false;
+    let activeModelLabel = 'NEMOTRON ULTRA';
 
-    const conversationHistory = [
-        {
-            role: 'assistant',
-            content: CONFIG.defaultWelcome
-        }
-    ];
+    const conversationHistory = [];
 
     // Le message d'accueil est affiché dans une zone volontairement exclue de
     // la traduction automatique (pour ne jamais altérer les réponses de l'IA).
@@ -65,7 +61,6 @@
         root.className = 'mirza-widget-root';
 
         const localizedWelcome = getLocalizedWelcome();
-        conversationHistory[0].content = localizedWelcome;
 
         root.innerHTML = `
             <!-- Bouton Lanceur Flottant -->
@@ -112,6 +107,7 @@
                         id="mirza-chat-input"
                         class="mirza-chat-input"
                         placeholder="Posez votre question par ecrit..."
+                        aria-label="Message pour le copilote Mirza"
                         maxlength="400"
                         autocomplete="off"
                         required
@@ -250,7 +246,7 @@
 
         // Garde un historique compact (max 10 derniers messages)
         if (conversationHistory.length > 10) {
-            conversationHistory.splice(1, 2);
+            conversationHistory.splice(0, 2);
         }
 
         setThinking(true);
@@ -263,6 +259,7 @@
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
+                    mode: 'mirza',
                     messages: conversationHistory,
                     maxTokens: CONFIG.maxTokens,
                     temperature: CONFIG.temperature,
@@ -276,6 +273,11 @@
             }
 
             const data = await response.json();
+            if (data?.model) {
+                activeModelLabel = String(data.model).toUpperCase().split('/').pop().replace(':FREE', '');
+                const badge = document.querySelector('#mirza-chat-window .mirza-version-badge');
+                if (badge) badge.textContent = activeModelLabel;
+            }
             const assistantText = data?.choices?.[0]?.message?.content || data?.reply || 'Transmission sans contenu.';
 
             removeThinkingBubble(thinkingId);
@@ -303,11 +305,11 @@
         const msgDiv = document.createElement('div');
         msgDiv.className = `mirza-msg mirza-msg-${isUser ? 'user' : 'assistant'}`;
 
-        const metaText = isUser ? tr('UTILISATEUR') : 'MIRZA // NEMOTRON ULTRA';
+        const metaText = isUser ? tr('UTILISATEUR') : `MIRZA // ${escapeHTML(activeModelLabel)}`;
 
         msgDiv.innerHTML = `
             <div class="mirza-msg-meta">${metaText}</div>
-            <div class="mirza-msg-body">${escapeHTML(text)}</div>
+            <div class="mirza-msg-body">${isUser ? escapeHTML(text) : formatMarkdown(text)}</div>
         `;
 
         container.appendChild(msgDiv);
@@ -354,6 +356,15 @@
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    }
+
+    function formatMarkdown(raw) {
+        let s = escapeHTML(raw);
+        s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+        s = s.replace(/\n/g, '<br>');
+        return s;
     }
 
     // -------------------------------------------------------------
@@ -513,28 +524,68 @@
             ctx.restore();
         }
 
+        let rafId = null;
+        const reducedMotionMq = window.matchMedia
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+
+        function shouldAnimate() {
+            const root = document.getElementById('mirza-widget-root');
+            const isHidden = Boolean(root?.classList.contains('tab-hidden'));
+            const prefersReduced = Boolean(reducedMotionMq?.matches);
+            return !document.hidden && !isHidden && !prefersReduced;
+        }
+
+        function drawFrame() {
+            lCtx.clearRect(0, 0, lSize, lSize);
+            renderReactorEye(lCtx, lSize);
+            if (hCtx && isOpen) {
+                hCtx.clearRect(0, 0, hSize, hSize);
+                renderReactorEye(hCtx, hSize);
+            }
+        }
+
         function animLoop() {
-            // Mise a jour temporelle
+            rafId = null;
+            if (!shouldAnimate()) {
+                drawFrame();
+                return;
+            }
             const speedFactor = isThinking ? 1.5 : 0.8;
             pulseTime += 0.04 * speedFactor;
             radialWavePhase += 0.05 * speedFactor;
             angleReticle += 0.001 * speedFactor;
             angleOuterDock -= 0.0012 * speedFactor;
 
-            // Rendu Launcher
-            lCtx.clearRect(0, 0, lSize, lSize);
-            renderReactorEye(lCtx, lSize);
-
-            // Rendu Header si chat ouvert
-            if (hCtx && isOpen) {
-                hCtx.clearRect(0, 0, hSize, hSize);
-                renderReactorEye(hCtx, hSize);
-            }
-
-            requestAnimationFrame(animLoop);
+            drawFrame();
+            rafId = requestAnimationFrame(animLoop);
         }
 
-        requestAnimationFrame(animLoop);
+        function syncLoop() {
+            if (shouldAnimate()) {
+                if (!rafId) rafId = requestAnimationFrame(animLoop);
+            } else {
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                drawFrame();
+            }
+        }
+
+        document.addEventListener('visibilitychange', syncLoop);
+        window.addEventListener('hashchange', syncLoop);
+        const dtSection = document.getElementById('digital-twin');
+        if (dtSection) {
+            const visObs = new MutationObserver(syncLoop);
+            visObs.observe(dtSection, { attributes: true, attributeFilter: ['class'] });
+        }
+        if (reducedMotionMq && typeof reducedMotionMq.addEventListener === 'function') {
+            reducedMotionMq.addEventListener('change', syncLoop);
+        }
+
+        drawFrame();
+        syncLoop();
     }
 
     // Lancement au chargement du DOM, après le dictionnaire i18n.

@@ -37,10 +37,14 @@ class MLPStudioApp {
             resizeTimeout = setTimeout(() => this.chartViz.draw(), 150);
         });
 
-        // Au retour sur l'onglet, le canvas a pu être redimensionné par le
-        // navigateur : on force un redessin.
+        // Au retour sur l'onglet ou changement de section, on synchronise la boucle d'animation.
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) this.chartViz.draw();
+            this.syncAnimLoop();
+        });
+        window.addEventListener('hashchange', () => {
+            if (this.isSectionVisible()) this.chartViz.draw();
+            this.syncAnimLoop();
         });
 
         this.isInitialized = true;
@@ -87,9 +91,9 @@ class MLPStudioApp {
                 `<option value="${f.val}" ${defaults[i].f === f.val ? 'selected' : ''}>${f.label}</option>`
             ).join('');
             div.innerHTML = `
-                <input type="number" class="term-coef" value="${defaults[i].c}" step="0.1">
-                <span class="term-mul">×</span>
-                <select class="term-func">${opts}</select>
+                <input type="number" class="term-coef" value="${defaults[i].c}" step="0.1" aria-label="Coefficient du terme ${i + 1}">
+                <span class="term-mul" aria-hidden="true">×</span>
+                <select class="term-func" aria-label="Fonction du terme ${i + 1}">${opts}</select>
             `;
             container.appendChild(div);
         }
@@ -307,12 +311,32 @@ class MLPStudioApp {
     }
 
     startAnimLoop() {
+        this._animRaf = null;
+        this.syncAnimLoop();
+    }
+
+    syncAnimLoop() {
+        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const shouldRun = !document.hidden && this.isSectionVisible() && (!reduced || this.isTraining);
+        if (!shouldRun) {
+            if (this._animRaf) {
+                cancelAnimationFrame(this._animRaf);
+                this._animRaf = null;
+            }
+            if (this.isSectionVisible()) {
+                this.networkViz.draw(this.isTraining, this.trainingProgress || 0);
+            }
+            return;
+        }
+        if (this._animRaf) return;
         const loop = () => {
-            this._animRaf = requestAnimationFrame(loop);
-            // Inactif si l'onglet est caché ou si la section MLP n'est pas
-            // celle affichée : inutile de redessiner hors champ.
+            this._animRaf = null;
             if (document.hidden || !this.isSectionVisible()) return;
             this.networkViz.draw(this.isTraining, this.trainingProgress || 0);
+            const isReducedNow = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            if (!isReducedNow || this.isTraining) {
+                this._animRaf = requestAnimationFrame(loop);
+            }
         };
         this._animRaf = requestAnimationFrame(loop);
     }

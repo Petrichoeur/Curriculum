@@ -74,10 +74,8 @@ export class NetworkRenderer {
             if (!this.nn || !this.dataGen) return;
 
             const rect = this.canvas.getBoundingClientRect();
-            const scaleX = this.canvas.width / rect.width;
-            const scaleY = this.canvas.height / rect.height;
-            const cx = (e.clientX - rect.left) * scaleX;
-            const cy = (e.clientY - rect.top) * scaleY;
+            const cx = e.clientX - rect.left;
+            const cy = e.clientY - rect.top;
 
             let closestEdge = null;
             let closestNode = null;
@@ -162,12 +160,16 @@ export class NetworkRenderer {
         if (!this.nn) return;
         const now = performance.now();
         const rect = this.canvas.getBoundingClientRect();
-        if (this.canvas.width !== rect.width || this.canvas.height !== rect.height) {
-            this.canvas.width = rect.width || 500;
-            this.canvas.height = rect.height || 380;
+        const w = Math.round(rect.width) || 500;
+        const h = Math.round(rect.height) || 380;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const physicalW = Math.round(w * dpr);
+        const physicalH = Math.round(h * dpr);
+        if (this.canvas.width !== physicalW || this.canvas.height !== physicalH) {
+            this.canvas.width = physicalW;
+            this.canvas.height = physicalH;
         }
-        const w = this.canvas.width;
-        const h = this.canvas.height;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         
         this.ctx.globalCompositeOperation = 'source-over';
         this.ctx.clearRect(0, 0, w, h);
@@ -367,10 +369,14 @@ export class NetworkRenderer {
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(1, Math.round(rect.width || 500));
         const h = Math.max(1, Math.round(rect.height || 64));
-        if (canvas.width !== w || canvas.height !== h) {
-            canvas.width = w;
-            canvas.height = h;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const physicalW = Math.round(w * dpr);
+        const physicalH = Math.round(h * dpr);
+        if (canvas.width !== physicalW || canvas.height !== physicalH) {
+            canvas.width = physicalW;
+            canvas.height = physicalH;
         }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = 'rgba(10, 12, 17, 0.65)';

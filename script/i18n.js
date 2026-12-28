@@ -40,7 +40,7 @@
         '[data-no-i18n]', '.no-i18n', '.lang-switcher', '.lang-switcher *'
     ].join(',');
 
-    const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tooltip'];
+    const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tooltip', 'data-label'];
     const META_SELECTOR = 'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]';
 
     const I18n = {
@@ -49,6 +49,7 @@
         meta: SUPPORTED[0],
         strings: Object.create(null),
         patterns: [],
+        _cache: new Map(),
         ready: null,
         _observer: null,
         _appliedOnce: false,
@@ -63,11 +64,12 @@
             // Le français n'a pas besoin de dictionnaire : le site est écrit en FR.
             if (this.lang !== 'fr') {
                 try {
-                    const res = await fetch(`config/i18n/ui.${this.lang}.json`, { cache: 'no-cache' });
+                    const res = await fetch(`config/i18n/ui.${this.lang}.json?v=3.0`);
                     if (res.ok) {
                         const dict = await res.json();
                         this.strings = dict.strings || Object.create(null);
                         this.patterns = (dict.patterns || []).map(p => this.compilePattern(p));
+                        this._cache.clear();
                     } else {
                         console.warn(`[i18n] Dictionnaire ${this.lang} introuvable (HTTP ${res.status}).`);
                     }
@@ -146,21 +148,31 @@
             const normalized = this.normalize(text);
             if (!normalized) return text;
 
-            // Correspondance exacte.
-            const exact = this.strings[normalized];
-            if (typeof exact === 'string') return exact;
-
-            // Motifs dynamiques (plus longs d'abord pour éviter les collisions).
-            for (const pattern of this.patterns) {
-                const match = normalized.match(pattern.regex);
-                if (!match) continue;
-                return pattern.tr.replace(/\{(\d+)\}/g, (_, idx) => {
-                    const value = match[Number(idx) + 1];
-                    return value == null ? '' : value;
-                });
+            if (this._cache.has(normalized)) {
+                return this._cache.get(normalized);
             }
 
-            return text;
+            // Correspondance exacte.
+            const exact = this.strings[normalized];
+            let result = text;
+            if (typeof exact === 'string') {
+                result = exact;
+            } else {
+                // Motifs dynamiques (plus longs d'abord pour éviter les collisions).
+                for (const pattern of this.patterns) {
+                    const match = normalized.match(pattern.regex);
+                    if (!match) continue;
+                    result = pattern.tr.replace(/\{(\d+)\}/g, (_, idx) => {
+                        const value = match[Number(idx) + 1];
+                        return value == null ? '' : value;
+                    });
+                    break;
+                }
+            }
+
+            if (this._cache.size > 3000) this._cache.clear();
+            this._cache.set(normalized, result);
+            return result;
         },
 
         // Alias public, pratique dans les modules JS.

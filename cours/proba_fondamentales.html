@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 Probabilités &amp; Théorème Central Limite — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="L’Intelligence Artificielle et l&#x27;apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des statistiques et de…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="1.1 Probabilités &amp; Théorème Central Limite — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="L’Intelligence Artificielle et l&#x27;apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des statistiques et de…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1.1 Probabilités &amp; Théorème Central Limite — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="L’Intelligence Artificielle et l&#x27;apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des statistiques et de…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "1.1 Probabilités & Théorème Central Limite",
+      "description": "L’Intelligence Artificielle et l'apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des statistiques et de…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/proba_fondamentales.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 1 : Statistiques & Probabilités",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "1.1 Probabilités & Théorème Central Limite",
+          "item": "https://www.iaops.fr/cours/proba_fondamentales.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="proba_fondamentales">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 01</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 01 · Chapitre 1 : Statistiques &amp; Probabilités</span>
+            </div>
+            <h2>Probabilités fondamentales & Théorème Central Limite (TCL)</h2>
+<p>L’Intelligence Artificielle et l'apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des <strong>statistiques</strong> et de l’optimisation mathématique. Dès lors que l’on cherche à prédire, classer ou générer des données, on navigue dans un univers d’incertitude. Les probabilités sont simplement la langue qui permet de mesurer et maîtriser cette incertitude.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogie du brouillard</strong>
+    <span>Imaginez que vous conduisez dans un brouillard épais. Vous ne voyez pas le tracé exact à 100 %, mais vous estimez des chances : « il y a 95 % de probabilité que la route tourne à droite ». Les modèles d'apprentissage fonctionnent exactement ainsi : ils ne devinent jamais avec certitude absolue, ils calculent la trajectoire la plus probable à partir des données observées.</span>
+</div>
+
+<h3>1. Variables aléatoires : discrètes vs continues</h3>
+<p>Une <strong>variable aléatoire (notée souvent X)</strong> désigne une quantité dont la valeur finale dépend du hasard ou d'un phénomène imprévisible :</p>
+<ul>
+    <li><strong>Variable discrète</strong> : elle prend des valeurs isolées et dénombrables (comme le résultat d'un lancer de dé à 6 faces, ou la sélection d'un token parmi un vocabulaire dans un <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li>
+    <li><strong>Variable continue</strong> : elle peut prendre n'importe quelle valeur dans un intervalle réel (comme le temps de calcul d'une requête en millisecondes, la température d'un processeur ou l'intensité d'un pixel).</li>
+</ul>
+
+<h3>2. Les deux repères clés : Espérance et Écart-type</h3>
+<p>Pour résumer une montagne de données en deux indicateurs clairs, on utilise toujours la moyenne et la dispersion :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)">\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)</div>
+    <span class="formula-note">Espérance mathématique : moyenne théorique pondérée par les probabilités (centre de gravité)</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}">\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}</div>
+    <span class="formula-note">Variance et écart-type : mesure de la dispersion des valeurs autour de la moyenne</span>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>L'analogie des notes de classe</strong>
+    <span>Deux classes d'élèves peuvent afficher exactement la même moyenne de 10/20. Mais dans la première, tout le monde a eu entre 9 et 11 (très faible dispersion, écart-type proche de 0). Dans la seconde, la moitié des élèves a eu 0 et l'autre moitié 20 (dispersion maximale, fort écart-type). L'écart-type mesure ce grand écart. En apprentissage profond, contrôler cet écart à chaque étape évite que les signaux ne s'éteignent ou n'explosent au fil des couches de calcul.</span>
+</div>
+
+<h3>3. Le Théorème Central Limite (TCL) : L'émergence universelle de la cloche de Gauss</h3>
+<p>Le <strong>Théorème Central Limite</strong> est l’un des résultats les plus spectaculaires de toute l'histoire des sciences. Il explique pourquoi la nature et les ordinateurs sont remplis de courbes en cloche.</p>
+<p>Voici ce qu'il affirme en langage simple :</p>
+
+<div class="edu-callout edu-a">
+    <strong>Le principe fondamental du TCL</strong>
+    <span>Prenez n'importe quelle distribution de départ, même la plus asymétrique, la plus tordue ou la plus chaotique qui soit. Si vous tirez des échantillons de taille N et que vous calculez leur <strong>moyenne</strong>, alors à mesure que N grandit, la distribution de ces moyennes va inévitablement se transformer en une <strong>courbe en cloche parfaite et symétrique (loi normale)</strong>.</span>
+</div>
+
+<p>L'exemple classique des dés :</p>
+<ul>
+    <li>Si vous lancez un seul dé, la distribution est plate : chaque face de 1 à 6 a exactement 1 chance sur 6 (loi uniforme).</li>
+    <li>Si vous lancez 2 dés et faites la somme, obtenir 7 est beaucoup plus fréquent qu'obtenir 2 ou 12.</li>
+    <li>Si vous lancez 30 dés et calculez la moyenne, le résultat se concentre massivement autour de 3.5, dessinant une cloche de Gauss quasi-parfaite !</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)">Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)</div>
+    <span class="formula-note">Théorème Central Limite : la moyenne empirique converge en loi vers une loi normale standard (dispersion réduite par √N)</span>
+</div>
+
+<h3>4. Pourquoi ce résultat est vital pour la science des données ?</h3>
+<ol>
+    <li><strong>Le bruit de mesure</strong> : Dans tout système physique ou informatique, une erreur observée est la somme de millions de micro-aléas indépendants (variations de tension, vibrations, micro-latences). Par le TCL, la somme de ces bruits minuscules prend naturellement la forme d'un bruit blanc gaussien.</li>
+    <li><strong>Les marges d'erreur et tests A/B</strong> : C'est grâce au TCL qu'on peut calculer la fiabilité d'un sondage ou mesurer si une amélioration d'algorithme est statistiquement significative ou due au simple hasard.</li>
+    <li><strong>La stabilité des grands réseaux</strong> : Dans les architectures de <a href="transformer.html" class="edu-inline-link"transformer')">Transformers</a>, l'addition de nombreuses composantes dans le mécanisme d'attention est normalisée par un facteur racine carrée pour stabiliser l'apprentissage.</li>
+</ol>
+
+<div class="interactive-sim-card" id="sim-card-clt">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // STATS_01</span>
+            <h3>SIMULATEUR DU THÉORÈME CENTRAL LIMITE (TCL)</h3>
+        </div>
+        <span class="sim-status-pulse">SIMULATION EN DIRECT</span>
+    </div>
+    <p class="sim-desc">
+        Sélectionnez une distribution d'origine (non gaussienne) et augmentez progressivement la taille de l'échantillon <strong>N</strong>. Observez l'émergence progressive de la courbe en cloche symétrique de Gauss sur l'histogramme des moyennes empiriques.
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="clt-dist-select">DISTRIBUTION INITIALE :</label>
+            <select id="clt-dist-select" class="sim-select">
+                <option value="uniform">Uniforme (Plate [0, 1])</option>
+                <option value="exponential">Exponentielle (Asymétrique décroissante)</option>
+                <option value="bimodal">Bimodale (Mélange de deux pics distincts)</option>
+            </select>
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-n-slider">TAILLE D'ÉCHANTILLON (N) : <span id="clt-n-val" class="sim-val">1</span></label>
+            <input type="range" id="clt-n-slider" min="1" max="35" step="1" value="1" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-trials-slider">NOMBRE D'EXPÉRIENCES (M) : <span id="clt-trials-val" class="sim-val">2500</span></label>
+            <input type="range" id="clt-trials-slider" min="500" max="5000" step="500" value="2500" class="sim-slider">
+        </div>
+        <div class="sim-control-item sim-btn-cell">
+            <button id="clt-run-btn" class="sim-action-btn">RÉGÉNÉRER SIMULATION</button>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="clt-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">MOYENNE EMPIRIQUE</span>
+            <span id="clt-mean-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">ÉCART-TYPE EMPIRIQUE</span>
+            <span id="clt-std-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">ÉCART-TYPE ATTENDU (σ / √N)</span>
+            <span id="clt-theory-std" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">COMPORTEMENT DÉTECTÉ</span>
+            <span id="clt-shape-stat" class="metric-val accent">Distribution brute</span>
+        </div>
+    </div>
+</div>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/proba_fondamentales">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="index.html" class="pager-prev"><span class="pager-dir">← Catalogue</span><span class="pager-title">Tous les cours</span></a>
+            <a href="loi_normale.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">1.2 La Loi Normale (Gaussienne &amp; IA)</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/pedagogy-interactive.js?v=3.0"></script>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

@@ -12,13 +12,13 @@ sur Vercel avec une serverless function comme proxy LLM.
 | Couche | Fichiers |
 |---|---|
 | Page | `index.html` |
-| Styles | `style/style.css` |
+| Styles | `style/{core,mlp,hardware,pedagogy-labs,mirza,theme,moe,seo-page}.css` |
 | Modules UI | `script/main.js`, `digital-twin.js`, `projects.js`, `educational.js` |
 | MLP Studio | `script/mlp/{app.js,core/*,viz/*}` |
 | Backend | `api/chat.js` |
 | Données | `config/{data,educational,projects}.json` |
 | i18n | `script/i18n.js`, `config/i18n/*` |
-| Prompt système localisé | `lib/system-prompts.js`, `lib/localized-profiles.js` |
+| Prompt système localisé | `api/_lib/system-prompts.js`, `api/_lib/localized-profiles.js` |
 
 ## Lancer en local
 
@@ -105,8 +105,8 @@ Le site est disponible en **français, anglais, espagnol, allemand, chinois
   libellés dessinés dans les Canvas (`fillText` / `strokeText`).
 - Les contenus structurés ont un fichier par langue :
   `config/i18n/{data,projects,educational}.<lang>.json`.
-- Le prompt système du Jumeau Numérique et les profils envoyés à `/api/chat`
-  sont localisés dans `lib/system-prompts.js` et `lib/localized-profiles.js`.
+- Le prompt système du Jumeau Numérique, celui de Mirza et les profils envoyés à `/api/chat`
+  sont localisés dans `api/_lib/system-prompts.js` et `api/_lib/localized-profiles.js`.
 
 ### Régénérer les traductions
 
@@ -138,9 +138,9 @@ versionnés.
   **validation stricte** du payload (rôles autorisés, bornes de taille).
   Seuls `temperature` et `maxOutputTokens` (bornés) sont transmis à Google —
   rien d'autre du client n'est réinjecté.
-- Le rate-limiting est **en mémoire, best-effort** : les instances Vercel sont
-  éphémères et non partagées. Pour une garantie ferme, brancher un store
-  partagé (Upstash Redis / Vercel KV).
+- Le rate-limiting utilise **Upstash Redis REST** si `UPSTASH_REDIS_REST_URL` et
+  `UPSTASH_REDIS_REST_TOKEN` sont définis, sinon il bascule automatiquement sur
+  un limiteur **en mémoire, best-effort** (borné à 2 000 clés).
 - Toute sortie LLM est échappée avant insertion dans le DOM
   (`DigitalTwin.escapeHtml`). Seuls les littéraux HTML écrits dans le code
   passent par `addMessage(..., trusted = true)`.
@@ -155,13 +155,16 @@ choix assumé — à revoir si les données évoluent.
 ## Jumeau numérique — OpenRouter
 
 Le chat du jumeau numérique passe par OpenRouter, en API compatible OpenAI
-(`POST /api/v1/chat/completions`), avec `nvidia/nemotron-3.5-lightning:free` par défaut : OpenRouter
+(`POST /api/v1/chat/completions`), avec `nvidia/nemotron-3-ultra-550b-a55b:free` par défaut (repli automatique sur
+`nvidia/nemotron-3.5-lightning:free`) : OpenRouter
 route vers ce modèle gratuit haute performance. Même approche que le moteur
 distant de mirza (`mirza/engine/llm/openRouterLlm.py`), dont on reprend notamment
 les en-têtes d'attribution `HTTP-Referer` et `X-Title`.
 
-Le modèle se change sans toucher au code via `OPENROUTER_MODEL`, par exemple
-`anthropic/claude-sonnet-4.5`.
+Le modèle se change sans toucher au code via `OPENROUTER_MODEL`, mais le
+backend est **verrouillé strictement sur les modèles gratuits (`:free`)** :
+tout identifiant sans `:free` est refusé et retombe automatiquement sur le
+modèle gratuit par défaut (zéro facturation accidentelle).
 
 Côté client, `messages` ne contient que des tours `user`/`assistant`. Le prompt
 système est transmis dans un champ séparé `systemPrompt` et **reconstruit côté

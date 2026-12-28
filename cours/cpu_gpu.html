@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1 CPU vs GPU — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Un ordinateur possède deux types de processeurs, conçus pour deux philosophies opposées. Comprendre cette différence explique pourquoi l’IA moderne tourne…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/cpu_gpu.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/cpu_gpu.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="6.1 CPU vs GPU — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Un ordinateur possède deux types de processeurs, conçus pour deux philosophies opposées. Comprendre cette différence explique pourquoi l’IA moderne tourne…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="6.1 CPU vs GPU — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Un ordinateur possède deux types de processeurs, conçus pour deux philosophies opposées. Comprendre cette différence explique pourquoi l’IA moderne tourne…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "6.1 CPU vs GPU",
+      "description": "Un ordinateur possède deux types de processeurs, conçus pour deux philosophies opposées. Comprendre cette différence explique pourquoi l’IA moderne tourne…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/cpu_gpu.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 6 : Matériel & Éco-conception",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "6.1 CPU vs GPU",
+          "item": "https://www.iaops.fr/cours/cpu_gpu.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="cpu_gpu">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 06</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 06 · Chapitre 6 : Matériel &amp; Éco-conception</span>
+            </div>
+            <h2>CPU vs GPU</h2><p>Un ordinateur possède deux types de processeurs, conçus pour deux philosophies opposées. Comprendre cette différence explique pourquoi l’IA moderne tourne sur des GPU.</p><h3>L’image à retenir</h3><div class="edu-callout edu-c"><strong>CPU = sprinter, GPU = armée</strong><span>Le CPU est un petit groupe d’experts très rapides qui savent tout faire. Le GPU est une armée de milliers d’ouvriers qui font tous la même tâche simple, en même temps.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 198" role="img" aria-label="Comparaison de l’architecture CPU et GPU" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="135" y="24" class="tc" text-anchor="middle">CPU : 4 gros cœurs</text><text x="385" y="24" class="tp" text-anchor="middle">GPU : des centaines de petits cœurs</text><rect x="20" y="44" width="54" height="92" rx="6" class="b-c"/><text x="47" y="94" class="tc" text-anchor="middle">C0</text><rect x="82" y="44" width="54" height="92" rx="6" class="b-c"/><text x="109" y="94" class="tc" text-anchor="middle">C1</text><rect x="144" y="44" width="54" height="92" rx="6" class="b-c"/><text x="171" y="94" class="tc" text-anchor="middle">C2</text><rect x="206" y="44" width="54" height="92" rx="6" class="b-c"/><text x="233" y="94" class="tc" text-anchor="middle">C3</text><rect x="300" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="44" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="56" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="68" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="80" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="92" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="104" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="116" width="13" height="9" rx="2" class="b-p"/><rect x="300" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="317" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="334" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="351" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="368" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="385" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="402" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="419" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="436" y="128" width="13" height="9" rx="2" class="b-p"/><rect x="453" y="128" width="13" height="9" rx="2" class="b-p"/><text x="135" y="160" class="t" text-anchor="middle">Rapide, malin, polyvalent</text><text x="385" y="160" class="t" text-anchor="middle">Lent seul, énorme ensemble</text><text x="135" y="178" class="ts" text-anchor="middle">Cache + prédicteur de branches</text><text x="385" y="178" class="ts" text-anchor="middle">Mêmes instructions pour tous (SIMT)</text></svg><figcaption>Peu de cœurs puissants (CPU) contre beaucoup de cœurs simples (GPU).</figcaption></figure><h3>Qui gagne selon la tâche ?</h3><table class="edu-table"><thead><tr><th>Tâche</th><th>Gagnant</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Multiplication de matrices (cœur de l’IA)</td><td class="win-gpu">GPU</td><td>Chaque case du résultat se calcule indépendamment : on les répartit sur des milliers de cœurs.</td></tr><tr><td>Traitement de pixels (images, shaders)</td><td class="win-gpu">GPU</td><td>Chaque pixel est indépendant de ses voisins : un cœur par pixel.</td></tr><tr><td>Logique if / else imprévisible</td><td class="win-cpu">CPU</td><td>Sur GPU, les cœurs d’un même groupe doivent suivre le même chemin. Quand ils divergent (divergence de warp), la moitié attend. Le CPU, lui, devine la bonne branche dans 96 % des cas grâce à son prédicteur.</td></tr></tbody></table><h3>Le piège : le bus PCIe</h3><p>Le GPU possède sa propre mémoire (VRAM), très rapide. Mais pour y placer les données, il faut les copier depuis la RAM du CPU à travers un bus bien plus lent. Pour un petit calcul, la copie coûte plus cher que le calcul lui-même : le GPU perd. C’est pourquoi on travaille par gros lots (batchs).</p><figure class="edu-figure"><svg viewBox="0 0 520 136" role="img" aria-label="Goulot d’étranglement PCIe entre la RAM et la VRAM" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="10" y="30" width="100" height="60" rx="6" class="b-c"/><text x="60" y="56" class="tc" text-anchor="middle">RAM</text><text x="60" y="74" class="ts" text-anchor="middle">80 Go/s</text><rect x="410" y="30" width="100" height="60" rx="6" class="b-p"/><text x="460" y="56" class="tp" text-anchor="middle">VRAM</text><text x="460" y="74" class="ts" text-anchor="middle">3000 Go/s</text><line x1="112" y1="60" x2="188" y2="60" class="l-a" marker-end="url(#ah-a)"/><rect x="190" y="44" width="140" height="32" rx="6" class="b-a"/><text x="260" y="65" class="ta" text-anchor="middle">PCIe : 32 Go/s</text><line x1="332" y1="60" x2="408" y2="60" class="l-a" marker-end="url(#ah-a)"/><text x="260" y="118" class="ts" text-anchor="middle">Le GPU ne lit pas la RAM : il faut d’abord copier les données</text></svg><figcaption>Le transfert RAM vers VRAM est le goulot d’étranglement.</figcaption></figure><h3>Pourquoi c’est crucial pour les réseaux de neurones</h3><p>Un réseau de neurones est essentiellement une suite de multiplications de matrices, exactement ce que le GPU fait le mieux. Le Transformer (voir le cours <a href="transformer.html" class="edu-inline-link"transformer')">Architecture Transformer</a>) a d’ailleurs détrôné les RNN (voir <a href="rnn.html" class="edu-inline-link"rnn')">RNN et LSTM</a>) en grande partie parce qu’il se parallélise parfaitement sur GPU.</p><div class="edu-callout edu-g"><strong>Expérimentez</strong><span>Le Hardware Lab permet de lancer la simulation, de voir les données transiter par le PCIe et de comparer les deux architectures sur trois types de charge.</span></div><p><a href="../#hardware-lab" class="studio-btn edu-link-btn">OUVRIR LE HARDWARE LAB_</a></p>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/cpu_gpu">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="system_one_jev.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">5.6 Modèles System One (type Jev) vs LLM</span></a>
+            <a href="GreenAI.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">6.2 IA &amp; éco-conception</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

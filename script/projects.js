@@ -37,6 +37,21 @@ const Projects = {
         return this.initPromise;
     },
 
+    escapeHtml: function (str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    },
+
+    safeUrl: function (url) {
+        const s = String(url ?? '').trim();
+        if (/^(https?:\/\/|data\/)/i.test(s)) return this.escapeHtml(s);
+        return '#';
+    },
+
     render: function () {
         const container = document.getElementById('projects-list');
         if (!container) return;
@@ -49,40 +64,69 @@ const Projects = {
         container.innerHTML = `
             <div class="projects-grid">
                 ${this.projects.map(project => `
-                    <div class="project-card glass-panel">
-                        <h3>${project.title}</h3>
-                        <p>${project.description}</p>
+                    <article class="project-card glass-panel">
+                        <h3>${this.escapeHtml(project.title)}</h3>
+                        <p>${this.escapeHtml(project.description)}</p>
                         <div class="project-tags">
-                            ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            ${(project.tags || []).map(tag => `<span class="tag">${this.escapeHtml(tag)}</span>`).join('')}
                         </div>
                         <div class="project-actions">
-                            <a href="${project.url}" target="_blank" class="cyber-btn small">DÉCOUVRIR_</a>
-                            ${project.demoVideo ? `<button onclick="Projects.openVideoModal('${project.demoVideo}')" class="cyber-btn small secondary">VOIR LA DÉMO_</button>` : ''}
+                            <a href="${this.safeUrl(project.url)}" target="_blank" rel="noopener noreferrer" class="cyber-btn small">DÉCOUVRIR_</a>
+                            ${project.demoVideo ? `<button type="button" data-video="${this.safeUrl(project.demoVideo)}" class="cyber-btn small secondary project-demo-btn">VOIR LA DÉMO_</button>` : ''}
                         </div>
-                    </div>
+                    </article>
                 `).join('')}
             </div>
 
             <!-- Modal Vidéo Unique -->
-            <div id="video-modal" class="modal" onclick="Projects.closeVideoModal()">
-                <div class="modal-content video-container" onclick="event.stopPropagation()">
-                    <span class="close-modal" onclick="Projects.closeVideoModal()">&times;</span>
+            <div id="video-modal" class="modal" role="dialog" aria-modal="true" aria-label="Démonstration vidéo">
+                <div class="modal-content video-container">
+                    <button type="button" class="close-modal" id="video-modal-close" aria-label="Fermer la vidéo">&times;</button>
                     <video id="demo-video" controls preload="metadata">
                         Votre navigateur ne supporte pas la lecture de vidéos.
                     </video>
                 </div>
             </div>
         `;
+
+        container.querySelectorAll('.project-demo-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this._lastTrigger = btn;
+                this.openVideoModal(btn.getAttribute('data-video'));
+            });
+        });
+
+        const modal = document.getElementById('video-modal');
+        const closeBtn = document.getElementById('video-modal-close');
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) this.closeVideoModal();
+            });
+        }
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => this.closeVideoModal());
+        }
+        if (!this._escBound) {
+            this._escBound = true;
+            document.addEventListener('keydown', (e) => {
+                const m = document.getElementById('video-modal');
+                if (e.key === 'Escape' && m && m.style.display === 'flex') {
+                    this.closeVideoModal();
+                }
+            });
+        }
     },
 
     openVideoModal: function (videoSrc) {
         const modal = document.getElementById('video-modal');
         const video = document.getElementById('demo-video');
-        if (!modal || !video) return;
+        if (!modal || !video || !videoSrc || videoSrc === '#') return;
 
         video.src = videoSrc;
         modal.style.display = "flex";
-        video.play();
+        video.play().catch(() => {});
+        const closeBtn = document.getElementById('video-modal-close');
+        if (closeBtn) closeBtn.focus();
     },
 
     closeVideoModal: function () {
@@ -93,6 +137,10 @@ const Projects = {
         modal.style.display = "none";
         video.pause();
         video.src = ""; // Stop loading
+        if (this._lastTrigger && typeof this._lastTrigger.focus === 'function') {
+            this._lastTrigger.focus();
+            this._lastTrigger = null;
+        }
     }
 };
 

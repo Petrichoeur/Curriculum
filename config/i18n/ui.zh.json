@@ -472,112 +472,289 @@
     "32 threads / warp": "32 根线/经​​纱",
     "Reduire": "减少",
     "50 train + 25 val": "50 train + 25 val",
-    "NN": "NN"
+    "NN": "NN",
+    "26 COURS": "26 门课程",
+    "COURS (26)": "课程 (26)",
+    "LIVRE PDF": "PDF 电子书",
+    "Comprendre": "原理",
+    "Simuler": "模拟",
+    "Installer": "安装",
+    "Limites": "局限",
+    "Modifier": "修改",
+    "Copier": "复制",
+    "Copié": "已复制",
+    "Erreur": "错误",
+    "Simuler sur ma machine →": "在我的设备上模拟 →",
+    "Voir mes commandes d'installation →": "查看安装命令 →",
+    "Idéal pour": "适合",
+    "Pas adapté pour": "不适合",
+    "Aller au contenu principal": "跳转到主要内容",
+    "(non testé personnellement).": "（未经个人测试）。",
+    "), puis relancez.": "），然后重新启动。",
+    "+1,8 % à +8,5 %": "+1.8% 至 +8.5%",
+    "-13 % à -16 %": "-13% 至 -16%",
+    "1 024 à 1 536). Lecture 4K : 438 tok/s · attente sur 15 400 tokens : 36 s.": "1024 至 1536）。 4K 播放：438 个令牌/秒 · 等待 15,400 个令牌：36 秒。",
+    "1 user": "1 位用户",
+    "1 à 3 min": "1至3分钟",
+    "10 s": "10秒",
+    "10 à 15 min (1re fois)": "10至15分钟（第一次）",
+    "100 % des blocs lus par token (53 Go > 8 Go VRAM)": "每个令牌读取 100% 的块（53 GB > 8 GB VRAM）",
+    "100 % en VRAM": "100% 显存",
+    "100 % lu à chaque token": "每个令牌 100% 读取",
+    "100 tok": "100 个代币",
+    "102 tok": "102 托克",
+    "12 Go · 32 Go DDR5": "12GB·32GB DDR5",
+    "128 Go · M Max": "最大 128 GB·M",
+    "14× moins de poids lus par token qu'un 95B dense": "每个令牌读取的权重比密集的 95B 少 14 倍",
+    "15 429 tok": "15,429 个代币",
+    "15 à 25 min": "15至25分钟",
+    "16G actifs dans la sortie de swapon --show.": "16G 处于 swapon 状态 --show 输出。",
+    "2 bits : tient dans 32 Go de RAM, qualité en retrait.": "2 位：适合 32 GB RAM，质量较差。",
+    "2 bits · 25 Go": "2 位·25 GB",
+    "2 min": "2分钟",
+    "20 à 30 min": "20至30分钟",
+    "20 à 30 min (1re fois)": "20至30分钟（第一次）",
+    "24 Go · 64 Go DDR5": "24GB·64GB DDR5",
+    "4 018 tok": "4,018 个代币",
+    "4 bits (UD-Q4_K_XL) : la version que j'ai testée.": "4位（UD-Q4_K_XL）：我测试的版本。",
+    "4 bits : la version que j'ai testée.": "4位：我测试的版本。",
+    "4 bits · 53 Go": "4 位·53 GB",
+    "502 experts endormis (98 %) → 0 lecture, 0 calcul": "502睡眠专家（98%）→0阅读，0计算",
+    "502 experts inactifs sur 512 (98 % par couche) : ni lus en mémoire, ni calculés sur ce token": "512 名专家中有 502 名不活跃（每层 98%）：既不从内存中读取，也不根据此令牌进行计算",
+    "55 tok": "55 个代币",
+    "6 tests vérifient le bon fonctionnement, pas un benchmark complet. Le simulateur extrapole depuis une seule machine.": "6 项测试验证了正确的操作，而不是完整的基准测试。模拟器从一台机器进行推断。",
+    "8 Go · 64 Go DDR4": "8GB·64GB DDR4",
+    "8 bits · 58 Go": "8 位·58 GB",
+    "87 tok": "87 托克",
+    "95 milliards de paramètres qui tournent à 32 tok/s avec seulement 8 Go de VRAM. Voici comment ça marche, ce que j'ai mesuré, et de quoi tester chez vous.": "950 亿个参数以 32 tok/s 的速度运行，仅使用 8 GB VRAM。以下是它的工作原理、我测量的内容以及在家测试的内容。",
+    "95,2B actifs = 53 Go à brasser": "95.2B 活动 = 53 GB 备用",
+    "ARCHITECTURE MoE : MISTRAL 5 NANO (SEULS 6,7B ACTIFS / 95,2B PAR TOKEN)": "MoE 架构：Mistral 5 NANO（仅 6.7B 活跃/每个代币 95.2B）",
+    "Accélérateur MTP sur 8 Go : laissez-le coupé": "8 GB 上的 MTP 加速器：将其关闭",
+    "Afficher ou masquer la liste des cours": "显示或隐藏课程列表",
+    "Aiguille vers 10 experts": "推荐10名专家",
+    "Ajouter un swap de 16 Go (filet de sécurité)": "添加 16 GB 交换空间（安全网）",
+    "Attendu :": "预期的 ：",
+    "Attente (15,4K tok)": "等待（15.4K 托克）",
+    "Attention + KV": "警告+KV",
+    "Attention + KV (~5 Go)": "注意力 + KV (~5 GB)",
+    "Avec 8 Go de VRAM, on vise une session à la fois. Pour une équipe, il faut un GPU serveur dédié.": "借助 8 GB VRAM，我们的目标是一次运行一个会话。对于团队来说，您需要专用的服务器 GPU。",
+    "Baissez": "降低",
+    "Bloc unique : tout s'active": "单块：一切都被激活",
+    "Bon à savoir :": "很高兴知道：",
+    "Cache OS · ~10 Go": "操作系统缓存 · ~10 GB",
+    "Cache adaptatif": "自适应缓存",
+    "Cache disque": "磁盘缓存",
+    "Carte graphique (VRAM)": "显卡（显存）",
+    "Catalogue complet indexable des 26 cours": "包含 26 门课程的完整可索引目录",
+    "Ce que ça vaut vraiment en pratique": "它在实践中真正的价值是什么",
+    "Chargement des projets...": "正在加载项目...",
+    "Choisissez un profil ou ajustez vos composants. L'onglet Installer s'adapte automatiquement.": "选择配置文件或调整您的组件。 “安装”选项卡会自动调整。",
+    "Choisit 10": "选择10",
+    "Cloner PolyStrata": "克隆 PolyStrata",
+    "Coefficient du terme": "项系数",
+    "Comment PolyStrata atteint 32 tok/s": "PolyStrata 如何实现 32 tok/s",
+    "Comparaison Dense 95B vs architecture MoE Mistral 5 Nano": "Dense 95B 与 MoE Mistral 5 Nano 架构的比较",
+    "Comparaison entre un modèle dense 95B et l'architecture MoE de Mistral 5 Nano": "密集 95B 模型与 Mistral 5 Nano 的 MoE 架构之间的比较",
+    "Comparaison entre un modèle dense classique et l'architecture MoE de Mistral 5 Nano.": "经典密集模型与 Mistral 5 Nano 的 MoE 架构的比较。",
+    "Compiler le moteur Metal et télécharger le modèle": "编译 Metal 引擎并下载模型",
+    "Configurations types": "典型配置",
+    "Contexte": "语境",
+    "Contexte maximal": "最大上下文",
+    "Couches denses en BF16 : demande au moins 12 Go de VRAM.": "BF16 中的密集层：需要至少 12 GB 的 VRAM。",
+    "DENSE CLASSIQUE (95B)": "经典密纹 (95B)",
+    "Disque SSD": "固态硬盘",
+    "Déborde des 8 Go de VRAM": "8 GB VRAM 溢出",
+    "Démarrer le serveur local": "启动本地服务器",
+    "Dépannage rapide": "快速排除故障",
+    "Erreur python3-venv ou ensurepip": "python3-venv 或 Ensurepip 错误",
+    "Expert actif en RAM → calculé sur place par le CPU": "Active RAM专家→由CPU现场计算",
+    "Expert chaud déjà en VRAM → calculé par le GPU": "热门专家已在 VRAM 中 → 由 GPU 计算",
+    "Expert partagé": "共享专家",
+    "Experts actifs calculés par le CPU (~51 Go/s)": "按 CPU 计算的活跃专家 (~51 GB/s)",
+    "Experts actifs hors VRAM : calculés sur place en RAM par le CPU (AVX-512), en parallèle": "VRAM 之外的活跃专家：由 CPU (AVX-512) 在 RAM 中并行计算",
+    "Experts chauds en VRAM (728 en cache) : calculés directement par le GPU": "VRAM热门专家（缓存中728）：由GPU直接计算",
+    "Experts rares sur SSD NVMe, rendus si besoin": "难得一见的NVMe SSD专家，有需要就回来",
+    "Expliquer un MoE en 5 phrases": "用 5 句话解释 MoE",
+    "Extraction en JSON strict": "严格的 JSON 提取",
+    "Fiche de lecture & lien permanent →": "阅读表和永久链接 →",
+    "Fonction Python + 4 tests": "Python函数+4个测试",
+    "Fonction du terme": "术语的功能",
+    "GPU et CPU en parallèle": "GPU 和 CPU 并行",
+    "Gardez bien": "保持良好",
+    "Génération": "一代",
+    "INDEX": "指数",
+    "Info cachée dans 15 400 tokens": "隐藏在 15,400 个代币中的信息",
+    "Info cachée dans 4 000 tokens": "4,000 个代币中隐藏的信息",
+    "Installer les outils de compilation Apple": "安装 Apple 构建工具",
+    "Installer sur votre machine": "安装在您的机器上",
+    "Installer, télécharger et configurer": "安装、下载和配置",
+    "JSON valide, champs exacts": "有效的 JSON，精确的字段",
+    "Je n'ai pas testé sur Mac : les commandes suivent la documentation de PolyStrata.": "我尚未在 Mac 上进行测试：命令遵循 PolyStrata 文档。",
+    "L'idée en une phrase :": "用一句话来表达这个想法：",
+    "La réponse est fluide (25 à 35 tok/s), mais lire 15 400 tokens demande 36 secondes avant le premier mot généré.": "响应是流畅的（25 到 35 个令牌/秒），但读取 15,400 个令牌需要 36 秒才能生成第一个单词。",
+    "Lancez": "发射",
+    "Laptop personnel · RTX A4000 8 Go · 64 Go DDR4 · i9-11950H · Linux · PolyStrata v0.2.20": "个人笔记本电脑 · RTX A4000 8 GB · 64 GB DDR4 · i9-11950H · Linux · PolyStrata v0.2.20",
+    "Le GPU traite le tronc commun pendant que le CPU calcule ses experts directement en RAM (AVX-512), sans aller-retour PCIe.": "GPU 处理公共核心，而 CPU 直接在 RAM (AVX-512) 中计算其专家，无需 PCIe 往返。",
+    "Le bureau ralentit pendant une réponse": "桌面在响应期间变慢",
+    "Le bureau reste fluide : 45,5 Go de RAM restent libres pendant l'inférence.": "桌面保持流畅：45.5 GB RAM 在推理期间保持空闲。",
+    "Le long contexte reste lent": "长上下文仍然缓慢",
+    "Le modèle réfléchit avant de répondre : évitez un": "该模型在响应之前会思考：避免",
+    "Le modèle tient entièrement en mémoire unifiée.": "该模型完全适合统一内存。",
+    "Le moteur valide régulièrement 2 à 3 tokens en une seule passe mémoire.": "引擎定期验证单次内存传递中的 2 到 3 个令牌。",
+    "Le premier chargement prend une à trois minutes et peut figer le bureau le temps de lire le modèle. Les suivants prennent quelques secondes.": "第一次加载需要一到三分钟，并且在读取模型时可能会冻结桌面。以下内容需要几秒钟。",
+    "Le premier chargement prend une à trois minutes. Les suivants ne prennent que quelques secondes.": "第一次充电需要一到三分钟。以下内容只需要几秒钟。",
+    "Le serveur expose une API compatible OpenAI sur le port 8080 et une interface web sur http://127.0.0.1:8080/.": "服务器在端口 8080 上公开 OpenAI 兼容 API，并在 http://127.0.0.1:8080/ 上公开 Web 界面。",
+    "Lecture mutualisée": "共享阅读",
+    "Les agents qui renvoient 15 000+ tokens à chaque tour (36 s d'attente).": "每轮返回 15,000+ 代币的代理（等待 36 秒）。",
+    "Les commandes ci-dessous sont prêtes pour votre configuration choisie dans l'onglet Simuler.": "以下命令已准备好用于您在“模拟”选项卡中选择的配置。",
+    "Les experts les plus appelés sur le sujet en cours sont automatiquement promus dans la VRAM.": "当前主题中最受关注的专家将自动晋升到 VRAM。",
+    "Les nombres appris à l'entraînement. Plus il y en a, plus le modèle est capable et volumineux.": "训练中学到的数字。数量越多，模型的能力就越强，体积也越大。",
+    "Lexique rapide": "快速词汇表",
+    "MODÈLE DENSE (95B)": "密集型 (95B)",
+    "MTP forcé": "强制MTP",
+    "Marge serrée": "利润紧张",
+    "Matrice de 512 experts par couche (28 couches MoE)": "每层 512 名专家的矩阵（28 MoE 层）",
+    "Mistral 5 Nano sur un laptop de 2021": "2021 年笔记本电脑上的 Mistral 5 Nano",
+    "MoE : MISTRAL 5 NANO (6,7B ACTIFS / 95,2B)": "教育部：米斯特拉尔 5 纳米（6.7B 活动 / 95.2B）",
+    "Mon laptop 2021": "我的 2021 年笔记本电脑",
+    "Morceau de texte que le modèle lit ou écrit (un mot court, une partie de mot ou une ponctuation).": "模型读取或写入的一段文本（短单词、单词的一部分或标点符号）。",
+    "Moyenne": "平均的",
+    "Mélange d'experts : seule une petite fraction du modèle s'active pour chaque token.": "专家组合：每个代币仅激活模型的一小部分。",
+    "Mémoire ultra-rapide de la carte graphique, souvent limitée (8 Go ici).": "超快显卡内存通常有限（此处为 8 GB）。",
+    "Mémoire unifiée": "统一内存",
+    "Méthode d'estimation (±25 %)": "估算方法（±25%）",
+    "Même savoir stocké (95B), mais seuls 7 % des paramètres s'activent par token : le tronc loge dans 8 Go de VRAM.": "存储相同的知识 (95B)，但只有 7% 的参数由令牌激活：主干位于 8 GB VRAM 中。",
+    "Ne démarre pas": "不启动",
+    "Outils en ligne de commande installés.": "安装了命令行工具。",
+    "Ouvrez http://127.0.0.1:8080/ dans votre navigateur pour suivre l'état, ou testez directement l'API compatible OpenAI :": "在浏览器中打开http://127.0.0.1:8080/来跟踪状态，或直接测试OpenAI兼容API：",
+    "Où se rangent les 53 Go sur mon laptop": "53 GB 内存适合我笔记本电脑的什么位置？",
+    "PC Gamer": "电脑游戏",
+    "PC Linux · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL · 32K": "Linux PC · 8 GB VRAM · 64 GB RAM · UD-Q4_K_XL · 32K",
+    "Paramètres": "设置",
+    "Plateforme": "平台",
+    "Poste solo, pas serveur d'équipe": "单人位置，而不是团队服务器",
+    "Pourquoi ça passe sur 8 Go de VRAM": "为什么它在 8 GB VRAM 上运行",
+    "Preuve technique solide sur un laptop personnel, mais ce n'est pas un outil magique pour autant.": "在个人笔记本电脑上有可靠的技术证明，但它并不是一个神奇的工具。",
+    "Preview et estimation locale": "预览和本地估计",
+    "Prompt": "迅速的",
+    "Prototyper, extraire du JSON ou générer du code sans API externe.": "无需外部 API 即可创建原型、提取 JSON 或生成代码。",
+    "Puce Apple Silicon": "苹果硅芯片",
+    "Quantification 4 bits": "4 位量化",
+    "Quantité de texte gardée en mémoire dans une conversation, mesurée en tokens.": "对话中记住的文本量，以标记来衡量。",
+    "RAM": "内存",
+    "RAM (libre)": "内存（免费）",
+    "RAM réservée": "预留内存",
+    "RAM système": "系统内存",
+    "RAM · 32 Go": "内存 · 32 GB",
+    "Raisonnement interne verbeux": "详细的内部推理",
+    "Remplacer un modèle frontière sur du raisonnement extrême.": "用极端推理取代前沿模型。",
+    "Requêtes envoyées en streaming sur l'API locale (": "请求流式传输到本地 API (",
+    "Retour d'expérience · Hors ligne": "反馈·离线",
+    "Routeur": "路由器",
+    "Routeur MoE": "教育部路由器",
+    "Récupère le dépôt officiel dans un dossier local.": "将官方存储库检索到本地文件夹。",
+    "Répartition des 53 Go du fichier sur mon laptop": "在我的笔记本电脑上分配 53 GB 的文件",
+    "Répartition mémoire estimée": "估计内存分布",
+    "STRATA_UV=1 utilise uv pour éviter d'installer python3-venv. Si vous relancez setup.sh plus tard, relancez aussi la commande python3.": "STRATA_UV=1 使用 uv 来避免安装 python3-venv。如果稍后重新运行 setup.sh，也请重新运行 python3 命令。",
+    "Sans MTP": "不带MTP",
+    "Schéma comparatif : modèle dense 95B contre architecture MoE à activation sélective": "比较方案：密集95B模型与选择性激活MoE架构",
+    "Sections": "部分",
+    "Servir plusieurs personnes en même temps (1 requête à la fois).": "同时为多人提供服务（一次 1 个请求）。",
+    "Seuls 10 experts sur 512 s'allument par couche : les 98 % restants ne coûtent ni bande passante ni calcul.": "每层 512 名专家中只有 10 名点亮：其余 98% 既不消耗带宽，也不消耗计算量。",
+    "Simuler sur votre machine": "在你的机器上模拟",
+    "Son fichier (3,29 Go) chasse 42 experts de la VRAM pour deviner 2 tokens d'avance. Je l'ai forcé pour mesurer l'impact réel.": "它的文件（3.29 GB）需要 42 位 VRAM 专家提前猜测 2 个令牌。我强迫它衡量真正的影响。",
+    "Stockage sur 4 bits au lieu de 16 : fichier quatre fois plus léger pour une perte de qualité faible.": "以 4 位而非 16 位存储：文件重量减轻四倍，质量损失较小。",
+    "Supprimer le swap après vos tests": "测试后删除交换",
+    "Temps par token = part fixe sur le GPU + experts lus en RAM par le CPU + experts relus depuis le disque. Calé sur ma mesure réelle (30 prédits pour 31,7 mesurés) et les repères publiés par PolyStrata.": "每个令牌的时间 = GPU 上的固定份额 + CPU 在 RAM 中读取的专家 + 从磁盘读回的专家。基于我的实际测量（预测为 30，测量为 31.7）以及 PolyStrata 发布的基准。",
+    "Test": "测试",
+    "Tester un modèle ouvert de 95B hors ligne sur sa propre machine.": "在自己的机器上离线测试95B的开放模型。",
+    "Token": "代币",
+    "Tokens acceptés": "接受代币",
+    "Tourne confortablement": "旋转舒适",
+    "Tourne, mais lentement": "转动，但缓慢",
+    "Tourne, marge serrée": "转弯，边际紧张",
+    "Tout déborde en RAM : le CPU doit tout relire à chaque mot": "所有内容都会溢出到 RAM：CPU 必须重新读取每个字的所有内容",
+    "Tronc commun": "共同核心",
+    "Tronc commun et experts chauds (~384 Go/s)": "通用核心和热门专家（~384 GB/s）",
+    "Type de RAM": "内存类型",
+    "Télécharger le livre condensé (PDF)": "下载精简版书籍 (PDF)",
+    "Une réponse JSON contenant le texte généré.": "包含生成文本的 JSON 响应。",
+    "VRAM (GPU)": "显存（GPU）",
+    "VRAM · 7,0 Go": "显存·7.0 GB",
+    "Valider Mistral 5 Nano en PME avant d'investir dans un serveur GPU.": "在投资 GPU 服务器之前，先在中小企业中验证 Mistral 5 Nano。",
+    "Version article (lien permanent) →": "文章版本（永久链接）→",
+    "Version du modèle": "型号版本",
+    "Voir le détail des 6 tests mesurés": "查看测量的 6 项测试的详细信息",
+    "Voir le tableau complet (Sans MTP vs MTP forcé)": "查看完整表格（无 MTP 与强制 MTP）",
+    "Vérification": "确认",
+    "Vérifier que l'API répond": "检查 API 是否响应",
+    "Windows : PolyStrata annonce le support de Mistral 5 Nano depuis la v0.2.20 via": "Windows：PolyStrata 宣布自 v0.2.20 起支持 Mistral 5 Nano",
+    "Workstation": "工作站",
+    "au lieu de": "而不是",
+    "bonne boîte identifiée": "已识别好盒子",
+    "dans le fichier JSON (par exemple": "在 JSON 文件中（例如",
+    "dans les commandes,": "在订单中，",
+    "des paramètres actifs par token": "每个令牌的活动参数",
+    "devant": "在前",
+    "est simplement le nom de code officiel de Mistral 5 Nano sur Hugging Face (": "简直就是 Hugging Face 上 Mistral 5 Nano 的官方代号（",
+    "exécutée, tests OK": "执行，测试OK",
+    "génération estimée": "预计发电量",
+    "pour récupérer les 16 Go sur le disque.": "恢复磁盘上的 16 GB。",
+    "pour éviter toute dépendance système.": "以避免任何系统依赖性。",
+    "retrouvée (379 tok/s lecture)": "找到（379 tok/s 读数）",
+    "retrouvée (438 tok/s lecture)": "找到（438 tok/s 读数）",
+    "réponse complète": "完整答案",
+    "sur 512": "共 512 个",
+    "sur 512 par couche": "每层 512 个",
+    "sur JSON strict et code Python": "严格的 JSON 和 Python 代码",
+    "sur texte libre et raisonnement": "关于自由文本和推理",
+    "tests fonctionnels réussis": "功能测试通过",
+    "trop bas ou passez": "太低或通过",
+    "un modèle classique relit ses 53 Go à chaque token. Mistral 5 Nano utilise un mélange d'experts (MoE) et n'active que 6,7 milliards de paramètres sur 95,2 : le reste dort en mémoire sans rien ralentir.": "经典模型会使用每个令牌重新读取 53 GB 的空间。 Mistral 5 Nano 使用专家组合 (MoE)，仅激活 95.2 个参数中的 67 亿个参数：其余参数在内存中休眠，不会减慢任何速度。",
+    "vitesse moyenne mesurée": "平均测量速度",
+    "~1 à 2 tok/s": "~1 至 2 托克/秒",
+    "~5 Go en VRAM": "显存约为 5 GB",
+    "~55 Go libres (NVMe)": "~55 GB 可用空间 (NVMe)",
+    "À faire une seule fois (Xcode complet n'est pas nécessaire).": "只需完成一次（不需要完整的 Xcode）。",
+    "Écart": "差距",
+    "Énigme des trois boîtes": "三个盒子的谜语",
+    "Évite que Linux coupe le processus si la RAM sature pendant le chargement initial. Passez cette étape si vous en avez déjà un (swapon --show).": "防止 Linux 在初始加载期间 RAM 已满时终止进程。如果您已有一个（swapon --show），请跳过此步骤。",
+    "Σ Somme pondérée : ~31,7 tok/s": "Σ 加权和：~31.7 tok/s",
+    "Σ wᵢ": "Σwᵢ",
+    "↓ Activation sélective parmi les 512 experts ↓": "↓ 512位专家中选择性激活↓"
   },
   "patterns": [
     {
-      "fr": "CŒUR {0}",
-      "tr": "核心 {0}"
+      "fr": "L'administrateur a analysé l'ordre de purge et l'a validé. Le Harness a ensuite exécuté la suppression des 14 archives dans {0}. Le résultat a été confirmé.",
+      "tr": "管理员分析了清除。然后，Harness 删除了 {0} 中的 14 个档案。"
     },
     {
-      "fr": "{0} t CO₂",
-      "tr": "{0} 吨二氧化碳"
+      "fr": "Compile le moteur CUDA pour votre GPU (~5 min), télécharge {0} Go (reprise auto), puis ajoute le plafond de {1} Go de RAM et le cache KV q8_0 au JSON généré.",
+      "tr": "为您的 GPU 编译 CUDA 引擎（约 5 分钟），下载 {0} GB（自动恢复），然后将 {1} GB RAM 上限和 q8_0 KV 缓存添加到生成的 JSON。"
     },
     {
-      "fr": "HITL : {0}",
-      "tr": "HITL：{0}"
+      "fr": "Compile le moteur CUDA pour votre GPU (~5 min), télécharge {0} Go (reprise auto), puis active le cache KV q8_0 (aucun plafond RAM requis avec {1} Go).",
+      "tr": "为您的 GPU 编译 CUDA 引擎（约 5 分钟），下载 {0} GB（自动恢复），然后启用 KV q8_0 缓存（{1} GB 不需要 RAM 上限）。"
     },
     {
-      "fr": "{0} MWh / an",
-      "tr": "{0} 兆瓦时/年"
+      "fr": "Seuls {0} % des experts tiennent en VRAM ; le reste est calculé par le CPU. La vitesse dépend surtout de la bande passante de votre RAM.",
+      "tr": "只有 {0}% 的专家持有 VRAM；其余的由CPU计算。速度主要取决于 RAM 的带宽。"
     },
     {
-      "fr": "SANDBOX : {0}",
-      "tr": "沙盒：{0}"
+      "fr": "Environ {0} Go d'experts seraient relus depuis le disque à chaque appel. Avec UD-IQ2_XXS (25 Go), tout tiendrait en mémoire.",
+      "tr": "每次调用时都会从磁盘重播大约 {0} GB 的专家。使用 UD-IQ2_XXS (25 GB)，所有内容都适合内存。"
     },
     {
-      "fr": "WHITELIST : {0}",
-      "tr": "白名单：{0}"
+      "fr": "Compile le moteur pour Apple Silicon puis télécharge les {0} Go du modèle (reprise automatique si coupure).",
+      "tr": "为 Apple Silicon 编译引擎，然后下载模型的 {0} GB（如果剪切则自动恢复）。"
     },
     {
-      "fr": "{0} Tonnes CO₂eq",
-      "tr": "{0} 吨二氧化碳当量"
+      "fr": "Le cœur du modèle et le cache KV demandent environ {0} Go de VRAM ; la carte en a {1}. Essayez UD-IQ2_XXS.",
+      "tr": "模型核心和 KV 缓存需要大约 {0} GB 的 VRAM；该卡具有 {1}。尝试 UD-IQ2_XXS。"
     },
     {
-      "fr": "DIVERGENCE // {0}",
-      "tr": "发散 // {0}"
-    },
-    {
-      "fr": "WARP DIVERGENCE // {0}",
-      "tr": "扭曲发散 // {0}"
-    },
-    {
-      "fr": "+ {0} (R_emp + pénalité)",
-      "tr": ">+ {0}（R_emp + 惩罚）"
-    },
-    {
-      "fr": "Protection {0} RÉTABLIE.",
-      "tr": "保护 {0} 已恢复。"
-    },
-    {
-      "fr": "Requête soumise : « {0} »",
-      "tr": "已提交请求：“{0}”"
-    },
-    {
-      "fr": "Erreur de communication : {0}",
-      "tr": "通信错误：{0}"
-    },
-    {
-      "fr": "Réponse finale reçue : « {0} »",
-      "tr": "收到的最终响应：“{0}>>"
-    },
-    {
-      "fr": "Système prêt. Scénario actif : {0}",
-      "tr": "系统就绪。活动场景：{0}"
-    },
-    {
-      "fr": "Cloche de Gauss parfaite émergée (N={0})",
-      "tr": "完美高斯钟出现(N={0})"
-    },
-    {
-      "fr": "Contraction active (N={0}) : symétrisation",
-      "tr": "主动收缩 (N={0})：对称"
-    },
-    {
-      "fr": "ALERTE FAILLE : Protection {0} DÉSACTIVÉE !",
-      "tr": "故障警报：保护 {0} 已停用！"
-    },
-    {
-      "fr": "TCL en pleine action (N={0}) : quasi-gaussienne",
-      "tr": "TCL 全面运行 (N={0})：准高斯"
-    },
-    {
-      "fr": "Interception de la réponse textuelle du LLM : {0}",
-      "tr": "截获 LLM 的响应文本：{0}"
-    },
-    {
-      "fr": "Exécution système : `{0}` dans la micro-VM isolée.",
-      "tr": "系统执行：`{0}`隔离的微型虚拟机。"
-    },
-    {
-      "fr": "Réception. Injection de la consigne d'outils : « {0} »",
-      "tr": "接收工具指令：“{0}”"
-    },
-    {
-      "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la sandbox de test.",
-      "tr": "在测试沙箱中执行`/bin/sh -c“{0}”`。"
-    },
-    {
-      "fr": "L'agent demande d'exécuter la commande destructive : {0}",
-      "tr": "代理要求执行破坏性命令：{0}"
-    },
-    {
-      "fr": "GAIN TOTAL ÉNERGÉTIQUE : −{0} % // RÉDUCTION CARBONE MASSIVE",
-      "tr": "总能量增益：−{0} % // 大量碳REDUCTION"
-    },
-    {
-      "fr": "Calcul matriciel du modèle. Le LLM prédit la suite textuelle : « {0} »",
-      "tr": "LLM 的矩阵计算预测以下文本：“{0}”"
+      "fr": "Le cœur du modèle et le cache KV demandent environ {0} Go de VRAM ; la carte en a {1}.",
+      "tr": "模型核心和 KV 缓存需要大约 {0} GB 的 VRAM；该卡具有 {1}。"
     },
     {
       "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la micro-VM isolée (UID 1000, réseau coupé).",
@@ -588,36 +765,76 @@
       "tr": "白名单检查：命令“{0}”不属于授权工具。"
     },
     {
-      "fr": "L'administrateur a analysé l'ordre de purge et l'a validé. Le Harness a ensuite exécuté la suppression des 14 archives dans {0}. Le résultat a été confirmé.",
-      "tr": "管理员分析了清除。然后，Harness 删除了 {0} 中的 14 个档案。"
+      "fr": "Il manque de la mémoire unifiée pour cette version ({0} Go). Essayez UD-IQ2_XXS.",
+      "tr": "此版本缺少统一内存 ({0} GB)。尝试 UD-IQ2_XXS。"
     },
     {
-      "fr": "Localisation : {0}",
-      "tr": "位置：{0}"
+      "fr": "Environ {0} Go d'experts seraient relus depuis le disque à chaque appel.",
+      "tr": "每次调用时都会从磁盘重播大约 {0} GB 的专家。"
     },
     {
-      "fr": "Âge : {0} ans",
-      "tr": "年龄：{0} 年"
+      "fr": "Calcul matriciel du modèle. Le LLM prédit la suite textuelle : « {0} »",
+      "tr": "LLM 的矩阵计算预测以下文本：“{0}”"
     },
     {
-      "fr": "{0} tâches",
-      "tr": "{0} 任务"
+      "fr": "GAIN TOTAL ÉNERGÉTIQUE : −{0} % // RÉDUCTION CARBONE MASSIVE",
+      "tr": "总能量增益：−{0} % // 大量碳REDUCTION"
     },
     {
-      "fr": "{0} / unité",
-      "tr": "{0} / 单位"
+      "fr": "Il manque de la mémoire unifiée pour cette version ({0} Go).",
+      "tr": "此版本缺少统一内存 ({0} GB)。"
     },
     {
-      "fr": "SCAN: {0} / {1}",
-      "tr": "扫描：{0} / {1}"
+      "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la sandbox de test.",
+      "tr": "在测试沙箱中执行`/bin/sh -c“{0}”`。"
     },
     {
-      "fr": "DATA_VISUALIZATION: {0} / {1}",
-      "tr": "DATA_VISUALIZATION：{0} / {1}"
+      "fr": "L'agent demande d'exécuter la commande destructive : {0}",
+      "tr": "代理要求执行破坏性命令：{0}"
     },
     {
-      "fr": "Slide {0}",
-      "tr": "幻灯片{0}"
+      "fr": "Réception. Injection de la consigne d'outils : « {0} »",
+      "tr": "接收工具指令：“{0}”"
+    },
+    {
+      "fr": "Exécution système : `{0}` dans la micro-VM isolée.",
+      "tr": "系统执行：`{0}`隔离的微型虚拟机。"
+    },
+    {
+      "fr": "Interception de la réponse textuelle du LLM : {0}",
+      "tr": "截获 LLM 的响应文本：{0}"
+    },
+    {
+      "fr": "TCL en pleine action (N={0}) : quasi-gaussienne",
+      "tr": "TCL 全面运行 (N={0})：准高斯"
+    },
+    {
+      "fr": "ALERTE FAILLE : Protection {0} DÉSACTIVÉE !",
+      "tr": "故障警报：保护 {0} 已停用！"
+    },
+    {
+      "fr": "{0} % des experts en VRAM, le reste en RAM.",
+      "tr": "{0} % 专家在 VRAM 中，其余在 RAM 中。"
+    },
+    {
+      "fr": "Contraction active (N={0}) : symétrisation",
+      "tr": "主动收缩 (N={0})：对称"
+    },
+    {
+      "fr": "Cloche de Gauss parfaite émergée (N={0})",
+      "tr": "完美高斯钟出现(N={0})"
+    },
+    {
+      "fr": "PC Linux · {0} Go VRAM · {1} Go RAM · {2} · {3}",
+      "tr": "Linux PC · {0} GB VRAM · {1} GB RAM · {2} · {3}"
+    },
+    {
+      "fr": "All set. + options ajoutées dans {0}",
+      "tr": "一切就绪。 + 在 {0} 中添加选项"
+    },
+    {
+      "fr": "Système prêt. Scénario actif : {0}",
+      "tr": "系统就绪。活动场景：{0}"
     },
     {
       "fr": "VAINQUEUR : GPU ({0}x plus rapide)",
@@ -628,16 +845,84 @@
       "tr": "获胜者：CPU（速度提高{0}倍）"
     },
     {
-      "fr": "− {0} $ / an",
-      "tr": ">− {0} $/年"
+      "fr": "Réponse finale reçue : « {0} »",
+      "tr": "收到的最终响应：“{0}>>"
+    },
+    {
+      "fr": "Erreur de communication : {0}",
+      "tr": "通信错误：{0}"
+    },
+    {
+      "fr": "All set. Script généré : {0}",
+      "tr": "一切就绪。生成的脚本：{0}"
+    },
+    {
+      "fr": "DATA_VISUALIZATION: {0} / {1}",
+      "tr": "DATA_VISUALIZATION：{0} / {1}"
+    },
+    {
+      "fr": "Mac · {0} Go unifiés · {1} · {2}",
+      "tr": "Mac · {0} 统一 Go · {1} · {2}"
+    },
+    {
+      "fr": "Requête soumise : « {0} »",
+      "tr": "已提交请求：“{0}”"
+    },
+    {
+      "fr": "+ {0} (R_emp + pénalité)",
+      "tr": ">+ {0}（R_emp + 惩罚）"
+    },
+    {
+      "fr": "Protection {0} RÉTABLIE.",
+      "tr": "保护 {0} 已恢复。"
     },
     {
       "fr": "~ {0} Vols A/R Paris-NY",
       "tr": "~ {0} 巴黎-纽约往返航班"
     },
     {
-      "fr": "Cœur CPU {0}",
-      "tr": "CPU核心 {0}"
+      "fr": "Erreur serveur HTTP {0}",
+      "tr": "HTTP 服务器错误 {0}"
+    },
+    {
+      "fr": "WARP DIVERGENCE // {0}",
+      "tr": "扭曲发散 // {0}"
+    },
+    {
+      "fr": "~{0} Go libres (NVMe)",
+      "tr": "~{0} 免费 GB (NVMe)"
+    },
+    {
+      "fr": "RAM (plafond {0} Go)",
+      "tr": "RAM（上限 {0} GB）"
+    },
+    {
+      "fr": "Localisation : {0}",
+      "tr": "位置：{0}"
+    },
+    {
+      "fr": "DIVERGENCE // {0}",
+      "tr": "发散 // {0}"
+    },
+    {
+      "fr": "Micro-cœurs : {0}",
+      "tr": "微核：{0}"
+    },
+    {
+      "fr": "{0} Tonnes CO₂eq",
+      "tr": "{0} 吨二氧化碳当量"
+    },
+    {
+      "fr": "WHITELIST : {0}",
+      "tr": "白名单：{0}"
+    },
+    {
+      "fr": "SANDBOX : {0}",
+      "tr": "沙盒：{0}"
+    },
+    {
+      "fr": "Âge : {0} ans",
+      "tr": "年龄：{0} 年"
     },
     {
       "fr": "Cible : H{0}-{1}",
@@ -648,12 +933,76 @@
       "tr": "神经元 H{0}-{1}"
     },
     {
-      "fr": "Micro-cœurs : {0}",
-      "tr": "微核：{0}"
+      "fr": "{0} MWh / an",
+      "tr": "{0} 兆瓦时/年"
     },
     {
-      "fr": "Erreur serveur HTTP {0}",
-      "tr": "HTTP 服务器错误 {0}"
+      "fr": "SCAN: {0} / {1}",
+      "tr": "扫描：{0} / {1}"
+    },
+    {
+      "fr": "− {0} $ / an",
+      "tr": ">− {0} $/年"
+    },
+    {
+      "fr": "Cœur CPU {0}",
+      "tr": "CPU核心 {0}"
+    },
+    {
+      "fr": "~{0} Go sur {1}",
+      "tr": "~{0} 转到 {1}"
+    },
+    {
+      "fr": "{0} à {1} tok/s",
+      "tr": "{0} 至 {1} 托克/秒"
+    },
+    {
+      "fr": "{0} / unité",
+      "tr": "{0} / 单位"
+    },
+    {
+      "fr": "COURS ({0})",
+      "tr": "课程 ({0})"
+    },
+    {
+      "fr": "{0} Go sur {1}",
+      "tr": "{0} 转到 {1}"
+    },
+    {
+      "fr": "HITL : {0}",
+      "tr": "HITL：{0}"
+    },
+    {
+      "fr": "{0} tâches",
+      "tr": "{0} 任务"
+    },
+    {
+      "fr": "{0} min {1} s",
+      "tr": "{0} 分钟 {1} 秒"
+    },
+    {
+      "fr": "{0} t CO₂",
+      "tr": "{0} 吨二氧化碳"
+    },
+    {
+      "fr": "Slide {0}",
+      "tr": "幻灯片{0}"
+    },
+    {
+      "fr": "{0} COURS",
+      "tr": "{0} 门课程"
+    },
+    {
+      "fr": "CŒUR {0}",
+      "tr": "核心 {0}"
+    },
+    {
+      "fr": "{0} min",
+      "tr": "{0} 分钟"
+    },
+    {
+      "fr": "{0} s",
+      "tr": "{0} s"
     }
   ]
 }

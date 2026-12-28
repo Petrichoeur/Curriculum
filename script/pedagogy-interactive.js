@@ -585,7 +585,7 @@ const PedagogyInteractive = {
             ctx.fillText('Valeur x', padLeft + plotW / 2, height - 8);
 
             // Labels repères
-            ctx.fillStyle = 'var(--neon-purple)';
+            ctx.fillStyle = '#bd00ff';
             ctx.fillText(`μ=${mu.toFixed(1)}`, muCx, padTop - 8);
 
             ctx.fillStyle = '#d98aa6';
@@ -844,7 +844,7 @@ const PedagogyInteractive = {
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                ctx.fillStyle = 'var(--neon-purple)';
+                ctx.fillStyle = '#bd00ff';
                 ctx.font = '10px "Courier New", monospace';
                 ctx.textAlign = 'center';
                 ctx.fillText(`λ=${lambda.toFixed(1)}`, lambdaCx, padTop - 8);

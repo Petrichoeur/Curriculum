@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.2 L’IA agentique et les outils — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Un LLM classique est enfermé dans un bocal : vous lui donnez du texte, il répond par du texte en un seul jet. Il ne peut ni consulter l’heure, ni interroger…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/agentic.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/agentic.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="5.2 L’IA agentique et les outils — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Un LLM classique est enfermé dans un bocal : vous lui donnez du texte, il répond par du texte en un seul jet. Il ne peut ni consulter l’heure, ni interroger…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="5.2 L’IA agentique et les outils — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Un LLM classique est enfermé dans un bocal : vous lui donnez du texte, il répond par du texte en un seul jet. Il ne peut ni consulter l’heure, ni interroger…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "5.2 L’IA agentique et les outils",
+      "description": "Un LLM classique est enfermé dans un bocal : vous lui donnez du texte, il répond par du texte en un seul jet. Il ne peut ni consulter l’heure, ni interroger…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/agentic.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 5 : Systèmes Avancés, Agents & Nouvelles Frontières",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5.2 L’IA agentique et les outils",
+          "item": "https://www.iaops.fr/cours/agentic.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="agentic">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 05</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 05 · Chapitre 5 : Systèmes Avancés, Agents &amp; Nouvelles Frontières</span>
+            </div>
+            <h2>L’IA agentique : quand le modèle utilise des outils</h2><p>Un <a href="llm.html" class="edu-inline-link"llm')">LLM</a> classique est enfermé dans un bocal : vous lui donnez du texte, il répond par du texte en un seul jet. Il ne peut ni consulter l’heure, ni interroger une base de données, ni vérifier si le code qu’il vient d’écrire fonctionne. L’<strong>IA agentique</strong> consiste à placer ce LLM dans une <strong>boucle d’action</strong> équipée d’outils.</p><h3>Démystifier le « Tool Calling » : le LLM n’exécute rien lui-même</h3><p>Contrairement à une idée reçue, un LLM ne « clique » pas et ne lance aucun programme directement : il reste un générateur de texte. Voici ce qui se passe réellement lorsqu’on lui donne des outils :</p><ol><li>On décrit dans son prompt la liste des fonctions disponibles (nom, description, paramètres attendus).</li><li>Quand le LLM estime avoir besoin d’un outil, il émet un texte structuré spécial (par exemple <code>{"tool": "calculatrice", "expr": "487 * 913"}</code>) et <strong>s’arrête de générer</strong>.</li><li>Le <strong>programme hôte</strong> (le vrai code autour du LLM) intercepte cette demande, exécute réellement la fonction sur la machine, et colle le résultat (<code>444631</code>) à la suite de la conversation.</li><li>Le LLM reprend alors sa génération en ayant le résultat exact sous les yeux.</li></ol><h3>La boucle ReAct : Réfléchir, Agir, Observer</h3><div class="edu-callout edu-c"><strong>Principe ReAct (Reason + Act)</strong><span>Au lieu de répondre tout de suite à l’aveugle, l’agent alterne entre raisonnement interne, appel d’outil et lecture du résultat, autant de fois que nécessaire jusqu’à atteindre l’objectif.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 210" role="img" aria-label="Boucle ReAct d’un agent IA : Réflexion, Action, Exécution, Observation" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="76" width="98" height="52" rx="6" class="b-c"/><text x="57" y="98" class="tc" text-anchor="middle">Objectif</text><text x="57" y="116" class="ts" text-anchor="middle">Utilisateur</text><line x1="108" y1="102" x2="138" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="140" y="16" width="228" height="56" rx="8" class="b-p"/><text x="254" y="38" class="tp" text-anchor="middle">1. LLM : Réflexion (Thought)</text><text x="254" y="58" class="ts" text-anchor="middle">« Vérifions les fichiers »</text><line x1="370" y1="44" x2="410" y2="76" class="l-a" marker-end="url(#ah-a)"/><rect x="304" y="78" width="208" height="52" rx="8" class="b-a"/><text x="408" y="100" class="ta" text-anchor="middle">2. Appel d’outil (Action)</text><text x="408" y="118" class="ts" text-anchor="middle">JSON : run_tests()</text><line x1="408" y1="132" x2="368" y2="168" class="l-g" marker-end="url(#ah-g)"/><rect x="140" y="146" width="228" height="52" rx="8" class="b-g"/><text x="254" y="168" class="tg" text-anchor="middle">3. Exécution (Système)</text><text x="254" y="186" class="ts" text-anchor="middle">Terminal, API, Base SQL</text><path d="M140 172 C112 172 112 44 138 44" class="l-c" fill="none" marker-end="url(#ah-c)"/><text x="74" y="162" class="tc" text-anchor="middle">4. Observation</text><text x="74" y="178" class="ts" text-anchor="middle">(résultat)</text></svg><figcaption>La boucle agentique : l’observation du résultat réel corrige la suite du raisonnement.</figcaption></figure><h3>LLM passif contre Agent autonome</h3><table class="edu-table"><thead><tr><th></th><th>LLM classique (Chat)</th><th>Système Agentique</th></tr></thead><tbody><tr><td>Exécution</td><td>Un seul passage (question → réponse)</td><td>Boucle multi-étapes (10 à 50 tours d’outils)</td></tr><tr><td>Rapport au réel</td><td>Devine de mémoire (risque d’hallucination)</td><td>Vérifie via recherche web, SQL, fichiers ou tests</td></tr><tr><td>Erreur</td><td>Donne un code buggé et s’arrête</td><td>Lance le test, lit le message d’erreur et corrige son code</td></tr><tr><td>Mémoire</td><td>Limitée au prompt courant</td><td>Peut lire et écrire dans des fichiers ou bases externes</td></tr></tbody></table><h3>Les 4 piliers d’une architecture agentique</h3><ul><li><strong>Planification</strong> : découper un objectif complexe en sous-tâches ordonnées.</li><li><strong>Utilisation d’outils</strong> : lire/écrire des fichiers, exécuter du code dans un bac à sable (sandbox), interroger des API (voir le cours sur le <a href="mcp.html" class="edu-inline-link"mcp')">protocole MCP</a>).</li><li><strong>Auto-correction (Reflection)</strong> : confronter sa sortie à un compilateur, un test unitaire ou un second agent critique.</li><li><strong>Sous-agents</strong> : déléguer une recherche fouillée à un agent secondaire pour ne pas saturer sa propre fenêtre de contexte.</li></ul><h3>Les garde-fous indispensables</h3><p>Un agent qui peut agir peut aussi faire des dégâts (supprimer des fichiers, boucler à l’infini et exploser la facture API). En pratique, on encadre toujours un agent par un nombre maximal d’étapes, un environnement isolé (sandbox) et une validation humaine (<em>human-in-the-loop</em>) avant toute action irréversible (détaillé dans le cours sur le <a href="llm_harness.html" class="edu-inline-link"llm_harness')">Harness des LLM et la sécurité</a>).</p>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/agentic">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="llm_router.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">5.1 Les routeurs de LLM</span></a>
+            <a href="llm_harness.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">5.3 Le « Harness » des LLM (Exécution &amp; Sécurité)</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

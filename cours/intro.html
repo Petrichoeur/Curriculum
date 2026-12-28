@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 Introduction au Machine Learning — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="L&#x27;Intelligence Artificielle n&#x27;a rien d&#x27;une boîte magique : ce sont des mathématiques appliquées, de l&#x27;optimisation numérique et du calcul matriciel . À la…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/intro.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/intro.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="2.1 Introduction au Machine Learning — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="L&#x27;Intelligence Artificielle n&#x27;a rien d&#x27;une boîte magique : ce sont des mathématiques appliquées, de l&#x27;optimisation numérique et du calcul matriciel . À la…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.1 Introduction au Machine Learning — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="L&#x27;Intelligence Artificielle n&#x27;a rien d&#x27;une boîte magique : ce sont des mathématiques appliquées, de l&#x27;optimisation numérique et du calcul matriciel . À la…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "2.1 Introduction au Machine Learning",
+      "description": "L'Intelligence Artificielle n'a rien d'une boîte magique : ce sont des mathématiques appliquées, de l'optimisation numérique et du calcul matriciel . À la…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/intro.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 2 : Fondations du Machine Learning",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2.1 Introduction au Machine Learning",
+          "item": "https://www.iaops.fr/cours/intro.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="intro">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 02</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 02 · Chapitre 2 : Fondations du Machine Learning</span>
+            </div>
+            <h2>Introduction au Machine Learning</h2>
+<p>L'Intelligence Artificielle n'a rien d'une boîte magique : <strong>ce sont des mathématiques appliquées, de l'optimisation numérique et du calcul matriciel</strong>. À la racine, l'objectif fondamental consiste à concevoir des algorithmes capables de découvrir par eux-mêmes des régularités statistiques dans les données, sans qu'un humain ait besoin d'écrire à la main chaque condition logique.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Programmer vs Apprendre : L'inversion de paradigme</strong>
+    <span>En informatique traditionnelle, le développeur conçoit des règles explicites (des instructions conditionnelles <code>si ... alors</code>). En apprentissage automatique, le flux s'inverse : on injecte dans le système des données brutes et les réponses constatées, et l'optimiseur mathématique ajuste ses curseurs numériques pour déduire les règles de transformation.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Programmation classique vs Machine Learning" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="in-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+        <marker id="in-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/>
+        </marker>
+    </defs>
+    <!-- Approche classique -->
+    <rect x="20" y="20" width="225" height="140" rx="8" class="b-c"/>
+    <text x="132" y="42" class="tc" text-anchor="middle">Programmation Classique</text>
+    <rect x="35" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="77" class="ts" text-anchor="middle">Règles (Code)</text>
+    <rect x="35" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="113" class="ts" text-anchor="middle">Données</text>
+    <line x1="120" y1="91" x2="155" y2="91" class="l-c" marker-end="url(#in-c)"/>
+    <rect x="160" y="75" width="70" height="34" rx="4" class="b-c"/>
+    <text x="195" y="96" class="t" text-anchor="middle">Résultats</text>
+
+    <!-- Approche Machine Learning -->
+    <rect x="275" y="20" width="225" height="140" rx="8" class="b-p"/>
+    <text x="387" y="42" class="tp" text-anchor="middle">Machine Learning</text>
+    <rect x="290" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="77" class="ts" text-anchor="middle">Données</text>
+    <rect x="290" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="113" class="ts" text-anchor="middle">Résultats (Labels)</text>
+    <line x1="375" y1="91" x2="410" y2="91" class="l-p" marker-end="url(#in-p)"/>
+    <rect x="415" y="75" width="70" height="34" rx="4" class="b-p"/>
+    <text x="450" y="96" class="t" text-anchor="middle">Modèle (Règles)</text>
+</svg>
+<figcaption>Comparaison entre le développement logiciel déterministe et l'apprentissage supervisé par données.</figcaption>
+</figure>
+
+<h3>1. Les trois grands piliers de l'apprentissage</h3>
+<p>Tous les modèles d'intelligence artificielle se rattachent à l'un des trois paradigmes suivants :</p>
+<ul>
+    <li><strong>Apprentissage supervisé (Supervised Learning)</strong> : l'algorithme apprend à partir d'exemples étiquetés par des humains (paires entrée/sortie <span class="math-tex" data-tex="(X, y)">(X, y)</span>). Il résout soit des problèmes de <em>classification</em> (discriminer des spams ou reconnaître une pathologie), soit de <em>régression</em> (estimer un temps de trajet ou un prix).</li>
+    <li><strong>Apprentissage non supervisé (Unsupervised Learning)</strong> : aucune étiquette n'est fournie. Le modèle explore la structure interne brute des données pour découvrir des groupes naturels (<em>clustering</em>), détecter des anomalies ou compresser les dimensions (PCA, auto-encodeurs).</li>
+    <li><strong>Apprentissage par renforcement (Reinforcement Learning)</strong> : un agent autonome explore un environnement, exécute des actions et ajuste sa stratégie en fonction d'un signal de <em>récompense</em> ou de <em>pénalité</em> (jeu d'échecs, robotique ou alignement RLHF des LLM).</li>
+</ul>
+
+<h3>2. La formulation mathématique de l'ajustement</h3>
+<p>Apprendre consiste mathématiquement à chercher le jeu de paramètres <span class="math-tex" data-tex="\theta^*">\theta^*</span> qui minimise l'écart moyen entre la prédiction du modèle <span class="math-tex" data-tex="f_\theta(x_i)">f_\theta(x_i)</span> et la réalité observée <span class="math-tex" data-tex="y_i">y_i</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]">\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]</div>
+    <span class="formula-note">Problème d'optimisation fondamentale : minimisation de la fonction de perte ℒ avec régularisation Ω</span>
+</div>
+
+<p>Le terme <span class="math-tex" data-tex="\Omega(\theta)">\Omega(\theta)</span> pénalise la complexité excessive des paramètres afin de prémunir le modèle contre le surapprentissage.</p>
+
+<h3>3. Le cycle de vie d'un modèle en production</h3>
+<p>Un projet d'IA réussi ne se résume pas à l'entraînement d'un algorithme dans un notebook de recherche. Il s'inscrit dans une chaîne industrielle rigoureuse (MLOps / AIOps) :</p>
+<ul>
+    <li><strong>Collecte et assainissement</strong> : élimination des doublons, traitement des valeurs manquantes et normalisation statistique.</li>
+    <li><strong>Séparation étanche</strong> : partitionnement des données en jeu d'entraînement (Train), de validation (tuning d'hyperparamètres) et de test (évaluation finale sans biais).</li>
+    <li><strong>Optimisation et convergence</strong> : descente de gradient, observation des courbes de perte et ajustement du taux d'apprentissage.</li>
+    <li><strong>Déploiement et surveillance continue</strong> : détection précoce des dérives statistiques (Data Shift) sur l'infrastructure hôte.</li>
+</ul>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/intro">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="vc_dimension.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">1.4 Théorie VC (Complexité Statistique)</span></a>
+            <a href="ensemble_ga.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">2.2 Machine Learning Old School</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

@@ -472,112 +472,289 @@
     "32 threads / warp": "32 スレッド / warp",
     "Reduire": "Reduce",
     "50 train + 25 val": "50 train + 25 val",
-    "NN": "NN"
+    "NN": "NN",
+    "26 COURS": "26 コース",
+    "COURS (26)": "コース (26)",
+    "LIVRE PDF": "PDF ブック",
+    "Comprendre": "理解する",
+    "Simuler": "シミュレート",
+    "Installer": "インストール",
+    "Limites": "限界",
+    "Modifier": "変更",
+    "Copier": "コピー",
+    "Copié": "コピー済み",
+    "Erreur": "エラー",
+    "Simuler sur ma machine →": "自分の環境でシミュレート →",
+    "Voir mes commandes d'installation →": "インストールコマンドを見る →",
+    "Idéal pour": "適している用途",
+    "Pas adapté pour": "不向きな用途",
+    "Aller au contenu principal": "メインコンテンツへスキップ",
+    "(non testé personnellement).": "(個人的にはテストされていません)。",
+    "), puis relancez.": ")、再起動します。",
+    "+1,8 % à +8,5 %": "+1.8% ～ +8.5%",
+    "-13 % à -16 %": "-13% ～ -16%",
+    "1 024 à 1 536). Lecture 4K : 438 tok/s · attente sur 15 400 tokens : 36 s.": "1024年から1536年）。 4K 再生: 438 トークン/秒 · 15,400 トークンの待機: 36 秒。",
+    "1 user": "1ユーザー",
+    "1 à 3 min": "1～3分",
+    "10 s": "10秒",
+    "10 à 15 min (1re fois)": "10～15分（1回目）",
+    "100 % des blocs lus par token (53 Go > 8 Go VRAM)": "トークンごとに読み取られるブロックの 100% (53 GB > 8 GB VRAM)",
+    "100 % en VRAM": "100% VRAM",
+    "100 % lu à chaque token": "各トークンで 100% 読み取り",
+    "100 tok": "トークン100個",
+    "102 tok": "102トク",
+    "12 Go · 32 Go DDR5": "12GB・32GB DDR5",
+    "128 Go · M Max": "128GB・M最大",
+    "14× moins de poids lus par token qu'un 95B dense": "高密度の 95B よりもトークンあたりの読み取り重量が 14 倍少ない",
+    "15 429 tok": "15,429 トークン",
+    "15 à 25 min": "15～25分",
+    "16G actifs dans la sortie de swapon --show.": "swapon --show 出力で 16G がアクティブです。",
+    "2 bits : tient dans 32 Go de RAM, qualité en retrait.": "2 ビット: 32 GB の RAM に収まりますが、品質は低くなっています。",
+    "2 bits · 25 Go": "2ビット・25GB",
+    "2 min": "2分",
+    "20 à 30 min": "20～30分",
+    "20 à 30 min (1re fois)": "20～30分（1回目）",
+    "24 Go · 64 Go DDR5": "24GB・64GB DDR5",
+    "4 018 tok": "4,018トークン",
+    "4 bits (UD-Q4_K_XL) : la version que j'ai testée.": "4 ビット (UD-Q4_K_XL): 私がテストしたバージョン。",
+    "4 bits : la version que j'ai testée.": "4 ビット: 私がテストしたバージョン。",
+    "4 bits · 53 Go": "4ビット・53GB",
+    "502 experts endormis (98 %) → 0 lecture, 0 calcul": "502 人の睡眠専門家 (98%) → 読み取り 0、計算 0",
+    "502 experts inactifs sur 512 (98 % par couche) : ni lus en mémoire, ni calculés sur ce token": "512 人中 502 人の非アクティブなエキスパート (レイヤーあたり 98%): メモリからの読み取りも、このトークンに基づいた計算も行われていません",
+    "55 tok": "トークン55個",
+    "6 tests vérifient le bon fonctionnement, pas un benchmark complet. Le simulateur extrapole depuis une seule machine.": "6 つのテストは正しい動作を検証しますが、完全なベンチマークではありません。シミュレーターは単一のマシンから推定します。",
+    "8 Go · 64 Go DDR4": "8GB・64GB DDR4",
+    "8 bits · 58 Go": "8ビット・58GB",
+    "87 tok": "87トク",
+    "95 milliards de paramètres qui tournent à 32 tok/s avec seulement 8 Go de VRAM. Voici comment ça marche, ce que j'ai mesuré, et de quoi tester chez vous.": "わずか 8 GB の VRAM で 950 億のパラメータが 32 tok/s で実行されます。その仕組み、私が測定した内容、自宅で何をテストすべきかは次のとおりです。",
+    "95,2B actifs = 53 Go à brasser": "95.2B アクティブ = 53 GB の予備",
+    "ARCHITECTURE MoE : MISTRAL 5 NANO (SEULS 6,7B ACTIFS / 95,2B PAR TOKEN)": "MoE アーキテクチャ: MISTRAL 5 NANO (67 億のみアクティブ / トークンあたり 952 億)",
+    "Accélérateur MTP sur 8 Go : laissez-le coupé": "8 GB の MTP アクセラレータ: オフのままにします",
+    "Afficher ou masquer la liste des cours": "コースリストの表示/非表示を切り替える",
+    "Aiguille vers 10 experts": "10人の専門家への紹介",
+    "Ajouter un swap de 16 Go (filet de sécurité)": "16 GB スワップを追加 (セーフティ ネット)",
+    "Attendu :": "期待される ：",
+    "Attente (15,4K tok)": "待機中 (15.4K トーク)",
+    "Attention + KV": "警告 + KV",
+    "Attention + KV (~5 Go)": "アテンション + KV (~5 GB)",
+    "Avec 8 Go de VRAM, on vise une session à la fois. Pour une équipe, il faut un GPU serveur dédié.": "8 GB の VRAM を使用して、一度に 1 つのセッションを目指します。チームの場合は、専用のサーバー GPU が必要です。",
+    "Baissez": "より低い",
+    "Bloc unique : tout s'active": "単一ブロック: すべてがアクティブ化されます",
+    "Bon à savoir :": "知っておくとよいこと:",
+    "Cache OS · ~10 Go": "OS キャッシュ · ~10 GB",
+    "Cache adaptatif": "アダプティブキャッシュ",
+    "Cache disque": "ディスクキャッシュ",
+    "Carte graphique (VRAM)": "グラフィックカード(VRAM)",
+    "Catalogue complet indexable des 26 cours": "26 コースの完全なインデックス可能なカタログ",
+    "Ce que ça vaut vraiment en pratique": "実際に本当に価値があること",
+    "Chargement des projets...": "プロジェクトを読み込んでいます...",
+    "Choisissez un profil ou ajustez vos composants. L'onglet Installer s'adapte automatiquement.": "プロファイルを選択するか、コンポーネントを調整します。 [インストール] タブは自動的に調整されます。",
+    "Choisit 10": "10 個選択してください",
+    "Cloner PolyStrata": "PolyStrata のクローンを作成する",
+    "Coefficient du terme": "項の係数",
+    "Comment PolyStrata atteint 32 tok/s": "PolyStrata が 32 トーク/秒を達成する方法",
+    "Comparaison Dense 95B vs architecture MoE Mistral 5 Nano": "Dense 95B と MoE Mistral 5 Nano アーキテクチャの比較",
+    "Comparaison entre un modèle dense 95B et l'architecture MoE de Mistral 5 Nano": "高密度 95B モデルと Mistral 5 Nano の MoE アーキテクチャとの比較",
+    "Comparaison entre un modèle dense classique et l'architecture MoE de Mistral 5 Nano.": "古典的な高密度モデルと Mistral 5 Nano の MoE アーキテクチャとの比較。",
+    "Compiler le moteur Metal et télécharger le modèle": "Metal エンジンをコンパイルし、モデルをダウンロードする",
+    "Configurations types": "一般的な構成",
+    "Contexte": "コンテクスト",
+    "Contexte maximal": "最大コンテキスト",
+    "Couches denses en BF16 : demande au moins 12 Go de VRAM.": "BF16 の高密度レイヤー: 少なくとも 12 GB の VRAM が必要です。",
+    "DENSE CLASSIQUE (95B)": "クラシックデンス (95B)",
+    "Disque SSD": "ソリッドステートドライブ",
+    "Déborde des 8 Go de VRAM": "8 GB の VRAM でオーバーフロー",
+    "Démarrer le serveur local": "ローカルサーバーを起動する",
+    "Dépannage rapide": "素早いトラブルシューティング",
+    "Erreur python3-venv ou ensurepip": "python3-venv または ensurepip エラー",
+    "Expert actif en RAM → calculé sur place par le CPU": "アクティブRAMエキスパート → CPUによりオンサイトで計算",
+    "Expert chaud déjà en VRAM → calculé par le GPU": "注目のエキスパートは既に VRAM に存在 → GPU によって計算",
+    "Expert partagé": "共有エキスパート",
+    "Experts actifs calculés par le CPU (~51 Go/s)": "アクティブなエキスパートを CPU (~51 GB/秒) で計算",
+    "Experts actifs hors VRAM : calculés sur place en RAM par le CPU (AVX-512), en parallèle": "VRAM 外部のアクティブなエキスパート: CPU (AVX-512) によって RAM 内で並行して計算されます。",
+    "Experts chauds en VRAM (728 en cache) : calculés directement par le GPU": "VRAM のホットなエキスパート (キャッシュ内に 728): GPU によって直接計算",
+    "Experts rares sur SSD NVMe, rendus si besoin": "NVMe SSD に関する稀有な専門家、必要に応じて返却",
+    "Expliquer un MoE en 5 phrases": "MoE を 5 つの文で説明する",
+    "Extraction en JSON strict": "厳密な JSON 抽出",
+    "Fiche de lecture & lien permanent →": "閲覧シートと固定リンク →",
+    "Fonction Python + 4 tests": "Python 関数 + 4 つのテスト",
+    "Fonction du terme": "用語の機能",
+    "GPU et CPU en parallèle": "GPUとCPUの並列化",
+    "Gardez bien": "元気を保ちましょう",
+    "Génération": "世代",
+    "INDEX": "索引",
+    "Info cachée dans 15 400 tokens": "15,400 個のトークンに隠された情報",
+    "Info cachée dans 4 000 tokens": "4,000 個のトークンに隠された情報",
+    "Installer les outils de compilation Apple": "Apple Build Tools をインストールする",
+    "Installer sur votre machine": "マシンにインストールする",
+    "Installer, télécharger et configurer": "インストール、ダウンロード、構成",
+    "JSON valide, champs exacts": "有効な JSON、正確なフィールド",
+    "Je n'ai pas testé sur Mac : les commandes suivent la documentation de PolyStrata.": "Mac ではテストしていません。コマンドは PolyStrata のドキュメントに従っています。",
+    "L'idée en une phrase :": "アイデアを一文で表すと次のようになります。",
+    "La réponse est fluide (25 à 35 tok/s), mais lire 15 400 tokens demande 36 secondes avant le premier mot généré.": "応答は流動的 (25 ～ 35 トークン/秒) ですが、15,400 個のトークンを読み取るには、最初の単語が生成されるまでに 36 秒かかります。",
+    "Lancez": "打ち上げ",
+    "Laptop personnel · RTX A4000 8 Go · 64 Go DDR4 · i9-11950H · Linux · PolyStrata v0.2.20": "個人用ラップトップ · RTX A4000 8 GB · 64 GB DDR4 · i9-11950H · Linux · PolyStrata v0.2.20",
+    "Le GPU traite le tronc commun pendant que le CPU calcule ses experts directement en RAM (AVX-512), sans aller-retour PCIe.": "GPU は共通コアを処理し、CPU は PCIe ラウンドトリップなしで RAM (AVX-512) 内でエキスパートを直接計算します。",
+    "Le bureau ralentit pendant une réponse": "応答中にデスクトップが遅くなる",
+    "Le bureau reste fluide : 45,5 Go de RAM restent libres pendant l'inférence.": "デスクトップは流動的なままです。推論中に 45.5 GB の RAM が空き状態になります。",
+    "Le long contexte reste lent": "長いコンテキストは依然として遅い",
+    "Le modèle réfléchit avant de répondre : évitez un": "モデルは応答する前に考えます。",
+    "Le modèle tient entièrement en mémoire unifiée.": "モデルは完全に統合メモリに収まります。",
+    "Le moteur valide régulièrement 2 à 3 tokens en une seule passe mémoire.": "エンジンは、単一のメモリ パスで 2 ～ 3 個のトークンを定期的に検証します。",
+    "Le premier chargement prend une à trois minutes et peut figer le bureau le temps de lire le modèle. Les suivants prennent quelques secondes.": "最初のロードには 1 ～ 3 分かかり、モデルの読み取り中にデスクトップがフリーズする場合があります。以下の処理には数秒かかります。",
+    "Le premier chargement prend une à trois minutes. Les suivants ne prennent que quelques secondes.": "最初の充電には 1 ～ 3 分かかります。以下の処理には数秒しかかかりません。",
+    "Le serveur expose une API compatible OpenAI sur le port 8080 et une interface web sur http://127.0.0.1:8080/.": "サーバーは、ポート 8080 で OpenAI 互換 API を公開し、http://127.0.0.1:8080/ で Web インターフェイスを公開します。",
+    "Lecture mutualisée": "共有読書",
+    "Les agents qui renvoient 15 000+ tokens à chaque tour (36 s d'attente).": "各ラウンドで 15,000 以上のトークンを返すエージェント (36 秒待機)。",
+    "Les commandes ci-dessous sont prêtes pour votre configuration choisie dans l'onglet Simuler.": "以下のコマンドは、[シミュレート] タブで選択した構成に対応するように準備されています。",
+    "Les experts les plus appelés sur le sujet en cours sont automatiquement promus dans la VRAM.": "現在のトピックに関して最もよく呼ばれる専門家は、自動的に VRAM に昇格します。",
+    "Les nombres appris à l'entraînement. Plus il y en a, plus le modèle est capable et volumineux.": "研修で学んだ数字。数が多いほど、モデルの機能とボリュームが増します。",
+    "Lexique rapide": "クイック用語集",
+    "MODÈLE DENSE (95B)": "高密度モデル (95B)",
+    "MTP forcé": "強制MTP",
+    "Marge serrée": "タイトなマージン",
+    "Matrice de 512 experts par couche (28 couches MoE)": "レイヤーごとに 512 人の専門家のマトリックス (28 MoE レイヤー)",
+    "Mistral 5 Nano sur un laptop de 2021": "2021 年ノートパソコン上の Mistral 5 Nano",
+    "MoE : MISTRAL 5 NANO (6,7B ACTIFS / 95,2B)": "MoE: ミストラル 5 ナノ (6.7B アクティブ / 95.2B)",
+    "Mon laptop 2021": "私の 2021 年のノートパソコン",
+    "Morceau de texte que le modèle lit ou écrit (un mot court, une partie de mot ou une ponctuation).": "モデルが読み書きするテキスト (短い単語、単語の一部、または句読点)。",
+    "Moyenne": "平均",
+    "Mélange d'experts : seule une petite fraction du modèle s'active pour chaque token.": "専門家の混合: 各トークンに対してモデルのごく一部のみがアクティブになります。",
+    "Mémoire ultra-rapide de la carte graphique, souvent limitée (8 Go ici).": "超高速グラフィックス カード メモリ (多くの場合制限あり) (ここでは 8 GB)。",
+    "Mémoire unifiée": "ユニファイドメモリ",
+    "Méthode d'estimation (±25 %)": "推定方法（±25％）",
+    "Même savoir stocké (95B), mais seuls 7 % des paramètres s'activent par token : le tronc loge dans 8 Go de VRAM.": "同じ知識が保存されています (95B) が、トークンによってアクティブ化されるパラメーターは 7% だけです。トランクは 8 GB の VRAM に格納されています。",
+    "Ne démarre pas": "起動しない",
+    "Outils en ligne de commande installés.": "コマンドラインツールがインストールされています。",
+    "Ouvrez http://127.0.0.1:8080/ dans votre navigateur pour suivre l'état, ou testez directement l'API compatible OpenAI :": "ブラウザで http://127.0.0.1:8080/ を開いてステータスを追跡するか、OpenAI 互換 API を直接テストします。",
+    "Où se rangent les 53 Go sur mon laptop": "53 GB はラップトップのどこに収まりますか?",
+    "PC Gamer": "PC ゲーム",
+    "PC Linux · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL · 32K": "Linux PC · 8 GB VRAM · 64 GB RAM · UD-Q4_K_XL · 32K",
+    "Paramètres": "設定",
+    "Plateforme": "プラットフォーム",
+    "Poste solo, pas serveur d'équipe": "チームサーバーではなくソロポジション",
+    "Pourquoi ça passe sur 8 Go de VRAM": "なぜ 8 GB の VRAM で動作するのか",
+    "Preuve technique solide sur un laptop personnel, mais ce n'est pas un outil magique pour autant.": "個人のラップトップには確かな技術的証拠がありますが、魔法のツールではありません。",
+    "Preview et estimation locale": "プレビューと現地見積り",
+    "Prompt": "プロンプト",
+    "Prototyper, extraire du JSON ou générer du code sans API externe.": "外部 API を使用せずにプロトタイプを作成、JSON を抽出、またはコードを生成します。",
+    "Puce Apple Silicon": "Appleシリコンチップ",
+    "Quantification 4 bits": "4ビット量子化",
+    "Quantité de texte gardée en mémoire dans une conversation, mesurée en tokens.": "会話で記憶されたテキストの量。トークン単位で測定されます。",
+    "RAM": "ラム",
+    "RAM (libre)": "RAM（無料）",
+    "RAM réservée": "予約済みRAM",
+    "RAM système": "システムRAM",
+    "RAM · 32 Go": "RAM・32GB",
+    "Raisonnement interne verbeux": "冗長な内部推論",
+    "Remplacer un modèle frontière sur du raisonnement extrême.": "フロンティアモデルを極端な推論に置き換える。",
+    "Requêtes envoyées en streaming sur l'API locale (": "ローカル API にストリーミングされたリクエスト (",
+    "Retour d'expérience · Hors ligne": "フィードバック · オフライン",
+    "Routeur": "ルーター",
+    "Routeur MoE": "MoEルーター",
+    "Récupère le dépôt officiel dans un dossier local.": "公式リポジトリをローカル フォルダーに取得します。",
+    "Répartition des 53 Go du fichier sur mon laptop": "私のラップトップ上で 53 GB のファイルを配布",
+    "Répartition mémoire estimée": "推定メモリ配分",
+    "STRATA_UV=1 utilise uv pour éviter d'installer python3-venv. Si vous relancez setup.sh plus tard, relancez aussi la commande python3.": "STRATA_UV=1 は、uv を使用して python3-venv のインストールを回避します。後で setup.sh を再実行する場合は、python3 コマンドも再実行します。",
+    "Sans MTP": "MTPなし",
+    "Schéma comparatif : modèle dense 95B contre architecture MoE à activation sélective": "比較スキーム: 高密度 95B モデルと選択的活性化 MoE アーキテクチャ",
+    "Sections": "セクション",
+    "Servir plusieurs personnes en même temps (1 requête à la fois).": "同時に複数人にサービスを提供します (一度に 1 つのリクエスト)。",
+    "Seuls 10 experts sur 512 s'allument par couche : les 98 % restants ne coûtent ni bande passante ni calcul.": "レイヤーごとに点灯するエキスパートは 512 人中 10 人だけです。残りの 98% は帯域幅も計算量もかかりません。",
+    "Simuler sur votre machine": "マシン上でシミュレーションする",
+    "Son fichier (3,29 Go) chasse 42 experts de la VRAM pour deviner 2 tokens d'avance. Je l'ai forcé pour mesurer l'impact réel.": "そのファイル (3.29 GB) は、42 人の VRAM 専門家を追跡して、事前に 2 つのトークンを推測します。実際の効果を強制的に測定してみました。",
+    "Stockage sur 4 bits au lieu de 16 : fichier quatre fois plus léger pour une perte de qualité faible.": "16 ビットではなく 4 ビットでストレージ: ファイルが 4 倍軽くなり、品質の低下が少なくなります。",
+    "Supprimer le swap après vos tests": "テスト後にスワップを削除する",
+    "Temps par token = part fixe sur le GPU + experts lus en RAM par le CPU + experts relus depuis le disque. Calé sur ma mesure réelle (30 prédits pour 31,7 mesurés) et les repères publiés par PolyStrata.": "トークンあたりの時間 = GPU 上の固定シェア + CPU による RAM でのエキスパートの読み取り + ディスクからのエキスパートの読み取り。私の実測値 (実測値 31.7 に対して予測値 30) と PolyStrata が公開したベンチマークに基づいています。",
+    "Test": "テスト",
+    "Tester un modèle ouvert de 95B hors ligne sur sa propre machine.": "自分のマシンで 95B のオープン モデルをオフラインでテストします。",
+    "Token": "トークン",
+    "Tokens acceptés": "受け入れられたトークン",
+    "Tourne confortablement": "快適に回転します",
+    "Tourne, mais lentement": "回転しますが、ゆっくりと",
+    "Tourne, marge serrée": "ターン、タイトマージン",
+    "Tout déborde en RAM : le CPU doit tout relire à chaque mot": "すべてが RAM にオーバーフローします。CPU はワードごとにすべてを再読み取りする必要があります。",
+    "Tronc commun": "共通コア",
+    "Tronc commun et experts chauds (~384 Go/s)": "共通コアおよびホットエキスパート (~384 GB/秒)",
+    "Type de RAM": "RAMの種類",
+    "Télécharger le livre condensé (PDF)": "要約された本をダウンロード（PDF）",
+    "Une réponse JSON contenant le texte généré.": "生成されたテキストを含む JSON 応答。",
+    "VRAM (GPU)": "VRAM（GPU）",
+    "VRAM · 7,0 Go": "VRAM・7.0GB",
+    "Valider Mistral 5 Nano en PME avant d'investir dans un serveur GPU.": "GPU サーバーに投資する前に、中小企業で Mistral 5 Nano を検証してください。",
+    "Version article (lien permanent) →": "記事バージョン（固定リンク）→",
+    "Version du modèle": "モデルバージョン",
+    "Voir le détail des 6 tests mesurés": "測定された6つのテストの詳細を見る",
+    "Voir le tableau complet (Sans MTP vs MTP forcé)": "完全な表を参照してください (MTP なしと強制 MTP)",
+    "Vérification": "検証",
+    "Vérifier que l'API répond": "APIが応答していることを確認する",
+    "Windows : PolyStrata annonce le support de Mistral 5 Nano depuis la v0.2.20 via": "Windows: PolyStrata は、v0.2.20 以降の Mistral 5 Nano のサポートを発表しました。",
+    "Workstation": "ワークステーション",
+    "au lieu de": "の代わりに",
+    "bonne boîte identifiée": "良好なボックスが特定されました",
+    "dans le fichier JSON (par exemple": "JSON ファイル内 (例:",
+    "dans les commandes,": "注文で、",
+    "des paramètres actifs par token": "トークンごとのアクティブなパラメータ",
+    "devant": "前に",
+    "est simplement le nom de code officiel de Mistral 5 Nano sur Hugging Face (": "これは単に、Hugging Face の Mistral 5 Nano の公式コードネームです (",
+    "exécutée, tests OK": "実行されました、テストはOKです",
+    "génération estimée": "推定世代",
+    "pour récupérer les 16 Go sur le disque.": "ディスク上の 16 GB を回復します。",
+    "pour éviter toute dépendance système.": "システムへの依存を避けるため。",
+    "retrouvée (379 tok/s lecture)": "見つかりました (379 tok/秒の読み取り)",
+    "retrouvée (438 tok/s lecture)": "見つかりました (438 tok/秒の読み取り)",
+    "réponse complète": "完全な答え",
+    "sur 512": "512件中",
+    "sur 512 par couche": "レイヤーごとに 512 個中",
+    "sur JSON strict et code Python": "厳密な JSON および Python コードについて",
+    "sur texte libre et raisonnement": "フリーテキストと推論について",
+    "tests fonctionnels réussis": "機能テストに合格しました",
+    "trop bas ou passez": "低すぎるか合格",
+    "un modèle classique relit ses 53 Go à chaque token. Mistral 5 Nano utilise un mélange d'experts (MoE) et n'active que 6,7 milliards de paramètres sur 95,2 : le reste dort en mémoire sans rien ralentir.": "古典的なモデルは、各トークンで 53 GB を再読み取りします。 Mistral 5 Nano は専門家 (MoE) の組み合わせを使用し、95.2 個のパラメータのうち 67 億個のパラメータのみをアクティブにします。残りは何も速度を低下させることなくメモリ内でスリープ状態になります。",
+    "vitesse moyenne mesurée": "平均測定速度",
+    "~1 à 2 tok/s": "~1 ～ 2 トーク/秒",
+    "~5 Go en VRAM": "VRAM 最大 5 GB",
+    "~55 Go libres (NVMe)": "約 55 GB の空き (NVMe)",
+    "À faire une seule fois (Xcode complet n'est pas nécessaire).": "1 回だけ実行します (完全な Xcode は必要ありません)。",
+    "Écart": "ギャップ",
+    "Énigme des trois boîtes": "3つの箱のなぞなぞ",
+    "Évite que Linux coupe le processus si la RAM sature pendant le chargement initial. Passez cette étape si vous en avez déjà un (swapon --show).": "初期ロード中に RAM がいっぱいになった場合に、Linux がプロセスを強制終了しないようにします。すでに持っている場合は、この手順をスキップしてください (swapon --show)。",
+    "Σ Somme pondérée : ~31,7 tok/s": "Σ 加重合計: ~31.7 tok/s",
+    "Σ wᵢ": "Σｗᵢ",
+    "↓ Activation sélective parmi les 512 experts ↓": "↓ 専門家512名の中から選択的に発動 ↓"
   },
   "patterns": [
     {
-      "fr": "CŒUR {0}",
-      "tr": "コア {0}"
+      "fr": "L'administrateur a analysé l'ordre de purge et l'a validé. Le Harness a ensuite exécuté la suppression des 14 archives dans {0}. Le résultat a été confirmé.",
+      "tr": "管理者はパージ順序を分析し、検証しました。次に、ハーネスは {0} 内の 14 個のアーカイブの削除を実行しました。結果が確認されました。"
     },
     {
-      "fr": "{0} t CO₂",
-      "tr": "{0} t CO₂"
+      "fr": "Compile le moteur CUDA pour votre GPU (~5 min), télécharge {0} Go (reprise auto), puis ajoute le plafond de {1} Go de RAM et le cache KV q8_0 au JSON généré.",
+      "tr": "GPU 用の CUDA エンジンをコンパイルし (約 5 分)、{0} GB (自動再開) をダウンロードし、生成された JSON に {1} GB の RAM キャップと q8_0 KV キャッシュを追加します。"
     },
     {
-      "fr": "HITL : {0}",
-      "tr": "HITL: {0}"
+      "fr": "Compile le moteur CUDA pour votre GPU (~5 min), télécharge {0} Go (reprise auto), puis active le cache KV q8_0 (aucun plafond RAM requis avec {1} Go).",
+      "tr": "GPU 用の CUDA エンジンをコンパイルし (約 5 分)、{0} GB (自動再開) をダウンロードしてから、KV q8_0 キャッシュを有効にします ({1} GB では RAM キャップは必要ありません)。"
     },
     {
-      "fr": "{0} MWh / an",
-      "tr": "{0} MWh / 年"
+      "fr": "Seuls {0} % des experts tiennent en VRAM ; le reste est calculé par le CPU. La vitesse dépend surtout de la bande passante de votre RAM.",
+      "tr": "VRAM を保有している専門家は {0}% のみです。残りは CPU によって計算されます。速度は主に RAM の帯域幅に依存します。"
     },
     {
-      "fr": "SANDBOX : {0}",
-      "tr": "サンドボックス: {0}"
+      "fr": "Environ {0} Go d'experts seraient relus depuis le disque à chaque appel. Avec UD-IQ2_XXS (25 Go), tout tiendrait en mémoire.",
+      "tr": "通話ごとに約 {0} GB のエキスパートがディスクから再生されます。 UD-IQ2_XXS (25 GB) を使用すると、すべてがメモリに収まります。"
     },
     {
-      "fr": "WHITELIST : {0}",
-      "tr": "ホワイトリスト: {0}"
+      "fr": "Compile le moteur pour Apple Silicon puis télécharge les {0} Go du modèle (reprise automatique si coupure).",
+      "tr": "Apple Silicon 用にエンジンをコンパイルし、モデルの {0} GB をダウンロードします (切断された場合は自動的に回復します)。"
     },
     {
-      "fr": "{0} Tonnes CO₂eq",
-      "tr": "{0} トン CO₂eq"
+      "fr": "Le cœur du modèle et le cache KV demandent environ {0} Go de VRAM ; la carte en a {1}. Essayez UD-IQ2_XXS.",
+      "tr": "モデルのコアと KV キャッシュには、約 {0} GB の VRAM が必要です。カードには{1}があります。 UD-IQ2_XXS をお試しください。"
     },
     {
-      "fr": "DIVERGENCE // {0}",
-      "tr": "ダイバージェンス // {0}"
-    },
-    {
-      "fr": "WARP DIVERGENCE // {0}",
-      "tr": "ワープダイバージェンス // {0}"
-    },
-    {
-      "fr": "+ {0} (R_emp + pénalité)",
-      "tr": "+ {0} (R_emp + ペナルティ)"
-    },
-    {
-      "fr": "Protection {0} RÉTABLIE.",
-      "tr": "保護 {0} が復元されました。"
-    },
-    {
-      "fr": "Requête soumise : « {0} »",
-      "tr": "送信されたリクエスト: 「{0}」"
-    },
-    {
-      "fr": "Erreur de communication : {0}",
-      "tr": "通信エラー: {0}"
-    },
-    {
-      "fr": "Réponse finale reçue : « {0} »",
-      "tr": "最終応答を受信しました: 「{0} »"
-    },
-    {
-      "fr": "Système prêt. Scénario actif : {0}",
-      "tr": "システム準備完了。アクティブなシナリオ: {0}"
-    },
-    {
-      "fr": "Cloche de Gauss parfaite émergée (N={0})",
-      "tr": "完璧なガウス ベルが出現 (N={0})"
-    },
-    {
-      "fr": "Contraction active (N={0}) : symétrisation",
-      "tr": "アクティブな収縮 (N={0}): 対称化"
-    },
-    {
-      "fr": "ALERTE FAILLE : Protection {0} DÉSACTIVÉE !",
-      "tr": "フォルト アラート: 保護 {0} 無効!"
-    },
-    {
-      "fr": "TCL en pleine action (N={0}) : quasi-gaussienne",
-      "tr": "TCL が完全に動作中 (N={0}):準ガウス"
-    },
-    {
-      "fr": "Interception de la réponse textuelle du LLM : {0}",
-      "tr": "LLM の応答テキストのインターセプト: {0}"
-    },
-    {
-      "fr": "Exécution système : `{0}` dans la micro-VM isolée.",
-      "tr": "システム実行: 分離されたマイクロ VM での `{0}`。"
-    },
-    {
-      "fr": "Réception. Injection de la consigne d'outils : « {0} »",
-      "tr": "受信。ツール命令の挿入: “{0}”"
-    },
-    {
-      "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la sandbox de test.",
-      "tr": "テスト サンドボックスでの `/bin/sh -c \"{0}\"` の実行。"
-    },
-    {
-      "fr": "L'agent demande d'exécuter la commande destructive : {0}",
-      "tr": "エージェントは、破壊的なコマンドの実行を要求します: {0}"
-    },
-    {
-      "fr": "GAIN TOTAL ÉNERGÉTIQUE : −{0} % // RÉDUCTION CARBONE MASSIVE",
-      "tr": "TOTAL ENERGY GAIN: −{0} % // MASSIVE CARBON REDUCTION"
-    },
-    {
-      "fr": "Calcul matriciel du modèle. Le LLM prédit la suite textuelle : « {0} »",
-      "tr": "モデルの行列計算。 LLM は次のテキストを予測します: \"{0}\""
+      "fr": "Le cœur du modèle et le cache KV demandent environ {0} Go de VRAM ; la carte en a {1}.",
+      "tr": "モデルのコアと KV キャッシュには、約 {0} GB の VRAM が必要です。カードには{1}があります。"
     },
     {
       "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la micro-VM isolée (UID 1000, réseau coupé).",
@@ -588,36 +765,76 @@
       "tr": "ホワイトリスト チェック: コマンド '{0}' は承認されたツールに属していません。"
     },
     {
-      "fr": "L'administrateur a analysé l'ordre de purge et l'a validé. Le Harness a ensuite exécuté la suppression des 14 archives dans {0}. Le résultat a été confirmé.",
-      "tr": "管理者はパージ順序を分析し、検証しました。次に、ハーネスは {0} 内の 14 個のアーカイブの削除を実行しました。結果が確認されました。"
+      "fr": "Il manque de la mémoire unifiée pour cette version ({0} Go). Essayez UD-IQ2_XXS.",
+      "tr": "このバージョン ({0} GB) には統合メモリがありません。 UD-IQ2_XXS をお試しください。"
     },
     {
-      "fr": "Localisation : {0}",
-      "tr": "所在地: {0}"
+      "fr": "Environ {0} Go d'experts seraient relus depuis le disque à chaque appel.",
+      "tr": "通話ごとに約 {0} GB のエキスパートがディスクから再生されます。"
     },
     {
-      "fr": "Âge : {0} ans",
-      "tr": "年齢: {0} 歳"
+      "fr": "Calcul matriciel du modèle. Le LLM prédit la suite textuelle : « {0} »",
+      "tr": "モデルの行列計算。 LLM は次のテキストを予測します: \"{0}\""
     },
     {
-      "fr": "{0} tâches",
-      "tr": "{0} タスク"
+      "fr": "GAIN TOTAL ÉNERGÉTIQUE : −{0} % // RÉDUCTION CARBONE MASSIVE",
+      "tr": "TOTAL ENERGY GAIN: −{0} % // MASSIVE CARBON REDUCTION"
     },
     {
-      "fr": "{0} / unité",
-      "tr": "{0} / ユニット"
+      "fr": "Il manque de la mémoire unifiée pour cette version ({0} Go).",
+      "tr": "このバージョン ({0} GB) には統合メモリがありません。"
     },
     {
-      "fr": "SCAN: {0} / {1}",
-      "tr": "スキャン: {0} / {1}"
+      "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la sandbox de test.",
+      "tr": "テスト サンドボックスでの `/bin/sh -c \"{0}\"` の実行。"
     },
     {
-      "fr": "DATA_VISUALIZATION: {0} / {1}",
-      "tr": "DATA_VISUALIZATION: {0} / {1}"
+      "fr": "L'agent demande d'exécuter la commande destructive : {0}",
+      "tr": "エージェントは、破壊的なコマンドの実行を要求します: {0}"
     },
     {
-      "fr": "Slide {0}",
-      "tr": "スライド{0}"
+      "fr": "Réception. Injection de la consigne d'outils : « {0} »",
+      "tr": "受信。ツール命令の挿入: “{0}”"
+    },
+    {
+      "fr": "Exécution système : `{0}` dans la micro-VM isolée.",
+      "tr": "システム実行: 分離されたマイクロ VM での `{0}`。"
+    },
+    {
+      "fr": "Interception de la réponse textuelle du LLM : {0}",
+      "tr": "LLM の応答テキストのインターセプト: {0}"
+    },
+    {
+      "fr": "TCL en pleine action (N={0}) : quasi-gaussienne",
+      "tr": "TCL が完全に動作中 (N={0}):準ガウス"
+    },
+    {
+      "fr": "ALERTE FAILLE : Protection {0} DÉSACTIVÉE !",
+      "tr": "フォルト アラート: 保護 {0} 無効!"
+    },
+    {
+      "fr": "{0} % des experts en VRAM, le reste en RAM.",
+      "tr": "{0} % のエキスパートは VRAM に、残りは RAM にあります。"
+    },
+    {
+      "fr": "Contraction active (N={0}) : symétrisation",
+      "tr": "アクティブな収縮 (N={0}): 対称化"
+    },
+    {
+      "fr": "Cloche de Gauss parfaite émergée (N={0})",
+      "tr": "完璧なガウス ベルが出現 (N={0})"
+    },
+    {
+      "fr": "PC Linux · {0} Go VRAM · {1} Go RAM · {2} · {3}",
+      "tr": "Linux PC · {0} GB VRAM · {1} GB RAM · {2} · {3}"
+    },
+    {
+      "fr": "All set. + options ajoutées dans {0}",
+      "tr": "すべて準備完了です。 + {0} に追加されたオプション"
+    },
+    {
+      "fr": "Système prêt. Scénario actif : {0}",
+      "tr": "システム準備完了。アクティブなシナリオ: {0}"
     },
     {
       "fr": "VAINQUEUR : GPU ({0}x plus rapide)",
@@ -628,16 +845,84 @@
       "tr": "勝者: CPU ({0}x 高速)"
     },
     {
-      "fr": "− {0} $ / an",
-      "tr": "− {0} $ / 年"
+      "fr": "Réponse finale reçue : « {0} »",
+      "tr": "最終応答を受信しました: 「{0} »"
+    },
+    {
+      "fr": "Erreur de communication : {0}",
+      "tr": "通信エラー: {0}"
+    },
+    {
+      "fr": "All set. Script généré : {0}",
+      "tr": "すべて準備完了です。生成されたスクリプト: {0}"
+    },
+    {
+      "fr": "DATA_VISUALIZATION: {0} / {1}",
+      "tr": "DATA_VISUALIZATION: {0} / {1}"
+    },
+    {
+      "fr": "Mac · {0} Go unifiés · {1} · {2}",
+      "tr": "Mac · {0} 統合 Go · {1} · {2}"
+    },
+    {
+      "fr": "Requête soumise : « {0} »",
+      "tr": "送信されたリクエスト: 「{0}」"
+    },
+    {
+      "fr": "+ {0} (R_emp + pénalité)",
+      "tr": "+ {0} (R_emp + ペナルティ)"
+    },
+    {
+      "fr": "Protection {0} RÉTABLIE.",
+      "tr": "保護 {0} が復元されました。"
     },
     {
       "fr": "~ {0} Vols A/R Paris-NY",
       "tr": "~ {0} 往復航空券 パリ-ニューヨーク"
     },
     {
-      "fr": "Cœur CPU {0}",
-      "tr": "CPU コア {0}"
+      "fr": "Erreur serveur HTTP {0}",
+      "tr": "HTTP サーバー エラー {0}"
+    },
+    {
+      "fr": "WARP DIVERGENCE // {0}",
+      "tr": "ワープダイバージェンス // {0}"
+    },
+    {
+      "fr": "~{0} Go libres (NVMe)",
+      "tr": "~{0} 空き GB (NVMe)"
+    },
+    {
+      "fr": "RAM (plafond {0} Go)",
+      "tr": "RAM (天井 {0} GB)"
+    },
+    {
+      "fr": "Localisation : {0}",
+      "tr": "所在地: {0}"
+    },
+    {
+      "fr": "DIVERGENCE // {0}",
+      "tr": "ダイバージェンス // {0}"
+    },
+    {
+      "fr": "Micro-cœurs : {0}",
+      "tr": "マイクロコア: {0}"
+    },
+    {
+      "fr": "{0} Tonnes CO₂eq",
+      "tr": "{0} トン CO₂eq"
+    },
+    {
+      "fr": "WHITELIST : {0}",
+      "tr": "ホワイトリスト: {0}"
+    },
+    {
+      "fr": "SANDBOX : {0}",
+      "tr": "サンドボックス: {0}"
+    },
+    {
+      "fr": "Âge : {0} ans",
+      "tr": "年齢: {0} 歳"
     },
     {
       "fr": "Cible : H{0}-{1}",
@@ -648,12 +933,76 @@
       "tr": "]ニューロンH{0}-{1}"
     },
     {
-      "fr": "Micro-cœurs : {0}",
-      "tr": "マイクロコア: {0}"
+      "fr": "{0} MWh / an",
+      "tr": "{0} MWh / 年"
     },
     {
-      "fr": "Erreur serveur HTTP {0}",
-      "tr": "HTTP サーバー エラー {0}"
+      "fr": "SCAN: {0} / {1}",
+      "tr": "スキャン: {0} / {1}"
+    },
+    {
+      "fr": "− {0} $ / an",
+      "tr": "− {0} $ / 年"
+    },
+    {
+      "fr": "Cœur CPU {0}",
+      "tr": "CPU コア {0}"
+    },
+    {
+      "fr": "~{0} Go sur {1}",
+      "tr": "~{0} {1} に移動"
+    },
+    {
+      "fr": "{0} à {1} tok/s",
+      "tr": "{0} ～ {1} トーク/秒"
+    },
+    {
+      "fr": "{0} / unité",
+      "tr": "{0} / ユニット"
+    },
+    {
+      "fr": "COURS ({0})",
+      "tr": "コース ({0})"
+    },
+    {
+      "fr": "{0} Go sur {1}",
+      "tr": "{0} {1} に移動"
+    },
+    {
+      "fr": "HITL : {0}",
+      "tr": "HITL: {0}"
+    },
+    {
+      "fr": "{0} tâches",
+      "tr": "{0} タスク"
+    },
+    {
+      "fr": "{0} min {1} s",
+      "tr": "{0} 分 {1} 秒"
+    },
+    {
+      "fr": "{0} t CO₂",
+      "tr": "{0} t CO₂"
+    },
+    {
+      "fr": "Slide {0}",
+      "tr": "スライド{0}"
+    },
+    {
+      "fr": "{0} COURS",
+      "tr": "{0} コース"
+    },
+    {
+      "fr": "CŒUR {0}",
+      "tr": "コア {0}"
+    },
+    {
+      "fr": "{0} min",
+      "tr": "{0}分"
+    },
+    {
+      "fr": "{0} s",
+      "tr": "{0} 秒"
     }
   ]
 }

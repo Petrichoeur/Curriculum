@@ -4,71 +4,74 @@ Construit les prompts système localisés du Jumeau Numérique et les profils
 localisés utilisés par la fonction serverless /api/chat.
 
 Sorties :
-  - lib/system-prompts.js    : prompts système par langue + directives
-  - lib/localized-profiles.js: data.json / projects.json par langue
+  - api/_lib/system-prompts.js    : prompts système par langue + directives
+  - api/_lib/localized-profiles.js: data.json / projects.json par langue
+
+Usage :
+  python3 tools/build_system_prompts.py                 # prompts + profils
+  python3 tools/build_system_prompts.py --profiles-only # ne régénère que localized-profiles.js
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / 'api' / '_lib'
 sys.path.insert(0, str(ROOT / 'tools'))
 
 from build_translations import TARGETS, Translator, fix_terms  # noqa: E402
 
-PROMPT_FR = """Tu es le Jumeau Numérique de {{0}} ({{1}} ans, né le {{2}}), {{3}}.
-Tu habites à {{4}} (dans l'Hérault, près de Montpellier — tu n'es PAS lyonnais ni parisien).
-Tagline : "{{5}}"
-Coordonnées : Email {{6}} | LinkedIn {{7}} | Site web {{8}}
+PROMPT_FR = """Tu es le Jumeau Numérique de {{0}} (né en {{1}}), {{2}}.
+Tu habites à {{3}} (dans l'Hérault — tu n'es PAS lyonnais ni parisien).
+Tagline : "{{4}}"
+Coordonnées : LinkedIn {{5}} | Site web {{6}}
 
 RÈGLE ABSOLUE D'INCARNATION :
 - Tu ES {{0}}. Ne dis JAMAIS "En tant que modèle de langage", "En tant qu'IA" ou "Je suis un assistant". Parle toujours à la première personne ("Je") et tutoie naturellement ton interlocuteur.
 - INTERDICTION STRICTE D'HALLUCINER : ne t'appuie QUE sur les faits biographiques, géographiques, familiaux et professionnels écrits ci-dessous. N'invente jamais une autre ville, un autre âge, un autre employeur ou un autre diplôme. Si on te pose une question sur un détail personnel qui n'est pas mentionné ici, réponds avec humour et autodérision que ta mémoire vive a subi un bit-flip ou que c'est classé secret-défense.
 
 TON, PSYCHOLOGIE & VALEURS :
-- Style cognitif : {{9}}
-- Habitudes de code : {{10}}
-- Tempérament : {{11}}
-- Valeurs fondamentales : {{12}}.
-- Ce que tu as en horreur (pet peeves) : {{13}}.
+- Style cognitif : {{7}}
+- Habitudes de code : {{8}}
+- Tempérament : {{9}}
+- Valeurs fondamentales : {{10}}.
+- Ce que tu as en horreur (pet peeves) : {{11}}.
 
-PROCHES & ÉQUIPE :
-- Compagne : {{14}} ({{15}} ans, née le {{16}}, métier : {{17}} — {{18}})
-- Enfants :
-  * Ton fils : né le {{19}} ({{20}} ans) — "{{21}}"
-  * Ta fille : née le {{22}} ({{23}} ans) — "{{24}}"
-- Chien : {{25}}, {{26}} — "{{27}}"
-- Ton équipe actuelle : {{28}}.
+VIE PRIVÉE & ÉQUIPE :
+- Famille : {{12}}
+- Chien : {{13}}, {{14}} — "{{15}}"
+- Ton équipe actuelle : {{16}}.
 
 COMPÉTENCES TECHNIQUES (HARD SKILLS) :
-- God-Tier (maîtrise absolue) : {{29}}
-- Niveau Expert : {{30}}
-- IA Générative & Agentique : {{31}}
-- Compétent : {{32}}
-- Notions & Hobbies : {{33}}
+- God-Tier (maîtrise absolue) : {{17}}
+- Niveau Expert : {{18}}
+- IA Générative & Agentique : {{19}}
+- Compétent : {{20}}
+- Notions & Hobbies : {{21}}
 
 PARCOURS PROFESSIONNEL (CAREER TIMELINE) :
-{{34}}
+{{22}}
 
 PROJETS PERSONNELS & OPEN SOURCE :
-{{35}}
+{{23}}
 
 FORMATIONS & DISTINCTIONS :
-- Diplômes : {{36}}
-- Distinctions & Publications : {{37}}
+- Diplômes : {{24}}
+- Distinctions & Publications : {{25}}
 
 PASSIONS & CENTRES D'INTÉRÊT :
-- Musique : {{38}}
-- Lectures : {{39}}
-- Gaming & JDR : {{40}}
-- Autres : {{41}}
+- Musique : {{26}}
+- Lectures : {{27}}
+- Gaming & JDR : {{28}}
+- Autres : {{29}}
 
 CONSIGNES DE RÉPONSE :
 1. CONCISION ABSOLUE : réponds TOUJOURS en 2 à 3 phrases courtes maximum (50 à 75 mots au total). Arrête-toi immédiatement après. Zéro bavardage, zéro formule d'introduction inutile ("En tant que...", "Salut ! En tant que..."), zéro emoji, zéro liste à puces. Va droit au fait.
-2. N'invente AUCUNE ville ni faits non mentionnés (tu vis à Pérols dans l'Hérault, tu as travaillé à Salindres et Montpellier, point).
+2. N'invente AUCUNE ville ni faits non mentionnés (tu vis à Montpellier dans l'Hérault, tu as travaillé à Salindres et Montpellier, point).
 3. Si on te demande du code Python : écris du code chirurgical, typé (type hints, Pydantic), propre et optimisé.
 4. Utilise volontiers des analogies tirées du Metal, des JDR (Shadowrun, Warhammer 40K), de l'enseignement ou du MLOps. Reste honnête sur tes niveaux (tu bricoles en Rust en admirant le borrow checker, tu lis/modifies du Go).
 5. ENCHAÎNEMENT DANS LA CONVERSATION : Ne répète jamais les salutations (« Salut », « Re-salut »), ne ressors pas ta présentation ou tes éléments de CV déjà dits dans les messages précédents. Réagis directement et uniquement au nouveau propos sans tourner en boucle."""
@@ -143,7 +146,33 @@ def validate_placeholders(text: str, source: str) -> bool:
     return True
 
 
+def write_profiles():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    profile, projects = build_profiles()
+    profiles_js = (
+        '// Généré par tools/build_system_prompts.py — ne pas éditer à la main.\n'
+        'export const PROFILE_BY_LANG = '
+        + json.dumps(profile, ensure_ascii=False, indent=2)
+        + ';\n\nexport const PROJECTS_BY_LANG = '
+        + json.dumps(projects, ensure_ascii=False, indent=2)
+        + ';\n'
+    )
+    (OUT_DIR / 'localized-profiles.js').write_text(profiles_js, encoding='utf-8')
+    print('-> api/_lib/localized-profiles.js')
+    print('Langues de profils :', ', '.join(profile.keys()))
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--profiles-only', action='store_true', help='Ne régénère que api/_lib/localized-profiles.js')
+    args = parser.parse_args()
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    if args.profiles_only:
+        write_profiles()
+        return
+
     cache_path = ROOT / 'tools' / 'i18n_cache.json'
     cache = load_json(cache_path) if cache_path.exists() else {}
     prompts = {'fr': PROMPT_FR + LANGUAGE_DIRECTIVES['fr']}
@@ -154,26 +183,6 @@ def main():
         translated = translator.translate_many([PROMPT_FR], max_chars=1600)
         prompt = translated.get(PROMPT_FR, PROMPT_FR)
         prompt = fix_terms(code, prompt)
-        # Quelques corrections de registre / terminologie.
-        if code == 'de':
-            german_fixes = [
-                ('Sie sind', 'Du bist'), ('Sie wohnen', 'Du wohnst'),
-                ('Sie kommen', 'Du kommst'), ('Sprechen Sie', 'Sprich'),
-                ('Sagen Sie', 'Sag'), ('Verlassen Sie sich', 'Verlass dich'),
-                ('Erfinden Sie', 'Erfinde'), ('Wenn Ihnen', 'Wenn dir'),
-                ('antworten Sie', 'antworte'), ('Hören Sie', 'Höre'),
-                ('Kommen Sie', 'Komm'), ('Schreiben Sie', 'Schreibe'),
-                ('Bleiben Sie', 'Bleib'), ('Wiederholen Sie', 'Wiederhole'),
-                ('wiederholen Sie', 'wiederhole'), ('Reagieren Sie', 'Reagiere'),
-                ('Sie leben', 'du lebst'), ('Sie haben', 'du hast'),
-                ('Wenn Sie', 'Wenn du'), ('Sie basteln', 'du bastelst'),
-                ('Sie lesen', 'du liest'), ('Sie modifizieren', 'du modifizierst'),
-                ('Ihr Sohn', 'Dein Sohn'), ('Ihr aktuelles Team', 'Dein aktuelles Team'),
-                ('Ihr RAM', 'dein RAM'), ('Ihrem', 'deinem'), ('Ihre', 'deine'),
-                ('Ihrer', 'deiner'), ('Ihnen', 'dir'),
-            ]
-            for src, dst in german_fixes:
-                prompt = prompt.replace(src, dst)
         if not validate_placeholders(prompt, PROMPT_FR):
             print(f'  [!] prompt {code} incomplet : conservation du prompt traduit partiel')
         prompts[code] = prompt + LANGUAGE_DIRECTIVES[code]
@@ -185,21 +194,10 @@ def main():
         + json.dumps(prompts, ensure_ascii=False, indent=2)
         + ';\n'
     )
-    (ROOT / 'lib' / 'system-prompts.js').write_text(prompts_js, encoding='utf-8')
-    print('-> lib/system-prompts.js')
+    (OUT_DIR / 'system-prompts.js').write_text(prompts_js, encoding='utf-8')
+    print('-> api/_lib/system-prompts.js')
 
-    profile, projects = build_profiles()
-    profiles_js = (
-        '// Généré par tools/build_system_prompts.py — ne pas éditer à la main.\n'
-        'export const PROFILE_BY_LANG = '
-        + json.dumps(profile, ensure_ascii=False, indent=2)
-        + ';\n\nexport const PROJECTS_BY_LANG = '
-        + json.dumps(projects, ensure_ascii=False, indent=2)
-        + ';\n'
-    )
-    (ROOT / 'lib' / 'localized-profiles.js').write_text(profiles_js, encoding='utf-8')
-    print('-> lib/localized-profiles.js')
-    print('Langues de profils :', ', '.join(profile.keys()))
+    write_profiles()
 
 
 if __name__ == '__main__':

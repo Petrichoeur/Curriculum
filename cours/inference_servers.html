@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.3 Inférence, Serveurs et Continuous Batching — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Une fois l’entraînement terminé, les poids du modèle sont figés. Faire tourner ce modèle en production pour répondre aux utilisateurs s’appelle l’ inférence…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/inference_servers.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/inference_servers.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="4.3 Inférence, Serveurs et Continuous Batching — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Une fois l’entraînement terminé, les poids du modèle sont figés. Faire tourner ce modèle en production pour répondre aux utilisateurs s’appelle l’ inférence…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.3 Inférence, Serveurs et Continuous Batching — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Une fois l’entraînement terminé, les poids du modèle sont figés. Faire tourner ce modèle en production pour répondre aux utilisateurs s’appelle l’ inférence…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "4.3 Inférence, Serveurs et Continuous Batching",
+      "description": "Une fois l’entraînement terminé, les poids du modèle sont figés. Faire tourner ce modèle en production pour répondre aux utilisateurs s’appelle l’ inférence…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/inference_servers.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 4 : Grands Modèles de Langage (LLM) & Inférence",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "4.3 Inférence, Serveurs et Continuous Batching",
+          "item": "https://www.iaops.fr/cours/inference_servers.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="inference_servers">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 04</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 04 · Chapitre 4 : Grands Modèles de Langage (LLM) &amp; Inférence</span>
+            </div>
+            <h2>Inférence, Serveurs d’inférence et Continuous Batching</h2><p>Une fois <a href="training.html" class="edu-inline-link"training')">l’entraînement</a> terminé, les poids du modèle sont figés. Faire tourner ce modèle en production pour répondre aux utilisateurs s’appelle l’<strong>inférence</strong>. Or, si vous servez un LLM avec une simple boucle Python (<code>model.generate()</code> dans un serveur Flask ou FastAPI), votre <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">GPU</a> sera sous-utilisé à 90 % et s’écroulera dès que 5 utilisateurs poseront une question en même temps. Voici pourquoi — et comment les <strong>serveurs d’inférence</strong> (vLLM, TensorRT-LLM, SGLang, TGI, llama.cpp) résolvent ce défi.</p><h3>1. Les deux phases de l’inférence : Prefill contre Decode</h3><p>Quand vous envoyez un message à un LLM, l’inférence se déroule en deux phases aux propriétés physiques opposées :</p><figure class="edu-figure"><svg viewBox="0 0 520 128" role="img" aria-label="Comparaison entre la phase Prefill limitée par le calcul et la phase Decode limitée par la bande passante mémoire" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">Les deux régimes physiques de l’inférence LLM sur GPU</text><rect x="10" y="30" width="236" height="86" rx="6" class="b-c"/><text x="128" y="52" class="tc" text-anchor="middle">1. PREFILL (Lecture prompt)</text><text x="128" y="72" class="ts" text-anchor="middle">Tokens lus en parallèle</text><text x="128" y="90" class="ts" text-anchor="middle">Calcul Matrice × Matrice</text><text x="128" y="108" class="tg" text-anchor="middle">Limité par le CALCUL GPU</text><line x1="248" y1="73" x2="272" y2="73" class="l-w" marker-end="url(#ah-w)"/><rect x="274" y="30" width="236" height="86" rx="6" class="b-p"/><text x="392" y="52" class="tp" text-anchor="middle">2. DECODE (Génération)</text><text x="392" y="72" class="ts" text-anchor="middle">1 seul token produit à la fois</text><text x="392" y="90" class="ts" text-anchor="middle">Relit 100 % des poids en VRAM</text><text x="392" y="108" class="ta" text-anchor="middle">Limité par le DÉBIT MÉMOIRE</text></svg><figcaption>La phase Prefill sature les unités de calcul du GPU ; la phase Decode sature la bande passante de la mémoire VRAM.</figcaption></figure><ul><li><strong>Phase 1 — Le Prefill (lecture du prompt)</strong> : le modèle ingère tous les mots de votre question d’un seul coup en parallèle et remplit son <a href="kv_cache.html" class="edu-inline-link"kv_cache')">KV Cache</a>. Les cœurs du GPU tournent à plein régime. Cette phase détermine le <strong>TTFT</strong> (<em>Time To First Token</em> : le délai avant que le premier mot n’apparaisse).</li><li><strong>Phase 2 — Le Decode (génération mot à mot)</strong> : le modèle génère la réponse <strong>un seul token à la fois</strong> (auto-régression). Or, pour produire ce minuscule mot, le GPU doit transférer <strong>100 % des milliards de poids du modèle</strong> depuis sa mémoire VRAM vers ses unités de calcul ! Les cœurs de calcul passent alors 95 % du temps à attendre que la mémoire livre les poids.</li></ul><div class="edu-callout edu-c"><strong>La clé du problème : mutualiser la lecture des poids</strong><span>Puisqu’il faut de toute façon lire les 14 Go de poids du modèle depuis la VRAM pour générer 1 token d’un utilisateur, autant utiliser cette même lecture pour calculer en même temps le token suivant de 30 utilisateurs différents !</span></div><h3>2. Le piège du Batching Statique (Static Batching)</h3><p>La première idée consiste à regrouper par exemple 4 requêtes d’utilisateurs dans un lot (<em>batch</em>) et à les faire avancer ensemble. Problème : l’utilisateur 1 demande une réponse en 10 mots (« Oui ou non ? »), tandis que l’utilisateur 2 demande un roman de 800 mots. Avec un <strong>batching statique</strong>, aucun nouvel utilisateur ne peut entrer tant que l’utilisateur 2 n’a pas terminé son 800<sup>e</sup> mot ! Les places 1 et 3 du lot tournent à vide en générant du remplissage inutile (<em>padding</em>).</p><h3>3. La révolution du Continuous Batching (In-flight Batching)</h3><p>Inventé pour les moteurs d’inférence modernes (Orca, <strong>vLLM</strong>, TensorRT-LLM), le <strong>Continuous Batching</strong> planifie le travail non plus à l’échelle de la requête entière, mais <strong>à chaque itération (token par token)</strong> :</p><figure class="edu-figure"><svg viewBox="0 0 520 196" role="img" aria-label="Comparaison entre le batching statique qui gaspille du GPU et le continuous batching qui insère de nouvelles requêtes à la volée" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="ta" text-anchor="middle">Batching Statique : le GPU attend la réponse la plus longue</text><text x="36" y="40" class="ts" text-anchor="middle">Req 1</text><rect x="68" y="28" width="116" height="16" rx="3" class="b-c"/><rect x="186" y="28" width="226" height="16" rx="3" class="b-a"/><text x="299" y="40" class="ta" text-anchor="middle">GPU inactif (attend Req 2)</text><text x="36" y="60" class="ts" text-anchor="middle">Req 2</text><rect x="68" y="48" width="344" height="16" rx="3" class="b-c"/><text x="240" y="60" class="tc" text-anchor="middle">Réponse très longue...</text><text x="36" y="80" class="ts" text-anchor="middle">Req 3</text><rect x="68" y="68" width="174" height="16" rx="3" class="b-c"/><rect x="244" y="68" width="168" height="16" rx="3" class="b-a"/><text x="328" y="80" class="ta" text-anchor="middle">GPU inactif</text><rect x="420" y="28" width="90" height="56" rx="4" class="b-a"/><text x="465" y="52" class="ta" text-anchor="middle">Req 4 &amp; 5</text><text x="465" y="69" class="ts" text-anchor="middle">bloquées</text><line x1="12" y1="98" x2="508" y2="98" class="l-w" stroke-dasharray="4 4"/><text x="260" y="118" class="tg" text-anchor="middle">Continuous Batching (vLLM) : insertion dès qu’un token finit</text><text x="36" y="140" class="ts" text-anchor="middle">Slot 1</text><rect x="68" y="128" width="116" height="16" rx="3" class="b-c"/><text x="126" y="140" class="tc" text-anchor="middle">Req 1</text><rect x="188" y="128" width="180" height="16" rx="3" class="b-g"/><text x="278" y="140" class="tg" text-anchor="middle">Req 4 insérée direct</text><rect x="372" y="128" width="136" height="16" rx="3" class="b-p"/><text x="440" y="140" class="tp" text-anchor="middle">Req 6</text><text x="36" y="160" class="ts" text-anchor="middle">Slot 2</text><rect x="68" y="148" width="344" height="16" rx="3" class="b-c"/><text x="240" y="160" class="tc" text-anchor="middle">Req 2 (longue)</text><rect x="416" y="148" width="92" height="16" rx="3" class="b-g"/><text x="462" y="160" class="tg" text-anchor="middle">Req 7</text><text x="36" y="180" class="ts" text-anchor="middle">Slot 3</text><rect x="68" y="168" width="174" height="16" rx="3" class="b-c"/><text x="155" y="180" class="tc" text-anchor="middle">Req 3</text><rect x="246" y="168" width="262" height="16" rx="3" class="b-g"/><text x="377" y="180" class="tg" text-anchor="middle">Req 5 insérée direct</text></svg><figcaption>En Continuous Batching, dès qu’une requête émet son token de fin (EOS), sa place est libérée à la milliseconde suivante pour un nouvel arrivant.</figcaption></figure><ol><li>À chaque pas de génération (toutes les 20 millisecondes), l’ordonnanceur vérifie si l’une des requêtes en cours vient de produire son token de fin (<code>EOS</code>).</li><li>Dès qu’une requête finit, elle sort immédiatement du lot et est renvoyée au client.</li><li>Sans attendre la fin des autres réponses longues, le serveur injecte aussitôt une nouvelle requête en attente dans l’emplacement libéré.</li></ol><p>Résultat : le débit global (<em>throughput</em> en tokens/seconde) d’un même GPU est multiplié par <strong>10× à 20×</strong>.</p><h3>4. Que fait un vrai serveur d’inférence en plus du Continuous Batching ?</h3><p>Un serveur d’inférence spécialisé combine quatre optimisations critiques :</p><ul><li><strong>Continuous Batching + Chunked Prefill</strong> : découpe les très longs prompts en morceaux pour qu’un nouveau gros prompt ne fasse pas bégayer les générations en cours.</li><li><strong>PagedAttention</strong> : gère la mémoire du <a href="kv_cache.html" class="edu-inline-link"kv_cache')">KV Cache</a> par petits blocs non contigus (comme la mémoire virtuelle d’un OS), éliminant 95 % du gaspillage de VRAM.</li><li><strong>Quantification matérielle (FP8, AWQ, GGUF)</strong> : réduit les poids de 16 bits à 8 ou 4 bits. Comme la phase Decode est limitée par la bande passante mémoire, diviser par 2 la taille des poids double presque la vitesse de génération !</li><li><strong>Speculative Decoding</strong> : un minuscule modèle ultra-rapide « brouillonne » 5 tokens d’avance, et le gros modèle les vérifie tous les 5 d’un seul coup en parallèle.</li></ul><h3>5. Panorama des serveurs d’inférence en production</h3><table class="edu-table"><thead><tr><th>Moteur</th><th>Points forts</th><th>Cas d’usage privilégié</th></tr></thead><tbody><tr><td><strong>vLLM</strong></td><td>Standard open source MLOps, PagedAttention, très large support de modèles</td><td>Production multi-utilisateurs sur GPU (Kubernetes / OpenShift)</td></tr><tr><td><strong>SGLang</strong></td><td>RadixAttention (partage automatique du cache de préfixe), ultra-rapide sur JSON structuré</td><td>Agents IA complexes, prompts systèmes partagés</td></tr><tr><td><strong>TensorRT-LLM</strong> (Nvidia)</td><td>Compilation C++/CUDA sur mesure pour l’architecture exacte du GPU Nvidia</td><td>Performance maximale absolue sur clusters H100 / Blackwell</td></tr><tr><td><strong>llama.cpp / MLX</strong></td><td>Zéro dépendance lourde, quantification GGUF, tourne sur CPU et Apple Silicon (Metal)</td><td>Inférence locale / Edge (ex. projet Mirza sur Mac Mini)</td></tr></tbody></table>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/inference_servers">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="kv_cache.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">4.2 Le KV Cache</span></a>
+            <a href="distillation.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">4.4 Distillation</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

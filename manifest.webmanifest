@@ -1,0 +1,16 @@
+{
+  "name": "IAOps — Florian Bobo",
+  "short_name": "IAOps",
+  "description": "Portail interactif IA & MLOps : Jumeau Numérique, simulateurs MLP Studio, CPU vs GPU, MoE On Premise et 26 cours.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07020a",
+  "theme_color": "#07020a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

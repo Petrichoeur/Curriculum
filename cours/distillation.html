@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.4 Distillation — Cours IA &amp; MLOps | Florian Bobo</title>
+    <meta name="description" content="Les plus gros modèles (voir LLM ) sont très performants mais lents, chers et énergivores. La distillation consiste à entraîner un petit modèle, l’ élève , à…">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#07020a">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="canonical" href="https://www.iaops.fr/cours/distillation.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/cours/distillation.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="4.4 Distillation — Cours IA &amp; MLOps | Florian Bobo">
+    <meta property="og:description" content="Les plus gros modèles (voir LLM ) sont très performants mais lents, chers et énergivores. La distillation consiste à entraîner un petit modèle, l’ élève , à…">
+    <meta property="og:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="634">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.4 Distillation — Cours IA &amp; MLOps | Florian Bobo">
+    <meta name="twitter:description" content="Les plus gros modèles (voir LLM ) sont très performants mais lents, chers et énergivores. La distillation consiste à entraîner un petit modèle, l’ élève , à…">
+    <meta name="twitter:image" content="https://www.iaops.fr/data/1792676251311.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "4.4 Distillation",
+      "description": "Les plus gros modèles (voir LLM ) sont très performants mais lents, chers et énergivores. La distillation consiste à entraîner un petit modèle, l’ élève , à…",
+      "inLanguage": "fr",
+      "url": "https://www.iaops.fr/cours/distillation.html",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "author": {
+        "@type": "Person",
+        "name": "Florian Bobo",
+        "url": "https://www.iaops.fr/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Chapitre 4 : Grands Modèles de Langage (LLM) & Inférence",
+        "url": "https://www.iaops.fr/cours/index.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.iaops.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cours IA & MLOps",
+          "item": "https://www.iaops.fr/cours/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "4.4 Distillation",
+          "item": "https://www.iaops.fr/cours/distillation.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="../style/core.css?v=8.1">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
+    <link rel="stylesheet" href="../style/theme.css?v=8.1">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page" data-course-id="distillation">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#mlp-studio">MLP Studio</a>
+        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+    </nav>
+</header>
+    <main id="main-content" class="seo-container">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../">Accueil</a><span>/</span>
+            <a href="index.html">Cours IA &amp; MLOps</a><span>/</span>
+            <span>CH 04</span>
+        </nav>
+
+        <article class="seo-article pedagogy-viewer">
+            <div class="seo-article-meta">
+                <span class="seo-badge">CH 04 · Chapitre 4 : Grands Modèles de Langage (LLM) &amp; Inférence</span>
+            </div>
+            <h2>La distillation : transmettre le savoir d’un gros modèle à un petit</h2><p>Les plus gros modèles (voir <a href="llm.html" class="edu-inline-link"llm')">LLM</a>) sont très performants mais lents, chers et énergivores. La <strong>distillation</strong> consiste à entraîner un petit modèle, l’<em>élève</em>, à imiter un gros modèle, le <em>professeur</em>, pour obtenir presque la même qualité à une fraction du coût.</p><h3>L’analogie du professeur</h3><div class="edu-callout edu-c"><strong>Analogie</strong><span>Un expert a mis des années à maîtriser son domaine. Plutôt que de faire lire à l’élève toute la bibliothèque, l’expert lui explique directement l’essentiel et sa façon de raisonner. L’élève apprend beaucoup plus vite.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 185" role="img" aria-label="Schéma de la distillation professeur-élève" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="20" y="30" width="150" height="110" rx="10" class="b-p"/><text x="95" y="56" class="tp" text-anchor="middle">Professeur</text><text x="95" y="76" class="ts" text-anchor="middle">Gros modèle</text><text x="95" y="92" class="ts" text-anchor="middle">175 milliards</text><text x="95" y="108" class="ts" text-anchor="middle">de paramètres</text><text x="95" y="128" class="ts" text-anchor="middle">Lent et coûteux</text><rect x="350" y="55" width="150" height="60" rx="10" class="b-g"/><text x="425" y="80" class="tg" text-anchor="middle">Élève</text><text x="425" y="98" class="ts" text-anchor="middle">Petit modèle, 7 Md</text><line x1="172" y1="85" x2="346" y2="85" class="l-a" marker-end="url(#ah-a)"/><text x="260" y="72" class="ta" text-anchor="middle">réponses + probabilités</text><text x="260" y="108" class="ts" text-anchor="middle">(« soft labels »)</text><text x="260" y="170" class="ts" text-anchor="middle">L’élève apprend à imiter le professeur</text></svg><figcaption>Le professeur génère des réponses ; l’élève s’entraîne à reproduire ses sorties.</figcaption></figure><h3>Pourquoi les probabilités sont plus riches que les réponses</h3><p>Avec un entraînement classique, la bonne réponse est « dure » : 100 % chat, 0 % le reste. Mais le professeur, lui, donne une distribution : 70 % chat, 25 % chien, 4 % renard. Cette information supplémentaire est précieuse : elle indique que le chat ressemble au chien, plus qu’au renard, et plus encore qu’à une voiture. Geoffrey Hinton appelle cela la « connaissance obscure » (<em>dark knowledge</em>).</p><figure class="edu-figure"><svg viewBox="0 0 520 165" role="img" aria-label="Comparaison entre étiquettes dures et douces" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="130" y="18" class="tc" text-anchor="middle">Étiquette dure</text><text x="390" y="18" class="tp" text-anchor="middle">Étiquette douce (professeur)</text><text x="10" y="51" class="t" text-anchor="start">chat</text><rect x="70" y="36" width="150.0" height="20" rx="3" class="b-c"/><text x="226.0" y="51" class="ts" text-anchor="start">100 %</text><text x="270" y="51" class="t" text-anchor="start">chat</text><rect x="330" y="36" width="126.0" height="20" rx="3" class="b-p"/><text x="462.0" y="51" class="ts" text-anchor="start">70 %</text><text x="10" y="85" class="t" text-anchor="start">chien</text><rect x="70" y="70" width="2" height="20" rx="3" class="b-c"/><text x="78" y="85" class="ts" text-anchor="start">0 %</text><text x="270" y="85" class="t" text-anchor="start">chien</text><rect x="330" y="70" width="45.0" height="20" rx="3" class="b-p"/><text x="381.0" y="85" class="ts" text-anchor="start">25 %</text><text x="10" y="119" class="t" text-anchor="start">renard</text><rect x="70" y="104" width="2" height="20" rx="3" class="b-c"/><text x="78" y="119" class="ts" text-anchor="start">0 %</text><text x="270" y="119" class="t" text-anchor="start">renard</text><rect x="330" y="104" width="7.2" height="20" rx="3" class="b-p"/><text x="343.2" y="119" class="ts" text-anchor="start">4 %</text><text x="130" y="150" class="ts" text-anchor="middle">« C’est un chat. Point. »</text><text x="390" y="150" class="ts" text-anchor="middle">« Chat surtout, un peu chien »</text></svg><figcaption>Les étiquettes douces transmettent les ressemblances entre classes.</figcaption></figure><h3>Le rôle de la température</h3><p>On « adoucit » les probabilités du professeur avec une température élevée, afin que les petites valeurs (25 %, 4 %) deviennent assez visibles pour que l’élève les apprenne. Sa perte combine alors deux objectifs : imiter le professeur et rester fidèle aux vraies réponses.</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})">\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})</div>
+    <span class="formula-note">Fonction de perte combinée : distillation de connaissances douces (KD) et étiquettes réelles (CE)</span>
+</div><h3>Variantes pour les LLM</h3><ul><li><strong>Distillation de logits</strong> : l’élève copie les probabilités du professeur (cas ci-dessus).</li><li><strong>Distillation de données</strong> : le professeur écrit des milliers de réponses et d’explications, et l’élève est entraîné dessus comme sur un jeu de données. C’est la méthode la plus courante aujourd’hui.</li><li><strong>Distillation de raisonnement</strong> : l’élève apprend à reproduire les étapes de réflexion du professeur.</li></ul><h3>Pourquoi c’est important</h3><ul><li><strong>Coût</strong> : un modèle 10 à 50 fois plus petit coûte beaucoup moins cher à faire tourner.</li><li><strong>Vitesse</strong> : réponse plus rapide, parfois directement sur un téléphone ou un ordinateur portable.</li><li><strong>Énergie</strong> : moins de calcul, donc moins de CO2 (voir <a href="GreenAI.html" class="edu-inline-link"GreenAI')">IA et éco-conception</a>).</li><li><strong>Confidentialité</strong> : un petit modèle peut tourner en local, sans envoyer ses données.</li></ul><h3>Les limites</h3><ul><li>L’élève ne dépasse généralement pas le professeur : il hérite aussi de ses erreurs et de ses biais.</li><li>Il perd en capacité sur les tâches rares ou très complexes.</li><li>Il faut d’abord disposer d’un gros modèle, dont l’entraînement a déjà eu son coût.</li></ul><p>La distillation est l’une des briques de l’IA frugale, au même titre que la quantification et l’élagage (pruning).</p>
+            
+            <div class="seo-cta-bar">
+                <p>Envie d'explorer ce cours avec la navigation par chapitres et les autres labos interactifs ?</p>
+                <a class="seo-cta-btn" href="../#educational/distillation">Ouvrir dans le portail →</a>
+            </div>
+        </article>
+
+        <nav class="seo-pager" aria-label="Navigation entre cours">
+            <a href="inference_servers.html" class="pager-prev"><span class="pager-dir">← Cours précédent</span><span class="pager-title">4.3 Inférence, Serveurs et Continuous Batching</span></a>
+            <a href="illusion_conscience.html" class="pager-next"><span class="pager-dir">Cours suivant →</span><span class="pager-title">4.5 Illusion de conscience (LLM)</span></a>
+        </nav>
+
+        <footer class="seo-footer">
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+</footer>
+    </main>
+    <script defer src="../script/seo-page.js?v=1.0"></script>
+</body>
+</html>

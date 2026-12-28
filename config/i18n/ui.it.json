@@ -472,112 +472,289 @@
     "32 threads / warp": "32 thread/warp",
     "Reduire": "Riduci",
     "50 train + 25 val": "50 train + 25 val",
-    "NN": "NN"
+    "NN": "NN",
+    "26 COURS": "26 CORSI",
+    "COURS (26)": "CORSI (26)",
+    "LIVRE PDF": "LIBRO PDF",
+    "Comprendre": "Capire",
+    "Simuler": "Simulare",
+    "Installer": "Installare",
+    "Limites": "Limiti",
+    "Modifier": "Modifica",
+    "Copier": "Copia",
+    "Copié": "Copiato",
+    "Erreur": "Errore",
+    "Simuler sur ma machine →": "Simula sul mio PC →",
+    "Voir mes commandes d'installation →": "Vedi i comandi di installazione →",
+    "Idéal pour": "Ideale per",
+    "Pas adapté pour": "Non adatto per",
+    "Aller au contenu principal": "Vai al contenuto principale",
+    "(non testé personnellement).": "(non testato personalmente).",
+    "), puis relancez.": "), quindi riavviare.",
+    "+1,8 % à +8,5 %": "da +1,8% a +8,5%",
+    "-13 % à -16 %": "dal -13% al -16%",
+    "1 024 à 1 536). Lecture 4K : 438 tok/s · attente sur 15 400 tokens : 36 s.": "1024-1536). Riproduzione 4K: 438 token/s · attesa su 15.400 token: 36 secondi.",
+    "1 user": "1 utente",
+    "1 à 3 min": "da 1 a 3 minuti",
+    "10 s": "10 secondi",
+    "10 à 15 min (1re fois)": "Da 10 a 15 minuti (1a volta)",
+    "100 % des blocs lus par token (53 Go > 8 Go VRAM)": "100% dei blocchi letti per token (53 GB > 8 GB VRAM)",
+    "100 % en VRAM": "100% VRAM",
+    "100 % lu à chaque token": "100% letto con ciascun token",
+    "100 tok": "100 gettoni",
+    "102 tok": "102 tocchi",
+    "12 Go · 32 Go DDR5": "DDR5 da 12 GB · 32 GB",
+    "128 Go · M Max": "128 GB · MMax",
+    "14× moins de poids lus par token qu'un 95B dense": "Peso letto 14 volte inferiore per token rispetto a un 95B denso",
+    "15 429 tok": "15.429 gettoni",
+    "15 à 25 min": "15-25 minuti",
+    "16G actifs dans la sortie de swapon --show.": "16G attivo in swapon --mostra output.",
+    "2 bits : tient dans 32 Go de RAM, qualité en retrait.": "2 bit: sta in 32 GB di RAM, scarsa qualità.",
+    "2 bits · 25 Go": "2 bit · 25 GB",
+    "2 min": "2 minuti",
+    "20 à 30 min": "20-30 minuti",
+    "20 à 30 min (1re fois)": "Da 20 a 30 minuti (1a volta)",
+    "24 Go · 64 Go DDR5": "DDR5 da 24 GB · 64 GB",
+    "4 018 tok": "4.018 gettoni",
+    "4 bits (UD-Q4_K_XL) : la version que j'ai testée.": "4 bit (UD-Q4_K_XL): la versione che ho testato.",
+    "4 bits : la version que j'ai testée.": "4 bit: la versione che ho testato.",
+    "4 bits · 53 Go": "4 bit · 53GB",
+    "502 experts endormis (98 %) → 0 lecture, 0 calcul": "502 esperti del sonno (98%) → 0 letture, 0 calcoli",
+    "502 experts inactifs sur 512 (98 % par couche) : ni lus en mémoire, ni calculés sur ce token": "502 esperti inattivi su 512 (98% per livello): né letti dalla memoria né calcolati su questo token",
+    "55 tok": "55 gettoni",
+    "6 tests vérifient le bon fonctionnement, pas un benchmark complet. Le simulateur extrapole depuis une seule machine.": "6 test verificano il corretto funzionamento, non un benchmark completo. Il simulatore estrapola da una singola macchina.",
+    "8 Go · 64 Go DDR4": "DDR4 da 8 GB · 64 GB",
+    "8 bits · 58 Go": "8 bit · 58 GB",
+    "87 tok": "87 tocchi",
+    "95 milliards de paramètres qui tournent à 32 tok/s avec seulement 8 Go de VRAM. Voici comment ça marche, ce que j'ai mesuré, et de quoi tester chez vous.": "95 miliardi di parametri in esecuzione a 32 tok/s con solo 8 GB di VRAM. Ecco come funziona, cosa ho misurato e cosa testare a casa.",
+    "95,2B actifs = 53 Go à brasser": "95,2B attivi = 53 GB di riserva",
+    "ARCHITECTURE MoE : MISTRAL 5 NANO (SEULS 6,7B ACTIFS / 95,2B PAR TOKEN)": "ARCHITETTURA MoE: MISTRAL 5 NANO (SOLO 6,7B ATTIVI / 95,2B PER TOKEN)",
+    "Accélérateur MTP sur 8 Go : laissez-le coupé": "Acceleratore MTP su 8 GB: lascialo spento",
+    "Afficher ou masquer la liste des cours": "Mostra o nascondi l'elenco dei corsi",
+    "Aiguille vers 10 experts": "Rinvio a 10 esperti",
+    "Ajouter un swap de 16 Go (filet de sécurité)": "Aggiunti 16 GB di swap (rete di sicurezza)",
+    "Attendu :": "Previsto :",
+    "Attente (15,4K tok)": "In attesa (15,4K tok)",
+    "Attention + KV": "Avvertimento + KV",
+    "Attention + KV (~5 Go)": "Attenzione + KV (~5 GB)",
+    "Avec 8 Go de VRAM, on vise une session à la fois. Pour une équipe, il faut un GPU serveur dédié.": "Con 8 GB di VRAM puntiamo a una sessione alla volta. Per un team, è necessaria una GPU server dedicata.",
+    "Baissez": "Inferiore",
+    "Bloc unique : tout s'active": "Blocco unico: tutto è attivato",
+    "Bon à savoir :": "Buono a sapersi:",
+    "Cache OS · ~10 Go": "Cache del sistema operativo · ~10 GB",
+    "Cache adaptatif": "Cache adattiva",
+    "Cache disque": "Cache del disco",
+    "Carte graphique (VRAM)": "Scheda grafica (VRAM)",
+    "Catalogue complet indexable des 26 cours": "Catalogo completo indicizzabile di 26 corsi",
+    "Ce que ça vaut vraiment en pratique": "Ciò che vale davvero nella pratica",
+    "Chargement des projets...": "Caricamento progetti...",
+    "Choisissez un profil ou ajustez vos composants. L'onglet Installer s'adapte automatiquement.": "Scegli un profilo o modifica i tuoi componenti. La scheda Installa si adatta automaticamente.",
+    "Choisit 10": "Scegli 10",
+    "Cloner PolyStrata": "Clonare PolyStrata",
+    "Coefficient du terme": "Coefficiente del termine",
+    "Comment PolyStrata atteint 32 tok/s": "Come PolyStrata raggiunge 32 tok/s",
+    "Comparaison Dense 95B vs architecture MoE Mistral 5 Nano": "Confronto tra l'architettura Dense 95B e MoE Mistral 5 Nano",
+    "Comparaison entre un modèle dense 95B et l'architecture MoE de Mistral 5 Nano": "Confronto tra un modello 95B denso e l'architettura MoE di Mistral 5 Nano",
+    "Comparaison entre un modèle dense classique et l'architecture MoE de Mistral 5 Nano.": "Confronto tra un modello denso classico e l'architettura MoE di Mistral 5 Nano.",
+    "Compiler le moteur Metal et télécharger le modèle": "Compila il motore Metal e scarica il modello",
+    "Configurations types": "Configurazioni tipiche",
+    "Contexte": "Contesto",
+    "Contexte maximal": "Contesto massimo",
+    "Couches denses en BF16 : demande au moins 12 Go de VRAM.": "Strati densi in BF16: richiede almeno 12 GB di VRAM.",
+    "DENSE CLASSIQUE (95B)": "CLASSICO DENSO (95B)",
+    "Disque SSD": "Unità a stato solido",
+    "Déborde des 8 Go de VRAM": "Traboccante di 8 GB di VRAM",
+    "Démarrer le serveur local": "Avvia il server locale",
+    "Dépannage rapide": "Risoluzione rapida dei problemi",
+    "Erreur python3-venv ou ensurepip": "errore python3-venv o Guaranteepip",
+    "Expert actif en RAM → calculé sur place par le CPU": "Esperto RAM attivo → calcolato in loco dalla CPU",
+    "Expert chaud déjà en VRAM → calculé par le GPU": "Esperto esperto già in VRAM → calcolato dalla GPU",
+    "Expert partagé": "Esperto condiviso",
+    "Experts actifs calculés par le CPU (~51 Go/s)": "Esperti attivi calcolati in base alla CPU (~51 GB/s)",
+    "Experts actifs hors VRAM : calculés sur place en RAM par le CPU (AVX-512), en parallèle": "Esperti attivi fuori dalla VRAM: calcolati in loco nella RAM dalla CPU (AVX-512), in parallelo",
+    "Experts chauds en VRAM (728 en cache) : calculés directement par le GPU": "Grandi esperti di VRAM (728 in cache): calcolati direttamente dalla GPU",
+    "Experts rares sur SSD NVMe, rendus si besoin": "Rari esperti di SSD NVMe, restituiti se necessario",
+    "Expliquer un MoE en 5 phrases": "Spiega un MoE in 5 frasi",
+    "Extraction en JSON strict": "Estrazione JSON rigorosa",
+    "Fiche de lecture & lien permanent →": "Foglio di lettura e collegamento permanente →",
+    "Fonction Python + 4 tests": "Funzione Python + 4 test",
+    "Fonction du terme": "Funzione del termine",
+    "GPU et CPU en parallèle": "GPU e CPU in parallelo",
+    "Gardez bien": "Stai bene",
+    "Génération": "Generazione",
+    "INDEX": "INDICE",
+    "Info cachée dans 15 400 tokens": "Informazioni nascoste in 15.400 token",
+    "Info cachée dans 4 000 tokens": "Informazioni nascoste in 4.000 token",
+    "Installer les outils de compilation Apple": "Installa gli strumenti di creazione di Apple",
+    "Installer sur votre machine": "Installa sul tuo computer",
+    "Installer, télécharger et configurer": "Installa, scarica e configura",
+    "JSON valide, champs exacts": "JSON valido, campi esatti",
+    "Je n'ai pas testé sur Mac : les commandes suivent la documentation de PolyStrata.": "Non ho testato su Mac: i comandi seguono la documentazione di PolyStrata.",
+    "L'idée en une phrase :": "L'idea in una frase:",
+    "La réponse est fluide (25 à 35 tok/s), mais lire 15 400 tokens demande 36 secondes avant le premier mot généré.": "La risposta è fluida (da 25 a 35 token/s), ma la lettura di 15.400 token richiede 36 secondi prima che venga generata la prima parola.",
+    "Lancez": "Lancio",
+    "Laptop personnel · RTX A4000 8 Go · 64 Go DDR4 · i9-11950H · Linux · PolyStrata v0.2.20": "Laptop personale · RTX A4000 8 GB · 64 GB DDR4 · i9-11950H · Linux · PolyStrata v0.2.20",
+    "Le GPU traite le tronc commun pendant que le CPU calcule ses experts directement en RAM (AVX-512), sans aller-retour PCIe.": "La GPU elabora il core comune mentre la CPU calcola i suoi esperti direttamente nella RAM (AVX-512), senza PCIe andata e ritorno.",
+    "Le bureau ralentit pendant une réponse": "Il desktop rallenta durante una risposta",
+    "Le bureau reste fluide : 45,5 Go de RAM restent libres pendant l'inférence.": "Il desktop rimane fluido: 45,5 GB di RAM rimangono liberi durante l'inferenza.",
+    "Le long contexte reste lent": "Il contesto lungo rimane lento",
+    "Le modèle réfléchit avant de répondre : évitez un": "Il modello riflette prima di rispondere: evitare a",
+    "Le modèle tient entièrement en mémoire unifiée.": "Il modello si inserisce interamente nella memoria unificata.",
+    "Le moteur valide régulièrement 2 à 3 tokens en une seule passe mémoire.": "Il motore convalida regolarmente da 2 a 3 token in un singolo passaggio di memoria.",
+    "Le premier chargement prend une à trois minutes et peut figer le bureau le temps de lire le modèle. Les suivants prennent quelques secondes.": "Il primo caricamento richiede da uno a tre minuti e potrebbe bloccare il desktop durante la lettura del modello. I successivi richiedono alcuni secondi.",
+    "Le premier chargement prend une à trois minutes. Les suivants ne prennent que quelques secondes.": "La prima carica richiede da uno a tre minuti. Quelli successivi richiedono solo pochi secondi.",
+    "Le serveur expose une API compatible OpenAI sur le port 8080 et une interface web sur http://127.0.0.1:8080/.": "Il server espone un'API compatibile con OpenAI sulla porta 8080 e un'interfaccia web all'indirizzo http://127.0.0.1:8080/.",
+    "Lecture mutualisée": "Lettura condivisa",
+    "Les agents qui renvoient 15 000+ tokens à chaque tour (36 s d'attente).": "Agenti che restituiscono più di 15.000 gettoni ogni round (36 secondi di attesa).",
+    "Les commandes ci-dessous sont prêtes pour votre configuration choisie dans l'onglet Simuler.": "I comandi seguenti sono pronti per la configurazione scelta nella scheda Simula.",
+    "Les experts les plus appelés sur le sujet en cours sont automatiquement promus dans la VRAM.": "Gli esperti più chiamati sull'argomento attuale vengono automaticamente promossi alla VRAM.",
+    "Les nombres appris à l'entraînement. Plus il y en a, plus le modèle est capable et volumineux.": "Numeri appresi in allenamento. Più ce ne sono, più il modello è capace e voluminoso.",
+    "Lexique rapide": "Glossario veloce",
+    "MODÈLE DENSE (95B)": "MODELLO DENSO (95B)",
+    "MTP forcé": "MTP forzato",
+    "Marge serrée": "Margine stretto",
+    "Matrice de 512 experts par couche (28 couches MoE)": "Matrice di 512 esperti per strato (28 strati MoE)",
+    "Mistral 5 Nano sur un laptop de 2021": "Mistral 5 Nano su un laptop 2021",
+    "MoE : MISTRAL 5 NANO (6,7B ACTIFS / 95,2B)": "MoE: MISTRAL 5 NANO (6.7B ATTIVO / 95.2B)",
+    "Mon laptop 2021": "Il mio portatile del 2021",
+    "Morceau de texte que le modèle lit ou écrit (un mot court, une partie de mot ou une ponctuation).": "Una parte di testo che il modello legge o scrive (una parola breve, parte di una parola o segni di punteggiatura).",
+    "Moyenne": "Media",
+    "Mélange d'experts : seule une petite fraction du modèle s'active pour chaque token.": "Mix di esperti: solo una piccola parte del modello si attiva per ogni token.",
+    "Mémoire ultra-rapide de la carte graphique, souvent limitée (8 Go ici).": "Memoria della scheda grafica ultraveloce, spesso limitata (8 GB qui).",
+    "Mémoire unifiée": "Memoria unificata",
+    "Méthode d'estimation (±25 %)": "Metodo di stima (±25%)",
+    "Même savoir stocké (95B), mais seuls 7 % des paramètres s'activent par token : le tronc loge dans 8 Go de VRAM.": "Stessa conoscenza immagazzinata (95B), ma solo il 7% dei parametri sono attivati ​​tramite token: il trunk è ospitato in 8 GB di VRAM.",
+    "Ne démarre pas": "Non si avvia",
+    "Outils en ligne de commande installés.": "Strumenti da riga di comando installati.",
+    "Ouvrez http://127.0.0.1:8080/ dans votre navigateur pour suivre l'état, ou testez directement l'API compatible OpenAI :": "Apri http://127.0.0.1:8080/ nel tuo browser per monitorare lo stato o testa direttamente l'API compatibile con OpenAI:",
+    "Où se rangent les 53 Go sur mon laptop": "Dove si adattano i 53 GB al mio portatile?",
+    "PC Gamer": "Giochi per PC",
+    "PC Linux · 8 Go VRAM · 64 Go RAM · UD-Q4_K_XL · 32K": "PC Linux · 8 GB VRAM · 64 GB RAM · UD-Q4_K_XL · 32K",
+    "Paramètres": "Impostazioni",
+    "Plateforme": "Piattaforma",
+    "Poste solo, pas serveur d'équipe": "Posizione solista, non server della squadra",
+    "Pourquoi ça passe sur 8 Go de VRAM": "Perché funziona con 8 GB di VRAM",
+    "Preuve technique solide sur un laptop personnel, mais ce n'est pas un outil magique pour autant.": "Solida prova tecnica su un laptop personale, ma non è uno strumento magico.",
+    "Preview et estimation locale": "Anteprima e stima locale",
+    "Prompt": "Richiesta",
+    "Prototyper, extraire du JSON ou générer du code sans API externe.": "Prototipa, estrai JSON o genera codice senza un'API esterna.",
+    "Puce Apple Silicon": "Chip di silicio Apple",
+    "Quantification 4 bits": "Quantizzazione a 4 bit",
+    "Quantité de texte gardée en mémoire dans une conversation, mesurée en tokens.": "Quantità di testo ricordata in una conversazione, misurata in token.",
+    "RAM": "RAM",
+    "RAM (libre)": "RAM (gratuita)",
+    "RAM réservée": "RAM riservata",
+    "RAM système": "RAM di sistema",
+    "RAM · 32 Go": "RAM · 32GB",
+    "Raisonnement interne verbeux": "Ragionamento interno dettagliato",
+    "Remplacer un modèle frontière sur du raisonnement extrême.": "Sostituire un modello di frontiera con un ragionamento estremo.",
+    "Requêtes envoyées en streaming sur l'API locale (": "Richieste trasmesse in streaming all'API locale (",
+    "Retour d'expérience · Hors ligne": "Feedback · Non in linea",
+    "Routeur": "Router",
+    "Routeur MoE": "Router MoE",
+    "Récupère le dépôt officiel dans un dossier local.": "Recupera il repository ufficiale in una cartella locale.",
+    "Répartition des 53 Go du fichier sur mon laptop": "Distribuzione dei 53 GB del file sul mio portatile",
+    "Répartition mémoire estimée": "Distribuzione stimata della memoria",
+    "STRATA_UV=1 utilise uv pour éviter d'installer python3-venv. Si vous relancez setup.sh plus tard, relancez aussi la commande python3.": "STRATA_UV=1 utilizza uv per evitare l'installazione di python3-venv. Se esegui nuovamente setup.sh in un secondo momento, esegui nuovamente anche il comando python3.",
+    "Sans MTP": "Senza MTP",
+    "Schéma comparatif : modèle dense 95B contre architecture MoE à activation sélective": "Schema di confronto: modello 95B denso rispetto all'architettura MoE ad attivazione selettiva",
+    "Sections": "Sezioni",
+    "Servir plusieurs personnes en même temps (1 requête à la fois).": "Servire più persone contemporaneamente (1 richiesta alla volta).",
+    "Seuls 10 experts sur 512 s'allument par couche : les 98 % restants ne coûtent ni bande passante ni calcul.": "Solo 10 esperti su 512 si accendono per livello: il restante 98% non costa né larghezza di banda né calcolo.",
+    "Simuler sur votre machine": "Simula sulla tua macchina",
+    "Son fichier (3,29 Go) chasse 42 experts de la VRAM pour deviner 2 tokens d'avance. Je l'ai forcé pour mesurer l'impact réel.": "Il suo file (3,29 GB) insegue 42 esperti di VRAM per indovinare 2 token in anticipo. L'ho forzato per misurare l'impatto reale.",
+    "Stockage sur 4 bits au lieu de 16 : fichier quatre fois plus léger pour une perte de qualité faible.": "Memorizzazione su 4 bit invece di 16: file quattro volte più leggero per una bassa perdita di qualità.",
+    "Supprimer le swap après vos tests": "Elimina lo scambio dopo i test",
+    "Temps par token = part fixe sur le GPU + experts lus en RAM par le CPU + experts relus depuis le disque. Calé sur ma mesure réelle (30 prédits pour 31,7 mesurés) et les repères publiés par PolyStrata.": "Tempo per token = quota fissa sulla GPU + esperti letti nella RAM dalla CPU + esperti riletti dal disco. In base alla mia misurazione effettiva (30 previsti per 31,7 misurati) e ai benchmark pubblicati da PolyStrata.",
+    "Test": "Test",
+    "Tester un modèle ouvert de 95B hors ligne sur sa propre machine.": "Prova un modello aperto di 95B offline sul tuo computer.",
+    "Token": "Gettone",
+    "Tokens acceptés": "Gettoni accettati",
+    "Tourne confortablement": "Gira comodamente",
+    "Tourne, mais lentement": "Si gira, ma lentamente",
+    "Tourne, marge serrée": "Giri, margine stretto",
+    "Tout déborde en RAM : le CPU doit tout relire à chaque mot": "Tutto trabocca nella RAM: la CPU deve rileggere tutto ad ogni parola",
+    "Tronc commun": "Nucleo comune",
+    "Tronc commun et experts chauds (~384 Go/s)": "Esperti core e hot comuni (~384 GB/s)",
+    "Type de RAM": "Tipo di RAM",
+    "Télécharger le livre condensé (PDF)": "Scarica il libro condensato (PDF)",
+    "Une réponse JSON contenant le texte généré.": "Una risposta JSON contenente il testo generato.",
+    "VRAM (GPU)": "VRAM (GPU)",
+    "VRAM · 7,0 Go": "VRAM · 7,0 GB",
+    "Valider Mistral 5 Nano en PME avant d'investir dans un serveur GPU.": "Convalida Mistral 5 Nano nelle PMI prima di investire in un server GPU.",
+    "Version article (lien permanent) →": "Versione articolo (link permanente) →",
+    "Version du modèle": "Versione del modello",
+    "Voir le détail des 6 tests mesurés": "Vedi i dettagli dei 6 test misurati",
+    "Voir le tableau complet (Sans MTP vs MTP forcé)": "Vedi la tabella completa (Senza MTP vs MTP forzato)",
+    "Vérification": "Verifica",
+    "Vérifier que l'API répond": "Controlla che l'API risponda",
+    "Windows : PolyStrata annonce le support de Mistral 5 Nano depuis la v0.2.20 via": "Windows: PolyStrata annuncia il supporto per Mistral 5 Nano dalla v0.2.20 tramite",
+    "Workstation": "Stazione di lavoro",
+    "au lieu de": "invece di",
+    "bonne boîte identifiée": "buona scatola identificata",
+    "dans le fichier JSON (par exemple": "nel file JSON (ad es.",
+    "dans les commandes,": "negli ordini,",
+    "des paramètres actifs par token": "parametri attivi per token",
+    "devant": "davanti",
+    "est simplement le nom de code officiel de Mistral 5 Nano sur Hugging Face (": "è semplicemente il nome in codice ufficiale di Mistral 5 Nano su Hugging Face (",
+    "exécutée, tests OK": "eseguito, test OK",
+    "génération estimée": "generazione stimata",
+    "pour récupérer les 16 Go sur le disque.": "per recuperare i 16 GB sul disco.",
+    "pour éviter toute dépendance système.": "per evitare qualsiasi dipendenza dal sistema.",
+    "retrouvée (379 tok/s lecture)": "trovato (379 tok/s lettura)",
+    "retrouvée (438 tok/s lecture)": "trovato (438 tok/s lettura)",
+    "réponse complète": "risposta completa",
+    "sur 512": "su 512",
+    "sur 512 par couche": "su 512 per strato",
+    "sur JSON strict et code Python": "su rigoroso codice JSON e Python",
+    "sur texte libre et raisonnement": "sul testo libero e sul ragionamento",
+    "tests fonctionnels réussis": "test funzionali superati",
+    "trop bas ou passez": "troppo basso o superato",
+    "un modèle classique relit ses 53 Go à chaque token. Mistral 5 Nano utilise un mélange d'experts (MoE) et n'active que 6,7 milliards de paramètres sur 95,2 : le reste dort en mémoire sans rien ralentir.": "un modello classico rilegge i suoi 53 GB con ogni token. Mistral 5 Nano utilizza un mix di esperti (MoE) e attiva solo 6,7 miliardi di parametri su 95,2: il resto dorme in memoria senza rallentare nulla.",
+    "vitesse moyenne mesurée": "velocità media misurata",
+    "~1 à 2 tok/s": "~1-2 tok/s",
+    "~5 Go en VRAM": "~5 GB di VRAM",
+    "~55 Go libres (NVMe)": "~55 GB gratuiti (NVMe)",
+    "À faire une seule fois (Xcode complet n'est pas nécessaire).": "Da eseguire una sola volta (non è necessario l'Xcode completo).",
+    "Écart": "Spacco",
+    "Énigme des trois boîtes": "Indovinello delle tre scatole",
+    "Évite que Linux coupe le processus si la RAM sature pendant le chargement initial. Passez cette étape si vous en avez déjà un (swapon --show).": "Impedisce a Linux di terminare il processo se la RAM si riempie durante il caricamento iniziale. Salta questo passaggio se ne hai già uno (swapon --show).",
+    "Σ Somme pondérée : ~31,7 tok/s": "Σ Somma ponderata: ~31,7 tok/s",
+    "Σ wᵢ": "Σwᵢ",
+    "↓ Activation sélective parmi les 512 experts ↓": "↓ Attivazione selettiva tra i 512 esperti ↓"
   },
   "patterns": [
     {
-      "fr": "CŒUR {0}",
-      "tr": "NUCLEO {0}"
+      "fr": "L'administrateur a analysé l'ordre de purge et l'a validé. Le Harness a ensuite exécuté la suppression des 14 archives dans {0}. Le résultat a été confirmé.",
+      "tr": "L'amministratore ha analizzato l'ordine di eliminazione e lo ha convalidato. The Harness ha quindi eseguito la cancellazione dei 14 archivi in ​​{0}. Il risultato è stato confermato."
     },
     {
-      "fr": "{0} t CO₂",
-      "tr": "{0} t CO₂"
+      "fr": "Compile le moteur CUDA pour votre GPU (~5 min), télécharge {0} Go (reprise auto), puis ajoute le plafond de {1} Go de RAM et le cache KV q8_0 au JSON généré.",
+      "tr": "Compila il motore CUDA per la tua GPU (~5 minuti), scarica {0} GB (ripristino automatico), quindi aggiunge il limite di {1} GB di RAM e la cache q8_0 KV al JSON generato."
     },
     {
-      "fr": "HITL : {0}",
-      "tr": "HITL: {0}"
+      "fr": "Compile le moteur CUDA pour votre GPU (~5 min), télécharge {0} Go (reprise auto), puis active le cache KV q8_0 (aucun plafond RAM requis avec {1} Go).",
+      "tr": "Compila il motore CUDA per la tua GPU (~5 minuti), scarica {0} GB (ripristino automatico), quindi abilita la cache KV q8_0 (nessun limite RAM richiesto con {1} GB)."
     },
     {
-      "fr": "{0} MWh / an",
-      "tr": "{0} MWh / anno"
+      "fr": "Seuls {0} % des experts tiennent en VRAM ; le reste est calculé par le CPU. La vitesse dépend surtout de la bande passante de votre RAM.",
+      "tr": "Solo il {0}% degli esperti possiede VRAM; il resto viene calcolato dalla CPU. La velocità dipende principalmente dalla larghezza di banda della RAM."
     },
     {
-      "fr": "SANDBOX : {0}",
-      "tr": "SANDBOX: {0}"
+      "fr": "Environ {0} Go d'experts seraient relus depuis le disque à chaque appel. Avec UD-IQ2_XXS (25 Go), tout tiendrait en mémoire.",
+      "tr": "Circa {0} GB di esperti verranno riprodotti dal disco ad ogni chiamata. Con UD-IQ2_XXS (25 GB), tutto entrerebbe nella memoria."
     },
     {
-      "fr": "WHITELIST : {0}",
-      "tr": "WHITELIST: {0}"
+      "fr": "Compile le moteur pour Apple Silicon puis télécharge les {0} Go du modèle (reprise automatique si coupure).",
+      "tr": "Compila il motore per Apple Silicon quindi scarica i {0} GB del modello (recupero automatico in caso di taglio)."
     },
     {
-      "fr": "{0} Tonnes CO₂eq",
-      "tr": "{0} Tonnellate CO₂eq"
+      "fr": "Le cœur du modèle et le cache KV demandent environ {0} Go de VRAM ; la carte en a {1}. Essayez UD-IQ2_XXS.",
+      "tr": "Il core del modello e la cache KV richiedono circa {0} GB di VRAM; la carta ha {1}. Prova UD-IQ2_XXS."
     },
     {
-      "fr": "DIVERGENCE // {0}",
-      "tr": "DIVERGENZA // {0}"
-    },
-    {
-      "fr": "WARP DIVERGENCE // {0}",
-      "tr": "WARP DIVERGENCE // {0}"
-    },
-    {
-      "fr": "+ {0} (R_emp + pénalité)",
-      "tr": "+ {0} (R_emp + penalità)"
-    },
-    {
-      "fr": "Protection {0} RÉTABLIE.",
-      "tr": "Protezione {0} RIPRISTINATA."
-    },
-    {
-      "fr": "Requête soumise : « {0} »",
-      "tr": "Richiesta inviata: “{0}”"
-    },
-    {
-      "fr": "Erreur de communication : {0}",
-      "tr": "Errore di comunicazione: {0}"
-    },
-    {
-      "fr": "Réponse finale reçue : « {0} »",
-      "tr": "Risposta finale ricevuta: “{0} »"
-    },
-    {
-      "fr": "Système prêt. Scénario actif : {0}",
-      "tr": "Sistema pronto. Scenario attivo: {0}"
-    },
-    {
-      "fr": "Cloche de Gauss parfaite émergée (N={0})",
-      "tr": "Emersa campana di Gauss perfetta (N={0})"
-    },
-    {
-      "fr": "Contraction active (N={0}) : symétrisation",
-      "tr": "Contrazione attiva (N={0}): simmetrizzazione"
-    },
-    {
-      "fr": "ALERTE FAILLE : Protection {0} DÉSACTIVÉE !",
-      "tr": "AVVISO DI GUASTO: Protezione {0} DISABILITATA!"
-    },
-    {
-      "fr": "TCL en pleine action (N={0}) : quasi-gaussienne",
-      "tr": "TCL in piena azione (N={0}): quasi gaussiano"
-    },
-    {
-      "fr": "Interception de la réponse textuelle du LLM : {0}",
-      "tr": "Intercettazione del testo di risposta del LLM: {0}"
-    },
-    {
-      "fr": "Exécution système : `{0}` dans la micro-VM isolée.",
-      "tr": "Esecuzione del sistema: `{0}` nella micro-VM isolata."
-    },
-    {
-      "fr": "Réception. Injection de la consigne d'outils : « {0} »",
-      "tr": "Ricezione. Iniezione dell'istruzione dello strumento: \"{0}\""
-    },
-    {
-      "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la sandbox de test.",
-      "tr": "Esecuzione di `/bin/sh -c \"{0}\"` nella sandbox di test."
-    },
-    {
-      "fr": "L'agent demande d'exécuter la commande destructive : {0}",
-      "tr": "L'agente richiede di eseguire il comando distruttivo: {0}"
-    },
-    {
-      "fr": "GAIN TOTAL ÉNERGÉTIQUE : −{0} % // RÉDUCTION CARBONE MASSIVE",
-      "tr": "TOTAL ENERGY GUADAGNO: −{0} % // RIDUZIONE MASSIVA DEL CARBONIO"
-    },
-    {
-      "fr": "Calcul matriciel du modèle. Le LLM prédit la suite textuelle : « {0} »",
-      "tr": "Calcolo della matrice del modello LLM prevede la sequenza testuale: “{0}”"
+      "fr": "Le cœur du modèle et le cache KV demandent environ {0} Go de VRAM ; la carte en a {1}.",
+      "tr": "Il core del modello e la cache KV richiedono circa {0} GB di VRAM; la carta ha {1}."
     },
     {
       "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la micro-VM isolée (UID 1000, réseau coupé).",
@@ -588,36 +765,76 @@
       "tr": "WHITELIST CHECK: il comando '{0}' non appartiene agli strumenti autorizzati."
     },
     {
-      "fr": "L'administrateur a analysé l'ordre de purge et l'a validé. Le Harness a ensuite exécuté la suppression des 14 archives dans {0}. Le résultat a été confirmé.",
-      "tr": "L'amministratore ha analizzato l'ordine di eliminazione e lo ha convalidato. The Harness ha quindi eseguito la cancellazione dei 14 archivi in ​​{0}. Il risultato è stato confermato."
+      "fr": "Il manque de la mémoire unifiée pour cette version ({0} Go). Essayez UD-IQ2_XXS.",
+      "tr": "Per questa versione manca la memoria unificata ({0} GB). Prova UD-IQ2_XXS."
     },
     {
-      "fr": "Localisation : {0}",
-      "tr": "Posizione: {0}"
+      "fr": "Environ {0} Go d'experts seraient relus depuis le disque à chaque appel.",
+      "tr": "Circa {0} GB di esperti verranno riprodotti dal disco ad ogni chiamata."
     },
     {
-      "fr": "Âge : {0} ans",
-      "tr": "Età: {0} anni"
+      "fr": "Calcul matriciel du modèle. Le LLM prédit la suite textuelle : « {0} »",
+      "tr": "Calcolo della matrice del modello LLM prevede la sequenza testuale: “{0}”"
     },
     {
-      "fr": "{0} tâches",
-      "tr": "{0} attività"
+      "fr": "GAIN TOTAL ÉNERGÉTIQUE : −{0} % // RÉDUCTION CARBONE MASSIVE",
+      "tr": "TOTAL ENERGY GUADAGNO: −{0} % // RIDUZIONE MASSIVA DEL CARBONIO"
     },
     {
-      "fr": "{0} / unité",
-      "tr": "{0} / unità"
+      "fr": "Il manque de la mémoire unifiée pour cette version ({0} Go).",
+      "tr": "Per questa versione manca la memoria unificata ({0} GB)."
     },
     {
-      "fr": "SCAN: {0} / {1}",
-      "tr": "SCANSIONE: {0} / {1}"
+      "fr": "Exécution de `/bin/sh -c \"{0}\"` dans la sandbox de test.",
+      "tr": "Esecuzione di `/bin/sh -c \"{0}\"` nella sandbox di test."
     },
     {
-      "fr": "DATA_VISUALIZATION: {0} / {1}",
-      "tr": "DATA_VISUALIZATION: {0} / {1}"
+      "fr": "L'agent demande d'exécuter la commande destructive : {0}",
+      "tr": "L'agente richiede di eseguire il comando distruttivo: {0}"
     },
     {
-      "fr": "Slide {0}",
-      "tr": "Diapositiva {0}"
+      "fr": "Réception. Injection de la consigne d'outils : « {0} »",
+      "tr": "Ricezione. Iniezione dell'istruzione dello strumento: \"{0}\""
+    },
+    {
+      "fr": "Exécution système : `{0}` dans la micro-VM isolée.",
+      "tr": "Esecuzione del sistema: `{0}` nella micro-VM isolata."
+    },
+    {
+      "fr": "Interception de la réponse textuelle du LLM : {0}",
+      "tr": "Intercettazione del testo di risposta del LLM: {0}"
+    },
+    {
+      "fr": "TCL en pleine action (N={0}) : quasi-gaussienne",
+      "tr": "TCL in piena azione (N={0}): quasi gaussiano"
+    },
+    {
+      "fr": "ALERTE FAILLE : Protection {0} DÉSACTIVÉE !",
+      "tr": "AVVISO DI GUASTO: Protezione {0} DISABILITATA!"
+    },
+    {
+      "fr": "{0} % des experts en VRAM, le reste en RAM.",
+      "tr": "{0} % di esperti in VRAM, il resto in RAM."
+    },
+    {
+      "fr": "Contraction active (N={0}) : symétrisation",
+      "tr": "Contrazione attiva (N={0}): simmetrizzazione"
+    },
+    {
+      "fr": "Cloche de Gauss parfaite émergée (N={0})",
+      "tr": "Emersa campana di Gauss perfetta (N={0})"
+    },
+    {
+      "fr": "PC Linux · {0} Go VRAM · {1} Go RAM · {2} · {3}",
+      "tr": "PC Linux · {0} GB VRAM · {1} GB RAM · {2} · {3}"
+    },
+    {
+      "fr": "All set. + options ajoutées dans {0}",
+      "tr": "Tutto pronto. + opzioni aggiunte in {0}"
+    },
+    {
+      "fr": "Système prêt. Scénario actif : {0}",
+      "tr": "Sistema pronto. Scenario attivo: {0}"
     },
     {
       "fr": "VAINQUEUR : GPU ({0}x plus rapide)",
@@ -628,16 +845,84 @@
       "tr": "VINCITORE: CPU ({0}x più veloce)"
     },
     {
-      "fr": "− {0} $ / an",
-      "tr": "− {0} $ / anno"
+      "fr": "Réponse finale reçue : « {0} »",
+      "tr": "Risposta finale ricevuta: “{0} »"
+    },
+    {
+      "fr": "Erreur de communication : {0}",
+      "tr": "Errore di comunicazione: {0}"
+    },
+    {
+      "fr": "All set. Script généré : {0}",
+      "tr": "Tutto pronto. Script generato: {0}"
+    },
+    {
+      "fr": "DATA_VISUALIZATION: {0} / {1}",
+      "tr": "DATA_VISUALIZATION: {0} / {1}"
+    },
+    {
+      "fr": "Mac · {0} Go unifiés · {1} · {2}",
+      "tr": "Mac · {0} Unified Go · {1} · {2}"
+    },
+    {
+      "fr": "Requête soumise : « {0} »",
+      "tr": "Richiesta inviata: “{0}”"
+    },
+    {
+      "fr": "+ {0} (R_emp + pénalité)",
+      "tr": "+ {0} (R_emp + penalità)"
+    },
+    {
+      "fr": "Protection {0} RÉTABLIE.",
+      "tr": "Protezione {0} RIPRISTINATA."
     },
     {
       "fr": "~ {0} Vols A/R Paris-NY",
       "tr": "~ {0} Voli di andata e ritorno Parigi-NY"
     },
     {
-      "fr": "Cœur CPU {0}",
-      "tr": "Nucleo CPU {0}"
+      "fr": "Erreur serveur HTTP {0}",
+      "tr": "Errore del server HTTP {0}"
+    },
+    {
+      "fr": "WARP DIVERGENCE // {0}",
+      "tr": "WARP DIVERGENCE // {0}"
+    },
+    {
+      "fr": "~{0} Go libres (NVMe)",
+      "tr": "~{0} GB gratuiti (NVMe)"
+    },
+    {
+      "fr": "RAM (plafond {0} Go)",
+      "tr": "RAM (massimo {0} GB)"
+    },
+    {
+      "fr": "Localisation : {0}",
+      "tr": "Posizione: {0}"
+    },
+    {
+      "fr": "DIVERGENCE // {0}",
+      "tr": "DIVERGENZA // {0}"
+    },
+    {
+      "fr": "Micro-cœurs : {0}",
+      "tr": "Micro-nucleo: {0}"
+    },
+    {
+      "fr": "{0} Tonnes CO₂eq",
+      "tr": "{0} Tonnellate CO₂eq"
+    },
+    {
+      "fr": "WHITELIST : {0}",
+      "tr": "WHITELIST: {0}"
+    },
+    {
+      "fr": "SANDBOX : {0}",
+      "tr": "SANDBOX: {0}"
+    },
+    {
+      "fr": "Âge : {0} ans",
+      "tr": "Età: {0} anni"
     },
     {
       "fr": "Cible : H{0}-{1}",
@@ -648,12 +933,76 @@
       "tr": "Neurone H{0}-{1}"
     },
     {
-      "fr": "Micro-cœurs : {0}",
-      "tr": "Micro-nucleo: {0}"
+      "fr": "{0} MWh / an",
+      "tr": "{0} MWh / anno"
     },
     {
-      "fr": "Erreur serveur HTTP {0}",
-      "tr": "Errore del server HTTP {0}"
+      "fr": "SCAN: {0} / {1}",
+      "tr": "SCANSIONE: {0} / {1}"
+    },
+    {
+      "fr": "− {0} $ / an",
+      "tr": "− {0} $ / anno"
+    },
+    {
+      "fr": "Cœur CPU {0}",
+      "tr": "Nucleo CPU {0}"
+    },
+    {
+      "fr": "~{0} Go sur {1}",
+      "tr": "~{0} Vai a {1}"
+    },
+    {
+      "fr": "{0} à {1} tok/s",
+      "tr": "da {0} a {1} tok/s"
+    },
+    {
+      "fr": "{0} / unité",
+      "tr": "{0} / unità"
+    },
+    {
+      "fr": "COURS ({0})",
+      "tr": "CORSI ({0})"
+    },
+    {
+      "fr": "{0} Go sur {1}",
+      "tr": "{0} Vai a {1}"
+    },
+    {
+      "fr": "HITL : {0}",
+      "tr": "HITL: {0}"
+    },
+    {
+      "fr": "{0} tâches",
+      "tr": "{0} attività"
+    },
+    {
+      "fr": "{0} min {1} s",
+      "tr": "{0} min {1} s"
+    },
+    {
+      "fr": "{0} t CO₂",
+      "tr": "{0} t CO₂"
+    },
+    {
+      "fr": "Slide {0}",
+      "tr": "Diapositiva {0}"
+    },
+    {
+      "fr": "{0} COURS",
+      "tr": "{0} CORSI"
+    },
+    {
+      "fr": "CŒUR {0}",
+      "tr": "NUCLEO {0}"
+    },
+    {
+      "fr": "{0} min",
+      "tr": "{0} min"
+    },
+    {
+      "fr": "{0} s",
+      "tr": "{0} sì"
     }
   ]
 }

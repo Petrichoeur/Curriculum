@@ -48,7 +48,11 @@ async function loadGlobalConfig() {
 }
 
 function handleRouting() {
-    let hash = window.location.hash.substring(1) || 'home';
+    const rawHash = window.location.hash.substring(1) || 'home';
+    const slashIdx = rawHash.indexOf('/');
+    let hash = slashIdx === -1 ? rawHash : rawHash.slice(0, slashIdx);
+    const subId = slashIdx === -1 ? '' : decodeURIComponent(rawHash.slice(slashIdx + 1));
+
     const targetSection = document.getElementById(hash);
     if (!targetSection) hash = 'home';
 
@@ -61,13 +65,21 @@ function handleRouting() {
     const cw = document.querySelector('.content-wrapper');
     if (cw) cw.scrollTop = 0;
 
-    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(el => {
+        el.classList.remove('active');
+        el.removeAttribute('aria-current');
+    });
     const activeLink = document.querySelector(`.nav-link[href="#${hash}"]`);
 
     if (activeLink) {
         activeLink.classList.add('active');
+        activeLink.setAttribute('aria-current', 'page');
         const moduleName = activeLink.getAttribute('data-module');
-        if (!moduleName || moduleName === 'DigitalTwin') return;
+        if (moduleName === 'DigitalTwin' && window.DigitalTwin && typeof window.DigitalTwin.onActivate === 'function') {
+            window.DigitalTwin.onActivate();
+            return;
+        }
+        if (!moduleName) return;
 
         const mod = window[moduleName];
         if (!mod || typeof mod.init !== 'function') return;
@@ -76,16 +88,26 @@ function handleRouting() {
         // MLPStudio est autonome et ne prend pas de config.
         if (mod.needsConfig && !globalConfig) return;
 
+        const afterInit = () => {
+            if (hash === 'educational' && subId && window.Educational && typeof window.Educational.loadCourse === 'function') {
+                window.Educational.loadCourse(subId);
+            }
+        };
+
         // init() est async sur Projects/Educational : sans ce garde-fou,
         // deux navigations rapides initialisent deux fois (DOM dupliqué,
         // listeners clavier dupliqués).
         if (mod.initPromise) {
             mod.initPromise.then(() => {
-                if (!mod.isInitialized) mod.init(globalConfig);
-            });
+                if (!mod.isInitialized) return mod.init(globalConfig);
+            }).then(afterInit);
             return;
         }
-        if (!mod.isInitialized) mod.init(globalConfig);
+        if (!mod.isInitialized) {
+            Promise.resolve(mod.init(globalConfig)).then(afterInit);
+        } else {
+            afterInit();
+        }
     }
 }
 
@@ -250,7 +272,22 @@ function initNeuralNetwork() {
         rafId = requestAnimationFrame(animate);
     }
 
+    const reducedMotionMq = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+
+    function drawStatic() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+            particles[i].draw();
+        }
+    }
+
     function start() {
+        if (reducedMotionMq && reducedMotionMq.matches) {
+            drawStatic();
+            return;
+        }
         if (rafId) return;
         rafId = requestAnimationFrame(animate);
     }
@@ -262,12 +299,25 @@ function initNeuralNetwork() {
     }
 
     // rAF est déjà throttlé par le navigateur quand l'onglet est caché, mais on
-    // libère réellement le CPU (O(n²) sur ~130 particules) en arrière-plan.
+    // libère réellement le CPU (O(n²) sur ~110 particules) en arrière-plan.
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop(); else start();
     });
+    if (reducedMotionMq && typeof reducedMotionMq.addEventListener === 'function') {
+        reducedMotionMq.addEventListener('change', () => {
+            if (reducedMotionMq.matches) {
+                stop();
+                drawStatic();
+            } else if (!document.hidden) {
+                start();
+            }
+        });
+    }
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', () => {
+        resize();
+        if (reducedMotionMq && reducedMotionMq.matches) drawStatic();
+    });
     resize();
     start();
 }
