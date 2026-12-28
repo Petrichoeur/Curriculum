@@ -138,7 +138,7 @@ def topbar_html(prefix: str) -> str:
 
 def footer_html(prefix: str) -> str:
     return f"""<footer class="seo-footer">
-    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="{prefix}">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{prefix}livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Livre PDF</a></p>
+    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="{prefix}">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{prefix}books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a></p>
 </footer>"""
 
 
@@ -338,8 +338,17 @@ def build_catalog_page(courses: list[dict]) -> str:
         {''.join(blocks)}
 
         <div class="seo-cta-bar">
-            <p>Téléchargez également la version condensée complète au format livre PDF.</p>
-            <a class="seo-cta-btn" href="../livre_iaops_condense.pdf" target="_blank" rel="noopener noreferrer">Ouvrir le livre PDF →</a>
+            <p>Téléchargez le manuel de référence IA &amp; IAOps au format PDF (8 langues) :</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                <a class="seo-cta-btn" href="../books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">FR</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">EN</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-es.pdf" target="_blank" rel="noopener noreferrer">ES</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">DE</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">ZH</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">JA</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">IT</a>
+                <a class="seo-cta-btn" href="../books/iaops-manuel-pt.pdf" target="_blank" rel="noopener noreferrer">PT</a>
+            </div>
         </div>
 
         {footer_html("../")}
@@ -451,7 +460,7 @@ def build_sitemap(catalog_url: str, moe_url: str, course_urls: list[str]) -> Non
         (moe_url, "monthly", "0.9"),
         (catalog_url, "weekly", "0.9"),
         (f"{BASE_URL}/data/cv.pdf", "monthly", "0.7"),
-        (f"{BASE_URL}/livre_iaops_condense.pdf", "monthly", "0.6"),
+        *[(f"{BASE_URL}/books/iaops-manuel-{code}.pdf", "monthly", "0.6") for code in ["fr", "en", "es", "de", "zh", "ja", "it", "pt"]],
     ]:
         lines.extend([
             "  <url>",

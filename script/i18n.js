@@ -296,6 +296,12 @@
                 const base = 'https://www.iaops.fr/';
                 canonical.setAttribute('href', this.lang === 'fr' ? base : `${base}?lang=${this.lang}`);
             }
+
+            // Met à jour les liens vers le manuel PDF dans la langue active.
+            const pdfHref = this.bookPdfUrl();
+            document.querySelectorAll('a[data-book-pdf]').forEach(link => {
+                link.setAttribute('href', pdfHref);
+            });
         },
 
         observe: function () {
@@ -390,6 +396,11 @@
         },
 
         educationalFallbackUrl: 'config/educational.json',
+
+        bookPdfUrl: function () {
+            const code = this.isSupported(this.lang) ? this.lang : 'fr';
+            return `books/iaops-manuel-${code}.pdf`;
+        },
 
         fetchJSON: async function (url, fallbackUrl) {
             try {

@@ -31,7 +31,42 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.iaops.fr/livre_iaops_condense.pdf</loc>
+    <loc>https://www.iaops.fr/books/iaops-manuel-fr.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-en.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-es.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-de.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-zh.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-ja.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-it.pdf</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iaops.fr/books/iaops-manuel-pt.pdf</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -8,6 +8,13 @@
       "memory": 1024
     }
   },
+  "redirects": [
+    {
+      "source": "/livre_iaops_condense.pdf",
+      "destination": "/books/iaops-manuel-fr.pdf",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

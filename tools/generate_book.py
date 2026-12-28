@@ -1,1373 +1,1325 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Générateur du Manuel Fondamental d'Intelligence Artificielle & IAOps (Livre condensé).
-Produit un document HTML complet typographié pour livre papier/PDF,
-puis le compile en PDF haute fidélité via Google Chrome headless.
+Générateur multilingue du Manuel de Référence IA & IAOps (8 langues).
+Produit un HTML typographié pour l'impression A4, puis le compile en PDF
+vectoriel via Chrome/Chromium headless.
+
+Usage :
+    python3 tools/generate_book.py                          # génère les 8 langues
+    python3 tools/generate_book.py --langs fr,en            # sous-ensemble
+    python3 tools/generate_book.py --langs fr --html-only   # debug HTML uniquement
 """
 
-import os
-import sys
+import argparse
+import html as html_mod
 import json
+import os
 import re
+import shutil
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CONFIG_FILE = REPO_ROOT / "config" / "educational.json"
-OUTPUT_HTML = REPO_ROOT / "tools" / "livre_iaops_manuscrit.html"
-OUTPUT_PDF = REPO_ROOT / "livre_iaops_condense.pdf"
+BOOK_I18N_FILE = REPO_ROOT / "tools" / "book_i18n.json"
+OUTPUT_DIR = REPO_ROOT / "books"
+KATEX_DIR = REPO_ROOT / "tools" / "katex"
+KATEX_CDN_FONTS = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/"
 
-CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+ALL_LANGS = ["fr", "en", "es", "de", "zh", "ja", "it", "pt"]
 
-# Descriptions et introductions approfondies des 6 grandes parties
-PART_INTROS = {
-    "ch1_stats": {
-        "num": "PREMIÈRE PARTIE",
-        "title": "FONDATIONS STATISTIQUES, PROBABILITÉS & COMPLEXITÉ DE L'APPRENTISSAGE",
-        "intro": """
-L'apprentissage automatique et l'intelligence artificielle contemporaine ne sont pas nés d'une génération spontanée du silicium : ils sont le prolongement direct de trois siècles de mathématiques fondamentales, de probabilités infinitésimales et de physique statistique. 
 
-Avant d'ajuster un milliard de paramètres matriciels ou d'aligner un modèle de langage, l'ingénieur doit impérativement maîtriser les lois qui régissent l'incertitude, la dispersion du signal dans le bruit, le vieillissement des systèmes réels et les limites théoriques de ce qu'un algorithme fini peut déduire d'un échantillon fini de données.
+def find_chrome() -> str:
+    candidates = [
+        "google-chrome",
+        "google-chrome-stable",
+        "chromium",
+        "chromium-browser",
+    ]
+    for name in candidates:
+        path = shutil.which(name)
+        if path:
+            return path
+    mac_path = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if os.path.exists(mac_path):
+        return mac_path
+    raise RuntimeError("Chrome/Chromium headless introuvable sur cette machine.")
 
-Cette première partie pose le socle inébranlable sans lequel tout édifice algorithmique s'effondre : la mécanique du Théorème Central Limite, la géométrie de la distribution gaussienne, les équations d'usure et de défaillance de Weibull pour l'ingénierie de production, et enfin la monumentale Théorie VC (Vapnik-Chervonenkis) qui sépare mathématiquement l'apprentissage authentique de la simple mémorisation par cœur.
-"""
-    },
-    "ch2_ml_foundations": {
-        "num": "DEUXIÈME PARTIE",
-        "title": "FONDATIONS DU MACHINE LEARNING & DEEP LEARNING",
-        "intro": """
-Quitter le paradigme de la programmation impérative — où le développeur dicte chaque branche logique — pour embrasser le paradigme de l'apprentissage automatique exige une révolution conceptuelle : le modèle déduit lui-même les relations fonctionnelles à partir d'observations empiriques et optimise ses propres poids numériques.
 
-Cependant, la modernité a souvent tendance à négliger les algorithmes classiques au profit exclusif des réseaux profonds. Or, sur données tabulaires d'entreprise, les forêts aléatoires, le gradient boosting et les algorithmes évolutionnaires surpassent fréquemment les architectures neuronales, tant en performance brute qu'en frugalité énergétique et en robustesse opérationnelle.
-
-Cette deuxième partie explore l'éventail complet de l'apprentissage supervisé : de l'origine historique du Perceptron de Rosenblatt et ses limites topologiques (le drame du XOR), jusqu'au Théorème d'Approximation Universelle des réseaux multicouches (MLP), en passant par la gestion du redoutable « Data Shift » en production et la mécanique computationnelle du triptyque Forward-Loss-Backpropagation au cœur de la mémoire GPU.
-"""
-    },
-    "ch3_sequences": {
-        "num": "TROISIÈME PARTIE",
-        "title": "REPRÉSENTATIONS VECTORIELLES & ARCHITECTURES SÉQUENTIELLES",
-        "intro": """
-Le monde réel ne se présente pas sous la forme de vecteurs tabulaires statiques et indépendants. Le langage humain, le code source, la télémétrie des serveurs, les séries temporelles financières ou les signaux acoustiques sont fondamentalement des séquences, où l'ordre des éléments véhicule la totalité du sens.
-
-Traiter une séquence temporelle pose un défi redoutable : comment conserver l'information du passé sans exploser la mémoire vive ni diluer le signal mathématique dans le problème de l'évanouissement du gradient (vanishing gradient) ? 
-
-Cette troisième partie retrace l'épopée des représentations séquentielles : la naissance des réseaux récurrents (RNN) et l'ingéniosité des portes de mémoire LSTM/GRU, la révolution géométrique des plongements lexicaux (Word Embeddings et espaces vectoriels continus), et enfin la rupture majeure de 2017 : l'architecture Transformer, qui abolit la récurrence temporelle au profit de la parallélisation totale par les mécanismes de self-attention multi-têtes.
-"""
-    },
-    "ch4_llms": {
-        "num": "QUATRIÈME PARTIE",
-        "title": "GRANDS MODÈLES DE LANGAGE (LLM) & INGÉNIERIE D'INFÉRENCE",
-        "intro": """
-Le passage des modèles de quelques centaines de millions de paramètres à des géants de dizaines ou centaines de milliards de poids a transformé l'apprentissage automatique en une discipline d'ingénierie des systèmes à grande échelle.
-
-Cependant, posséder un modèle pré-entraîné ne suffit pas : la réalité industrielle se heurte immédiatement au mur physique de l'inférence. Comment générer du texte en temps réel pour des millions d'utilisateurs sans épuiser la bande passante de la mémoire vidéo (VRAM) ? Comment orchestrer le partage des matrices d'attention sans saturer les bus PCIe ?
-
-Cette quatrième partie dissèque l'anatomie interne des LLM : la mécanique de génération autorégressive par prédiction de token, la gestion critique du KV Cache (Key-Value Cache), l'ingénierie moderne des serveurs de production (PagedAttention, Continuous Batching, vLLM), la distillation de connaissances pour créer des modèles d'inférence ultra-compacts, et enfin une démystification philosophique et technique essentielle de l'illusion de conscience algorithmique.
-"""
-    },
-    "ch5_advanced": {
-        "num": "CINQUIÈME PARTIE",
-        "title": "SYSTÈMES AGENTIQUES, PROTOCOLES & NOUVELLES ARCHITECTURES",
-        "intro": """
-Un grand modèle de langage isolé, enfermé dans sa fenêtre de contexte statique, est un oracle impuissant face aux systèmes d'information vivants. Pour devenir véritablement utile à l'entreprise, il doit être connecté au monde extérieur, outillé, surveillé et orchestré au sein de topologies multi-systèmes.
-
-Cette transformation fait émerger l'ère de l'IA agentique, des architectures composites et des protocoles de standardisation. Mais elle introduit simultanément un nouveau vecteur de risque majeur : l'exécution de code arbitraire, les injections de prompt indirectes et l'autonomie non maîtrisée des agents logiciels.
-
-Cette cinquième partie explore les frontières les plus actives de la recherche et de l'ingénierie : le routage dynamique de requêtes multi-modèles (LLM Router), les paradigmes agentiques et le Function Calling, la conception robuste de sandbox d'exécution et de barrières HITL (Harness de sécurité), l'analyse critique du protocole MCP (Model Context Protocol), et les architectures de rupture alternatives aux LLM comme les modèles JEPA (Joint Embedding Predictive Architecture) de LeCun et les modèles de planification de type System One.
-"""
-    },
-    "ch6_hardware": {
-        "num": "SIXIÈME PARTIE",
-        "title": "PHYSIQUE DU SILICIUM, ACCÉLÉRATEURS & ÉCO-CONCEPTION",
-        "intro": """
-Toutes les équations mathématiques, tous les algorithmes de gradient et toutes les architectures de transformeurs demeurent des abstractions stériles sans la physique des semi-conducteurs et la thermodynamique des circuits intégrés.
-
-L'intelligence artificielle n'est pas une entité immatérielle planant dans un nuage virtuel : c'est un flux colossal d'électrons traversant des milliards de transistors gravés à l'échelle nanométrique, dissipant des mégawatts d'énergie thermique et consommant des térawattheures à l'échelle planétaire.
-
-Cette ultime partie confronte l'ingénieur à la matérialité tangible de son métier : la comparaison structurelle intime entre l'architecture à faible latence des CPU et le parallélisme massif SIMT des processeurs graphiques (GPU), les goulets d'étranglement de bande passante mémoire (HBM vs PCIe), et l'impératif éthique et industriel de l'éco-conception (Green AI, PUE des datacenters, compression de modèles et quantification INT8/INT4).
-"""
-    }
-}
-
-# Synthèses spécifiques et protocoles d'expérimentation pour les simulateurs
-SIMULATOR_REPLACEMENTS = {
+# ---------------------------------------------------------------------------
+# 3 schémas vectoriels inédits pour les cours sans <svg> (proba, normale, weibull)
+# ---------------------------------------------------------------------------
+EXTRA_SVGS = {
     "proba_fondamentales": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">PROTOCOLE EXPÉRIMENTAL</span>
-        <h4>Démonstration Empirique du Théorème Central Limite</h4>
-    </div>
-    <p><strong>Cadre expérimental :</strong> On génère des tirages aléatoires issus d'une distribution uniforme continue $X \\sim \\mathcal{U}(0, 1)$ (moyenne théorique $\\mu = 0.5$, variance $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). On calcule la moyenne empirique $\\bar{X}_N = \\frac{1}{N} \\sum_{i=1}^N X_i$ pour des échantillons de taille croissante $N \\in \\{1, 5, 30, 500\\}$.</p>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Taille d'échantillon $N$</th>
-                <th>Distribution de $\\bar{X}_N$</th>
-                <th>Écart-type mesuré $\\sigma / \\sqrt{N}$</th>
-                <th>Observation empirique</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>$N = 1$</td>
-                <td>Uniforme plate sur $[0, 1]$</td>
-                <td>$0.2887$</td>
-                <td>Aucune concentration centrale ; tous les états sont équiprobables.</td>
-            </tr>
-            <tr>
-                <td>$N = 5$</td>
-                <td>Distribution triangulaire</td>
-                <td>$0.1291$</td>
-                <td>Ébauche de cloche, amincissement rapide des queues de distribution.</td>
-            </tr>
-            <tr>
-                <td>$N = 30$</td>
-                <td>Quasi-gaussienne symétrique</td>
-                <td>$0.0527$</td>
-                <td>Le test de Shapiro-Wilk confirme l'adhésion gaussienne à $p > 0.05$.</td>
-            </tr>
-            <tr>
-                <td>$N = 500$</td>
-                <td>Gaussienne Dirac ultra-étroite</td>
-                <td>$0.0129$</td>
-                <td>Convergence asymptotique quasi-parfaite autour de la moyenne réelle $\\mu = 0.5$.</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Conclusion pour l'ingénieur :</strong> Quelle que soit l'irrégularité ou la non-linéarité d'un signal capteur ou d'une métrique serveur, l'agrégation statistique en paquets de taille $N \\ge 30$ permet d'appliquer les formules d'inférence gaussiennes et les intervalles de confiance à 95% et 99% avec une rigueur mathématique irréprochable.</p>
-</div>
+<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convergence du Théorème Central Limite">
+  <!-- Panneau 1 : N = 1 -->
+  <g transform="translate(15, 16)">
+    <rect x="0" y="0" width="185" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="92" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">N = 1 (Uniforme)</text>
+    <line x1="20" y1="126" x2="165" y2="126" stroke="#475569" stroke-width="1.3"/>
+    <rect x="38" y="64" width="108" height="62" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>
+    <line x1="92" y1="54" x2="92" y2="132" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="38" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">0</text>
+    <text x="92" y="140" text-anchor="middle" font-size="9.5" fill="#dc2626" font-weight="700">0.5</text>
+    <text x="146" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">1</text>
+  </g>
+  <!-- Flèche 1 -->
+  <path d="M 205 90 L 222 90" stroke="#0284c7" stroke-width="2" fill="none"/>
+  <polygon points="222,86 229,90 222,94" fill="#0284c7"/>
+  <!-- Panneau 2 : N = 5 -->
+  <g transform="translate(230, 16)">
+    <rect x="0" y="0" width="185" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="92" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">N = 5 (Pré-gaussienne)</text>
+    <line x1="20" y1="126" x2="165" y2="126" stroke="#475569" stroke-width="1.3"/>
+    <path d="M 32 126 C 55 124, 72 62, 92 56 C 112 62, 129 124, 152 126 Z" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+    <line x1="92" y1="44" x2="92" y2="132" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="38" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">0</text>
+    <text x="92" y="140" text-anchor="middle" font-size="9.5" fill="#dc2626" font-weight="700">0.5</text>
+    <text x="146" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">1</text>
+  </g>
+  <!-- Flèche 2 -->
+  <path d="M 420 90 L 437 90" stroke="#0284c7" stroke-width="2" fill="none"/>
+  <polygon points="437,86 444,90 437,94" fill="#0284c7"/>
+  <!-- Panneau 3 : N = 30 -->
+  <g transform="translate(445, 16)">
+    <rect x="0" y="0" width="180" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="90" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">N = 30 (Gaussienne)</text>
+    <line x1="18" y1="126" x2="162" y2="126" stroke="#475569" stroke-width="1.3"/>
+    <path d="M 28 126 C 62 126, 74 42, 90 36 C 106 42, 118 126, 152 126 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+    <line x1="90" y1="30" x2="90" y2="132" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="36" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">0</text>
+    <text x="90" y="140" text-anchor="middle" font-size="9.5" fill="#dc2626" font-weight="700">μ=0.5</text>
+    <text x="144" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">1</text>
+  </g>
+  <text x="320" y="192" text-anchor="middle" font-size="10.5" fill="#475569" font-style="italic">σ / √N : 0.289 → 0.129 → 0.053</text>
+</svg>
 """,
     "loi_normale": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">RÈGLE PRATIQUE D'INGÉNIERIE</span>
-        <h4>Distribution des Intervalles et Détection d'Anomalies (Règle 68 - 95 - 99.7)</h4>
-    </div>
-    <p>En inférence statistique et en surveillance de production (AIOps), la loi normale $\\mathcal{N}(\\mu, \\sigma^2)$ structure le standard de détection de dérives via le calcul du score standardisé (Z-Score) : $Z = \\frac{x - \\mu}{\\sigma}$.</p>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Intervalle autour de $\\mu$</th>
-                <th>Couverture de population</th>
-                <th>Taux d'anomalies hors intervalle</th>
-                <th>Signification industrielle</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>$[\\mu - 1\\sigma, \\mu + 1\\sigma]$</td>
-                <td>$68.27\\%$</td>
-                <td>$31.73\\%$ (1 sur 3)</td>
-                <td>Régime nominal moyen standard.</td>
-            </tr>
-            <tr>
-                <td>$[\\mu - 2\\sigma, \\mu + 2\\sigma]$</td>
-                <td>$95.45\\%$</td>
-                <td>$4.55\\%$ (1 sur 22)</td>
-                <td>Seuil d'avertissement préliminaire (warning).</td>
-            </tr>
-            <tr>
-                <td>$[\\mu - 3\\sigma, \\mu + 3\\sigma]$</td>
-                <td>$99.73\\%$</td>
-                <td>$0.27\\%$ (1 sur 370)</td>
-                <td>Seuil de détection d'anomalie critique (alerte pager).</td>
-            </tr>
-            <tr>
-                <td>$[\\mu - 6\\sigma, \\mu + 6\\sigma]$</td>
-                <td>$99.9999998\\%$</td>
-                <td>$3.4$ par million (Six Sigma)</td>
-                <td>Exigence de qualité industrielle aéronautique et hardware critique.</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Avertissement méthodologique :</strong> L'hypothèse de normalité n'est valide que si le bruit est additif et non corrélé. En présence de phénomènes à queues épaisses (black swans de Taleb, pannes en cascade), l'ingénieur doit compléter le Z-Score par des métriques d'ordre non-paramétriques (interquartile IQR, isolation forests).</p>
-</div>
+<svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Courbe de Gauss 68-95-99.7">
+  <rect x="10" y="8" width="620" height="209" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Zone ±3σ -->
+  <path d="M 55 170 L 80 170 C 130 168, 170 156, 200 120 C 235 76, 275 34, 320 34 C 365 34, 405 76, 440 120 C 470 156, 510 168, 560 170 L 585 170 L 585 170 Z" fill="#e0f2fe" stroke="none"/>
+  <!-- Zone ±2σ -->
+  <path d="M 160 170 L 160 152 C 175 144, 188 134, 200 120 C 235 76, 275 34, 320 34 C 365 34, 405 76, 440 120 C 452 134, 465 144, 480 152 L 480 170 Z" fill="#bae6fd" stroke="none"/>
+  <!-- Zone ±1σ -->
+  <path d="M 240 170 L 240 76 C 268 48, 294 34, 320 34 C 346 34, 372 48, 400 76 L 400 170 Z" fill="#7dd3fc" stroke="none"/>
+  <!-- Courbe principale -->
+  <path d="M 55 170 C 110 170, 155 162, 200 120 C 238 76, 276 34, 320 34 C 364 34, 402 76, 440 120 C 485 162, 530 170, 585 170" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+  <!-- Axe X et repères -->
+  <line x1="40" y1="170" x2="600" y2="170" stroke="#334155" stroke-width="1.4"/>
+  <line x1="320" y1="28" x2="320" y2="176" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="240" y1="76" x2="240" y2="174" stroke="#0369a1" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="400" y1="76" x2="400" y2="174" stroke="#0369a1" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="160" y1="150" x2="160" y2="174" stroke="#0369a1" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="480" y1="150" x2="480" y2="174" stroke="#0369a1" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="80" y1="166" x2="80" y2="174" stroke="#0369a1" stroke-width="1"/>
+  <line x1="560" y1="166" x2="560" y2="174" stroke="#0369a1" stroke-width="1"/>
+  <!-- Pourcentages -->
+  <text x="320" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">68.27%</text>
+  <text x="320" y="130" text-anchor="middle" font-size="9.5" fill="#1e293b">±1σ</text>
+  <text x="200" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">13.6%</text>
+  <text x="440" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">13.6%</text>
+  <text x="120" y="162" text-anchor="middle" font-size="8.8" fill="#0369a1">2.1%</text>
+  <text x="520" y="162" text-anchor="middle" font-size="8.8" fill="#0369a1">2.1%</text>
+  <!-- Labels axe -->
+  <text x="80" y="188" text-anchor="middle" font-size="10" fill="#475569">μ−3σ</text>
+  <text x="160" y="188" text-anchor="middle" font-size="10" fill="#475569">μ−2σ</text>
+  <text x="240" y="188" text-anchor="middle" font-size="10" fill="#475569">μ−1σ</text>
+  <text x="320" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">μ</text>
+  <text x="400" y="188" text-anchor="middle" font-size="10" fill="#475569">μ+1σ</text>
+  <text x="480" y="188" text-anchor="middle" font-size="10" fill="#475569">μ+2σ</text>
+  <text x="560" y="188" text-anchor="middle" font-size="10" fill="#475569">μ+3σ</text>
+  <text x="320" y="207" text-anchor="middle" font-size="10" fill="#475569">95.45% ∈ [μ−2σ, μ+2σ]  ·  99.73% ∈ [μ−3σ, μ+3σ]</text>
+</svg>
 """,
     "loi_weibull": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">GRILLE D'ANALYSE FIABILISTE</span>
-        <h4>Diagnostic des Pannes Matérielles selon le Paramètre de Forme $\\beta$</h4>
-    </div>
-    <p>La fonction de risque de Weibull $\\lambda(t) = \\frac{\\beta}{\\eta} \\left( \\frac{t}{\\eta} \\right)^{\\beta - 1}$ permet d'isoler avec certitude la cause racine d'une instabilité sur un parc de serveurs ou de clusters GPU.</p>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Valeur de forme $\\beta$</th>
-                <th>Comportement du risque $\\lambda(t)$</th>
-                <th>Phase de la courbe en baignoire</th>
-                <th>Actions correctives AIOps recommandées</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>$\\beta < 1$ $(\\approx 0.5)$</td>
-                <td>Décroissant dans le temps</td>
-                <td>Mortalité infantile (défauts d'usine, bugs d'amorçage)</td>
-                <td>Augmenter le temps de burn-in test avant mise en cluster, rejeter les lots de fabrication défectueux.</td>
-            </tr>
-            <tr>
-                <td>$\\beta = 1$</td>
-                <td>Strictement constant $\\lambda = 1/\\eta$</td>
-                <td>Période de vie utile (loi exponentielle pure sans mémoire)</td>
-                <td>Les pannes surviennent par chocs aléatoires (surtensions, incidents réseau). Aucun remplacement préventif d'âge utile.</td>
-            </tr>
-            <tr>
-                <td>$\\beta > 1$ $(\\approx 2.5 - 4)$</td>
-                <td>Croissant rapidement avec le temps</td>
-                <td>Usure mécanique, vieillissement thermique du silicium</td>
-                <td>Remplacement proactif calendaire avant le coude d'accélération des pannes. Maintenance prédictive planifiée.</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Métrique reine :</strong> La MTTF (Mean Time To Failure) est donnée par $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$. Elle ne correspond au temps moyen mesuré que si $\\beta$ est stable au cours du temps d'observation.</p>
-</div>
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Courbe en baignoire de Weibull">
+  <rect x="10" y="8" width="620" height="204" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Zones colorées -->
+  <rect x="64" y="28" width="170" height="148" fill="#fef3c7" opacity="0.55"/>
+  <rect x="234" y="28" width="190" height="148" fill="#dcfce7" opacity="0.55"/>
+  <rect x="424" y="28" width="176" height="148" fill="#fee2e2" opacity="0.55"/>
+  <!-- Axes -->
+  <line x1="64" y1="176" x2="604" y2="176" stroke="#334155" stroke-width="1.5"/>
+  <line x1="64" y1="176" x2="64" y2="24" stroke="#334155" stroke-width="1.5"/>
+  <!-- Séparateurs -->
+  <line x1="234" y1="28" x2="234" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="424" y1="28" x2="424" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Courbe en baignoire -->
+  <path d="M 72 42 C 92 108, 140 132, 234 134 L 424 134 C 500 132, 545 102, 588 38" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+  <!-- Points repères -->
+  <path d="M 72 42 C 110 92, 160 124, 234 134" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <path d="M 234 134 L 424 134" fill="none" stroke="#15803d" stroke-width="2.4"/>
+  <path d="M 424 134 C 500 132, 545 102, 588 38" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <!-- Textes -->
+  <text x="149" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">β &lt; 1</text>
+  <text x="149" y="66" text-anchor="middle" font-size="9.5" fill="#78350f">λ(t) ↘</text>
+  <text x="329" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">β = 1</text>
+  <text x="329" y="66" text-anchor="middle" font-size="9.5" fill="#14532d">λ(t) = 1/η</text>
+  <text x="512" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">β &gt; 1</text>
+  <text x="512" y="66" text-anchor="middle" font-size="9.5" fill="#7f1d1d">λ(t) ↗</text>
+  <!-- Labels axes -->
+  <text x="34" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#334155" transform="rotate(-90 34 102)">λ(t)</text>
+  <text x="334" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">t</text>
+</svg>
 """,
-    "vc_dimension": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">SYNTHÈSE GÉOMÉTRIQUE</span>
-        <h4>Capacité de Pulvérisation et Théorème de Séparabilité Linéaire</h4>
-    </div>
-    <p>La Dimension VC d'une famille d'hypothèses $\\mathcal{H}$ correspond au cardinal maximal $N$ d'un ensemble de points qu'elle peut étiqueter arbitrairement de toutes les manières possibles ($2^N$ combinaisons).</p>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Espace & Modèle</th>
-                <th>Points testés $N$</th>
-                <th>Configurations possibles</th>
-                <th>Verdict mathématique de pulvérisation</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Hyperplan 2D (Ligne droite)</td>
-                <td>$N = 3$ points non colinéaires</td>
-                <td>$2^3 = 8$ étiquetages</td>
-                <td><strong>PULVÉRISATION RÉUSSIE :</strong> Une droite peut séparer n'importe quelle bipartition des 3 points.</td>
-            </tr>
-            <tr>
-                <td>Hyperplan 2D (Ligne droite)</td>
-                <td>$N = 4$ points quelconques</td>
-                <td>$2^4 = 16$ étiquetages</td>
-                <td><strong>ÉCHEC STRUCTUREL :</strong> La configuration XOR (points diagonaux de même classe) est topologiquement inséparable par une ligne droite. $d_{VC} = 3$.</td>
-            </tr>
-            <tr>
-                <td>Hyperplan dans $\\mathbb{R}^d$</td>
-                <td>$N = d + 1$ points</td>
-                <td>$2^{d+1}$ configurations</td>
-                <td><strong>THÉORÈME GÉNÉRAL :</strong> Pour les classifieurs linéaires dans $\\mathbb{R}^d$, la dimension VC vaut exactement $d_{VC} = d + 1$.</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Borne de généralisation de Vapnik :</strong> L'erreur réelle $R(h)$ est bornée par l'erreur d'apprentissage $R_{emp}(h) + \\sqrt{\\frac{8 d_{VC} \\ln(2N/d_{VC}) + 8 \\ln(4/\\delta)}{N}}$. Si le nombre de paramètres augmente sans données supplémentaires proportionnelles, la borne diverge et le surapprentissage devient inéluctable.</p>
-</div>
-""",
-    "DataShift": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">MATRICE DE PILOTAGE MLOPS</span>
-        <h4>Typologie des Dérives et Seuils d'Alerte PSI (Population Stability Index)</h4>
-    </div>
-    <p>Le monitoring des modèles en production repose sur le calcul régulier de la divergence entre la distribution de référence d'entraînement $P(x)$ et la distribution d'inférence en production $Q(x)$.</p>
-    <div class="math-tex math-display">\\text{PSI} = \\sum_{b=1}^B \\left( Q(b) - P(b) \\right) \\times \\ln\\left( \\frac{Q(b)}{P(b)} \\right)</div>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Valeur du PSI</th>
-                <th>Diagnostic de stabilité</th>
-                <th>Impact sur la précision</th>
-                <th>Action opérationnelle requise</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>$\\text{PSI} < 0.10$</td>
-                <td>Distribution stable</td>
-                <td>Dégradation nulle ou marginale</td>
-                <td>Aucune action. Surveillance passive de routine.</td>
-            </tr>
-            <tr>
-                <td>$0.10 \\le \\text{PSI} < 0.20$</td>
-                <td>Dérive modérée détectée</td>
-                <td>Perte mesurable de calibration</td>
-                <td>Planification d'un audit de données et d'un réentraînement programmé.</td>
-            </tr>
-            <tr>
-                <td>$\\text{PSI} \\ge 0.20$</td>
-                <td>Dérive critique majeure</td>
-                <td>Chute brutale de performance</td>
-                <td>Alerte de niveau 1. Déclenchement automatique du pipeline de réentraînement ou bascule sur modèle de repli.</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Les 3 visages de la dérive :</strong> <em>Covariate Shift</em> ($P(X)$ change mais $P(Y|X)$ reste constant), <em>Prior Shift</em> ($P(Y)$ change, comme une explosion du taux de fraude), et <em>Concept Drift</em> ($P(Y|X)$ change, le comportement fondamental des utilisateurs s'est inversé).</p>
-</div>
-""",
-    "llm_harness": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">ARCHITECTURE DE DÉFENSE EN PROFONDEUR</span>
-        <h4>Matrice de Sécurité du Harness pour Agents LLM Autonomes</h4>
-    </div>
-    <p>L'autonomie sans contrôle est une faille critique. Le « Harness » d'un agent LLM forme un sas étanche entre la génération de texte probabiliste et le système d'exploitation hôte.</p>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Barrière défensive</th>
-                <th>Attaque neutralisée</th>
-                <th>Mécanisme technique</th>
-                <th>Conséquence si désactivée</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Validation de Schéma (Pydantic / TypeBox)</strong></td>
-                <td>Hallucination de paramètres, injection de commandes SQL/Bash via arguments JSON</td>
-                <td>Filtrage strict par regex, types stricts et rejet des clés non prévues dans l'API</td>
-                <td>Crash du backend ou exécution non typée de chaînes arbitraires dans la base de données.</td>
-            </tr>
-            <tr>
-                <td><strong>Détection d'Injections (Jailbreak Filter)</strong></td>
-                <td>Prompt injection indirecte nichée dans des PDF, emails ou pages web aspirées</td>
-                <td>Modèle de classification d'intention secondaire et analyse lexicale des motifs d'exfiltration</td>
-                <td>Le modèle obéit à l'attaquant au lieu de l'utilisateur légitime (vol de clés API, leak de contexte).</td>
-            </tr>
-            <tr>
-                <td><strong>Isolation Sandbox (gVisor / Firecracker / Docker)</strong></td>
-                <td>Élévation de privilèges, compromission du conteneur hôte</td>
-                <td>Noyau virtualisé étanche, système de fichiers éphémère en lecture seule, zéro accès root</td>
-                <td>Rançonlogiciel ou persistance malveillante au sein de l'infrastructure de production.</td>
-            </tr>
-            <tr>
-                <td><strong>Gouvernance Réseau & Egress Firewall</strong></td>
-                <td>Exfiltration de données confidentielles vers des serveurs C2 (Command & Control)</td>
-                <td>Blocage de tout trafic sortant sauf domaines explicitement inscrits en liste blanche stricte</td>
-                <td>Fuite intégrale des variables d'environnement et tokens secrets via requêtes HTTP masquées.</td>
-            </tr>
-            <tr>
-                <td><strong>Human-in-the-Loop (HITL)</strong></td>
-                <td>Actions irréversibles (virements bancaires, suppressions de bases, déploiements prod)</td>
-                <td>Interruption asynchrone du graphe d'exécution et attestation cryptographique humaine</td>
-                <td>Destruction catastrophique de données ou pertes financières non supervisées.</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Règle d'or :</strong> Ne jamais faire confiance à l'output d'un modèle de langage pour des opérations privilégiées. Tout appel système doit être traité comme provenant d'une entrée utilisateur hostile non assainie.</p>
-</div>
-""",
-    "GreenAI": """
-<div class="book-experiment-box">
-    <div class="exp-header">
-        <span class="exp-badge">BILAN DE SOBRIÉTÉ NUMÉRIQUE</span>
-        <h4>Équation Fondamentale de l'Empreinte Énergétique & Gains de Compression</h4>
-    </div>
-    <p>L'énergie électrique consommée par un cluster de calcul pour l'inférence ou l'entraînement d'un modèle d'IA est régie par la formule canonique :</p>
-    <div class="math-tex math-display">E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}</div>
-    <p>Où $P_{\\text{serveur}}$ est la puissance moyenne absorbée en Watts, $t$ la durée d'exécution en heures, $\\text{PUE}$ (Power Usage Effectiveness) l'efficacité énergétique du datacenter (généralement entre $1.15$ et $1.6$), et $\\text{CI}$ l'intensité carbone du réseau électrique local en $\\text{gCO}_2\\text{/kWh}$.</p>
-    <table class="book-table">
-        <thead>
-            <tr>
-                <th>Format de Quantification</th>
-                <th>Taille mémoire d'un modèle 70B</th>
-                <th>Débit d'inférence (tokens/s)</th>
-                <th>Gain d'énergie mesuré</th>
-                <th>Dégradation de perplexité</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>FP16 / BF16 (16 bits)</strong></td>
-                <td>$140\\text{ Go}$ (exige 2x GPU A100 80Go)</td>
-                <td>$1.0\\times$ (référence)</td>
-                <td>$0\\%$ (base standard)</td>
-                <td>$0.00$ (précision d'entraînement intégrale)</td>
-            </tr>
-            <tr>
-                <td><strong>INT8 (8 bits)</strong></td>
-                <td>$70\\text{ Go}$ (tient sur 1x GPU A100 80Go)</td>
-                <td>$1.8\\times$</td>
-                <td>$\\approx 45\\% - 50\\%$</td>
-                <td>$< 0.05$ (différence humaine indétectable)</td>
-            </tr>
-            <tr>
-                <td><strong>INT4 (AWQ / GPTQ)</strong></td>
-                <td>$35\\text{ Go}$ (tient sur 1x GPU commercial 48Go)</td>
-                <td>$3.2\\times$</td>
-                <td>$\\approx 70\\% - 78\\%$</td>
-                <td>$\\approx 0.10 - 0.20$ (négligeable sur la plupart des tâches)</td>
-            </tr>
-        </tbody>
-    </table>
-    <p class="exp-conclusion"><strong>Impact stratégique :</strong> La quantification en INT4 ne divise pas seulement les coûts d'infrastructure par trois : elle permet d'héberger des modèles de niveau état de l'art sur des serveurs uniques sans interconnexion InfiniBand énergivore, réduisant directement l'empreinte carbone globale du cycle de vie de l'IA.</p>
-</div>
-"""
 }
 
-# Stylisation des SVGs pour le mode livre imprimé haute lisibilité
-def adapt_svg_for_print(svg_html: str) -> str:
-    # 1. Remplacement des couleurs d'accent néon par des teintes d'encre d'impression contrastées
+
+# ---------------------------------------------------------------------------
+# Helpers HTML / SVG / LaTeX
+# ---------------------------------------------------------------------------
+def replace_div_by_class(html: str, class_name: str, replacement: str) -> str:
+    """Remplace chaque <div ... class="...class_name..." ...>...</div> en équilibrant les balises div."""
+    pattern = re.compile(
+        rf'<div\b[^>]*\bclass="[^"]*\b{re.escape(class_name)}\b[^"]*"[^>]*>',
+        re.IGNORECASE,
+    )
+    div_tag_re = re.compile(r'<div\b[^>]*>|</div>', re.IGNORECASE)
+
+    out = []
+    pos = 0
+    while True:
+        m = pattern.search(html, pos)
+        if not m:
+            out.append(html[pos:])
+            break
+        out.append(html[pos:m.start()])
+        depth = 1
+        scan = m.end()
+        end_pos = len(html)
+        while depth > 0:
+            tm = div_tag_re.search(html, scan)
+            if not tm:
+                end_pos = len(html)
+                break
+            if tm.group(0).lower().startswith("</div"):
+                depth -= 1
+            else:
+                depth += 1
+            scan = tm.end()
+            if depth == 0:
+                end_pos = scan
+                break
+        out.append(replacement)
+        pos = end_pos
+    return "".join(out)
+
+
+def render_experiment_box(course_id: str, spec: dict) -> str:
+    headers_html = "".join(f"<th>{h}</th>" for h in spec["headers"])
+    rows_html = []
+    for row in spec["rows"]:
+        cells = "".join(f"<td>{cell}</td>" for cell in row)
+        rows_html.append(f"<tr>{cells}</tr>")
+    tbody_html = "\n".join(rows_html)
+
+    svg_block = ""
+    if course_id in EXTRA_SVGS:
+        cap = spec.get("svg_caption", "")
+        svg_block = f"""
+    <figure class="edu-figure book-extra-fig">
+        {EXTRA_SVGS[course_id].strip()}
+        <figcaption>{cap}</figcaption>
+    </figure>"""
+
+    return f"""
+<div class="book-experiment-box">
+    <div class="exp-header">
+        <span class="exp-badge">{spec["badge"]}</span>
+        <h4>{spec["title"]}</h4>
+    </div>
+    <p>{spec["intro"]}</p>{svg_block}
+    <table class="book-table">
+        <thead><tr>{headers_html}</tr></thead>
+        <tbody>{tbody_html}</tbody>
+    </table>
+    <p class="exp-conclusion">{spec["conclusion"]}</p>
+</div>
+"""
+
+
+def render_studio_note(studio_note: dict) -> str:
+    return f"""
+<div class="book-experiment-box book-studio-note">
+    <div class="exp-header">
+        <span class="exp-badge">{studio_note["badge"]}</span>
+        <h4>{studio_note["title"]}</h4>
+    </div>
+    <p style="margin-bottom:0;">{studio_note["text"]}</p>
+</div>
+"""
+
+
+def adapt_svg_for_print(svg_html: str, svg_idx: int) -> str:
+    """
+    1. Préfixe tous les id="..." et références url(#...) / href="#..." pour éviter
+       les collisions entre chapitres (ex. marker id="ah-c" répété 20 fois).
+    2. Adapte les couleurs néon vers une palette imprimable contrastée sur fond blanc,
+       SAUF si le SVG possède déjà un fond sombre explicite (ex. llm_harness).
+    """
+    prefix = f"s{svg_idx}_"
+    ids = re.findall(r'\bid="([^"]+)"', svg_html)
+    # Remplacer du plus long au plus court pour éviter les collisions de préfixes
+    for old_id in sorted(set(ids), key=len, reverse=True):
+        new_id = prefix + old_id
+        svg_html = re.sub(rf'\bid="{re.escape(old_id)}"', f'id="{new_id}"', svg_html)
+        svg_html = re.sub(rf'url\(#{re.escape(old_id)}\)', f'url(#{new_id})', svg_html)
+        svg_html = re.sub(rf'(xlink:href|href)="#{re.escape(old_id)}"', rf'\1="#{new_id}"', svg_html)
+
+    opening_tag = re.match(r'<svg[^>]*>', svg_html, re.DOTALL)
+    is_dark_panel = bool(
+        opening_tag and re.search(r'background\s*:\s*#0', opening_tag.group(0), re.I)
+    )
+
+    if is_dark_panel:
+        # Conserver un panneau sombre propre et net pour les schémas à texte clair intégré
+        svg_html = re.sub(r'background\s*:\s*#[0-9a-fA-F]{3,6}', 'background: #0f172a', svg_html)
+        return svg_html
+
+    # Conversion des couleurs néon vers encre d'impression haute lisibilité
     replacements = [
-        # Couleurs de remplissage et traits des markers et éléments
-        (r'#00f3ff', r'#0284c7'),  # Cyan néon -> Bleu océan soutenu
-        (r'#e879f9', r'#7e22ce'),  # Magenta néon -> Violet profond
-        (r'#00ffaa', r'#15803d'),  # Vert néon -> Vert forêt soutenu
-        (r'#ffaa00', r'#b45309'),  # Ambre néon -> Terre de Sienne / Ambre soutenu
-        (r'#bbbbbb', r'#64748b'),  # Gris clair -> Ardoise lisible
-        (r'fill="rgba\(0,\s*243,\s*255,\s*0\.08\)"', r'fill="#f0f9ff"'),
-        (r'fill="rgba\(232,\s*121,\s*249,\s*0\.12\)"', r'fill="#faf5ff"'),
-        (r'fill="rgba\(0,\s*255,\s*170,\s*0\.18\)"', r'fill="#f0fdf4"'),
-        (r'fill="rgba\(255,\s*170,\s*0,\s*0\.12\)"', r'fill="#fffbeb"'),
-        (r'fill="rgba\(255,\s*255,\s*255,\s*0\.05\)"', r'fill="#ffffff"'),
+        (r'#00f3ff', '#0284c7'),
+        (r'#e879f9', '#7e22ce'),
+        (r'#00ffaa', '#15803d'),
+        (r'#ffaa00', '#b45309'),
+        (r'#bbbbbb', '#64748b'),
+        (r'#f1f5f9', '#1e293b'),
+        (r'fill="rgba\(0,\s*243,\s*255,\s*0\.08\)"', 'fill="#f0f9ff"'),
+        (r'fill="rgba\(232,\s*121,\s*249,\s*0\.12\)"', 'fill="#faf5ff"'),
+        (r'fill="rgba\(0,\s*255,\s*170,\s*0\.18\)"', 'fill="#f0fdf4"'),
+        (r'fill="rgba\(255,\s*170,\s*0,\s*0\.12\)"', 'fill="#fffbeb"'),
+        (r'fill="rgba\(255,\s*255,\s*255,\s*0\.05\)"', 'fill="#ffffff"'),
     ]
     for old, new in replacements:
-        svg_html = re.sub(old, new, svg_html)
+        svg_html = re.sub(old, new, svg_html, flags=re.IGNORECASE)
     return svg_html
 
-def clean_and_format_course_html(course_id: str, content: str) -> str:
-    # 1. Traitement des simulateurs interactifs
-    if course_id in SIMULATOR_REPLACEMENTS:
-        # Remplacement du bloc simulateur complet par l'encadré expérimental livre
-        rep = SIMULATOR_REPLACEMENTS[course_id]
-        content = re.sub(
-            r'<div class="interactive-sim-card"[^>]*>.*?</div>\s*</div>',
-            lambda m: rep,
-            content,
-            flags=re.DOTALL
+
+def convert_latex_delimiters(html_text: str) -> str:
+    """
+    Convertit $$...$$ et $...$ en balises <div/span class="math-tex">
+    uniquement dans le texte hors balises HTML et hors <svg>/<code>/<pre>/<script>/<style>.
+    """
+    protected_tag_re = re.compile(
+        r'(<svg\b[\s\S]*?</svg>|<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<code\b[\s\S]*?</code>|<pre\b[\s\S]*?</pre>|<[^>]+>)',
+        re.IGNORECASE,
+    )
+    display_re = re.compile(r'\$\$([\s\S]+?)\$\$')
+    inline_re = re.compile(r'(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)(?<!\\)\$')
+
+    parts = protected_tag_re.split(html_text)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        if "$" not in seg:
+            continue
+        seg = display_re.sub(
+            lambda m: f'<div class="math-tex math-display" data-tex="{html_mod.escape(m.group(1).strip(), quote=True)}">{html_mod.escape(m.group(1).strip())}</div>',
+            seg,
         )
+        seg = inline_re.sub(
+            lambda m: f'<span class="math-tex" data-tex="{html_mod.escape(m.group(1).strip(), quote=True)}">{html_mod.escape(m.group(1).strip())}</span>',
+            seg,
+        )
+        parts[i] = seg
+    return "".join(parts)
+
+
+def clean_and_format_course_html(
+    course_id: str,
+    content: str,
+    course_titles: dict,
+    book_data: dict,
+    svg_counter: list,
+) -> str:
+    # 1. Remplacer les simulateurs interactifs par des encadrés de synthèse propres
+    sim_reps = book_data["simulator_replacements"]
+    if course_id in sim_reps:
+        rep = render_experiment_box(course_id, sim_reps[course_id])
+        content = replace_div_by_class(content, "interactive-sim-card", rep)
     else:
-        # Pour tout simulateur résiduel éventuel
-        content = re.sub(
-            r'<div class="interactive-sim-card"[^>]*>.*?</div>\s*</div>',
-            '',
-            content,
-            flags=re.DOTALL
-        )
+        content = replace_div_by_class(content, "interactive-sim-card", "")
 
-    # 2. Adaptation des liens internes pour le livre
-    content = re.sub(
-        r'<a [^>]*onclick="Educational\.loadCourse\(\'([^\']+)\'\)"[^>]*>(.*?)</a>',
-        r'<span class="book-ref">\2 <em>(cf. module \1)</em></span>',
-        content
-    )
-    content = re.sub(
-        r'<a [^>]*class="[^"]*studio-btn[^"]*"[^>]*>(.*?)</a>',
-        r'',
-        content
-    )
+    # 2. Remplacer les cartes MLP Studio
+    studio_html = render_studio_note(book_data["studio_note"])
+    content = replace_div_by_class(content, "studio-card", studio_html)
 
-    # 3. Adaptation des schémas SVG pour l'impression
+    # 3. Résoudre les liens internes Educational.loadCourse('id')
+    cf_label = book_data["meta"].get("cf_label", "cf.")
+
+    def link_repl(m):
+        target_id = m.group(1)
+        label = m.group(2)
+        target_title = course_titles.get(target_id, target_id)
+        return f'<span class="book-ref">{label} <em>({cf_label} {target_title})</em></span>'
+
+    content = re.sub(
+        r'<a\b[^>]*onclick="Educational\.loadCourse\(\'([^\']+)\'\)"[^>]*>([\s\S]*?)</a>',
+        link_repl,
+        content,
+    )
+    content = re.sub(r'<a\b[^>]*class="[^"]*studio-btn[^"]*"[^>]*>[\s\S]*?</a>', "", content)
+    # Nettoyer tout attribut onclick résiduel éventuel
+    content = re.sub(r'\s+onclick="[^"]*"', "", content)
+
+    # 4. Adapter tous les SVG pour l'impression et préfixer leurs IDs
     def svg_sub(m):
-        return adapt_svg_for_print(m.group(0))
+        svg_counter[0] += 1
+        return adapt_svg_for_print(m.group(0), svg_counter[0])
 
-    content = re.sub(r'<svg.*?</svg>', svg_sub, content, flags=re.DOTALL)
+    content = re.sub(r'<svg\b[\s\S]*?</svg>', svg_sub, content, flags=re.IGNORECASE)
 
+    # 5. Convertir les délimiteurs LaTeX $...$ / $$...$$ restants en .math-tex
+    content = convert_latex_delimiters(content)
+
+    # 6. Normaliser les tableaux .edu-table pour l'impression
     return content
 
-def build_full_html(courses: list) -> str:
-    # Regroupement par chapitres
+
+def font_stack_for_lang(lang: str) -> tuple[str, str]:
+    if lang == "zh":
+        serif = '"Noto Serif CJK SC", "Noto Serif CJK TC", "Georgia", serif'
+        sans = '"Noto Sans CJK SC", "Noto Serif CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    elif lang == "ja":
+        serif = '"Noto Serif CJK JP", "Georgia", serif'
+        sans = '"Noto Sans CJK JP", "Noto Serif CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    else:
+        serif = '"Charter", "Bitstream Charter", "Liberation Serif", "Georgia", serif'
+        sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", Roboto, Helvetica, Arial, sans-serif'
+    return serif, sans
+
+
+def load_katex_assets() -> tuple[str, str]:
+    katex_css = (KATEX_DIR / "katex.min.css").read_text(encoding="utf-8")
+    katex_css = katex_css.replace("url(fonts/", f"url({KATEX_CDN_FONTS}")
+    katex_js = (KATEX_DIR / "katex.min.js").read_text(encoding="utf-8")
+    return katex_css, katex_js
+
+
+def load_courses(lang: str) -> list:
+    if lang == "fr":
+        path = REPO_ROOT / "config" / "educational.json"
+    else:
+        path = REPO_ROOT / "config" / "i18n" / f"educational.{lang}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, list):
+        return data
+    return data.get("courses", [])
+
+
+def build_full_html(lang: str, courses: list, book_data: dict, katex_css: str, katex_js: str) -> str:
+    meta = book_data["meta"]
+    preface = book_data["preface"]
+    part_intros = book_data["part_intros"]
+    epilogue = book_data["epilogue"]
+    glossary = book_data["glossary"]
+    serif_font, sans_font = font_stack_for_lang(lang)
+
+    # Regroupement par chapitres en respectant l'ordre de educational.json
     chapters = []
     chapter_map = {}
+    course_titles = {c["id"]: c["title"] for c in courses}
     for c in courses:
         ch_id = c.get("domainId", "ch1_stats")
         if ch_id not in chapter_map:
             chapter_map[ch_id] = {
                 "id": ch_id,
                 "num": c.get("chapterNum", "CH"),
-                "title": c.get("chapterTitle", "Chapitre"),
-                "courses": []
+                "title": c.get("chapterTitle", ch_id),
+                "courses": [],
             }
             chapters.append(chapter_map[ch_id])
         chapter_map[ch_id]["courses"].append(c)
 
-    with open(REPO_ROOT / "tools" / "katex" / "katex.min.css", "r", encoding="utf-8") as f:
-        katex_css = f.read()
-    with open(REPO_ROOT / "tools" / "katex" / "katex.min.js", "r", encoding="utf-8") as f:
-        katex_js = f.read()
+    running_header_escaped = meta["running_header"].replace('"', '\\"')
+    cover_title_html = "<br>".join(
+        html_mod.escape(line) for line in meta["cover_title"].split("\n")
+    )
 
-    # Construction du document HTML complet
-    html = []
-    head_template = """<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Manuel Fondamental d'Intelligence Artificielle & IAOps</title>
-    <!-- KaTeX CSS integre pour la typographie vectorielle des formules -->
-    <style>
-/* __KATEX_CSS__ */
-    </style>
-    <style>
-        @page {
+    css = f"""
+        @page {{
             size: A4;
-            margin: 24mm 20mm 24mm 20mm;
-            @bottom-right {
-                content: counter(page);
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-                font-size: 9pt;
-                color: #64748b;
-            }
-            @top-left {
-                content: "MANUEL FONDAMENTAL D'INTELLIGENCE ARTIFICIELLE & IAOPS";
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-                font-size: 8pt;
-                letter-spacing: 0.5px;
+            margin: 22mm 18mm 22mm 18mm;
+            @top-left {{
+                content: "{running_header_escaped}";
+                font-family: {sans_font};
+                font-size: 7.5pt;
+                letter-spacing: 0.6px;
                 color: #94a3b8;
-                text-transform: uppercase;
-            }
-        }
-
-        @page:first {
+            }}
+            @bottom-right {{
+                content: counter(page);
+                font-family: {sans_font};
+                font-size: 8.5pt;
+                color: #64748b;
+            }}
+        }}
+        @page:first {{
             margin: 0;
-            @top-left { content: none; }
-            @bottom-right { content: none; }
-        }
+            @top-left {{ content: none; }}
+            @bottom-right {{ content: none; }}
+        }}
 
-        body {
-            font-family: "Charter", "Bitstream Charter", "Georgia", serif;
-            font-size: 11pt;
-            line-height: 1.68;
+        * {{
+            box-sizing: border-box;
+        }}
+        body {{
+            font-family: {serif_font};
+            font-size: 10.2pt;
+            line-height: 1.62;
             color: #1e293b;
             background: #ffffff;
             margin: 0;
             padding: 0;
             text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
-        }
+        }}
 
-        /* --- Page de couverture de livre --- */
-        .cover-page {
-            page-break-after: always;
-            box-sizing: border-box;
-            height: 100vh;
+        /* --- Couverture pleine page (A4 exact, sans débordement) --- */
+        .cover-page {{
+            width: 210mm;
+            height: 296mm;
+            padding: 48mm 24mm 26mm 24mm;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 70mm 28mm 40mm 28mm;
-            background: linear-gradient(145deg, #090614 0%, #17112c 50%, #0d0a1a 100%);
+            background: linear-gradient(150deg, #090614 0%, #17112c 55%, #0d0a1a 100%);
             color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .cover-header-tag {
-            font-size: 12pt;
+            font-family: {sans_font};
+            overflow: hidden;
+            break-after: page;
+            page-break-after: always;
+        }}
+        .cover-header-tag {{
+            font-size: 10.5pt;
             font-weight: 700;
-            letter-spacing: 3.5px;
-            color: #00f3ff;
+            letter-spacing: 2.8px;
+            color: #38bdf8;
             text-transform: uppercase;
-            margin-bottom: 24px;
-        }
-        .cover-title {
-            font-size: 34pt;
-            line-height: 1.15;
+            margin-bottom: 20px;
+        }}
+        .cover-title {{
+            font-size: 32pt;
+            line-height: 1.18;
             font-weight: 900;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.3px;
             color: #ffffff;
-            margin: 0 0 20px 0;
-        }
-        .cover-subtitle {
-            font-size: 16pt;
-            line-height: 1.45;
+            margin: 0 0 22px 0;
+            text-align: left;
+        }}
+        .cover-subtitle {{
+            font-size: 14pt;
+            line-height: 1.5;
             font-weight: 400;
             color: #cbd5e1;
-            margin: 0 0 40px 0;
-            max-width: 90%;
-        }
-        .cover-divider {
-            width: 80px;
+            margin: 0 0 32px 0;
+            max-width: 92%;
+            text-align: left;
+        }}
+        .cover-divider {{
+            width: 84px;
             height: 4px;
-            background: linear-gradient(90deg, #00f3ff, #bd00ff);
-            margin-bottom: 40px;
-        }
-        .cover-footer {
-            border-top: 1px solid rgba(255,255,255,0.2);
-            padding-top: 24px;
+            background: linear-gradient(90deg, #0ea5e9, #a855f7);
+        }}
+        .cover-footer {{
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            padding-top: 18px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            font-size: 10pt;
+            gap: 16px;
+            font-size: 9.5pt;
             color: #cbd5e1;
-            letter-spacing: 0.5px;
-        }
-        .cover-mention {
+        }}
+        .cover-mention {{
+            line-height: 1.55;
+            text-align: left;
+        }}
+        .cover-mention strong {{
+            color: #38bdf8;
             font-size: 10.5pt;
-            color: #cbd5e1;
-            line-height: 1.5;
-        }
-        .cover-mention strong {
-            color: #00f3ff;
-            font-size: 11pt;
-            letter-spacing: 0.5px;
-        }
+            display: block;
+            margin-bottom: 2px;
+        }}
+        .cover-site {{
+            white-space: nowrap;
+            font-weight: 600;
+            color: #e2e8f0;
+        }}
 
-        /* --- Page de Garde Éditoriale --- */
-        .editorial-page {
+        /* --- Page de préface (zéro page blanche : pas de height: 85vh) --- */
+        .editorial-page {{
+            padding: 6mm 4mm 4mm 4mm;
+            font-family: {sans_font};
+            break-after: page;
             page-break-after: always;
-            padding: 30mm 15mm 20mm 15mm;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 85vh;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .editorial-box {
-            background: #f8fafc;
-            border-left: 4px solid #0284c7;
-            padding: 20px 24px;
-            border-radius: 0 8px 8px 0;
-            margin: 40px 0;
-        }
-        .editorial-box h3 {
+        }}
+        .editorial-page h2 {{
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 8px;
             margin-top: 0;
-            font-size: 13pt;
+            font-size: 18pt;
             color: #0f172a;
-        }
-        .editorial-box p {
-            margin-bottom: 0;
-            font-size: 10pt;
+        }}
+        .editorial-box {{
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0284c7;
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin: 22px 0;
+        }}
+        .editorial-box h3 {{
+            margin: 0 0 8px 0;
+            font-size: 11.5pt;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }}
+        .editorial-box p {{
+            margin: 0 0 8px 0;
+            font-size: 9.6pt;
             line-height: 1.6;
             color: #334155;
-        }
+            text-align: left;
+        }}
+        .editorial-box p:last-child {{
+            margin-bottom: 0;
+        }}
+        .editorial-note {{
+            font-size: 9pt;
+            color: #475569;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-top: 18px;
+            line-height: 1.5;
+            text-align: left;
+        }}
+        .editorial-footer {{
+            font-size: 8.5pt;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            margin-top: 26px;
+            text-align: left;
+        }}
 
-        /* --- Sommaire analytique --- */
-        .toc-page {
+        /* --- Sommaire --- */
+        .toc-page {{
+            break-after: page;
             page-break-after: always;
-            padding-top: 10mm;
-        }
-        .toc-title {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 24pt;
+            padding-top: 0;
+            font-family: {sans_font};
+        }}
+        .toc-title {{
+            font-size: 19pt;
             font-weight: 800;
             color: #0f172a;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 12px;
-            margin-bottom: 30px;
-        }
-        .toc-part-item {
-            margin-top: 22px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .toc-part-num {
-            font-size: 9pt;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 6px;
+            margin: 0 0 10px 0;
+        }}
+        .toc-part-item {{
+            margin-top: 9px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }}
+        .toc-part-num {{
+            font-size: 7pt;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             color: #0369a1;
             text-transform: uppercase;
-        }
-        .toc-part-title {
-            font-size: 12.5pt;
+        }}
+        .toc-part-title {{
+            font-size: 9.8pt;
             font-weight: 700;
             color: #0f172a;
-            margin: 2px 0 8px 0;
-        }
-        .toc-course-list {
+            margin: 0.5px 0 2.5px 0;
+        }}
+        .toc-course-list {{
             list-style: none;
-            padding-left: 16px;
-            margin: 0 0 14px 0;
-        }
-        .toc-course-item {
+            padding-left: 10px;
+            margin: 0;
+        }}
+        .toc-course-item {{
             display: flex;
             justify-content: space-between;
-            font-size: 10pt;
-            line-height: 1.7;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 8.2pt;
+            line-height: 1.3;
             color: #334155;
             border-bottom: 1px dotted #cbd5e1;
-            padding: 2px 0;
-        }
-        .toc-course-item span.title {
-            font-weight: 500;
-        }
+            padding: 1px 0;
+        }}
+        .toc-course-item .mod-id {{
+            color: #94a3b8;
+            font-size: 7.5pt;
+            white-space: nowrap;
+        }}
 
-        /* --- Avant-Propos & Pages d'Intercalaires de Parties --- */
-        .part-divider-page {
-            page-break-before: always;
-            page-break-after: always;
-            box-sizing: border-box;
-            height: 85vh;
+        /* --- Intercalaire de Partie (calibré exactement dans la zone A4 utile) --- */
+        .part-divider-page {{
+            height: 232mm;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 0 15mm;
+            padding: 0 16mm;
             background: #f8fafc;
-            border-left: 8px solid #0f172a;
-        }
-        .part-num-tag {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 11pt;
+            border-left: 7px solid #0f172a;
+            overflow: hidden;
+            break-after: page;
+            page-break-after: always;
+        }}
+        .part-num-tag {{
+            font-family: {sans_font};
+            font-size: 10pt;
             font-weight: 800;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             color: #0284c7;
             text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-        .part-main-title {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 26pt;
+            margin-bottom: 12px;
+        }}
+        .part-main-title {{
+            font-family: {sans_font};
+            font-size: 24pt;
             font-weight: 900;
-            line-height: 1.2;
+            line-height: 1.22;
             color: #0f172a;
-            margin: 0 0 28px 0;
-        }
-        .part-intro-text {
-            font-size: 11.5pt;
-            line-height: 1.75;
+            margin: 0 0 22px 0;
+            text-align: left;
+        }}
+        .part-intro-text p {{
+            font-size: 10.8pt;
+            line-height: 1.7;
             color: #334155;
-            max-width: 90%;
-            text-align: justify;
-        }
+            max-width: 94%;
+            text-align: left;
+            margin: 0 0 12px 0;
+        }}
 
-        /* --- Structure d'un Chapitre / Cours --- */
-        .chapter-container {
-            page-break-before: always;
-            padding-top: 10mm;
-        }
-        .chapter-header {
-            margin-bottom: 30px;
+        /* --- Chapitre / Cours (UN SEUL break-after, jamais double break) --- */
+        .chapter-container {{
+            break-after: page;
+            page-break-after: always;
+            padding-top: 2mm;
+        }}
+        .chapter-container.last-section {{
+            break-after: auto;
+            page-break-after: auto;
+        }}
+        .chapter-header {{
+            margin-bottom: 20px;
             border-bottom: 2px solid #0f172a;
-            padding-bottom: 16px;
-        }
-        .chapter-badge {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 9pt;
+            padding-bottom: 12px;
+            break-after: avoid;
+            page-break-after: avoid;
+        }}
+        .chapter-badge {{
+            font-family: {sans_font};
+            font-size: 8pt;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             color: #0284c7;
             text-transform: uppercase;
             display: block;
-            margin-bottom: 6px;
-        }
-        .chapter-title {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 22pt;
+            margin-bottom: 5px;
+        }}
+        .chapter-title {{
+            font-family: {sans_font};
+            font-size: 19pt;
             font-weight: 800;
             line-height: 1.25;
             color: #0f172a;
-            margin: 0 0 10px 0;
-        }
-        .chapter-desc {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 11pt;
-            line-height: 1.5;
+            margin: 0 0 6px 0;
+            text-align: left;
+        }}
+        .chapter-desc {{
+            font-family: {sans_font};
+            font-size: 9.8pt;
+            line-height: 1.48;
             color: #475569;
             font-style: italic;
             margin: 0;
-        }
+            text-align: left;
+        }}
 
-        /* Corps de texte du cours */
-        h2 {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 15pt;
+        /* Corps de texte */
+        h2 {{
+            font-family: {sans_font};
+            font-size: 13.2pt;
             font-weight: 700;
             color: #0f172a;
-            margin-top: 32px;
-            margin-bottom: 14px;
+            margin: 22px 0 10px 0;
             border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 6px;
-            page-break-after: avoid;
+            padding-bottom: 4px;
             break-after: avoid;
-        }
-        h3 {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 12.5pt;
+            page-break-after: avoid;
+        }}
+        h3 {{
+            font-family: {sans_font};
+            font-size: 11.2pt;
             font-weight: 600;
             color: #1e293b;
-            margin-top: 24px;
-            margin-bottom: 10px;
-            page-break-after: avoid;
+            margin: 16px 0 8px 0;
             break-after: avoid;
-        }
-        p {
-            margin-top: 0;
-            margin-bottom: 14px;
-            text-align: justify;
-        }
-        ul, ol {
-            margin-top: 0;
-            margin-bottom: 16px;
-            padding-left: 24px;
-        }
-        li {
-            margin-bottom: 6px;
-            line-height: 1.6;
-        }
-        strong {
+            page-break-after: avoid;
+        }}
+        h4 {{
+            break-after: avoid;
+            page-break-after: avoid;
+        }}
+        p {{
+            margin: 0 0 10px 0;
+            text-align: left;
+            orphans: 3;
+            widows: 3;
+        }}
+        ul, ol {{
+            margin: 0 0 12px 0;
+            padding-left: 20px;
+        }}
+        li {{
+            margin-bottom: 4.5px;
+            line-height: 1.55;
+        }}
+        strong {{
             color: #0f172a;
             font-weight: 700;
-        }
+        }}
+        code {{
+            font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 8.8pt;
+            background: #f1f5f9;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }}
 
         /* Formules mathématiques */
-        .edu-formula {
+        .edu-formula {{
             background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-left: 3px solid #0284c7;
-            padding: 14px 18px;
-            margin: 20px 0;
-            border-radius: 0 6px 6px 0;
-            page-break-inside: avoid;
+            padding: 10px 14px;
+            margin: 14px 0;
+            border-radius: 0 5px 5px 0;
             break-inside: avoid;
-        }
-        .edu-formula .formula-title {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-weight: 700;
-            font-size: 10.5pt;
-            color: #0f172a;
-            margin-bottom: 8px;
-        }
-        .math-tex {
-            font-size: 10.5pt;
-        }
-        .math-display {
+            page-break-inside: avoid;
+            overflow: visible;
+        }}
+        .edu-formula .formula-note {{
+            font-family: {sans_font};
+            font-size: 8.7pt;
+            color: #475569;
+            margin-top: 6px;
+        }}
+        .math-tex {{
+            font-size: 9.8pt;
+            overflow: visible;
+        }}
+        .math-display {{
             display: block;
-            margin: 12px 0;
+            margin: 6px 0;
             text-align: center;
-        }
+            overflow: visible;
+        }}
+        .katex-display {{
+            margin: 0.3em 0 !important;
+            overflow: visible !important;
+        }}
+        .katex-display > .katex {{
+            overflow: visible !important;
+        }}
+        .glossary-table td {{
+            overflow: visible !important;
+        }}
 
-        /* Encadrés pédagogiques (Callouts) */
-        .edu-callout {
+        /* Callouts (corrige le bug <strong> en bloc au milieu des phrases) */
+        .edu-callout {{
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-left: 4px solid #0284c7;
             border-radius: 6px;
-            padding: 14px 18px;
-            margin: 20px 0;
-            font-size: 10pt;
-            line-height: 1.6;
-            page-break-inside: avoid;
+            padding: 11px 15px;
+            margin: 14px 0;
+            font-size: 9.5pt;
+            line-height: 1.55;
             break-inside: avoid;
-        }
-        .edu-callout.edu-a {
+            page-break-inside: avoid;
+        }}
+        .edu-callout.edu-a {{
             border-left-color: #d97706;
             background: #fffbeb;
-        }
-        .edu-callout.edu-g {
+        }}
+        .edu-callout.edu-g {{
             border-left-color: #16a34a;
             background: #f0fdf4;
-        }
-        .edu-callout.edu-c {
+        }}
+        .edu-callout.edu-c {{
             border-left-color: #0284c7;
             background: #f0f9ff;
-        }
-        .edu-callout strong {
+        }}
+        .edu-callout > strong:first-child {{
             display: block;
             margin-bottom: 4px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 10pt;
-            letter-spacing: 0.3px;
+            font-family: {sans_font};
+            font-size: 9pt;
+            letter-spacing: 0.35px;
             text-transform: uppercase;
-        }
+            color: #0f172a;
+        }}
+        .edu-callout p {{
+            margin: 0 0 6px 0;
+        }}
+        .edu-callout p:last-child {{
+            margin-bottom: 0;
+        }}
+        .edu-callout p strong,
+        .edu-callout li strong {{
+            display: inline !important;
+            text-transform: none !important;
+            font-size: inherit !important;
+            letter-spacing: normal !important;
+        }}
 
         /* Schémas SVG imprimés */
-        .edu-figure {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 18px 14px 12px 14px;
-            margin: 24px 0;
-            page-break-inside: avoid;
+        .edu-figure {{
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px 12px 9px 12px;
+            margin: 16px 0;
             break-inside: avoid;
+            page-break-inside: avoid;
             text-align: center;
-        }
-        .edu-figure svg {
+        }}
+        .edu-figure svg {{
             width: 100%;
-            max-width: 540px;
+            max-width: 164mm;
+            max-height: 112mm;
             height: auto;
             display: block;
             margin: 0 auto;
-        }
-        .edu-figure figcaption {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 9pt;
-            line-height: 1.45;
-            color: #64748b;
+        }}
+        .edu-figure figcaption {{
+            font-family: {sans_font};
+            font-size: 8.3pt;
+            line-height: 1.4;
+            color: #475569;
             font-style: italic;
-            margin-top: 10px;
+            margin-top: 8px;
             text-align: center;
-        }
-        .edu-figure text {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            fill: #1e293b;
-            font-size: 12.5px;
-            letter-spacing: -0.1px;
-        }
-        .edu-figure .ts { font-size: 11px; fill: #64748b; font-weight: 400; }
-        .edu-figure .tc { fill: #0369a1; font-weight: 700; font-size: 13px; }
-        .edu-figure .tp { fill: #7e22ce; font-weight: 700; font-size: 13px; }
-        .edu-figure .tg { fill: #15803d; font-weight: 700; font-size: 13px; }
-        .edu-figure .ta { fill: #b45309; font-weight: 700; font-size: 13px; }
-        .edu-figure .t  { fill: #1e293b; font-size: 12.5px; }
+        }}
+        .edu-figure text {{
+            font-family: {sans_font};
+        }}
+        .edu-figure .ts {{ font-size: 11px; fill: #475569; font-weight: 400; }}
+        .edu-figure .tc {{ fill: #0369a1; font-weight: 700; font-size: 13px; }}
+        .edu-figure .tp {{ fill: #7e22ce; font-weight: 700; font-size: 13px; }}
+        .edu-figure .tg {{ fill: #15803d; font-weight: 700; font-size: 13px; }}
+        .edu-figure .ta {{ fill: #b45309; font-weight: 700; font-size: 13px; }}
+        .edu-figure .t  {{ fill: #1e293b; font-size: 12.5px; }}
+        .edu-figure .b-c {{ fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.4; }}
+        .edu-figure .b-p {{ fill: #faf5ff; stroke: #9333ea; stroke-width: 1.4; }}
+        .edu-figure .b-g {{ fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }}
+        .edu-figure .b-a {{ fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }}
+        .edu-figure .b-w {{ fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.4; }}
+        .edu-figure .l-c {{ stroke: #0284c7; stroke-width: 1.8; }}
+        .edu-figure .l-p {{ stroke: #9333ea; stroke-width: 1.8; }}
+        .edu-figure .l-g {{ stroke: #16a34a; stroke-width: 1.8; }}
+        .edu-figure .l-a {{ stroke: #d97706; stroke-width: 1.8; }}
+        .edu-figure .l-w {{ stroke: #64748b; stroke-width: 1.6; }}
+        .edu-figure .d-c {{ fill: #0284c7; }}
+        .edu-figure .d-p {{ fill: #9333ea; }}
+        .edu-figure .d-g {{ fill: #16a34a; }}
+        .edu-figure .d-a {{ fill: #d97706; }}
 
-        .edu-figure .b-c { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.4; }
-        .edu-figure .b-p { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.4; }
-        .edu-figure .b-g { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }
-        .edu-figure .b-a { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
-        .edu-figure .b-w { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; }
-
-        .edu-figure .l-c { stroke: #0284c7; stroke-width: 1.8; }
-        .edu-figure .l-p { stroke: #9333ea; stroke-width: 1.8; }
-        .edu-figure .l-g { stroke: #16a34a; stroke-width: 1.8; }
-        .edu-figure .l-a { stroke: #d97706; stroke-width: 1.8; }
-        .edu-figure .l-w { stroke: #64748b; stroke-width: 1.6; }
-
-        .edu-figure .d-c { fill: #0284c7; }
-        .edu-figure .d-p { fill: #9333ea; }
-        .edu-figure .d-g { fill: #16a34a; }
-        .edu-figure .d-a { fill: #d97706; }
-
-        /* Tables */
-        .edu-table, .book-table {
+        /* Tableaux */
+        .edu-table, .book-table {{
             width: 100%;
             border-collapse: collapse;
-            margin: 18px 0;
-            font-size: 9.5pt;
-            page-break-inside: avoid;
+            margin: 12px 0;
+            font-size: 8.6pt;
+            line-height: 1.42;
+            font-family: {sans_font};
+            table-layout: auto;
+            overflow-wrap: anywhere;
+        }}
+        .edu-table thead, .book-table thead {{
+            display: table-header-group;
+        }}
+        .edu-table tr, .book-table tr {{
             break-inside: avoid;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .edu-table th, .book-table th {
+            page-break-inside: avoid;
+        }}
+        .edu-table th, .book-table th {{
             background: #0f172a;
             color: #ffffff;
             font-weight: 600;
-            padding: 8px 10px;
+            padding: 6px 8px;
             text-align: left;
             border: 1px solid #0f172a;
-        }
-        .edu-table td, .book-table td {
-            padding: 8px 10px;
+        }}
+        .edu-table td, .book-table td {{
+            padding: 6px 8px;
             border: 1px solid #cbd5e1;
             vertical-align: top;
             color: #334155;
-        }
-        .edu-table tr:nth-child(even), .book-table tr:nth-child(even) {
+        }}
+        .edu-table tbody tr:nth-child(even),
+        .book-table tbody tr:nth-child(even) {{
             background: #f8fafc;
-        }
+        }}
 
-        /* Encadrés d'ateliers et protocoles expérimentaux */
-        .book-experiment-box {
+        /* Encadrés de synthèse (remplacent les simulateurs) */
+        .book-experiment-box {{
             background: #f8fafc;
             border: 1px solid #0284c7;
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin: 24px 0;
-            page-break-inside: avoid;
+            border-radius: 7px;
+            padding: 13px 16px;
+            margin: 16px 0;
             break-inside: avoid;
-        }
-        .book-experiment-box .exp-header {
+            page-break-inside: avoid;
+        }}
+        .book-studio-note {{
+            border-color: #7e22ce;
+            background: #faf5ff;
+        }}
+        .book-studio-note .exp-badge {{
+            background: #7e22ce !important;
+        }}
+        .book-experiment-box .exp-header {{
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 8px;
+            margin-bottom: 9px;
             border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 8px;
-        }
-        .book-experiment-box .exp-badge {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding-bottom: 6px;
+        }}
+        .book-experiment-box .exp-badge {{
+            font-family: {sans_font};
             background: #0284c7;
             color: #ffffff;
-            font-size: 8pt;
+            font-size: 7.2pt;
             font-weight: 700;
-            letter-spacing: 1px;
-            padding: 3px 8px;
-            border-radius: 4px;
-        }
-        .book-experiment-box h4 {
+            letter-spacing: 0.7px;
+            padding: 2.5px 7px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }}
+        .book-experiment-box h4 {{
             margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 11pt;
+            font-family: {sans_font};
+            font-size: 10.2pt;
             color: #0f172a;
-        }
-        .book-experiment-box p {
-            font-size: 9.5pt;
-            line-height: 1.55;
+        }}
+        .book-experiment-box p {{
+            font-size: 9pt;
+            line-height: 1.5;
             color: #334155;
-            margin-bottom: 10px;
-        }
-        .book-experiment-box .exp-conclusion {
+            margin: 0 0 8px 0;
+        }}
+        .book-experiment-box .exp-conclusion {{
             background: #ffffff;
             border-left: 3px solid #16a34a;
-            padding: 8px 12px;
-            margin-top: 10px;
-            margin-bottom: 0;
-            font-size: 9pt;
+            padding: 6px 10px;
+            margin: 8px 0 0 0;
+            font-size: 8.6pt;
             color: #14532d;
-        }
+        }}
+        .book-extra-fig {{
+            margin: 10px 0 !important;
+            padding: 8px !important;
+        }}
+        .book-extra-fig svg {{
+            max-height: 62mm !important;
+        }}
 
         /* Synthèse de fin de chapitre */
-        .chapter-recap {
+        .chapter-recap {{
             background: #f1f5f9;
-            border-top: 3px solid #0f172a;
-            padding: 14px 18px;
-            margin-top: 30px;
-            page-break-inside: avoid;
+            border-top: 2.5px solid #0f172a;
+            padding: 11px 15px;
+            margin-top: 20px;
             break-inside: avoid;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        .chapter-recap h4 {
-            margin: 0 0 8px 0;
-            font-size: 10.5pt;
-            letter-spacing: 0.5px;
+            page-break-inside: avoid;
+            font-family: {sans_font};
+        }}
+        .chapter-recap h4 {{
+            margin: 0 0 6px 0;
+            font-size: 9.2pt;
+            letter-spacing: 0.4px;
             color: #0f172a;
             text-transform: uppercase;
-        }
-        .chapter-recap ul {
+        }}
+        .chapter-recap ul {{
             margin: 0;
-            padding-left: 18px;
-            font-size: 9.5pt;
+            padding-left: 16px;
+            font-size: 8.8pt;
             color: #334155;
-        }
+        }}
+        .chapter-recap li {{
+            margin-bottom: 3px;
+        }}
 
-        .book-ref {
+        .book-ref {{
             color: #0369a1;
             font-weight: 600;
-        }
-    </style>
+        }}
+        .glossary-table td:first-child {{
+            font-weight: 700;
+            color: #0f172a;
+        }}
+    """
+
+    html_parts = [
+        f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+    <meta charset="UTF-8">
+    <title>{html_mod.escape(meta["doc_title"])}</title>
+    <style>{katex_css}</style>
+    <style>{css}</style>
 </head>
 <body>
 """
-    html.append(head_template.replace("/* __KATEX_CSS__ */", katex_css))
+    ]
 
-    # 1. Page de Couverture
-    html.append("""
+    # 1. Couverture
+    html_parts.append(f"""
     <div class="cover-page">
         <div>
-            <div class="cover-header-tag">OUVRAGE FONDAMENTAL &amp; INGÉNIERIE SYSTÈMES</div>
-            <h1 class="cover-title">MANUEL DE RÉFÉRENCE<br>IA &amp; IAOPS</h1>
-            <p class="cover-subtitle">Des Probabilités Élémentaires &amp; la Théorie VC aux Systèmes Agentiques et à la Physique du Silicium</p>
+            <div class="cover-header-tag">{html_mod.escape(meta["cover_tag"])}</div>
+            <h1 class="cover-title">{cover_title_html}</h1>
+            <p class="cover-subtitle">{html_mod.escape(meta["cover_subtitle"])}</p>
             <div class="cover-divider"></div>
         </div>
         <div class="cover-footer">
             <div class="cover-mention">
-                <strong>Manuscrit Préparatoire pour l'Auto-Édition</strong><br>
-                Synthèse intégrale des 26 modules pédagogiques de référence
+                <strong>{html_mod.escape(meta["cover_author"])}</strong>
+                {html_mod.escape(meta["cover_modules_label"])}
             </div>
-            <div>
-                Édition Préparatoire &middot; 2026
-            </div>
+            <div class="cover-site">{html_mod.escape(meta["cover_site"])}</div>
         </div>
     </div>
 """)
 
-    # 2. Page de Garde Éditoriale & Avertissement
-    html.append("""
+    # 2. Préface publique (aucune mention d'auto-édition)
+    structure_lis = "".join(
+        f"<li><strong>{html_mod.escape(part_intros[ch['id']]['num'])} :</strong> {html_mod.escape(part_intros[ch['id']]['short'])}</li>"
+        for ch in chapters
+        if ch["id"] in part_intros
+    )
+    html_parts.append(f"""
     <div class="editorial-page">
-        <div>
-            <h2 style="border:none; margin-top:0; font-size:18pt;">NOTE DE CADRAGE ÉDITORIAL</h2>
-            <p style="font-size:10.5pt; color:#475569;">Ce manuscrit constitue le support de travail condensé et rigoureux de l'ensemble du programme pédagogique. Il est conçu pour servir de socle textuel, conceptuel et architectural à l'auteur pour la rédaction finale de son livre auto-édité.</p>
-            
-            <div class="editorial-box">
-                <h3>FIL CONDUCTEUR DE L'OUVRAGE</h3>
-                <p>La plupart des publications contemporaines sur l'intelligence artificielle commettent l'une de ces deux erreurs symétriques : soit elles s'enferment dans un formalisme théorique désincarné sans lien avec les contraintes d'exécution, soit elles se réduisent à des tutoriels d'API éphémères et superficiels.</p>
-                <p style="margin-top:8px;">L'ambition de ce manuel est de rétablir la <strong>continuité physique et causale</strong> : comment une propriété statistique fondamentale (le théorème central limite ou la dimension VC) dicte la convergence d'un gradient, comment la bande passante d'une mémoire HBM façonne la taille d'un KV Cache, et pourquoi la sécurité d'un agent autonome dépend d'une sandbox déterministe plutôt que de voeux de prompt engineering.</p>
-            </div>
-
-            <div style="font-size:9.5pt; color:#64748b; line-height:1.6; margin-top:30px;">
-                <strong>Structure du Manuscrit :</strong>
-                <ul>
-                    <li><strong>Partie I :</strong> Fondations Statistiques, Probabilités &amp; Complexité de l'Apprentissage (Modules 1.1 à 1.4)</li>
-                    <li><strong>Partie II :</strong> Machine Learning Classique &amp; Deep Learning (Modules 2.1 à 2.6)</li>
-                    <li><strong>Partie III :</strong> Représentations Vectorielles &amp; Architectures Séquentielles (Modules 3.1 à 3.3)</li>
-                    <li><strong>Partie IV :</strong> Grands Modèles de Langage (LLM) &amp; Ingénierie d'Inférence (Modules 4.1 à 4.5)</li>
-                    <li><strong>Partie V :</strong> Systèmes Agentiques, Protocoles &amp; Nouvelles Architectures (Modules 5.1 à 5.6)</li>
-                    <li><strong>Partie VI :</strong> Physique du Silicium, Accélérateurs &amp; Éco-conception (Modules 6.1 à 6.2)</li>
-                </ul>
-            </div>
+        <h2>{html_mod.escape(preface["title"])}</h2>
+        <p>{preface["lead"]}</p>
+        <div class="editorial-box">
+            <h3>{html_mod.escape(preface["box_title"])}</h3>
+            <p>{preface["box_p1"]}</p>
+            <p>{preface["box_p2"]}</p>
         </div>
-        <div style="font-size:8.5pt; color:#94a3b8; border-top:1px solid #e2e8f0; padding-top:10px;">
-            Document généré à partir du référentiel pédagogique IAOps. Reproduction et adaptation réservées à l'auteur pour son projet d'auto-édition.
-        </div>
+        <h3 style="margin-top:20px;">{html_mod.escape(preface["structure_title"])}</h3>
+        <ul style="font-size:9.5pt; color:#334155;">{structure_lis}</ul>
+        <div class="editorial-note">{preface["interactive_note"]}</div>
+        <div class="editorial-footer">{preface["footer_note"]}</div>
     </div>
 """)
 
-    # 3. Sommaire Analytique
-    html.append("""
+    # 3. Sommaire
+    html_parts.append(f"""
     <div class="toc-page">
-        <h2 class="toc-title">TABLE DES MATIÈRES DÉTAILLÉE</h2>
+        <h2 class="toc-title">{html_mod.escape(meta["toc_title"])}</h2>
 """)
     for ch in chapters:
-        ch_meta = PART_INTROS.get(ch["id"], {"num": ch["num"], "title": ch["title"]})
-        html.append(f"""
+        ch_meta = part_intros.get(ch["id"], {"num": ch["num"], "title": ch["title"]})
+        items_html = "".join(
+            f'<li class="toc-course-item"><span class="title">{html_mod.escape(c["title"])}</span><span class="mod-id">{html_mod.escape(meta["module_label"])} {html_mod.escape(c["id"])}</span></li>'
+            for c in ch["courses"]
+        )
+        html_parts.append(f"""
         <div class="toc-part-item">
-            <span class="toc-part-num">{ch_meta["num"]}</span>
-            <div class="toc-part-title">{ch_meta["title"]}</div>
-            <ul class="toc-course-list">
-""")
-        for c in ch["courses"]:
-            html.append(f"""
-                <li class="toc-course-item">
-                    <span class="title">{c['title']}</span>
-                    <span style="color:#94a3b8; font-size:8.5pt;">Module {c['id']}</span>
-                </li>
-""")
-        html.append("""
-            </ul>
+            <span class="toc-part-num">{html_mod.escape(ch_meta["num"])}</span>
+            <div class="toc-part-title">{html_mod.escape(ch_meta["title"])}</div>
+            <ul class="toc-course-list">{items_html}</ul>
         </div>
 """)
-    html.append("</div>")
+    html_parts.append("    </div>\n")
 
-    # 4. Corps des Chapitres et Modules
+    # 4. Corps : intercalaires de parties + 26 cours
+    svg_counter = [0]
+    recap_lis = "".join(f"<li>{item}</li>" for item in meta["recap_items"])
     for ch in chapters:
         ch_id = ch["id"]
-        ch_meta = PART_INTROS.get(ch_id, {
+        ch_meta = part_intros.get(ch_id, {
             "num": ch["num"],
             "title": ch["title"],
-            "intro": "Présentation des enjeux conceptuels et techniques du chapitre."
+            "intro": [],
         })
-
-        # Intercalaire de Partie
-        html.append(f"""
+        intro_paras = "".join(f"<p>{p}</p>" for p in ch_meta["intro"])
+        html_parts.append(f"""
     <div class="part-divider-page">
-        <div class="part-num-tag">{ch_meta['num']}</div>
-        <h1 class="part-main-title">{ch_meta['title']}</h1>
-        <div class="part-intro-text">
-            {ch_meta['intro'].strip().replace(chr(10), '</p><p>')}
-        </div>
+        <div class="part-num-tag">{html_mod.escape(ch_meta["num"])}</div>
+        <h1 class="part-main-title">{html_mod.escape(ch_meta["title"])}</h1>
+        <div class="part-intro-text">{intro_paras}</div>
     </div>
 """)
-
-        # Chaque cours de la partie
         for c in ch["courses"]:
             cid = c["id"]
-            title = c["title"]
-            desc = c.get("desc", "")
-            raw_content = c.get("content", "")
-            cleaned_content = clean_and_format_course_html(cid, raw_content)
-
-            html.append(f"""
-    <article class="chapter-container" id="module-{cid}">
+            cleaned = clean_and_format_course_html(
+                cid, c.get("content", ""), course_titles, book_data, svg_counter
+            )
+            html_parts.append(f"""
+    <article class="chapter-container" id="module-{html_mod.escape(cid)}">
         <header class="chapter-header">
-            <span class="chapter-badge">{ch_meta['num']} &middot; MODULE {cid.upper()}</span>
-            <h1 class="chapter-title">{title}</h1>
-            <p class="chapter-desc">{desc}</p>
+            <span class="chapter-badge">{html_mod.escape(ch_meta["num"])} &middot; {html_mod.escape(meta["module_label"].upper())} {html_mod.escape(cid.upper())}</span>
+            <h1 class="chapter-title">{html_mod.escape(c["title"])}</h1>
+            <p class="chapter-desc">{html_mod.escape(c.get("desc", ""))}</p>
         </header>
         <div class="chapter-body">
-            {cleaned_content}
+            {cleaned}
         </div>
         <div class="chapter-recap">
-            <h4>Points Cardinaux &amp; Synthèse pour l'Ingénieur</h4>
-            <ul>
-                <li><strong>Fondement :</strong> Maîtriser le mécanisme causal sous-jacent et non une simple heuristique.</li>
-                <li><strong>Goulot d'étranglement :</strong> Identifier si la contrainte principale est le calcul (Compute-bound), la mémoire (Memory-bound) ou la variance des données.</li>
-                <li><strong>Posture terrain :</strong> Valider en permanence le comportement empirique par des métriques quantifiables et des tests d'hypothèses étanches.</li>
-            </ul>
+            <h4>{html_mod.escape(meta["recap_title"])}</h4>
+            <ul>{recap_lis}</ul>
         </div>
     </article>
 """)
 
-    # 5. Conclusion Générale & Postface
-    html.append("""
-    <article class="chapter-container" style="page-break-before: always;">
+    # 5. Conclusion générale
+    laws_lis = "".join(f"<li>{law}</li>" for law in epilogue["laws"])
+    html_parts.append(f"""
+    <article class="chapter-container">
         <header class="chapter-header">
-            <span class="chapter-badge">ÉPILOGUE DE L'OUVRAGE</span>
-            <h1 class="chapter-title">Conclusion Générale &amp; Perspectives pour l'Ingénieur IA</h1>
-            <p class="chapter-desc">De la maîtrise du silicium à l'autonomie responsable des systèmes</p>
+            <span class="chapter-badge">{html_mod.escape(epilogue["badge"])}</span>
+            <h1 class="chapter-title">{html_mod.escape(epilogue["title"])}</h1>
+            <p class="chapter-desc">{html_mod.escape(epilogue["subtitle"])}</p>
         </header>
         <div class="chapter-body">
-            <p>Parvenu au terme de cette traversée intégrale des 26 modules de référence, un enseignement majeur s'impose : <strong>l'intelligence artificielle n'est ni de la magie, ni un simple exercice de programmation logicielle standard</strong>. Elle constitue la rencontre intime entre l'analyse fonctionnelle, les probabilités infinitésimales, l'architecture des microprocesseurs et la théorie des systèmes complexes.</p>
-
-            <h2>Les Trois Lois Fondamentales de l'Ingénierie IA</h2>
-            <ol>
-                <li><strong>La primauté de la physique sur l'algorithme :</strong> Un modèle ne s'exécute pas dans l'éther. Sa latence réelle est dictée par la loi d'Ohm, la capacitance des interconnexions HBM, la vitesse de commutation des transistors FinFET et le goulot d'étranglement du bus PCIe. Négliger le matériel, c'est s'interdire de construire des systèmes viables à l'échelle.</li>
-                <li><strong>La loi de conservation de l'incertitude :</strong> Tout apprentissage sur un échantillon fini comporte une marge d'erreur inhérente, bornée par la dimension VC et les dérives de distribution (Data Shift). Aucun modèle de langage, aussi gigantesque soit-il, ne peut s'affranchir de la stochasticité de sa distribution d'entraînement. C'est le rôle du « Harness » et de l'ingénieur de borner cette incertitude par des barrières déterministes.</li>
-                <li><strong>L'impératif de sobriété et de modularité :</strong> Le temps du gigantisme naïf où l'on augmentait aveuglément le nombre de paramètres pour pallier les faiblesses conceptuelles touche à ses limites thermodynamiques et financières. L'avenir appartient aux modèles compacts, distillés, quantifiés en INT4, routés intelligemment selon la difficulté de la tâche et couplés à des représentations latentes spécialisées (JEPA, System One).</li>
-            </ol>
-
+            <p>{epilogue["lead"]}</p>
+            <h2>{html_mod.escape(epilogue["laws_title"])}</h2>
+            <ol>{laws_lis}</ol>
             <div class="edu-callout edu-g">
-                <strong>NOTE FINALE POUR LA RÉDACTION DU LIVRE</strong>
-                Ce condensé rassemble les vérités mathématiques et les leçons d'ingénierie les plus solides du domaine. Dans votre propre démarche d'écriture et d'auto-édition, faites vivre ce texte avec vos propres retours d'expérience, vos anecdotes de mise en production, vos choix stylistiques et votre vision personnelle de la discipline.
+                <strong>{html_mod.escape(epilogue["callout_title"])}</strong>
+                <p>{epilogue["callout_text"]}</p>
             </div>
         </div>
     </article>
 """)
 
-    # 6. Glossaire & Index des Notions Clés
-    html.append("""
-    <article class="chapter-container" style="page-break-before: always;">
+    # 6. Glossaire technique (avec conversion KaTeX automatique des $...$ / $$...$$)
+    g_headers = "".join(f"<th>{html_mod.escape(h)}</th>" for h in glossary["headers"])
+    g_rows = []
+    for term, formula, role in glossary["entries"]:
+        formula_html = convert_latex_delimiters(formula)
+        role_html = convert_latex_delimiters(role)
+        g_rows.append(
+            f"<tr><td>{html_mod.escape(term)}</td><td>{formula_html}</td><td>{role_html}</td></tr>"
+        )
+    html_parts.append(f"""
+    <article class="chapter-container last-section">
         <header class="chapter-header">
-            <span class="chapter-badge">RÉFÉRENTIEL TERMINOLOGIQUE &amp; CONCEPTUEL</span>
-            <h1 class="chapter-title">Glossaire &amp; Index des Notions Clés (de A à Z)</h1>
-            <p class="chapter-desc">Définitions canoniques, formalismes et points de repère pour l'ingénieur et l'auteur</p>
+            <span class="chapter-badge">{html_mod.escape(glossary["badge"])}</span>
+            <h1 class="chapter-title">{html_mod.escape(glossary["title"])}</h1>
+            <p class="chapter-desc">{html_mod.escape(glossary["subtitle"])}</p>
         </header>
         <div class="chapter-body">
-            <table class="book-table">
-                <thead>
-                    <tr>
-                        <th style="width: 24%;">Notion / Terme clé</th>
-                        <th style="width: 28%;">Formalisme &amp; Définition canonique</th>
-                        <th style="width: 48%;">Rôle en ingénierie de production &amp; IAOps</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Attention (Scaled Dot-Product)</strong></td>
-                        <td>$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$</td>
-                        <td>Pondération dynamique du contexte entre tokens. Remplaçante universelle de la récurrence séquentielle.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Backpropagation (Rétropropagation)</strong></td>
-                        <td>$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j} \\cdot \\frac{\\partial z_j}{\\partial w_{ij}}$$</td>
-                        <td>Application systématique de la règle de dérivation en chaîne (Chain Rule) pour propager l'erreur et ajuster les gradients.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Continuous Batching</strong></td>
-                        <td>Ordonnancement dynamique itération-par-itération (token-level)</td>
-                        <td>Élimine l'attente des séquences longues. Maximise l'occupation des cœurs Tensor Cores sur serveurs d'inférence (vLLM, TGI).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Covariate Shift</strong></td>
-                        <td>$$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X) \\quad \\text{avec } P(Y|X) \\text{ stable}$$</td>
-                        <td>Dérive statistique des entrées capteurs ou utilisateurs. Détectable en temps réel par le calcul de l'indice PSI.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Distillation de Connaissance</strong></td>
-                        <td>$$\\mathcal{L} = \\alpha \\mathcal{L}_{CE} + (1-\\alpha) D_{KL}(P_{\\text{Teacher}} \\parallel P_{\\text{Student}})$$</td>
-                        <td>Compression d'un modèle lourd vers un modèle compact ultra-rapide en transférant la distribution douce des probabilités.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Embedding (Plongement)</strong></td>
-                        <td>Projection $x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$ ($D \\sim 768 - 4096$)</td>
-                        <td>Espace vectoriel continu où la proximité géométrique (similarité cosinus) reflète la parenté sémantique.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>FlashAttention</strong></td>
-                        <td>Tiling mémoire exploitant la SRAM GPU ($20\\text{ To/s}$)</td>
-                        <td>Calcule l'attention exacte sans jamais matérialiser la matrice $N \\times N$ en HBM lente, réduisant la mémoire de quadratique à linéaire.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>GEMM (General Matrix Multiply)</strong></td>
-                        <td>$$C = \\alpha AB + \\beta C$$</td>
-                        <td>Cœur arithmétique de 95% des calculs en Deep Learning, accéléré nativement par les unités matricielles (Tensor Cores).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>GQA (Grouped-Query Attention)</strong></td>
-                        <td>$H_Q$ têtes de requête regroupées sur $H_{KV}$ têtes Clé/Valeur</td>
-                        <td>Division par 4 ou 8 de la taille du KV Cache en mémoire VRAM tout en préservant 99% de la qualité de raisonnement.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Harness d'Exécution</strong></td>
-                        <td>Architecture de défense en profondeur (Sandbox, HITL, Regex)</td>
-                        <td>Sas d'isolement étanche empêchant un modèle agentique d'exécuter des commandes système non autorisées ou d'exfiltrer des secrets.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>JEPA (Joint Embedding Predictive)</strong></td>
-                        <td>Prédiction directe dans l'espace latent $\\mathcal{S}_y = g(\\mathcal{S}_x)$</td>
-                        <td>Paradigme de LeCun évitant la génération de pixels ou de tokens inutiles, concentrant la capacité sur les concepts sémantiques stables.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>KV Cache (Key-Value Cache)</strong></td>
-                        <td>Mémorisation en VRAM des tenseurs $\\mathbf{K}, \\mathbf{V}$ historiques</td>
-                        <td>Transforme la génération autorégressive de $\\mathcal{O}(N^2)$ calculs à $\\mathcal{O}(1)$ calculs par nouveau token généré.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>LoRA (Low-Rank Adaptation)</strong></td>
-                        <td>$$W = W_0 + \\frac{\\alpha}{r} (B \\cdot A) \\quad \\text{avec } r \\ll d$$</td>
-                        <td>Fine-tuning frugal : gèle les milliards de paramètres du modèle de base et n'entraîne que des matrices de rang réduit (rang 8 à 64).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MCP (Model Context Protocol)</strong></td>
-                        <td>Standard ouvert JSON-RPC client-serveur pour LLM</td>
-                        <td>Normalise l'interopérabilité des outils et contextes externes, évitant l'écriture de connecteurs sur mesure pour chaque modèle.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MLP (Multi-Layer Perceptron)</strong></td>
-                        <td>$$f(x) = \\sigma(W_2 \\cdot \\sigma(W_1 x + b_1) + b_2)$$</td>
-                        <td>Architecture pionnière à couches denses validant le Théorème d'Approximation Universelle (Hornik, 1989).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>PagedAttention</strong></td>
-                        <td>Allocation mémoire non-contiguë inspirée de la mémoire virtuelle OS</td>
-                        <td>Supprime la fragmentation interne et externe de la VRAM, doublant le débit de requêtes concurrentes sur GPU.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Perceptron</strong></td>
-                        <td>$$y = \\text{sign}(w \\cdot x + b)$$</td>
-                        <td>Classifieur linéaire historique (Rosenblatt, 1957). Impuissant face aux fonctions non-linéaires sans couches cachées (échec du XOR).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>PSI (Population Stability Index)</strong></td>
-                        <td>$$\\sum_{b} (Q(b) - P(b)) \\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$</td>
-                        <td>Métrique canonique de surveillance MLOps. Seuil d'alerte critique conventionnel fixé à $\\ge 0.20$.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Quantization (Quantification)</strong></td>
-                        <td>Mapping discret $\\mathbb{R} \\to [ -2^{b-1}, 2^{b-1}-1 ]$</td>
-                        <td>Conversion en INT8 ou INT4 (AWQ/GPTQ) divisant la taille par 2 à 4 et réduisant drastiquement l'empreinte thermique.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>SIMT (Single Instruction Multiple Threads)</strong></td>
-                        <td>Exécution par Warps de 32 threads matériels synchrones</td>
-                        <td>Modèle matériel des GPU maximisant la densité de calcul matriciel brut par unité de surface de silicium.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Théorème Central Limite (TCL)</strong></td>
-                        <td>$$\\sqrt{n} \\left( \\frac{\\bar{X}_n - \\mu}{\\sigma} \\right) \\xrightarrow{\\mathcal{D}} \\mathcal{N}(0, 1)$$</td>
-                        <td>Fondation universelle justifiant l'usage de distributions gaussiennes pour modéliser le bruit de mesure et les incertitudes d'agrégation.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Théorie VC (Vapnik-Chervonenkis)</strong></td>
-                        <td>Capacité de pulvérisation géométrique maximale $d_{\\text{VC}}$</td>
-                        <td>Borne supérieure mathématique de l'erreur de généralisation réelle en fonction de la taille finie du jeu de données.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Weibull (Loi de)</strong></td>
-                        <td>$$\\lambda(t) = \\frac{\\beta}{\\eta} \\left( \\frac{t}{\\eta} \\right)^{\\beta - 1}$$</td>
-                        <td>Modèle de fiabilité prédictive (AIOps) distinguant la jeunesse ($\\beta < 1$), le régime aléatoire ($\\beta = 1$) et l'usure ($\\beta > 1$).</td>
-                    </tr>
-                </tbody>
+            <table class="book-table glossary-table">
+                <thead><tr>{g_headers}</tr></thead>
+                <tbody>{"".join(g_rows)}</tbody>
             </table>
         </div>
     </article>
 """)
 
-    # Script de rendu des formules KaTeX integre et synchrone
+    # Script KaTeX synchrone
     render_script = """
-    // Execution synchrone immediate du rendu de toutes les formules mathematiques
-    var mathElements = document.querySelectorAll('.math-tex');
-    mathElements.forEach(function(el) {
-        var tex = el.getAttribute('data-tex') || el.textContent;
-        var isDisplay = el.classList.contains('math-display') || el.tagName === 'DIV';
-        try {
-            katex.render(tex, el, {
-                displayMode: isDisplay,
-                throwOnError: false
-            });
-        } catch (err) {
-            console.warn("Erreur KaTeX:", err);
+    (function() {
+        var els = document.querySelectorAll('.math-tex');
+        for (var i = 0; i < els.length; i++) {
+            var el = els[i];
+            var tex = el.getAttribute('data-tex') || el.textContent;
+            var isDisplay = el.classList.contains('math-display') || el.tagName === 'DIV';
+            try {
+                katex.render(tex, el, { displayMode: isDisplay, throwOnError: false });
+            } catch (e) {}
         }
-    });
+    })();
     """
-    html.append("<script>\n" + katex_js + "\n" + render_script + "\n</script>\n</body>\n</html>\n")
+    html_parts.append(f"<script>\n{katex_js}\n{render_script}\n</script>\n</body>\n</html>\n")
+    return "".join(html_parts)
 
-    return "".join(html)
 
-def main():
-    print("Chargement des cours depuis config/educational.json...")
-    with open(CONFIG_FILE, "r", encoding="utf-8") as f:
-        courses = json.load(f)
+def generate_for_lang(lang: str, book_i18n: dict, katex_css: str, katex_js: str, chrome: str, html_only: bool):
+    courses = load_courses(lang)
+    book_data = book_i18n[lang]
+    full_html = build_full_html(lang, courses, book_data, katex_css, katex_js)
 
-    print(f"{len(courses)} cours charges avec succes.")
-    print("Generation du document HTML complet...")
-    full_html = build_full_html(courses)
+    tmp_html = Path(tempfile.gettempdir()) / f"iaops_book_{lang}.html"
+    tmp_html.write_text(full_html, encoding="utf-8")
 
-    OUTPUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
-        f.write(full_html)
-    print(f"Manuscrit HTML genere : {OUTPUT_HTML} ({len(full_html)} octets)")
+    # Vérification rapide : zéro reste de simulateur / onclick
+    leftovers = [
+        k for k in ["sim-canvas", "sim-slider", "harness-terminal", "studio-card", "<canvas", "onclick="]
+        if k in full_html
+    ]
+    if leftovers:
+        print(f"[WARN] {lang}: résidus détectés dans HTML : {leftovers}")
 
-    print(f"Compilation en PDF haute resolution via Chrome headless : {OUTPUT_PDF}...")
-    chrome_cmd = [
-        CHROME_PATH,
-        "--headless",
+    if html_only:
+        print(f"[OK] HTML écrit ({lang}) : {tmp_html} ({len(full_html):,} octets)")
+        return
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_pdf = OUTPUT_DIR / f"iaops-manuel-{lang}.pdf"
+    cmd = [
+        chrome,
+        "--headless=new",
         "--disable-gpu",
+        "--no-sandbox",
         "--no-pdf-header-footer",
         "--run-all-compositor-stages-before-draw",
-        f"--print-to-pdf={OUTPUT_PDF}",
-        str(OUTPUT_HTML)
+        "--virtual-time-budget=15000",
+        f"--print-to-pdf={out_pdf}",
+        tmp_html.as_uri(),
     ]
-    
-    try:
-        res = subprocess.run(chrome_cmd, capture_output=True, text=True, check=True)
-        pdf_size = os.path.getsize(OUTPUT_PDF)
-        print(f"PDF genere avec succes : {OUTPUT_PDF} ({pdf_size / (1024*1024):.2f} Mo)")
-    except subprocess.CalledProcessError as e:
-        print(f"Erreur lors de la generation Chrome : {e.stderr}")
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 or not out_pdf.exists():
+        print(f"[ERR] Chrome failed ({lang}): {res.stderr[-500:]}")
         sys.exit(1)
+
+    size_mb = out_pdf.stat().st_size / (1024 * 1024)
+    print(f"[OK] {out_pdf.relative_to(REPO_ROOT)} ({size_mb:.2f} Mo)")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--langs", default=",".join(ALL_LANGS))
+    parser.add_argument("--html-only", action="store_true")
+    args = parser.parse_args()
+
+    langs = [x.strip() for x in args.langs.split(",") if x.strip()]
+    if not BOOK_I18N_FILE.exists():
+        print(f"[ERR] {BOOK_I18N_FILE} manquant. Lancez d'abord python3 tools/build_book_i18n.py")
+        sys.exit(1)
+
+    book_i18n = json.loads(BOOK_I18N_FILE.read_text(encoding="utf-8"))
+    katex_css, katex_js = load_katex_assets()
+    chrome = "" if args.html_only else find_chrome()
+    if chrome:
+        print(f"Chrome détecté : {chrome}")
+
+    for lang in langs:
+        if lang not in book_i18n:
+            print(f"[ERR] Langue inconnue dans book_i18n.json : {lang}")
+            sys.exit(1)
+        generate_for_lang(lang, book_i18n, katex_css, katex_js, chrome, args.html_only)
+
 
 if __name__ == "__main__":
     main()

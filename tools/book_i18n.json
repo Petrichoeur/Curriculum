@@ -1,0 +1,3922 @@
+{
+  "fr": {
+    "meta": {
+      "doc_title": "Manuel de Référence IA & IAOps",
+      "running_header": "MANUEL DE RÉFÉRENCE IA & IAOPS · IAOPS.FR",
+      "cover_tag": "GUIDE TECHNIQUE & INGÉNIERIE SYSTÈMES",
+      "cover_title": "MANUEL DE RÉFÉRENCE\nIA & IAOPS",
+      "cover_subtitle": "Des probabilités fondamentales et la théorie VC aux systèmes agentiques et à la physique du silicium",
+      "cover_author": "Florian Bobo · Tech Lead IA & MLOps",
+      "cover_modules_label": "Synthèse des 26 modules techniques illustrés",
+      "cover_site": "iaops.fr · Édition 2026",
+      "cf_label": "cf.",
+      "module_label": "Module",
+      "toc_title": "Sommaire",
+      "recap_title": "Points essentiels pour l'ingénieur",
+      "recap_items": [
+        "<strong>Fondement :</strong> comprendre le mécanisme causal sous-jacent plutôt que d'appliquer une heuristique.",
+        "<strong>Goulot d'étranglement :</strong> identifier si la limite vient du calcul (compute-bound), de la mémoire (memory-bound) ou des données.",
+        "<strong>Validation terrain :</strong> vérifier chaque hypothèse avec des métriques reproductibles et des tests hors distribution."
+      ]
+    },
+    "preface": {
+      "title": "À propos de ce manuel",
+      "lead": "Ce guide rassemble l'intégralité des 26 modules techniques du référentiel IA & IAOps publié sur iaops.fr. Il est conçu comme un support de référence autonome, imprimable et structuré, allant des fondations mathématiques jusqu'à l'architecture des systèmes agentiques et du matériel GPU.",
+      "box_title": "Fil conducteur",
+      "box_p1": "Beaucoup de ressources sur l'intelligence artificielle tombent dans l'un de deux excès : un formalisme théorique déconnecté des contraintes d'exécution, ou des tutoriels d'API vite obsolètes.",
+      "box_p2": "L'objectif de ce manuel est de maintenir la <strong>continuité physique et causale</strong> entre les couches : comment une loi statistique (théorème central limite, dimension VC) encadre la généralisation, comment la bande passante mémoire HBM dimensionne un KV Cache, et pourquoi la fiabilité d'un agent autonome repose sur une sandbox déterministe plutôt que sur le seul prompt engineering.",
+      "structure_title": "Organisation du manuel",
+      "interactive_note": "Les simulateurs interactifs évoqués dans certains chapitres sont accessibles en ligne sur iaops.fr. Dans cette édition PDF, ils sont remplacés par des schémas vectoriels et des tableaux de synthèse prêts pour la consultation hors ligne.",
+      "footer_note": "Florian Bobo — Tech Lead IA & MLOps · iaops.fr · Édition 2026. Tous droits réservés."
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "PARTIE I",
+        "title": "Fondations Statistiques, Probabilités & Complexité",
+        "short": "Lois de probabilité, TCL, Weibull et théorie VC (4 modules)",
+        "intro": [
+          "L'apprentissage automatique repose sur trois siècles de probabilités, de statistique inférentielle et d'analyse du risque. Avant d'entraîner un modèle ou d'exploiter un LLM en production, il est indispensable de comprendre les lois qui gouvernent l'incertitude et la dispersion du signal.",
+          "Cette première partie pose les bases : le Théorème Central Limite, la géométrie de la loi normale pour la détection d'anomalies, la loi de Weibull pour la fiabilité matérielle (AIOps), et la théorie de Vapnik-Chervonenkis (dimension VC) qui formalise la différence entre généralisation et mémorisation."
+        ]
+      },
+      "ch2_ml": {
+        "num": "PARTIE II",
+        "title": "Machine Learning Classique & Deep Learning",
+        "short": "Perceptron, MLP, méthodes ensemblistes, Data Shift et entraînement (6 modules)",
+        "intro": [
+          "Passer de la programmation par règles explicites à l'apprentissage automatique consiste à laisser l'algorithme ajuster ses paramètres à partir d'exemples. Cette approche impose toutefois de maîtriser la capacité du modèle, le biais, la variance et la dérive des données dans le temps.",
+          "Cette deuxième partie couvre l'apprentissage supervisé dans son ensemble : du Perceptron et ses limites linéaires jusqu'aux réseaux multicouches (MLP), aux forêts aléatoires, au gradient boosting, aux algorithmes évolutionnaires, à la surveillance du Data Shift et au cycle Forward-Loss-Backpropagation."
+        ]
+      },
+      "ch3_archi": {
+        "num": "PARTIE III",
+        "title": "Représentations Vectorielles & Architectures Séquentielles",
+        "short": "RNN/LSTM, Embeddings et architecture Transformer (3 modules)",
+        "intro": [
+          "Le langage naturel, le code source, les séries temporelles et la télémétrie serveur sont des séquences où l'ordre des éléments porte une grande partie du sens. Les traiter efficacement exige de conserver le contexte sans subir la disparition du gradient.",
+          "Cette troisième partie retrace l'évolution des architectures séquentielles : des réseaux récurrents (RNN/LSTM) aux espaces vectoriels continus (Embeddings), jusqu'à la rupture du Transformer fondée sur l'attention multi-têtes et la parallélisation complète."
+        ]
+      },
+      "ch4_llm": {
+        "num": "PARTIE IV",
+        "title": "Grands Modèles de Langage (LLM) & Ingénierie d'Inférence",
+        "short": "LLM, KV Cache, serveurs d'inférence, distillation et limites cognitives (5 modules)",
+        "intro": [
+          "À l'échelle de milliards de paramètres, l'enjeu industriel se déplace rapidement vers l'inférence : latence par token, bande passante mémoire (VRAM/HBM), débit concurrent et coût énergétique par requête.",
+          "Cette quatrième partie détaille le fonctionnement interne des LLM : prédiction autorégressive, optimisation par KV Cache, serveurs modernes (Continuous Batching, PagedAttention), distillation de modèles et analyse rigoureuse de l'illusion de conscience algorithmique."
+        ]
+      },
+      "ch5_agents": {
+        "num": "PARTIE V",
+        "title": "Systèmes Agentiques, Protocoles & Nouvelles Architectures",
+        "short": "LLM Router, agents, Harness de sécurité, MCP, JEPA et System One (6 modules)",
+        "intro": [
+          "Un LLM isolé reste limité à sa fenêtre de contexte statique. Pour agir de manière utile et sûre dans un système d'information, il doit être routé, outillé, isolé dans une sandbox et supervisé par des mécanismes déterministes.",
+          "Cette cinquième partie aborde le routage multi-modèles (LLM Router), l'orchestration agentique, le Harness de sécurité et la validation humaine (HITL), le protocole MCP (Model Context Protocol), ainsi que les approches post-LLM comme JEPA et les modèles System One."
+        ]
+      },
+      "ch6_hardware": {
+        "num": "PARTIE VI",
+        "title": "Physique du Silicium, Accélérateurs & Éco-conception",
+        "short": "Architectures CPU vs GPU et sobriété numérique Green AI (2 modules)",
+        "intro": [
+          "Tout modèle d'intelligence artificielle s'exécute sur du silicium réel soumis aux limites de bande passante mémoire, de dissipation thermique et de consommation électrique.",
+          "Cette dernière partie relie le logiciel au matériel : comparaison architecturale CPU/GPU (latence vs parallélisme massif SIMT), hiérarchie mémoire et leviers concrets de sobriété (quantification INT8/INT4, dimensionnement adapté et empreinte carbone)."
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "OUTIL INTERACTIF EN LIGNE",
+      "title": "Expérimenter avec le MLP Studio",
+      "text": "Le studio interactif permettant de manipuler les couches cachées, le taux d'apprentissage, la régularisation et les frontières de décision en temps réel est disponible sur iaops.fr."
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "SYNTHÈSE EXPÉRIMENTALE",
+        "title": "Convergence empirique du Théorème Central Limite",
+        "intro": "On tire des variables indépendantes issues d'une loi uniforme continue $X \\sim \\mathcal{U}(0, 1)$ (moyenne $\\mu = 0.5$, variance $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). La moyenne empirique $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ se concentre rapidement vers une loi normale lorsque $N$ augmente.",
+        "headers": [
+          "Taille $N$",
+          "Forme de la distribution",
+          "Écart-type $\\sigma / \\sqrt{N}$",
+          "Observation"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "Uniforme plate sur $[0, 1]$",
+            "$0.2887$",
+            "Aucune concentration centrale ; toutes les valeurs sont équiprobables."
+          ],
+          [
+            "$N = 5$",
+            "Triangulaire / pré-gaussienne",
+            "$0.1291$",
+            "Formation d'un pic central et amincissement des queues."
+          ],
+          [
+            "$N = 30$",
+            "Quasi-gaussienne symétrique",
+            "$0.0527$",
+            "Approximation normale fiable pour l'inférence usuelle."
+          ],
+          [
+            "$N = 500$",
+            "Gaussienne très étroite",
+            "$0.0129$",
+            "Concentration marquée autour de la moyenne réelle $\\mu = 0.5$."
+          ]
+        ],
+        "conclusion": "À retenir : dès $N \\ge 30$, la moyenne de tirages indépendants suit de près une loi normale, ce qui autorise le calcul d'intervalles de confiance robustes.",
+        "svg_caption": "Illustration de la convergence du Théorème Central Limite pour une loi uniforme sur [0, 1]."
+      },
+      "loi_normale": {
+        "badge": "RÈGLE D'INGÉNIERIE",
+        "title": "Intervalles de confiance et détection d'anomalies (68 – 95 – 99.7)",
+        "intro": "En surveillance de production (AIOps), la loi normale $\\mathcal{N}(\\mu, \\sigma^2)$ sert de repère pour qualifier les écarts via le score standardisé $Z = \\frac{x - \\mu}{\\sigma}$.",
+        "headers": [
+          "Intervalle autour de $\\mu$",
+          "Population couverte",
+          "Taux hors intervalle",
+          "Usage opérationnel"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1 sur 3)",
+            "Fluctuation normale au quotidien."
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1 sur 22)",
+            "Seuil d'avertissement (warning)."
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1 sur 370)",
+            "Seuil d'alerte critique."
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ par million",
+            "Exigence Six Sigma (systèmes critiques)."
+          ]
+        ],
+        "conclusion": "Limite méthodologique : sur des signaux à queues épaisses (pannes en cascade, rafales réseau), compléter le Z-score par des méthodes non paramétriques (IQR, Isolation Forest).",
+        "svg_caption": "Courbe de Gauss standardisée et répartition des probabilités selon l'écart-type σ."
+      },
+      "loi_weibull": {
+        "badge": "GRILLE FIABILISTE",
+        "title": "Diagnostic des défaillances matérielles selon le paramètre $\\beta$",
+        "intro": "La fonction de risque de Weibull $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ distingue la phase de vie d'un parc serveur ou d'un cluster GPU.",
+        "headers": [
+          "Paramètre $\\beta$",
+          "Évolution du risque $\\lambda(t)$",
+          "Phase de la courbe en baignoire",
+          "Action recommandée"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "Décroissant",
+            "Mortalité infantile (défauts initiaux)",
+            "Renforcer le burn-in test avant mise en production."
+          ],
+          [
+            "$\\beta = 1$",
+            "Constant ($1/\\eta$)",
+            "Vie utile (chocs aléatoires sans mémoire)",
+            "Pas de remplacement préventif basé sur l'âge ; prévoir la redondance."
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "Croissant",
+            "Usure thermique ou mécanique",
+            "Planifier la maintenance prédictive avant la hausse rapide du risque."
+          ]
+        ],
+        "conclusion": "Indicateur clé : le temps moyen avant panne s'exprime par $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$.",
+        "svg_caption": "Les trois régimes de la fonction de risque de Weibull (courbe en baignoire)."
+      },
+      "vc_dimension": {
+        "badge": "SYNTHÈSE GÉOMÉTRIQUE",
+        "title": "Capacité de pulvérisation et séparabilité linéaire",
+        "intro": "La dimension VC d'une famille d'hypothèses $\\mathcal{H}$ est le nombre maximal $N$ de points qu'elle peut étiqueter selon toutes les $2^N$ combinaisons possibles.",
+        "headers": [
+          "Modèle",
+          "Points testés $N$",
+          "Combinaisons",
+          "Résultat"
+        ],
+        "rows": [
+          [
+            "Droite en 2D",
+            "$N = 3$ non alignés",
+            "$2^3 = 8$",
+            "Pulvérisation réussie pour toute bipartition."
+          ],
+          [
+            "Droite en 2D",
+            "$N = 4$ points",
+            "$2^4 = 16$",
+            "Échec sur la configuration XOR : donc $d_{\\text{VC}} = 3$."
+          ],
+          [
+            "Hyperplan dans $\\mathbb{R}^d$",
+            "$N = d + 1$ points",
+            "$2^{d+1}$",
+            "Théorème général : $d_{\\text{VC}} = d + 1$."
+          ]
+        ],
+        "conclusion": "Borne de Vapnik : lorsque la capacité $d_{\\text{VC}}$ croît sans données suffisantes, le terme de pénalité augmente et le risque de surapprentissage s'aggrave."
+      },
+      "DataShift": {
+        "badge": "PILOTAGE MLOPS",
+        "title": "Typologie des dérives et seuils d'alerte PSI",
+        "intro": "La stabilité entre la distribution d'entraînement $P$ et celle de production $Q$ est couramment suivie via l'indice PSI : $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$.",
+        "headers": [
+          "Valeur PSI",
+          "Diagnostic",
+          "Impact",
+          "Action MLOps"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "Stable",
+            "Dégradation négligeable",
+            "Surveillance de routine."
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "Dérive modérée",
+            "Calibration en baisse",
+            "Audit des données et réentraînement planifié."
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "Dérive critique",
+            "Chute de performance",
+            "Alerte et déclenchement du pipeline de réentraînement ou fallback."
+          ]
+        ],
+        "conclusion": "À distinguer : Covariate Shift ($P(X)$ change), Prior Shift ($P(Y)$ change) et Concept Drift ($P(Y|X)$ change)."
+      },
+      "llm_harness": {
+        "badge": "SÉCURITÉ SYSTÈME",
+        "title": "Matrice de défense en profondeur pour un agent LLM",
+        "intro": "Le Harness place une barrière déterministe entre les sorties probabilistes d'un LLM et les ressources du système hôte.",
+        "headers": [
+          "Barrière",
+          "Menace couverte",
+          "Mécanisme technique",
+          "Risque si absente"
+        ],
+        "rows": [
+          [
+            "Validation de schéma",
+            "Paramètres hallucinés ou injections",
+            "Typage strict (Pydantic / JSON Schema)",
+            "Erreurs backend ou exécution non contrôlée."
+          ],
+          [
+            "Filtrage d'injections",
+            "Prompt injection indirecte",
+            "Contrôle des entrées et séparation instructions/données",
+            "Détournement des actions de l'agent."
+          ],
+          [
+            "Sandbox isolée",
+            "Compromission de l'hôte",
+            "Conteneur durci (gVisor / Firecracker), FS lecture seule",
+            "Accès non autorisé ou persistance."
+          ],
+          [
+            "Egress Firewall",
+            "Exfiltration de secrets",
+            "Liste blanche stricte des domaines sortants",
+            "Fuite de clés API ou données internes."
+          ],
+          [
+            "Human-in-the-Loop",
+            "Actions irréversibles",
+            "Pause asynchrone et validation humaine explicite",
+            "Suppressions ou opérations critiques non souhaitées."
+          ]
+        ],
+        "conclusion": "Règle d'or : traiter toute sortie d'un modèle de langage comme une entrée non fiable avant tout appel privilégié."
+      },
+      "GreenAI": {
+        "badge": "SOBRIÉTÉ NUMÉRIQUE",
+        "title": "Empreinte énergétique et gains de la quantification",
+        "intro": "L'empreinte carbone d'un calcul d'IA suit la relation : $E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$, où $\\text{PUE}$ mesure l'efficacité du datacenter et $\\text{CI}$ l'intensité carbone du réseau électrique ($\\text{gCO}_2/\\text{kWh}$).",
+        "headers": [
+          "Format",
+          "Mémoire (modèle 70B)",
+          "Débit relatif",
+          "Gain énergétique",
+          "Écart de perplexité"
+        ],
+        "rows": [
+          [
+            "FP16 / BF16",
+            "$140\\text{ Go}$ (2× GPU 80 Go)",
+            "$1.0\\times$",
+            "Référence ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1× GPU 80 Go)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ / GPTQ)",
+            "$35\\text{ Go}$ (1× GPU 48 Go)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "La quantification INT4 réduit fortement le nombre de GPU requis, la latence mémoire et la consommation électrique globale."
+      }
+    },
+    "epilogue": {
+      "badge": "CONCLUSION",
+      "title": "Conclusion & Principes directeurs",
+      "subtitle": "De la théorie mathématique à l'ingénierie fiable en production",
+      "lead": "À travers ces 26 modules, une idée centrale ressort : <strong>l'IA appliquée n'est ni magique ni purement logicielle</strong>. Elle relie les probabilités, l'architecture des modèles, la sécurité des systèmes et la physique du matériel.",
+      "laws_title": "Trois principes essentiels en IAOps",
+      "laws": [
+        "<strong>La physique prime sur le modèle :</strong> la latence et le débit réels dépendent avant tout de la bande passante mémoire (HBM/VRAM), des transferts PCIe et du parallélisme GPU.",
+        "<strong>L'incertitude ne disparaît jamais :</strong> tout modèle entraîné sur des données finies reste exposé à l'erreur de généralisation et au Data Shift. Les garde-fous déterministes (validation de schéma, sandbox, HITL) sont indispensables.",
+        "<strong>La sobriété est un avantage technique :</strong> distillation, quantification INT4/INT8 et routage multi-modèles permettent souvent d'obtenir une meilleure latence et un coût réduit à qualité équivalente."
+      ],
+      "callout_title": "Pour aller plus loin",
+      "callout_text": "Retrouvez les simulateurs interactifs, le catalogue complet des cours et le démonstrateur MoE On Premise sur <strong>iaops.fr</strong>."
+    },
+    "glossary": {
+      "badge": "RÉFÉRENTIEL",
+      "title": "Glossaire technique",
+      "subtitle": "Définitions compactes et formules clés de A à Z",
+      "headers": [
+        "Terme",
+        "Formalisme / Définition",
+        "Rôle en production"
+      ],
+      "entries": [
+        [
+          "Attention (Scaled Dot-Product)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "Pondère dynamiquement les relations entre tokens sans récurrence séquentielle."
+        ],
+        [
+          "Backpropagation",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "Propage l'erreur par dérivation en chaîne pour mettre à jour les poids du réseau."
+        ],
+        [
+          "Continuous Batching",
+          "Ordonnancement dynamique à l'itération",
+          "Maximise l'utilisation GPU sur les serveurs d'inférence (vLLM, TGI)."
+        ],
+        [
+          "Covariate Shift",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "Dérive des données d'entrée en production, suivie via l'indice PSI."
+        ],
+        [
+          "Distillation",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "Transfère le comportement d'un grand modèle vers un modèle compact."
+        ],
+        [
+          "Embedding",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "Représentation vectorielle continue où la proximité traduit la similarité sémantique."
+        ],
+        [
+          "FlashAttention",
+          "Calcul par blocs en SRAM GPU",
+          "Évite de matérialiser la matrice $N\\times N$ en HBM et réduit l'usage mémoire."
+        ],
+        [
+          "GEMM",
+          "$C = \\alpha AB + \\beta C$",
+          "Multiplication matricielle accélérée nativement par les Tensor Cores."
+        ],
+        [
+          "GQA (Grouped-Query Attention)",
+          "$H_Q$ têtes Q partagées sur $H_{KV}$ têtes K/V",
+          "Réduit fortement la taille du KV Cache en VRAM."
+        ],
+        [
+          "Harness d'exécution",
+          "Sandbox, validation de schéma et HITL",
+          "Isole l'agent LLM et bloque toute action privilégiée non autorisée."
+        ],
+        [
+          "JEPA",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "Prédiction dans l'espace latent plutôt que pixel par pixel ou token par token."
+        ],
+        [
+          "KV Cache",
+          "Mise en cache des tenseurs $\\mathbf{K}, \\mathbf{V}$",
+          "Évite de recalculer le préfixe à chaque token généré."
+        ],
+        [
+          "LoRA",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "Fine-tuning léger via des matrices de rang faible $r \\ll d$."
+        ],
+        [
+          "MCP (Model Context Protocol)",
+          "Standard JSON-RPC client-serveur",
+          "Unifie la connexion d'outils et de sources de contexte aux LLM."
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "Réseau multicouche dense, approximateur universel de fonctions."
+        ],
+        [
+          "PagedAttention",
+          "Allocation mémoire non contiguë",
+          "Élimine la fragmentation de la VRAM du KV Cache."
+        ],
+        [
+          "Perceptron",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "Classifieur linéaire de base, limité aux problèmes linéairement séparables."
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "Mesure de dérive de distribution (alerte critique dès $\\text{PSI} \\ge 0.20$)."
+        ],
+        [
+          "Quantification",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "Conversion FP16 vers INT8/INT4 pour réduire mémoire et énergie."
+        ],
+        [
+          "SIMT",
+          "Exécution par warps de 32 threads",
+          "Modèle d'exécution massivement parallèle des GPU."
+        ],
+        [
+          "Théorème Central Limite",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "Explique l'émergence de la loi normale sur les moyennes empiriques."
+        ],
+        [
+          "Dimension VC",
+          "Capacité maximale $d_{\\text{VC}}$",
+          "Borne théorique de l'erreur de généralisation hors échantillon."
+        ],
+        [
+          "Loi de Weibull",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "Modélise la mortalité infantile, les pannes aléatoires et l'usure matérielle."
+        ]
+      ]
+    }
+  },
+  "en": {
+    "meta": {
+      "doc_title": "AI & IAOps Reference Manual",
+      "running_header": "AI & IAOPS REFERENCE MANUAL · IAOPS.FR",
+      "cover_tag": "TECHNICAL GUIDE & SYSTEMS ENGINEERING",
+      "cover_title": "REFERENCE MANUAL\nAI & IAOPS",
+      "cover_subtitle": "From fundamental probability and VC theory to agentic systems and silicon physics",
+      "cover_author": "Florian Bobo · Tech Lead AI & MLOps",
+      "cover_modules_label": "Summary of the 26 illustrated technical modules",
+      "cover_site": "iaops.fr · 2026 Edition",
+      "cf_label": "see",
+      "module_label": "Module",
+      "toc_title": "Summary",
+      "recap_title": "Essential points for the engineer",
+      "recap_items": [
+        "<strong>Rationale:</strong> understanding the underlying causal mechanism rather than applying a heuristic.",
+        "<strong>Bottleneck: </strong> identify whether the limit comes from compute-bound, memory-bound, or data.",
+        "<strong>Field validation: </strong> verify each hypothesis with reproducible metrics and out-of-distribution tests."
+      ]
+    },
+    "preface": {
+      "title": "About this manual",
+      "lead": "This guide brings together all 26 technical modules of the IA & IAOps repository published on iaops.fr. It is designed as a self-contained, printable and structured reference material, ranging from mathematical foundations to the architecture of agentic systems and GPU hardware.",
+      "box_title": "Common thread",
+      "box_p1": "Many resources on artificial intelligence fall into one of two excesses: a theoretical formalism disconnected from execution constraints, or API tutorials that quickly become obsolete.",
+      "box_p2": "The objective of this manual is to maintain <strong>physical and causal continuity</strong> between layers: how a statistical law (central limit theorem, VC dimension) frames generalization, how the HBM memory bandwidth sizes a KV Cache, and why the reliability of an autonomous agent relies on a deterministic sandbox rather than on prompt engineering alone.",
+      "structure_title": "Organization of the manual",
+      "interactive_note": "The interactive simulators mentioned in certain chapters are accessible online at iaops.fr. In this PDF edition, they are replaced by vector diagrams and summary tables ready for offline consultation.",
+      "footer_note": "Florian Bobo — Tech Lead IA & MLOps · iaops.fr · 2026 Edition. All rights reserved."
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "PART I",
+        "title": "Foundations of Statistics, Probability & Complexity",
+        "short": "Probability laws, TCL, Weibull and VC theory (4 modules)",
+        "intro": [
+          "Machine learning is based on three centuries of probability, inferential statistics and risk analysis. Before training a model or using an LLM in production, it is essential to understand the laws that govern signal uncertainty and dispersion.",
+          "This first part lays the foundations: the Central Limit Theorem, the geometry of the normal law for anomaly detection, the Weibull law for hardware reliability (AIOps), and the Vapnik-Chervonenkis theory (VC dimension) which formalizes the difference between generalization and memorization."
+        ]
+      },
+      "ch2_ml": {
+        "num": "PART II",
+        "title": "Classical Machine Learning & Deep Learning",
+        "short": "Perceptron, MLP, ensemble methods, Data Shift and training (6 modules)",
+        "intro": [
+          "Moving from explicit rule programming to machine learning involves letting the algorithm adjust its parameters based on examples. However, this approach requires controlling the capacity of the model, the bias, the variance and the drift of the data over time.",
+          "This second part covers supervised learning as a whole: from the Perceptron and its linear limits to multi-layer networks (MLP), random forests, gradient boosting, evolutionary algorithms, Data Shift monitoring and the Forward-Loss-Backpropagation cycle."
+        ]
+      },
+      "ch3_archi": {
+        "num": "PART III",
+        "title": "Vector Representations & Sequential Architectures",
+        "short": "RNN/LSTM, Embeddings and Transformer architecture (3 modules)",
+        "intro": [
+          "Natural language, source code, time series, and server telemetry are sequences where the order of elements carries much of the meaning. Dealing with them effectively requires preserving the context without suffering the disappearance of the gradient.",
+          "This third part traces the evolution of sequential architectures: from recurrent networks (RNN/LSTM) to continuous vector spaces (Embeddings), until the disruption of the Transformer based on multi-head attention and complete parallelization."
+        ]
+      },
+      "ch4_llm": {
+        "num": "PART IV",
+        "title": "Large Language Models (LLM) & Inference Engineering",
+        "short": "LLM, KV Cache, inference servers, distillation and cognitive limits (5 modules)",
+        "intro": [
+          "At the scale of billions of parameters, the industrial challenge is rapidly moving towards inference: latency per token, memory bandwidth (VRAM/HBM), concurrent throughput and energy cost per request.",
+          "This fourth part details the internal functioning of LLMs: autoregressive prediction, optimization by KV Cache, modern servers (Continuous Batching, PagedAttention), model distillation and rigorous analysis of the illusion of algorithmic consciousness."
+        ]
+      },
+      "ch5_agents": {
+        "num": "PART V",
+        "title": "Agentic Systems, Protocols & New Architectures",
+        "short": "LLM Router, Agents, Security Harness, MCP, JEPA and System One (6 modules)",
+        "intro": [
+          "An isolated LLM remains limited to its static context window. To act in a useful and secure manner in an information system, it must be routed, equipped, isolated in a sandbox and supervised by deterministic mechanisms.",
+          "This fifth part addresses multi-model routing (LLM Router), agentic orchestration, Security Harness and Human Validation (HITL), Model Context Protocol (MCP), as well as post-LLM approaches such as JEPA and System One models."
+        ]
+      },
+      "ch6_hardware": {
+        "num": "PART VI",
+        "title": "Silicon Physics, Accelerators & Eco-design",
+        "short": "CPU vs GPU architectures and Green AI digital sobriety (2 modules)",
+        "intro": [
+          "Any AI model runs on real silicon subject to limits on memory bandwidth, heat dissipation, and power consumption.",
+          "This last part links the software to the hardware: CPU/GPU architectural comparison (latency vs massive SIMT parallelism), memory hierarchy and concrete levers of sobriety (INT8/INT4 quantification, adapted sizing and carbon footprint)."
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "INTERACTIVE ONLINE TOOL",
+      "title": "Experimenting with MLP Studio",
+      "text": "The interactive studio for manipulating hidden layers, learning rate, regularization and decision boundaries in real time is available on iaops.fr."
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "EXPERIMENTAL SYNTHESIS",
+        "title": "Empirical convergence of the Central Limit Theorem",
+        "intro": "We draw independent variables from a continuous uniform law $X \\sim \\mathcal{U}(0, 1)$ (mean $\\mu = 0.5$, variance $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). The empirical mean $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ quickly concentrates towards a normal distribution when $N$ increases.",
+        "headers": [
+          "Size $N$",
+          "Distribution shape",
+          "Standard deviation $\\sigma / \\sqrt{N}$",
+          "Observation"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "Flat uniform on $[0, 1]$",
+            "$0.2887$",
+            "No central concentration; all values ​​are equally likely."
+          ],
+          [
+            "$N = 5$",
+            "Triangular/pre-Gaussian",
+            "$0.1291$",
+            "Formation of a central peak and thinning of the tails."
+          ],
+          [
+            "$N = 30$",
+            "Symmetric quasi-Gaussian",
+            "$0.0527$",
+            "Reliable normal approximation for usual inference."
+          ],
+          [
+            "$N = 500$",
+            "Very narrow Gaussian",
+            "$0.0129$",
+            "Marked concentration around the real average $\\mu = 0.5$."
+          ]
+        ],
+        "conclusion": "Remember: from $N \\ge 30$, the average of independent draws closely follows a normal law, which allows the calculation of robust confidence intervals.",
+        "svg_caption": "Illustration of the convergence of the Central Limit Theorem for a uniform law on [0, 1]."
+      },
+      "loi_normale": {
+        "badge": "ENGINEERING RULE",
+        "title": "Confidence intervals and anomaly detection (68 – 95 – 99.7)",
+        "intro": "In production monitoring (AIOps), the normal distribution $\\mathcal{N}(\\mu, \\sigma^2)$ serves as a benchmark to qualify deviations via the standardized score $Z = \\frac{x - \\mu}{\\sigma}$.",
+        "headers": [
+          "Interval around $\\mu$",
+          "Population covered",
+          "Rate out of range",
+          "Operational use"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1 of 3)",
+            "Normal daily fluctuation."
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1 of 22)",
+            "Warning threshold."
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1 of 370)",
+            "Critical alert threshold."
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ per million",
+            "Six Sigma requirement (critical systems)."
+          ]
+        ],
+        "conclusion": "Methodological limit: on signals with thick tails (cascading failures, network bursts), complete the Z-score using non-parametric methods (IQR, Isolation Forest).",
+        "svg_caption": "Standardized Gaussian curve and distribution of probabilities according to standard deviation σ."
+      },
+      "loi_weibull": {
+        "badge": "RELIABLE GRID",
+        "title": "Diagnosis of hardware failures according to parameter $\\beta$",
+        "intro": "The Weibull risk function $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ distinguishes the life phase of a server park or a GPU cluster.",
+        "headers": [
+          "Parameter $\\beta$",
+          "Risk evolution $\\lambda(t)$",
+          "Bathtub curve phase",
+          "Recommended action"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "Descending",
+            "Infant mortality (initial defects)",
+            "Strengthen the burn-in test before putting it into production."
+          ],
+          [
+            "$\\beta = 1$",
+            "Constant ($1/\\eta$)",
+            "Useful life (random shocks without memory)",
+            "No preventive replacement based on age; provide for redundancy."
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "Croissant",
+            "Thermal or mechanical wear",
+            "Plan predictive maintenance before risk increases rapidly."
+          ]
+        ],
+        "conclusion": "Key indicator: the average time before failure is expressed by $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$.",
+        "svg_caption": "The three regimes of the Weibull risk function (bathtub curve)."
+      },
+      "vc_dimension": {
+        "badge": "GEOMETRIC SUMMARY",
+        "title": "Spray capacity and linear separability",
+        "intro": "The VC dimension of a family of hypotheses $\\mathcal{H}$ is the maximum number $N$ of points that it can label according to all $2^N$ possible combinations.",
+        "headers": [
+          "Model",
+          "Points tested $N$",
+          "Combinations",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Right in 2D",
+            "$N = 3$ not aligned",
+            "$2^3 = 8$",
+            "Successful spraying for any bipartition."
+          ],
+          [
+            "Right in 2D",
+            "$N = 4$ points",
+            "$2^4 = 16$",
+            "Failed on XOR configuration: therefore $d_{\\text{VC}} = 3$."
+          ],
+          [
+            "Hyperplane in $\\mathbb{R}^d$",
+            "$N = d + 1$ points",
+            "$2^{d+1}$",
+            "General theorem: $d_{\\text{VC}} = d + 1$."
+          ]
+        ],
+        "conclusion": "Vapnik bound: when the capacity $d_{\\text{VC}}$ increases without sufficient data, the penalty term increases and the risk of overfitting worsens."
+      },
+      "DataShift": {
+        "badge": "MLOPS CONTROL",
+        "title": "Typology of PSI drifts and alert thresholds",
+        "intro": "The stability between the training distribution $P$ and the production distribution $Q$ is commonly monitored via the PSI index: $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$.",
+        "headers": [
+          "PSI value",
+          "Diagnosis",
+          "Impact",
+          "MLOps action"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "Stable",
+            "Negligible degradation",
+            "Routine monitoring."
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "Moderate drift",
+            "Calibration down",
+            "Data audit and planned retraining."
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "Critical drift",
+            "Performance drop",
+            "Alert and trigger the retraining or fallback pipeline."
+          ]
+        ],
+        "conclusion": "To distinguish: Covariate Shift ($P(X)$ change), Prior Shift ($P(Y)$ change) and Concept Drift ($P(Y|X)$ change)."
+      },
+      "llm_harness": {
+        "badge": "SYSTEM SECURITY",
+        "title": "Defense in depth matrix for an LLM agent",
+        "intro": "Harness places a deterministic barrier between the probabilistic outputs of an LLM and the resources of the host system.",
+        "headers": [
+          "Barrier",
+          "Threat covered",
+          "Technical mechanism",
+          "Risk if absent"
+        ],
+        "rows": [
+          [
+            "Schema Validation",
+            "Hallucinated parameters or injections",
+            "Strict typing (Pydantic / JSON Schema)",
+            "Backend errors or uncontrolled execution."
+          ],
+          [
+            "Injection filtering",
+            "Prompt indirect injection",
+            "Input control and instruction/data separation",
+            "Misuse of the agent's actions."
+          ],
+          [
+            "Isolated sandbox",
+            "Host compromise",
+            "Hardened container (gVisor/Firecracker), FS read-only",
+            "Unauthorized access or persistence."
+          ],
+          [
+            "Egress Firewall",
+            "Exfiltration of secrets",
+            "Strict whitelisting of outgoing domains",
+            "Leak of API keys or internal data."
+          ],
+          [
+            "Human-in-the-Loop",
+            "Irreversible actions",
+            "Asynchronous pause and explicit human validation",
+            "Unwanted deletions or critical operations."
+          ]
+        ],
+        "conclusion": "Rule of thumb: treat any output from a language model as unreliable input before any privileged call."
+      },
+      "GreenAI": {
+        "badge": "DIGITAL SOBRIETY",
+        "title": "Energy footprint and quantification gains",
+        "intro": "The carbon footprint of an AI calculation follows the relationship: $E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$, where $\\text{PUE}$ measures the efficiency of the data center and $\\text{CI}$ the carbon intensity of the power grid ($\\text{gCO}_2/\\text{kWh}$).",
+        "headers": [
+          "Format",
+          "Memory (model 70B)",
+          "Relative flow",
+          "Energy gain",
+          "Perplexity gap"
+        ],
+        "rows": [
+          [
+            "FP16 / BF16",
+            "$140\\text{ Go}$ (2× 80 GB GPU)",
+            "$1.0\\times$",
+            "Reference ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1× 80 GB GPU)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ / GPTQ)",
+            "$35\\text{ Go}$ (1× 48 GB GPU)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "INT4 quantization greatly reduces the number of GPUs required, memory latency and overall power consumption."
+      }
+    },
+    "epilogue": {
+      "badge": "CONCLUSION",
+      "title": "Conclusion & Guiding Principles",
+      "subtitle": "From mathematical theory to reliable engineering in production",
+      "lead": "Through these 26 modules, a central idea emerges: <strong>Applied AI is neither magical nor purely software</strong>. It connects probability, model architecture, system security and hardware physics.",
+      "laws_title": "Three essential principles in AIOps",
+      "laws": [
+        "<strong>Physics takes precedence over the model:</strong> Actual latency and throughput depend primarily on memory bandwidth (HBM/VRAM), PCIe transfers and GPU parallelism.",
+        "<strong>Uncertainty never disappears: </strong> any model trained on finite data remains exposed to generalization error and Data Shift. Deterministic safeguards (schema validation, sandbox, HITL) are essential.",
+        "<strong>Sobriety is a technical advantage: </strong> distillation, INT4/INT8 quantification and multi-model routing often make it possible to obtain better latency and reduced cost at equivalent quality."
+      ],
+      "callout_title": "To go further",
+      "callout_text": "Find the interactive simulators, the complete course catalog and the MoE On Premise demonstrator on <strong>iaops.fr</strong>."
+    },
+    "glossary": {
+      "badge": "REFERENCE",
+      "title": "Technical glossary",
+      "subtitle": "Compact definitions and key formulas from A to Z",
+      "headers": [
+        "Term",
+        "Formalism / Definition",
+        "Role in production"
+      ],
+      "entries": [
+        [
+          "Attention (Scaled Dot-Product)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "Dynamically weights relationships between tokens without sequential recurrence."
+        ],
+        [
+          "Backpropagation",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "Propagates the error by chain derivation to update the network weights."
+        ],
+        [
+          "Continuous Batching",
+          "Dynamic scheduling on iteration",
+          "Maximizes GPU usage on inference servers (vLLM, TGI)."
+        ],
+        [
+          "Covariate Shift",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "Drift of production input data, tracked via PSI."
+        ],
+        [
+          "Distillation",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "Transfers behavior from a large model to a compact model."
+        ],
+        [
+          "Embedding",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "Continuous vector representation where proximity reflects semantic similarity."
+        ],
+        [
+          "FlashAttention",
+          "Block computing in SRAM GPU",
+          "Avoids materializing the matrix $N\\times N$ in HBM and reduces memory usage."
+        ],
+        [
+          "GEMM",
+          "$C = \\alpha AB + \\beta C$",
+          "Matrix multiplication natively accelerated by Tensor Cores."
+        ],
+        [
+          "GQA (Grouped-Query Attention)",
+          "$H_Q$ Q heads shared on $H_{KV}$ K/V heads",
+          "Significantly reduces the size of the KV Cache in VRAM."
+        ],
+        [
+          "Running harness",
+          "Sandbox, schema validation and HITL",
+          "Isolates the LLM agent and blocks unauthorized privileged actions."
+        ],
+        [
+          "JEPA",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "Prediction in latent space rather than pixel by pixel or token by token."
+        ],
+        [
+          "KV Cache",
+          "Caching tensors $\\mathbf{K}, \\mathbf{V}$",
+          "Avoids recalculating the prefix for each generated token."
+        ],
+        [
+          "LoRA",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "Lightweight fine-tuning via low-rank matrices $r \\ll d$."
+        ],
+        [
+          "MCP (Model Context Protocol)",
+          "JSON-RPC client-server standard",
+          "Unifies the connection of tools and context sources to LLMs."
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "Dense multilayer network, universal function approximator."
+        ],
+        [
+          "PagedAttention",
+          "Non-contiguous memory allocation",
+          "Eliminates KV Cache VRAM fragmentation."
+        ],
+        [
+          "Perceptron",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "Basic linear classifier, limited to linearly separable problems."
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "Distribution drift measurement (critical alert from $\\text{PSI} \\ge 0.20$)."
+        ],
+        [
+          "Quantification",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "FP16 to INT8/INT4 conversion to reduce memory and energy."
+        ],
+        [
+          "SIMT",
+          "Execution by warps of 32 threads",
+          "Massively parallel GPU execution model."
+        ],
+        [
+          "Central Limit Theorem",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "Explains the emergence of the normal law of empirical means."
+        ],
+        [
+          "VC dimension",
+          "Maximum capacity $d_{\\text{VC}}$",
+          "Theoretical bound of the out-of-sample generalization error."
+        ],
+        [
+          "Weibull's law",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "Models infant mortality, random failures and hardware wear and tear."
+        ]
+      ]
+    }
+  },
+  "es": {
+    "meta": {
+      "doc_title": "Manual de referencia de IA e IAOps",
+      "running_header": "MANUAL DE REFERENCIA DE IA Y IAOPS · IAOPS.FR",
+      "cover_tag": "GUÍA TÉCNICA & INGENIERÍA DE SISTEMAS",
+      "cover_title": "MANUAL DE REFERENCIA\nIA y IAOPS",
+      "cover_subtitle": "De la probabilidad fundamental y la teoría VC a los sistemas agentes y la física del silicio",
+      "cover_author": "Florian Bobo · Tech Lead IA & MLOps",
+      "cover_modules_label": "Resumen de los 26 módulos técnicos ilustrados.",
+      "cover_site": "iaops.fr · Edición 2026",
+      "cf_label": "cf.",
+      "module_label": "Módulo",
+      "toc_title": "Resumen",
+      "recap_title": "Puntos esenciales para el ingeniero",
+      "recap_items": [
+        "<strong>Justificación:</strong> comprender el mecanismo causal subyacente en lugar de aplicar una heurística.",
+        "<strong>Cuello de botella: </strong> identifica si el límite proviene de datos, de memoria o de computación.",
+        "<strong>Validación de campo: </strong> verificar cada hipótesis con métricas reproducibles y pruebas fuera de distribución."
+      ]
+    },
+    "preface": {
+      "title": "Acerca de este manual",
+      "lead": "Esta guía reúne los 26 módulos técnicos del repositorio IA & IAOps publicado en iaops.fr. Está diseñado como un material de referencia estructurado, imprimible y autónomo, que abarca desde fundamentos matemáticos hasta la arquitectura de sistemas agentes y hardware GPU.",
+      "box_title": "Hilo común",
+      "box_p1": "Muchos recursos sobre inteligencia artificial caen en uno de dos excesos: un formalismo teórico desconectado de las restricciones de ejecución, o tutoriales de API que rápidamente se vuelven obsoletos.",
+      "box_p2": "El objetivo de este manual es mantener <strong>continuidad física y causal</strong> entre capas: cómo una ley estadística (teorema del límite central, dimensión VC) enmarca la generalización, cómo el ancho de banda de la memoria HBM dimensiona una caché KV y por qué la confiabilidad de un agente autónomo depende de una zona de pruebas determinista en lugar de solo de ingeniería rápida.",
+      "structure_title": "organización del manual",
+      "interactive_note": "Los simuladores interactivos mencionados en determinados capítulos están accesibles en línea en iaops.fr. En esta edición en PDF, se sustituyen por diagramas vectoriales y tablas resumen listas para su consulta fuera de línea.",
+      "footer_note": "Florian Bobo — Líder tecnológico de IA y MLOps · iaops.fr · Edición 2026. Reservados todos los derechos."
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "PARTE I",
+        "title": "Fundamentos de estadística, probabilidad y complejidad",
+        "short": "Leyes de probabilidad, teoría TCL, Weibull y VC (4 módulos)",
+        "intro": [
+          "El aprendizaje automático se basa en tres siglos de probabilidad, estadística inferencial y análisis de riesgos. Antes de entrenar un modelo o utilizar un LLM en producción, es esencial comprender las leyes que gobiernan la incertidumbre y la dispersión de la señal.",
+          "Esta primera parte sienta las bases: el Teorema del Límite Central, la geometría de la ley normal para la detección de anomalías, la ley de Weibull para la confiabilidad del hardware (AIOps) y la teoría de Vapnik-Chervonenkis (dimensión VC) que formaliza la diferencia entre generalización y memorización."
+        ]
+      },
+      "ch2_ml": {
+        "num": "PARTE II",
+        "title": "Aprendizaje automático clásico y aprendizaje profundo",
+        "short": "Perceptrón, MLP, métodos de conjunto, Data Shift y entrenamiento (6 módulos)",
+        "intro": [
+          "Pasar de la programación de reglas explícitas al aprendizaje automático implica dejar que el algoritmo ajuste sus parámetros basándose en ejemplos. Sin embargo, este enfoque requiere controlar la capacidad del modelo, el sesgo, la varianza y la deriva de los datos a lo largo del tiempo.",
+          "Esta segunda parte cubre el aprendizaje supervisado en su conjunto: desde el Perceptrón y sus límites lineales hasta las redes multicapa (MLP), bosques aleatorios, aumento de gradiente, algoritmos evolutivos, monitoreo de Data Shift y el ciclo Forward-Loss-Backpropagation."
+        ]
+      },
+      "ch3_archi": {
+        "num": "PARTE III",
+        "title": "Representaciones vectoriales y arquitecturas secuenciales",
+        "short": "RNN/LSTM, Embeddings y arquitectura Transformer (3 módulos)",
+        "intro": [
+          "El lenguaje natural, el código fuente, las series temporales y la telemetría del servidor son secuencias en las que el orden de los elementos conlleva gran parte del significado. Tratarlos de manera efectiva requiere preservar el contexto sin sufrir la desaparición del gradiente.",
+          "Esta tercera parte rastrea la evolución de las arquitecturas secuenciales: desde redes recurrentes (RNN/LSTM) hasta espacios vectoriales continuos (Embeddings), hasta la disrupción del Transformer basado en atención multicabezal y paralelización completa."
+        ]
+      },
+      "ch4_llm": {
+        "num": "PARTE IV",
+        "title": "Modelos de lenguajes grandes (LLM) e ingeniería de inferencia",
+        "short": "LLM, KV Cache, servidores de inferencia, destilación y límites cognitivos (5 módulos)",
+        "intro": [
+          "A una escala de miles de millones de parámetros, el desafío industrial avanza rápidamente hacia la inferencia: latencia por token, ancho de banda de memoria (VRAM/HBM), rendimiento concurrente y costo de energía por solicitud.",
+          "Esta cuarta parte detalla el funcionamiento interno de los LLM: predicción autorregresiva, optimización mediante KV Cache, servidores modernos (Continuous Batching, PagedAttention), destilación de modelos y análisis riguroso de la ilusión de conciencia algorítmica."
+        ]
+      },
+      "ch5_agents": {
+        "num": "PARTE V",
+        "title": "Sistemas agentes, protocolos y nuevas arquitecturas",
+        "short": "LLM Router, Agentes, Arnés de Seguridad, MCP, JEPA y System One (6 módulos)",
+        "intro": [
+          "Un LLM aislado permanece limitado a su ventana de contexto estática. Para actuar de manera útil y segura en un sistema de información, éste debe estar enrutado, equipado, aislado en un sandbox y supervisado por mecanismos deterministas.",
+          "Esta quinta parte aborda el enrutamiento multimodelo (LLM Router), la orquestación agente, el arnés de seguridad y la validación humana (HITL), el protocolo de contexto modelo (MCP), así como los enfoques posteriores al LLM, como los modelos JEPA y System One."
+        ]
+      },
+      "ch6_hardware": {
+        "num": "PARTE VI",
+        "title": "Física del Silicio, Aceleradores y Ecodiseño",
+        "short": "Arquitecturas CPU vs GPU y sobriedad digital Green AI (2 módulos)",
+        "intro": [
+          "Cualquier modelo de IA funciona con silicio real sujeto a límites de ancho de banda de memoria, disipación de calor y consumo de energía.",
+          "Esta última parte vincula el software al hardware: comparación de la arquitectura CPU/GPU (latencia vs paralelismo SIMT masivo), jerarquía de memoria y palancas concretas de sobriedad (cuantificación INT8/INT4, dimensionamiento adaptado y huella de carbono)."
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "HERRAMIENTA INTERACTIVA EN LÍNEA",
+      "title": "Experimentando con MLP Studio",
+      "text": "El estudio interactivo para manipular capas ocultas, tasa de aprendizaje, regularización y límites de decisión en tiempo real está disponible en iaops.fr."
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "SÍNTESIS EXPERIMENTAL",
+        "title": "Convergencia empírica del teorema del límite central",
+        "intro": "Extraemos variables independientes de una ley uniforme continua $X \\sim \\mathcal{U}(0, 1)$ (media $\\mu = 0.5$, varianza $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). La media empírica $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ se concentra rápidamente hacia una distribución normal cuando $N$ aumenta.",
+        "headers": [
+          "Tamaño $N$",
+          "Forma de distribución",
+          "Desviación estándar $\\sigma / \\sqrt{N}$",
+          "Observación"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "Uniforme plano en $[0, 1]$",
+            "$0.2887$",
+            "Sin concentración central; todos los valores son igualmente probables."
+          ],
+          [
+            "$N = 5$",
+            "Triangular/pregaussiano",
+            "$0.1291$",
+            "Formación de un pico central y adelgazamiento de las colas."
+          ],
+          [
+            "$N = 30$",
+            "Cuasi-gaussiano simétrico",
+            "$0.0527$",
+            "Aproximación normal confiable para la inferencia habitual."
+          ],
+          [
+            "$N = 500$",
+            "Gaussiano muy estrecho",
+            "$0.0129$",
+            "Marcada concentración en torno al promedio real $\\mu = 0.5$."
+          ]
+        ],
+        "conclusion": "Recuerde: a partir de $N \\ge 30$, el promedio de sorteos independientes sigue estrechamente una ley normal, lo que permite calcular intervalos de confianza robustos.",
+        "svg_caption": "Ilustración de la convergencia del teorema del límite central para una ley uniforme en [0, 1]."
+      },
+      "loi_normale": {
+        "badge": "REGLA DE INGENIERÍA",
+        "title": "Intervalos de confianza y detección de anomalías (68 – 95 – 99,7)",
+        "intro": "En el seguimiento de la producción (AIOps), la distribución normal $\\mathcal{N}(\\mu, \\sigma^2)$ sirve como punto de referencia para calificar las desviaciones mediante la puntuación estandarizada $Z = \\frac{x - \\mu}{\\sigma}$.",
+        "headers": [
+          "Intervalo alrededor de $\\mu$",
+          "Población cubierta",
+          "Tarifa fuera de rango",
+          "Uso operativo"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1 de 3)",
+            "Fluctuación diaria normal."
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1 de 22)",
+            "Umbral de advertencia."
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1 de 370)",
+            "Umbral de alerta crítica."
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ por millón",
+            "Requisito Six Sigma (sistemas críticos)."
+          ]
+        ],
+        "conclusion": "Límite metodológico: en señales con colas gruesas (fallos en cascada, ráfagas de red), complete el puntaje Z utilizando métodos no paramétricos (IQR, Isolation Forest).",
+        "svg_caption": "Curva gaussiana estandarizada y distribución de probabilidades según desviación estándar σ."
+      },
+      "loi_weibull": {
+        "badge": "RED CONFIABLE",
+        "title": "Diagnóstico de fallas de hardware según parámetro $\\beta$",
+        "intro": "La función de riesgo de Weibull $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ distingue la fase de vida de un parque de servidores o de un clúster de GPU.",
+        "headers": [
+          "Parámetro $\\beta$",
+          "Evolución del riesgo $\\lambda(t)$",
+          "Fase de curva de bañera",
+          "Acción recomendada"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "Descendente",
+            "Mortalidad infantil (defectos iniciales)",
+            "Fortalecer la prueba de quemado antes de ponerlo en producción."
+          ],
+          [
+            "$\\beta = 1$",
+            "Constante ($1/\\eta$)",
+            "Vida útil (descargas aleatorias sin memoria)",
+            "No hay reposición preventiva basada en la edad; prever la redundancia."
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "Cuerno",
+            "Desgaste térmico o mecánico",
+            "Planifique el mantenimiento predictivo antes de que el riesgo aumente rápidamente."
+          ]
+        ],
+        "conclusion": "Indicador clave: el tiempo promedio antes de la falla se expresa mediante $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$.",
+        "svg_caption": "Los tres regímenes de la función de riesgo de Weibull (curva de bañera)."
+      },
+      "vc_dimension": {
+        "badge": "RESUMEN GEOMÉTRICO",
+        "title": "Capacidad de pulverización y separabilidad lineal.",
+        "intro": "La dimensión VC de una familia de hipótesis $\\mathcal{H}$ es el número máximo $N$ de puntos que puede etiquetar según todas las $2^N$ combinaciones posibles.",
+        "headers": [
+          "Modelo",
+          "Puntos probados $N$",
+          "Combinaciones",
+          "Resultado"
+        ],
+        "rows": [
+          [
+            "Justo en 2D",
+            "$N = 3$ no alineado",
+            "$2^3 = 8$",
+            "Pulverización exitosa para cualquier bipartición."
+          ],
+          [
+            "Justo en 2D",
+            "$N = 4$ puntos",
+            "$2^4 = 16$",
+            "Error en la configuración XOR: por lo tanto $d_{\\text{VC}} = 3$."
+          ],
+          [
+            "Hiperplano en $\\mathbb{R}^d$",
+            "$N = d + 1$ puntos",
+            "$2^{d+1}$",
+            "Teorema general: $d_{\\text{VC}} = d + 1$."
+          ]
+        ],
+        "conclusion": "Límite de Vapnik: cuando la capacidad $d_{\\text{VC}}$ aumenta sin datos suficientes, el plazo de penalización aumenta y el riesgo de sobreajuste empeora."
+      },
+      "DataShift": {
+        "badge": "CONTROL DE MLOPS",
+        "title": "Tipología de derivas de PSI y umbrales de alerta",
+        "intro": "La estabilidad entre la distribución de entrenamiento $P$ y la distribución de producción $Q$ se monitorea comúnmente a través del índice PSI: $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$.",
+        "headers": [
+          "valor psi",
+          "Diagnóstico",
+          "Impacto",
+          "Acción MLOps"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "Estable",
+            "Degradación insignificante",
+            "Monitoreo de rutina."
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "Deriva moderada",
+            "Calibración abajo",
+            "Auditoría de datos y reciclaje planificado."
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "Deriva crítica",
+            "Caída de rendimiento",
+            "Alertar y activar el proceso de reentrenamiento o de reserva."
+          ]
+        ],
+        "conclusion": "Para distinguir: cambio de covariable (cambio $P(X)$), cambio previo (cambio $P(Y)$) y deriva de concepto (cambio $P(Y|X)$."
+      },
+      "llm_harness": {
+        "badge": "SEGURIDAD DEL SISTEMA",
+        "title": "Matriz de defensa en profundidad para un agente LLM",
+        "intro": "Harness coloca una barrera determinista entre los resultados probabilísticos de un LLM y los recursos del sistema anfitrión.",
+        "headers": [
+          "Barrera",
+          "Amenaza cubierta",
+          "Mecanismo técnico",
+          "Riesgo si está ausente"
+        ],
+        "rows": [
+          [
+            "Validación de esquema",
+            "Parámetros o inyecciones alucinadas.",
+            "Escritura estricta (esquema Pydantic/JSON)",
+            "Errores de backend o ejecución incontrolada."
+          ],
+          [
+            "Filtrado de inyección",
+            "Inyección indirecta rápida",
+            "Control de entrada y separación de instrucciones/datos.",
+            "Mal uso de las acciones del agente."
+          ],
+          [
+            "Caja de arena aislada",
+            "Compromiso del anfitrión",
+            "Contenedor reforzado (gVisor/Firecracker), FS de solo lectura",
+            "Acceso no autorizado o persistencia."
+          ],
+          [
+            "Cortafuegos de salida",
+            "Exfiltración de secretos",
+            "Lista blanca estricta de dominios salientes",
+            "Fuga de claves API o datos internos."
+          ],
+          [
+            "Humano en el circuito",
+            "Acciones irreversibles",
+            "Pausa asincrónica y validación humana explícita.",
+            "Eliminaciones no deseadas u operaciones críticas."
+          ]
+        ],
+        "conclusion": "Regla general: trate cualquier salida de un modelo de lenguaje como una entrada no confiable antes de cualquier llamada privilegiada."
+      },
+      "GreenAI": {
+        "badge": "SOBRIEDAD DIGITAL",
+        "title": "Huella energética y ganancias en la cuantificación",
+        "intro": "La huella de carbono de un cálculo de IA sigue la relación: $E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$, donde $\\text{PUE}$ mide la eficiencia del centro de datos y $\\text{CI}$ la intensidad de carbono de la red eléctrica ($\\text{gCO}_2/\\text{kWh}$).",
+        "headers": [
+          "Formato",
+          "Memoria (modelo 70B)",
+          "Flujo relativo",
+          "Ganancia de energía",
+          "Brecha de perplejidad"
+        ],
+        "rows": [
+          [
+            "FP16 / BF16",
+            "$140\\text{ Go}$ (2 × GPU de 80 GB)",
+            "$1.0\\times$",
+            "Referencia ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1× GPU de 80 GB)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ/GPTQ)",
+            "$35\\text{ Go}$ (1× GPU de 48 GB)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "La cuantificación INT4 reduce en gran medida la cantidad de GPU necesarias, la latencia de la memoria y el consumo general de energía."
+      }
+    },
+    "epilogue": {
+      "badge": "CONCLUSIÓN",
+      "title": "Conclusión y principios rectores",
+      "subtitle": "De la teoría matemática a la ingeniería fiable en la producción",
+      "lead": "A través de estos 26 módulos surge una idea central: <strong>La IA aplicada no es mágica ni puramente software</strong>. Conecta probabilidad, arquitectura de modelo, seguridad del sistema y física del hardware.",
+      "laws_title": "Tres principios esenciales en AIOps",
+      "laws": [
+        "<strong>La física tiene prioridad sobre el modelo:</strong> La latencia y el rendimiento reales dependen principalmente del ancho de banda de la memoria (HBM/VRAM), las transferencias PCIe y el paralelismo de la GPU.",
+        "<strong>La incertidumbre nunca desaparece: </strong> cualquier modelo entrenado con datos finitos permanece expuesto a errores de generalización y cambio de datos. Las salvaguardias deterministas (validación de esquemas, sandbox, HITL) son esenciales.",
+        "<strong>La sobriedad es una ventaja técnica: la destilación </strong>, la cuantificación INT4/INT8 y el enrutamiento multimodelo a menudo permiten obtener una mejor latencia y un costo reducido con una calidad equivalente."
+      ],
+      "callout_title": "para ir más lejos",
+      "callout_text": "Encuentre los simuladores interactivos, el catálogo completo de cursos y el demostrador MoE On Premise en <strong>iaops.fr</strong>."
+    },
+    "glossary": {
+      "badge": "REFERENCIA",
+      "title": "Glosario técnico",
+      "subtitle": "Definiciones compactas y fórmulas clave de la A a la Z",
+      "headers": [
+        "Término",
+        "Formalismo / Definición",
+        "Papel en la producción"
+      ],
+      "entries": [
+        [
+          "Atención (producto escalado)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "Pondera dinámicamente las relaciones entre tokens sin recurrencia secuencial."
+        ],
+        [
+          "Propagación hacia atrás",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "Propaga el error mediante derivación en cadena para actualizar los pesos de la red."
+        ],
+        [
+          "Lotes continuos",
+          "Programación dinámica en iteración.",
+          "Maximiza el uso de GPU en servidores de inferencia (vLLM, TGI)."
+        ],
+        [
+          "Cambio de covariable",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "Deriva de los datos de entrada de producción, rastreados vía PSI."
+        ],
+        [
+          "Destilación",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "Transfiere el comportamiento de un modelo grande a un modelo compacto."
+        ],
+        [
+          "incrustar",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "Representación vectorial continua donde la proximidad refleja similitud semántica."
+        ],
+        [
+          "FlashAtención",
+          "Computación en bloques en SRAM GPU",
+          "Evita materializar la matriz $N\\times N$ en HBM y reduce el uso de memoria."
+        ],
+        [
+          "GEMM",
+          "$C = \\alpha AB + \\beta C$",
+          "Multiplicación de matrices acelerada de forma nativa por Tensor Cores."
+        ],
+        [
+          "GQA (Atención de consultas agrupadas)",
+          "$H_Q$ Cabezas Q compartidas en $H_{KV}$ Cabezas K/V",
+          "Reduce significativamente el tamaño del KV Cache en VRAM."
+        ],
+        [
+          "Arnés para correr",
+          "Sandbox, validación de esquemas y HITL",
+          "Aísla al agente LLM y bloquea acciones privilegiadas no autorizadas."
+        ],
+        [
+          "JEPA",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "Predicción en espacio latente en lugar de píxel a píxel o token a token."
+        ],
+        [
+          "Caché KV",
+          "Tensores de almacenamiento en caché $\\mathbf{K}, \\mathbf{V}$",
+          "Evita volver a calcular el prefijo para cada token generado."
+        ],
+        [
+          "lora",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "Ajuste ligero mediante matrices de rango bajo $r \\ll d$."
+        ],
+        [
+          "MCP (Protocolo de contexto modelo)",
+          "Estándar cliente-servidor JSON-RPC",
+          "Unifica la conexión de herramientas y fuentes de contexto a los LLM."
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "Red densa multicapa, aproximador de funciones universal."
+        ],
+        [
+          "Atención paginada",
+          "Asignación de memoria no contigua",
+          "Elimina la fragmentación de VRAM de caché KV."
+        ],
+        [
+          "perceptrón",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "Clasificador lineal básico, limitado a problemas linealmente separables."
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "Medición de deriva de distribución (alerta crítica de $\\text{PSI} \\ge 0.20$)."
+        ],
+        [
+          "Cuantificación",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "Conversión de FP16 a INT8/INT4 para reducir la memoria y la energía."
+        ],
+        [
+          "SIMT",
+          "Ejecución por urdimbres de 32 hilos.",
+          "Modelo de ejecución de GPU masivamente paralelo."
+        ],
+        [
+          "Teorema del límite central",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "Explica el surgimiento de la ley normal de los medios empíricos."
+        ],
+        [
+          "dimensión VC",
+          "Capacidad máxima $d_{\\text{VC}}$",
+          "Límite teórico del error de generalización fuera de muestra."
+        ],
+        [
+          "ley de weibull",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "Modela la mortalidad infantil, fallas aleatorias y desgaste del hardware."
+        ]
+      ]
+    }
+  },
+  "de": {
+    "meta": {
+      "doc_title": "KI- und IAOps-Referenzhandbuch",
+      "running_header": "AI & IAOPS REFERENZHANDBUCH · IAOPS.FR",
+      "cover_tag": "TECHNISCHER LEITFADEN & SYSTEMTECHNIK",
+      "cover_title": "REFERENZHANDBUCH\nKI und IAOPS",
+      "cover_subtitle": "Von der fundamentalen Wahrscheinlichkeits- und VC-Theorie bis hin zu Agentensystemen und Siliziumphysik",
+      "cover_author": "Florian Bobo · Tech Lead IA & MLOps",
+      "cover_modules_label": "Zusammenfassung der 26 abgebildeten technischen Module",
+      "cover_site": "iaops.fr · Ausgabe 2026",
+      "cf_label": "vgl.",
+      "module_label": "Modul",
+      "toc_title": "Zusammenfassung",
+      "recap_title": "Wesentliche Punkte für den Ingenieur",
+      "recap_items": [
+        "<strong>Begründung:</strong> Verstehen des zugrunde liegenden Kausalmechanismus, anstatt eine Heuristik anzuwenden.",
+        "<strong>Engpass: </strong> identifiziert, ob das Limit rechengebunden, speichergebunden oder datenbedingt ist.",
+        "<strong>Feldvalidierung: </strong> Überprüfen Sie jede Hypothese mit reproduzierbaren Metriken und Tests außerhalb der Verteilung."
+      ]
+    },
+    "preface": {
+      "title": "Über dieses Handbuch",
+      "lead": "Dieser Leitfaden fasst alle 26 technischen Module des auf iaops.fr veröffentlichten IA- und IAOps-Repositorys zusammen. Es ist als eigenständiges, druckbares und strukturiertes Referenzmaterial konzipiert und reicht von mathematischen Grundlagen bis hin zur Architektur von Agentensystemen und GPU-Hardware.",
+      "box_title": "Gemeinsamer Thread",
+      "box_p1": "Viele Ressourcen zur künstlichen Intelligenz unterliegen einem von zwei Auswüchsen: einem theoretischen Formalismus, der von Ausführungsbeschränkungen losgelöst ist, oder API-Tutorials, die schnell veraltet sind.",
+      "box_p2": "Das Ziel dieses Handbuchs besteht darin, <strong>physikalische und kausale Kontinuität</strong> zwischen Schichten aufrechtzuerhalten: wie ein statistisches Gesetz (zentraler Grenzwertsatz, VC-Dimension) die Generalisierung umrahmt, wie die HBM-Speicherbandbreite einen KV-Cache dimensioniert und warum die Zuverlässigkeit eines autonomen Agenten auf einer deterministischen Sandbox und nicht nur auf promptem Engineering beruht.",
+      "structure_title": "Organisation des Handbuchs",
+      "interactive_note": "Die in bestimmten Kapiteln erwähnten interaktiven Simulatoren sind online unter iaops.fr zugänglich. In dieser PDF-Ausgabe werden sie durch Vektordiagramme und Übersichtstabellen ersetzt, die offline eingesehen werden können.",
+      "footer_note": "Florian Bobo – Tech Lead IA & MLOps · iaops.fr · Ausgabe 2026. Alle Rechte vorbehalten."
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "TEIL I",
+        "title": "Grundlagen der Statistik, Wahrscheinlichkeit und Komplexität",
+        "short": "Wahrscheinlichkeitsgesetze, TCL, Weibull und VC-Theorie (4 Module)",
+        "intro": [
+          "Maschinelles Lernen basiert auf drei Jahrhunderten Wahrscheinlichkeits-, Inferenzstatistik- und Risikoanalyse. Bevor ein Modell trainiert oder ein LLM in der Produktion eingesetzt wird, ist es wichtig, die Gesetze zu verstehen, die die Signalunsicherheit und -streuung regeln.",
+          "Dieser erste Teil legt die Grundlagen: den zentralen Grenzwertsatz, die Geometrie des Normalgesetzes zur Anomalieerkennung, das Weibull-Gesetz für Hardware-Zuverlässigkeit (AIOps) und die Vapnik-Chervonenkis-Theorie (VC-Dimension), die den Unterschied zwischen Generalisierung und Speicherung formalisiert."
+        ]
+      },
+      "ch2_ml": {
+        "num": "TEIL II",
+        "title": "Klassisches maschinelles Lernen und Deep Learning",
+        "short": "Perceptron, MLP, Ensemble-Methoden, Data Shift und Training (6 Module)",
+        "intro": [
+          "Der Übergang von der expliziten Regelprogrammierung zum maschinellen Lernen erfordert, dass der Algorithmus seine Parameter anhand von Beispielen anpasst. Dieser Ansatz erfordert jedoch die Kontrolle der Kapazität des Modells, der Verzerrung, der Varianz und der Drift der Daten im Laufe der Zeit.",
+          "Dieser zweite Teil behandelt das überwachte Lernen als Ganzes: vom Perceptron und seinen linearen Grenzen bis hin zu mehrschichtigen Netzwerken (MLP), Random Forests, Gradient Boosting, evolutionären Algorithmen, Datenverschiebungsüberwachung und dem Forward-Loss-Backpropagation-Zyklus."
+        ]
+      },
+      "ch3_archi": {
+        "num": "TEIL III",
+        "title": "Vektordarstellungen und sequentielle Architekturen",
+        "short": "RNN/LSTM, Einbettungen und Transformer-Architektur (3 Module)",
+        "intro": [
+          "Natürliche Sprache, Quellcode, Zeitreihen und Servertelemetrie sind Sequenzen, bei denen die Reihenfolge der Elemente einen Großteil der Bedeutung hat. Um effektiv mit ihnen umzugehen, muss der Kontext erhalten bleiben, ohne dass der Gradient verschwindet.",
+          "Dieser dritte Teil zeichnet die Entwicklung sequentieller Architekturen nach: von rekurrenten Netzwerken (RNN/LSTM) über kontinuierliche Vektorräume (Embeddings) bis zur Störung des Transformers, der auf Multi-Head-Aufmerksamkeit und vollständiger Parallelisierung basiert."
+        ]
+      },
+      "ch4_llm": {
+        "num": "TEIL IV",
+        "title": "Große Sprachmodelle (LLM) und Inferenztechnik",
+        "short": "LLM, KV-Cache, Inferenzserver, Destillation und kognitive Grenzen (5 Module)",
+        "intro": [
+          "Auf der Skala von Milliarden von Parametern verschiebt sich die industrielle Herausforderung schnell in Richtung Inferenz: Latenz pro Token, Speicherbandbreite (VRAM/HBM), gleichzeitiger Durchsatz und Energiekosten pro Anfrage.",
+          "Dieser vierte Teil beschreibt die interne Funktionsweise von LLMs: autoregressive Vorhersage, Optimierung durch KV-Cache, moderne Server (Continuous Batching, PagedAttention), Modelldestillation und rigorose Analyse der Illusion des algorithmischen Bewusstseins."
+        ]
+      },
+      "ch5_agents": {
+        "num": "TEIL V",
+        "title": "Agentensysteme, Protokolle und neue Architekturen",
+        "short": "LLM Router, Agents, Security Harness, MCP, JEPA und System One (6 Module)",
+        "intro": [
+          "Ein isolierter LLM bleibt auf sein statisches Kontextfenster beschränkt. Um in einem Informationssystem sinnvoll und sicher zu agieren, muss es geroutet, ausgestattet, in einer Sandbox isoliert und durch deterministische Mechanismen überwacht werden.",
+          "In diesem fünften Teil geht es um Multi-Model-Routing (LLM-Router), Agentische Orchestrierung, Security Harness and Human Validation (HITL), Model Context Protocol (MCP) sowie Post-LLM-Ansätze wie JEPA- und System One-Modelle."
+        ]
+      },
+      "ch6_hardware": {
+        "num": "TEIL VI",
+        "title": "Siliziumphysik, Beschleuniger und Ökodesign",
+        "short": "CPU- vs. GPU-Architekturen und digitale Nüchternheit mit grüner KI (2 Module)",
+        "intro": [
+          "Jedes KI-Modell läuft auf echtem Silizium und unterliegt Einschränkungen hinsichtlich der Speicherbandbreite, der Wärmeableitung und des Stromverbrauchs.",
+          "Dieser letzte Teil verknüpft die Software mit der Hardware: Vergleich der CPU-/GPU-Architektur (Latenz vs. massive SIMT-Parallelität), Speicherhierarchie und konkrete Hebel der Nüchternheit (INT8/INT4-Quantifizierung, angepasste Größe und CO2-Fußabdruck)."
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "INTERAKTIVES ONLINE-TOOL",
+      "title": "Experimentieren mit MLP Studio",
+      "text": "Das interaktive Studio zur Manipulation verborgener Schichten, Lernrate, Regularisierung und Entscheidungsgrenzen in Echtzeit ist auf iaops.fr verfügbar."
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "EXPERIMENTELLE SYNTHESE",
+        "title": "Empirische Konvergenz des zentralen Grenzwertsatzes",
+        "intro": "Wir ziehen unabhängige Variablen aus einem kontinuierlichen einheitlichen Gesetz $X \\sim \\mathcal{U}(0, 1)$ (Mittelwert $\\mu = 0.5$, Varianz $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). Der empirische Mittelwert $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ konzentriert sich schnell in Richtung einer Normalverteilung, wenn $N$ zunimmt.",
+        "headers": [
+          "Größe $N$",
+          "Verteilungsform",
+          "Standardabweichung $\\sigma / \\sqrt{N}$",
+          "Beobachtung"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "Flache Uniform auf $[0, 1]$",
+            "$0.2887$",
+            "Keine zentrale Konzentration; alle Werte sind gleich wahrscheinlich."
+          ],
+          [
+            "$N = 5$",
+            "Dreieckig/vor-Gaußförmig",
+            "$0.1291$",
+            "Bildung eines Mittelgipfels und Ausdünnung der Enden."
+          ],
+          [
+            "$N = 30$",
+            "Symmetrischer Quasi-Gaußscher",
+            "$0.0527$",
+            "Zuverlässige Normalnäherung für übliche Schlussfolgerungen."
+          ],
+          [
+            "$N = 500$",
+            "Sehr schmaler Gaußscher Wert",
+            "$0.0129$",
+            "Deutliche Konzentration um den realen Durchschnitt $\\mu = 0.5$."
+          ]
+        ],
+        "conclusion": "Denken Sie daran: Ab $N \\ge 30$ folgt der Durchschnitt unabhängiger Ziehungen weitgehend einem Normalgesetz, das die Berechnung robuster Konfidenzintervalle ermöglicht.",
+        "svg_caption": "Illustration der Konvergenz des Zentralen Grenzwertsatzes für ein einheitliches Gesetz auf [0, 1]."
+      },
+      "loi_normale": {
+        "badge": "ENGINEERING-REGEL",
+        "title": "Konfidenzintervalle und Anomalieerkennung (68 – 95 – 99,7)",
+        "intro": "Bei der Produktionsüberwachung (AIOps) dient die Normalverteilung $\\mathcal{N}(\\mu, \\sigma^2)$ als Maßstab, um Abweichungen über den standardisierten Score $Z = \\frac{x - \\mu}{\\sigma}$ zu qualifizieren.",
+        "headers": [
+          "Intervall um $\\mu$",
+          "Bevölkerung abgedeckt",
+          "Bewertung außerhalb des zulässigen Bereichs",
+          "Operativer Einsatz"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1 von 3)",
+            "Normale tägliche Schwankung."
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1 von 22)",
+            "Warnschwelle."
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1 von 370)",
+            "Kritischer Alarmschwellenwert."
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ pro Million",
+            "Six Sigma-Anforderung (kritische Systeme)."
+          ]
+        ],
+        "conclusion": "Methodische Grenze: Vervollständigen Sie den Z-Score bei Signalen mit dicken Ausläufern (kaskadierende Ausfälle, Netzwerk-Bursts) mithilfe nichtparametrischer Methoden (IQR, Isolation Forest).",
+        "svg_caption": "Standardisierte Gauß-Kurve und Verteilung der Wahrscheinlichkeiten gemäß der Standardabweichung σ."
+      },
+      "loi_weibull": {
+        "badge": "ZUVERLÄSSIGES NETZ",
+        "title": "Diagnose von Hardwarefehlern gemäß Parameter $\\beta$",
+        "intro": "Die Weibull-Risikofunktion $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ unterscheidet die Lebensphase eines Serverparks oder eines GPU-Clusters.",
+        "headers": [
+          "Parameter $\\beta$",
+          "Risikoentwicklung $\\lambda(t)$",
+          "Badewannenkurvenphase",
+          "Empfohlene Maßnahme"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "Absteigend",
+            "Säuglingssterblichkeit (Anfangsfehler)",
+            "Verstärken Sie den Einbrenntest, bevor Sie ihn in Produktion nehmen."
+          ],
+          [
+            "$\\beta = 1$",
+            "Konstante ($1/\\eta$)",
+            "Nutzungsdauer (zufällige Schocks ohne Erinnerung)",
+            "Kein präventiver, altersabhängiger Ersatz; für Redundanz sorgen."
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "Croissant",
+            "Thermischer oder mechanischer Verschleiß",
+            "Planen Sie vorausschauende Wartung, bevor das Risiko schnell ansteigt."
+          ]
+        ],
+        "conclusion": "Schlüsselindikator: Die durchschnittliche Zeit bis zum Ausfall wird durch $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$ ausgedrückt.",
+        "svg_caption": "Die drei Regime der Weibull-Risikofunktion (Badewannenkurve)."
+      },
+      "vc_dimension": {
+        "badge": "GEOMETRISCHE ZUSAMMENFASSUNG",
+        "title": "Sprühkapazität und lineare Trennbarkeit",
+        "intro": "Die VC-Dimension einer Hypothesenfamilie $\\mathcal{H}$ ist die maximale Anzahl $N$ von Punkten, die sie gemäß allen $2^N$ möglichen Kombinationen beschriften kann.",
+        "headers": [
+          "Modell",
+          "Getestete Punkte $N$",
+          "Kombinationen",
+          "Ergebnis"
+        ],
+        "rows": [
+          [
+            "Direkt in 2D",
+            "$N = 3$ nicht ausgerichtet",
+            "$2^3 = 8$",
+            "Erfolgreiches Sprühen für jede Zweiteilung."
+          ],
+          [
+            "Direkt in 2D",
+            "$N = 4$ Punkte",
+            "$2^4 = 16$",
+            "Fehler bei der XOR-Konfiguration: daher $d_{\\text{VC}} = 3$."
+          ],
+          [
+            "Hyperebene in $\\mathbb{R}^d$",
+            "$N = d + 1$ Punkte",
+            "$2^{d+1}$",
+            "Allgemeiner Satz: $d_{\\text{VC}} = d + 1$."
+          ]
+        ],
+        "conclusion": "Vapnik-Grenze: Wenn die Kapazität $d_{\\text{VC}}$ ohne ausreichende Daten zunimmt, erhöht sich der Strafterm und das Risiko einer Überanpassung verschlechtert sich."
+      },
+      "DataShift": {
+        "badge": "MLOPS-STEUERUNG",
+        "title": "Typologie von PSI-Drifts und Alarmschwellen",
+        "intro": "Die Stabilität zwischen der Trainingsverteilung $P$ und der Produktionsverteilung $Q$ wird üblicherweise über den PSI-Index überwacht: $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$.",
+        "headers": [
+          "PSI-Wert",
+          "Diagnose",
+          "Auswirkungen",
+          "MLOps-Aktion"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "Stabil",
+            "Vernachlässigbare Verschlechterung",
+            "Routineüberwachung."
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "Mäßiger Drift",
+            "Kalibrierung nach unten",
+            "Datenaudit und geplante Umschulung."
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "Kritischer Drift",
+            "Leistungsabfall",
+            "Benachrichtigen Sie und lösen Sie die Neuschulungs- oder Fallback-Pipeline aus."
+          ]
+        ],
+        "conclusion": "Zur Unterscheidung: Kovariatenverschiebung ($P(X)$-Änderung), vorherige Verschiebung ($P(Y)$-Änderung) und Konzeptdrift ($P(Y|X)$-Änderung)."
+      },
+      "llm_harness": {
+        "badge": "SYSTEMSICHERHEIT",
+        "title": "Tiefenverteidigungsmatrix für einen LLM-Agenten",
+        "intro": "Harness errichtet eine deterministische Barriere zwischen den probabilistischen Ergebnissen eines LLM und den Ressourcen des Hostsystems.",
+        "headers": [
+          "Barriere",
+          "Bedrohung abgedeckt",
+          "Technischer Mechanismus",
+          "Risiko bei Abwesenheit"
+        ],
+        "rows": [
+          [
+            "Schemavalidierung",
+            "Halluzinierte Parameter oder Injektionen",
+            "Strikte Typisierung (Pydantic / JSON Schema)",
+            "Backend-Fehler oder unkontrollierte Ausführung."
+          ],
+          [
+            "Injektionsfilterung",
+            "Schnelle indirekte Injektion",
+            "Eingabekontrolle und Befehls-/Datentrennung",
+            "Missbrauch der Handlungen des Agenten."
+          ],
+          [
+            "Isolierter Sandkasten",
+            "Host-Kompromiss",
+            "Gehärteter Container (gVisor/Firecracker), FS schreibgeschützt",
+            "Unbefugter Zugriff oder unbefugte Persistenz."
+          ],
+          [
+            "Egress-Firewall",
+            "Exfiltration von Geheimnissen",
+            "Striktes Whitelisting ausgehender Domains",
+            "Verlust von API-Schlüsseln oder internen Daten."
+          ],
+          [
+            "Human-in-the-Loop",
+            "Unumkehrbare Handlungen",
+            "Asynchrone Pause und explizite menschliche Validierung",
+            "Unerwünschte Löschungen oder kritische Vorgänge."
+          ]
+        ],
+        "conclusion": "Faustregel: Behandeln Sie jede Ausgabe eines Sprachmodells vor jedem privilegierten Aufruf als unzuverlässige Eingabe."
+      },
+      "GreenAI": {
+        "badge": "DIGITALE NÜCHTERUNG",
+        "title": "Energie-Fußabdruck und Quantifizierungsgewinne",
+        "intro": "Der CO2-Fußabdruck einer KI-Berechnung folgt der Beziehung: $E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$, wobei $\\text{PUE}$ die Effizienz des Rechenzentrums und $\\text{CI}$ die Kohlenstoffintensität des Stromnetzes misst ($\\text{gCO}_2/\\text{kWh}$).",
+        "headers": [
+          "Format",
+          "Speicher (Modell 70B)",
+          "Relativer Durchfluss",
+          "Energiegewinn",
+          "Ratlosigkeitslücke"
+        ],
+        "rows": [
+          [
+            "FP16 / BF16",
+            "$140\\text{ Go}$ (2× 80 GB GPU)",
+            "$1.0\\times$",
+            "Referenz ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1× 80 GB GPU)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ / GPTQ)",
+            "$35\\text{ Go}$ (1× 48 GB GPU)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "Die INT4-Quantisierung reduziert die Anzahl der erforderlichen GPUs, die Speicherlatenz und den Gesamtstromverbrauch erheblich."
+      }
+    },
+    "epilogue": {
+      "badge": "ABSCHLUSS",
+      "title": "Fazit und Leitprinzipien",
+      "subtitle": "Von der mathematischen Theorie zum zuverlässigen Engineering in der Produktion",
+      "lead": "Durch diese 26 Module entsteht eine zentrale Idee: <strong>Angewandte KI ist weder magisch noch reine Software</strong>. Es verbindet Wahrscheinlichkeit, Modellarchitektur, Systemsicherheit und Hardwarephysik.",
+      "laws_title": "Drei wesentliche Prinzipien in AIOps",
+      "laws": [
+        "<strong>Physik hat Vorrang vor dem Modell:</strong> Die tatsächliche Latenz und der Durchsatz hängen hauptsächlich von der Speicherbandbreite (HBM/VRAM), PCIe-Übertragungen und GPU-Parallelität ab.",
+        "<strong>Die Unsicherheit verschwindet nie: </strong> Jedes auf endlichen Daten trainierte Modell bleibt Generalisierungsfehlern und Datenverschiebungen ausgesetzt. Deterministische Schutzmaßnahmen (Schemavalidierung, Sandbox, HITL) sind unerlässlich.",
+        "<strong>Nüchternheit ist ein technischer Vorteil: </strong> Destillation, INT4/INT8-Quantifizierung und Multi-Modell-Routing ermöglichen oft eine bessere Latenz und geringere Kosten bei gleicher Qualität."
+      ],
+      "callout_title": "Um weiter zu gehen",
+      "callout_text": "Die interaktiven Simulatoren, den vollständigen Kurskatalog und den MoE On Premise-Demonstrator finden Sie auf <strong>iaops.fr</strong>."
+    },
+    "glossary": {
+      "badge": "REFERENZ",
+      "title": "Technisches Glossar",
+      "subtitle": "Kompakte Definitionen und Schlüsselformeln von A bis Z",
+      "headers": [
+        "Begriff",
+        "Formalismus / Definition",
+        "Rolle in der Produktion"
+      ],
+      "entries": [
+        [
+          "Aufmerksamkeit (Skaliertes Skalarprodukt)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "Gewichtet Beziehungen zwischen Token dynamisch ohne sequentielle Wiederholung."
+        ],
+        [
+          "Backpropagation",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "Gibt den Fehler durch Kettenableitung weiter, um die Netzwerkgewichte zu aktualisieren."
+        ],
+        [
+          "Kontinuierliche Dosierung",
+          "Dynamische Planung bei Iteration",
+          "Maximiert die GPU-Nutzung auf Inferenzservern (vLLM, TGI)."
+        ],
+        [
+          "Kovariatenverschiebung",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "Drift der Produktionseingangsdaten, verfolgt über PSI."
+        ],
+        [
+          "Destillation",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "Überträgt das Verhalten von einem großen Modell auf ein kompaktes Modell."
+        ],
+        [
+          "Einbetten",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "Kontinuierliche Vektordarstellung, bei der Nähe semantische Ähnlichkeit widerspiegelt."
+        ],
+        [
+          "FlashAchtung",
+          "Blockrechnen in der SRAM-GPU",
+          "Vermeidet die Materialisierung der Matrix $N\\times N$ in HBM und reduziert die Speichernutzung."
+        ],
+        [
+          "GEMM",
+          "$C = \\alpha AB + \\beta C$",
+          "Durch Tensorkerne nativ beschleunigte Matrixmultiplikation."
+        ],
+        [
+          "GQA (Grouped-Query Attention)",
+          "$H_Q$ Q-Köpfe werden von $H_{KV}$ K/V-Köpfen geteilt",
+          "Reduziert die Größe des KV-Cache im VRAM erheblich."
+        ],
+        [
+          "Laufgeschirr",
+          "Sandbox, Schemavalidierung und HITL",
+          "Isoliert den LLM-Agenten und blockiert nicht autorisierte privilegierte Aktionen."
+        ],
+        [
+          "JEPA",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "Vorhersage im latenten Raum statt Pixel für Pixel oder Token für Token."
+        ],
+        [
+          "KV-Cache",
+          "Caching-Tensoren $\\mathbf{K}, \\mathbf{V}$",
+          "Vermeidet die Neuberechnung des Präfixes für jedes generierte Token."
+        ],
+        [
+          "LoRA",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "Leichte Feinabstimmung über Matrizen mit niedrigem Rang $r \\ll d$."
+        ],
+        [
+          "MCP (Model Context Protocol)",
+          "JSON-RPC-Client-Server-Standard",
+          "Vereinheitlicht die Verbindung von Tools und Kontextquellen mit LLMs."
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "Dichtes mehrschichtiges Netzwerk, universeller Funktionsnäherungsmesser."
+        ],
+        [
+          "PagedAchtung",
+          "Nicht zusammenhängende Speicherzuweisung",
+          "Eliminiert die KV-Cache-VRAM-Fragmentierung."
+        ],
+        [
+          "Perzeptron",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "Einfacher linearer Klassifikator, beschränkt auf linear trennbare Probleme."
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "Messung der Verteilungsdrift (kritischer Alarm von $\\text{PSI} \\ge 0.20$)."
+        ],
+        [
+          "Quantifizierung",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "Konvertierung von FP16 zu INT8/INT4 zur Reduzierung von Speicher und Energie."
+        ],
+        [
+          "SIMT",
+          "Ausführung durch Warps von 32 Threads",
+          "Massiv paralleles GPU-Ausführungsmodell."
+        ],
+        [
+          "Zentraler Grenzwertsatz",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "Erklärt die Entstehung des Normalgesetzes der empirischen Mittel."
+        ],
+        [
+          "VC-Dimension",
+          "Maximale Kapazität $d_{\\text{VC}}$",
+          "Theoretische Grenze des Generalisierungsfehlers außerhalb der Stichprobe."
+        ],
+        [
+          "Weibulls Gesetz",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "Modelliert Kindersterblichkeit, zufällige Ausfälle und Hardware-Verschleiß."
+        ]
+      ]
+    }
+  },
+  "zh": {
+    "meta": {
+      "doc_title": "AI 和 IAOps 参考手册",
+      "running_header": "AI 和 IAOPS 参考手册·IAOPS.FR",
+      "cover_tag": "技术指南和系统工程",
+      "cover_title": "参考手册\n人工智能与IAOPS",
+      "cover_subtitle": "从基本概率和 VC 理论到代理系统和硅物理学",
+      "cover_author": "Florian Bobo · AI & MLOps Tech Lead",
+      "cover_modules_label": "26 个图解技术模块摘要",
+      "cover_site": "iaops.fr · 2026 年版",
+      "cf_label": "参见",
+      "module_label": "模块",
+      "toc_title": "概括",
+      "recap_title": "工程师的要点",
+      "recap_items": [
+        "<strong>基本原理：</strong>理解潜在的因果机制而不是应用启发式。",
+        "<strong>瓶颈：</strong>确定限制是来自计算限制、内存限制还是数据。",
+        "<strong>现场验证：</strong>使用可重复的指标和分布外测试验证每个假设。"
+      ]
+    },
+    "preface": {
+      "title": "关于本手册",
+      "lead": "本指南汇集了 iaops.fr 上发布的 IA 和 IAOps 存储库的所有 26 个技术模块。它被设计为独立的、可打印的结构化参考材料，内容涵盖从数学基础到代理系统和 GPU 硬件的架构。",
+      "box_title": "普通螺纹",
+      "box_p1": "许多关于人工智能的资源都属于两种过度行为之一：与执行约束脱节的理论形式主义，或者很快就会过时的 API 教程。",
+      "box_p2": "本手册的目标是保持各层之间的<strong>物理和因果连续性</strong>：统计定律（中心极限定理，VC 维度）如何构建泛化，HBM 内存带宽如何确定 KV 缓存的大小，以及为什么自治代理的可靠性依赖于确定性沙箱而不是仅依赖于即时工程。",
+      "structure_title": "手册的组织",
+      "interactive_note": "某些章节中提到的交互式模拟器可以在 iaops.fr 上在线访问。在此 PDF 版本中，它们被矢量图和汇总表所取代，可供离线查阅。",
+      "footer_note": "Florian Bobo — IA 和 MLOps 技术主管 · iaops.fr · 2026 版。版权所有。"
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "第一部分",
+        "title": "统计、概率与复杂性基础",
+        "short": "概率论、TCL、威布尔和 VC 理论（4 个模块）",
+        "intro": [
+          "机器学习基于三个世纪的概率、推论统计和风险分析。在训练模型或在生产中使用法学硕士之前，有必要了解控制信号不确定性和色散的规律。",
+          "第一部分奠定了基础：中心极限定理、异常检测正常定律的几何、硬件可靠性威布尔定律 (AIOps) 以及形式化概括和记忆之间差异的 Vapnik-Chervonenkis 理论（VC 维）。"
+        ]
+      },
+      "ch2_ml": {
+        "num": "第二部分",
+        "title": "经典机器学习和深度学习",
+        "short": "感知器、MLP、集成方法、数据转移和训练（6 个模块）",
+        "intro": [
+          "从显式规则编程转向机器学习需要让算法根据示例调整其参数。然而，这种方法需要控制模型的容量、偏差、方差和数据随时间的漂移。",
+          "第二部分涵盖了整个监督学习：从感知器及其线性限制到多层网络（MLP）、随机森林、梯度提升、进化算法、数据移位监控和前向损失反向传播循环。"
+        ]
+      },
+      "ch3_archi": {
+        "num": "第三部分",
+        "title": "向量表示和顺序架构",
+        "short": "RNN/LSTM、嵌入和 Transformer 架构（3 个模块）",
+        "intro": [
+          "自然语言、源代码、时间序列和服务器遥测都是序列，其中元素的顺序具有很大的意义。有效地处理它们需要保留上下文而不遭受梯度消失。",
+          "第三部分追溯了顺序架构的演变：从循环网络（RNN/LSTM）到连续向量空间（嵌入），直到基于多头注意力和完全并行化的 Transformer 的颠覆。"
+        ]
+      },
+      "ch4_llm": {
+        "num": "第四部分",
+        "title": "大型语言模型 (LLM) 和推理工程",
+        "short": "LLM、KV Cache、推理服务器、蒸馏和认知限制（5 个模块）",
+        "intro": [
+          "在数十亿个参数的规模下，工业挑战正在迅速转向推理：每个令牌的延迟、内存带宽 (VRAM/HBM)、并发吞吐量和每个请求的能源成本。",
+          "第四部分详细介绍了 LLM 的内部功能：自回归预测、KV Cache 优化、现代服务器（连续批处理、PagedAttention）、模型蒸馏以及对算法意识错觉的严格分析。"
+        ]
+      },
+      "ch5_agents": {
+        "num": "第五部分",
+        "title": "代理系统、协议和新架构",
+        "short": "LLM 路由器、代理、安全线束、MCP、JEPA 和系统一（6 个模块）",
+        "intro": [
+          "孤立的法学硕士仍然局限于其静态上下文窗口。为了在信息系统中以有用且安全的方式运行，必须在沙箱中对其进行路由、装备、隔离，并由确定性机制进行监督。",
+          "第五部分讨论多模型路由（LLM 路由器）、代理编排、安全框架和人工验证（HITL）、模型上下文协议（MCP）以及 LLM 后方法，例如 JEPA 和 System One 模型。"
+        ]
+      },
+      "ch6_hardware": {
+        "num": "第六部分",
+        "title": "硅物理、加速器和生态设计",
+        "short": "CPU 与 GPU 架构和绿色 AI 数字清醒（2 个模块）",
+        "intro": [
+          "任何人工智能模型都在真实的芯片上运行，受到内存带宽、散热和功耗的限制。",
+          "最后一部分将软件与硬件联系起来：CPU/GPU 架构比较（延迟与大规模 SIMT 并行性）、内存层次结构和具体的清醒程度（INT8/INT4 量化、调整大小和碳足迹）。"
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "互动在线工具",
+      "title": "使用 MLP Studio 进行实验",
+      "text": "iaops.fr 上提供了用于实时操作隐藏层、学习率、正则化和决策边界的交互式工作室。"
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "实验合成",
+        "title": "中心极限定理的经验收敛",
+        "intro": "我们从连续统一律 $X \\sim \\mathcal{U}(0, 1)$（均值 $\\mu = 0.5$，方差 $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$）中得出自变量。当 $N$ 增加时，经验平均值 $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ 迅速集中于正态分布。",
+        "headers": [
+          "尺寸$N$",
+          "分布形状",
+          "标准差 $\\sigma / \\sqrt{N}$",
+          "观察"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "$[0, 1]$ 上的平坦制服",
+            "$0.2887$",
+            "无集中集中；所有值的可能性均等。"
+          ],
+          [
+            "$N = 5$",
+            "三角/预高斯",
+            "$0.1291$",
+            "形成中心峰并变薄尾部。"
+          ],
+          [
+            "$N = 30$",
+            "对称准高斯",
+            "$0.0527$",
+            "用于通常推理的可靠正态近似。"
+          ],
+          [
+            "$N = 500$",
+            "非常窄的高斯",
+            "$0.0129$",
+            "明显集中在实际平均值 $\\mu = 0.5$ 附近。"
+          ]
+        ],
+        "conclusion": "请记住：从 $N \\ge 30$ 开始，独立抽签的平均值严格遵循正态法则，这允许计算稳健的置信区间。",
+        "svg_caption": "[0, 1] 上一致律的中心极限定理收敛性的图示。"
+      },
+      "loi_normale": {
+        "badge": "工程规则",
+        "title": "置信区间和异常检测 (68 – 95 – 99.7)",
+        "intro": "在生产监控 (AIOps) 中，正态分布 $\\mathcal{N}(\\mu, \\sigma^2)$ 作为基准，通过标准化分数 $Z = \\frac{x - \\mu}{\\sigma}$ 来限定偏差。",
+        "headers": [
+          "$\\mu$ 周围的间隔",
+          "覆盖人​​口",
+          "费率超出范围",
+          "操作使用"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$（1 / 3）",
+            "每日正常波动。"
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$（22 中的 1）",
+            "警告阈值。"
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$（370 中的 1）",
+            "严重警报阈值。"
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ 每百万人",
+            "六西格码要求（关键系统）。"
+          ]
+        ],
+        "conclusion": "方法限制：对于厚尾信号（级联故障、网络突发），使用非参数方法（IQR、隔离森林）完成 Z 分数。",
+        "svg_caption": "根据标准差 σ 的标准化高斯曲线和概率分布。"
+      },
+      "loi_weibull": {
+        "badge": "可靠的电网",
+        "title": "根据参数$\\beta$诊断硬件故障",
+        "intro": "Weibull 风险函数 $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ 区分服务器园区或 GPU 集群的生命阶段。",
+        "headers": [
+          "参数$\\beta$",
+          "风险演变$\\lambda(t)$",
+          "浴盆曲线阶段",
+          "建议采取的行动"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "降序",
+            "婴儿死亡率（初始缺陷）",
+            "投入生产前加强老化测试。"
+          ],
+          [
+            "$\\beta = 1$",
+            "常数（$1/\\eta$）",
+            "使用寿命（随机冲击无记忆）",
+            "不根据年龄进行预防性更换；提供冗余。"
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "羊角面包",
+            "热磨损或机械磨损",
+            "在风险迅速增加之前规划预测性维护。"
+          ]
+        ],
+        "conclusion": "关键指标：失效前的平均时间用[[T​​0]]表示。",
+        "svg_caption": "威布尔风险函数的三种状态（浴盆曲线）。"
+      },
+      "vc_dimension": {
+        "badge": "几何概要",
+        "title": "喷雾能力和线性分离性",
+        "intro": "假设族 $\\mathcal{H}$ 的 VC 维是它可以根据所有 $2^N$ 可能组合标记的点的最大数量 $N$。",
+        "headers": [
+          "模型",
+          "测试点 $N$",
+          "组合",
+          "结果"
+        ],
+        "rows": [
+          [
+            "就在 2D 中",
+            "$N = 3$ 未对齐",
+            "$2^3 = 8$",
+            "成功喷涂任何二分区。"
+          ],
+          [
+            "就在 2D 中",
+            "$N = 4$ 点",
+            "$2^4 = 16$",
+            "XOR 配置失败：因此 $d_{\\text{VC}} = 3$。"
+          ],
+          [
+            "$\\mathbb{R}^d$ 中的超平面",
+            "$N = d + 1$ 点",
+            "$2^{d+1}$",
+            "一般定理：$d_{\\text{VC}} = d + 1$。"
+          ]
+        ],
+        "conclusion": "Vapnik 界：当容量 $d_{\\text{VC}}$ 在没有足够数据的情况下增加时，惩罚项增加，过度拟合的风险恶化。"
+      },
+      "DataShift": {
+        "badge": "失控控制",
+        "title": "PSI 漂移和警报阈值的类型",
+        "intro": "训练分布 $P$ 和生产分布 $Q$ 之间的稳定性通常通过 PSI 指数 $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$ 进行监控。",
+        "headers": [
+          "PSI值",
+          "诊断",
+          "影响",
+          "MLOps 动作"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "稳定的",
+            "降解可忽略不计",
+            "日常监测。"
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "中度漂移",
+            "向下校准",
+            "数据审核和计划的再培训。"
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "临界漂移",
+            "性能下降",
+            "警报并触发重新训练或后备管道。"
+          ]
+        ],
+        "conclusion": "区分：协变量转变（$P(X)$ 变化）、先验转变（$P(Y)$ 变化）和概念漂移（$P(Y|X)$ 变化）。"
+      },
+      "llm_harness": {
+        "badge": "系统安全",
+        "title": "LLM 代理的纵深防御矩阵",
+        "intro": "Harness 在法学硕士的概率输出和主机系统的资源之间设置了确定性障碍。",
+        "headers": [
+          "障碍",
+          "威胁已覆盖",
+          "技术机制",
+          "如果缺席则有风险"
+        ],
+        "rows": [
+          [
+            "模式验证",
+            "幻觉参数或注射",
+            "严格类型（Pydantic / JSON Schema）",
+            "后端错误或不受控制的执行。"
+          ],
+          [
+            "注入过滤",
+            "即时间接注入",
+            "输入控制和指令/数据分离",
+            "滥用代理人的行为。"
+          ],
+          [
+            "隔离沙箱",
+            "主机妥协",
+            "强化容器（gVisor/Firecracker），FS 只读",
+            "未经授权的访问或持久性。"
+          ],
+          [
+            "出口防火墙",
+            "泄露秘密",
+            "严格的传出域白名单",
+            "API 密钥或内部数据泄露。"
+          ],
+          [
+            "人在环",
+            "不可逆转的行动",
+            "异步暂停和显式人工验证",
+            "不需要的删除或关键操作。"
+          ]
+        ],
+        "conclusion": "经验法则：在任何特权调用之前，将语言模型的任何输出视为不可靠的输入。"
+      },
+      "GreenAI": {
+        "badge": "数字清醒",
+        "title": "能源足迹和量化收益",
+        "intro": "人工智能计算的碳足迹遵循以下关系：$E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$，其中$\\text{PUE}$衡量数据中心的效率，$\\text{CI}$衡量电网的碳强度（$\\text{gCO}_2/\\text{kWh}$）。",
+        "headers": [
+          "格式",
+          "内存（型号 70B）",
+          "相对流量",
+          "能量增益",
+          "困惑差距"
+        ],
+        "rows": [
+          [
+            "FP16 / BF16",
+            "$140\\text{ Go}$（2×80 GB GPU）",
+            "$1.0\\times$",
+            "参考（$0\\%$）",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$（1×80 GB GPU）",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4（AWQ / GPTQ）",
+            "$35\\text{ Go}$（1×48 GB GPU）",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "INT4量化大大减少了所需的GPU数量、内存延迟和整体功耗。"
+      }
+    },
+    "epilogue": {
+      "badge": "结论",
+      "title": "结论和指导原则",
+      "subtitle": "从数学理论到生产中的可靠工程",
+      "lead": "通过这 26 个模块，一个中心思想浮现出来：<strong>应用人工智能既不是魔法，也不是纯粹的软件</strong>。它将概率、模型架构、系统安全和硬件物理联系起来。",
+      "laws_title": "AIOps 的三个基本原则",
+      "laws": [
+        "<strong>物理优先于模型：</strong>实际延迟和吞吐量主要取决于内存带宽 (HBM/VRAM)、PCIe 传输和 GPU 并行性。",
+        "<strong>不确定性永远不会消失：</strong>任何在有限数据上训练的模型仍然面临泛化误差和数据移位的影响。确定性保障措施（模式验证、沙箱、HITL）至关重要。",
+        "<strong>清醒是一种技术优势：</strong>蒸馏、INT4/INT8量化和多模型路由通常可以在同等质量下获得更好的延迟和降低的成本。"
+      ],
+      "callout_title": "为了走得更远",
+      "callout_text": "在 <strong>iaops.fr</strong> 上查找交互式模拟器、完整课程目录和 MoE On Premise 演示器。"
+    },
+    "glossary": {
+      "badge": "参考",
+      "title": "技术术语",
+      "subtitle": "从 A 到 Z 的紧凑定义和关键公式",
+      "headers": [
+        "学期",
+        "形式主义/定义",
+        "在生产中的作用"
+      ],
+      "entries": [
+        [
+          "注意（缩放点积）",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "动态加权标记之间的关系，无需顺序重复。"
+        ],
+        [
+          "反向传播",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "通过链推导传播误差以更新网络权重。"
+        ],
+        [
+          "连续配料",
+          "迭代动态调度",
+          "最大限度地提高推理服务器（vLLM、TGI）上的 GPU 使用率。"
+        ],
+        [
+          "协变量平移",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "通过 PSI 跟踪的生产输入数据漂移。"
+        ],
+        [
+          "蒸馏",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "将行为从大型模型转移到紧凑模型。"
+        ],
+        [
+          "嵌入",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "连续向量表示，其中接近度反映了语义相似性。"
+        ],
+        [
+          "闪光注意",
+          "SRAM GPU 中的块计算",
+          "避免在 HBM 中具体化矩阵 $N\\times N$ 并减少内存使用量。"
+        ],
+        [
+          "GEMM",
+          "$C = \\alpha AB + \\beta C$",
+          "矩阵乘法由 Tensor Core 原生加速。"
+        ],
+        [
+          "GQA（分组查询注意力）",
+          "$H_Q$ Q 头像在 $H_{KV}$ K/V 头像上共享",
+          "显着减小 VRAM 中 KV 缓存的大小。"
+        ],
+        [
+          "跑步背带",
+          "沙箱、模式验证和 HITL",
+          "隔离 LLM 代理并阻止未经授权的特权操作。"
+        ],
+        [
+          "杰帕",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "在潜在空间中进行预测，而不是逐个像素或逐个标记进行预测。"
+        ],
+        [
+          "KV缓存",
+          "缓存张量 $\\mathbf{K}, \\mathbf{V}$",
+          "避免重新计算每个生成的令牌的前缀。"
+        ],
+        [
+          "洛拉",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "通过低秩矩阵进行轻量级微调$r \\ll d$。"
+        ],
+        [
+          "MCP（模型上下文协议）",
+          "JSON-RPC 客户端-服务器标准",
+          "统一工具和上下文源与法学硕士的连接。"
+        ],
+        [
+          "多层线性规划",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "密集多层网络，通用函数逼近器。"
+        ],
+        [
+          "分页注意力",
+          "非连续内存分配",
+          "消除 KV 缓存 VRAM 碎片。"
+        ],
+        [
+          "感知器",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "基本线性分类器，仅限于线性可分离问题。"
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "分布漂移测量（来自 $\\text{PSI} \\ge 0.20$ 的严重警报）。"
+        ],
+        [
+          "量化",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "FP16 到 INT8/INT4 转换以减少内存和能耗。"
+        ],
+        [
+          "SIMT",
+          "通过 32 个线程的 warp 执行",
+          "大规模并行 GPU 执行模型。"
+        ],
+        [
+          "中心极限定理",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "解释了经验手段的正常规律的出现。"
+        ],
+        [
+          "VC维度",
+          "最大容量$d_{\\text{VC}}$",
+          "样本外泛化误差的理论界限。"
+        ],
+        [
+          "威布尔定律",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "对婴儿死亡率、随机故障和硬件磨损进行建模。"
+        ]
+      ]
+    }
+  },
+  "ja": {
+    "meta": {
+      "doc_title": "AI および IAOps リファレンス マニュアル",
+      "running_header": "AI および IAOPS リファレンス マニュアル · IAOPS.FR",
+      "cover_tag": "テクニカルガイドとシステムエンジニアリング",
+      "cover_title": "リファレンスマニュアル\nAI と IAOPS",
+      "cover_subtitle": "基本的な確率とVC理論からエージェントシステムとシリコン物理学まで",
+      "cover_author": "Florian Bobo · AI & MLOps Tech Lead",
+      "cover_modules_label": "図解された 26 の技術モジュールの概要",
+      "cover_site": "iaops.fr · 2026 年版",
+      "cf_label": "参照。",
+      "module_label": "モジュール",
+      "toc_title": "まとめ",
+      "recap_title": "エンジニアの必須ポイント",
+      "recap_items": [
+        "<strong>理論的根拠: </strong> ヒューリスティックを適用するのではなく、根底にある因果メカニズムを理解する。",
+        "<strong>ボトルネック: </strong> 制限がコンピューティング制限、メモリ制限、またはデータのいずれによるものであるかを特定します。",
+        "<strong>フィールド検証: </strong> 再現可能なメトリクスと分布外テストを使用して各仮説を検証します。"
+      ]
+    },
+    "preface": {
+      "title": "このマニュアルについて",
+      "lead": "このガイドには、iaops.fr で公開されている IA および IAOps リポジトリの 26 個の技術モジュールすべてがまとめられています。数学的基礎からエージェント システムや GPU ハードウェアのアーキテクチャに至るまで、自己完結型で印刷可能な構造化された参考資料として設計されています。",
+      "box_title": "共通の話題",
+      "box_p1": "人工知能に関する多くのリソースは、実行の制約から切り離された理論的形式主義、またはすぐに時代遅れになる API チュートリアルの 2 つの過剰のいずれかに陥っています。",
+      "box_p2": "このマニュアルの目的は、層間の <strong>物理的および因果的連続性 </strong> を維持することです。つまり、統計法則 (中心極限定理、VC 次元) が一般化をどのように構成するか、HBM メモリ帯域幅が KV キャッシュのサイズをどのように設定するか、自律エージェントの信頼性がプロンプト エンジニアリングのみではなく決定論的なサンドボックスに依存する理由などです。",
+      "structure_title": "マニュアルの構成",
+      "interactive_note": "特定の章で説明されている対話型シミュレーターは、iaops.fr からオンラインでアクセスできます。この PDF 版では、オフラインで参照できるベクトル図と概要表に置き換えられています。",
+      "footer_note": "Florian Bobo — テック リード IA および MLOps · iaops.fr · 2026 年版。無断転載を禁じます。"
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "パート I",
+        "title": "統計、確率、複雑さの基礎",
+        "short": "確率法則、TCL、ワイブル、VC 理論 (4 モジュール)",
+        "intro": [
+          "機械学習は、3 世紀にわたる確率、推論統計、リスク分析に基づいています。モデルをトレーニングしたり、本番環境で LLM を使用したりする前に、信号の不確実性と分散を制御する法則を理解することが不可欠です。",
+          "この最初の部分では、中心極限定理、異常検出の正規則の幾何学、ハードウェア信頼性に関するワイブルの法則 (AIOps)、一般化と暗記の違いを形式化するヴァプニク・チェルボネンキス理論 (VC 次元) の基礎を築きます。"
+        ]
+      },
+      "ch2_ml": {
+        "num": "パート II",
+        "title": "古典的な機械学習と深層学習",
+        "short": "パーセプトロン、MLP、アンサンブル手法、データシフトおよびトレーニング (6 モジュール)",
+        "intro": [
+          "明示的なルール プログラミングから機械学習に移行するには、例に基づいてアルゴリズムにパラメーターを調整させる必要があります。ただし、このアプローチでは、モデルの容量、バイアス、分散、時間の経過に伴うデータのドリフトを制御する必要があります。",
+          "この第 2 部では、パーセプトロンとその線形限界から、多層ネットワーク (MLP)、ランダム フォレスト、勾配ブースティング、進化的アルゴリズム、データ シフト モニタリング、順方向損失逆伝播サイクルまで、教師あり学習全体について説明します。"
+        ]
+      },
+      "ch3_archi": {
+        "num": "パート 3",
+        "title": "ベクトル表現とシーケンシャル アーキテクチャ",
+        "short": "RNN/LSTM、エンベディングおよびトランスフォーマー アーキテクチャ (3 モジュール)",
+        "intro": [
+          "自然言語、ソース コード、時系列、サーバー テレメトリは、要素の順序が多くの意味を持つシーケンスです。それらに効果的に対処するには、グラデーションの消失に悩まされることなくコンテキストを保存する必要があります。",
+          "この第 3 部では、リカレント ネットワーク (RNN/LSTM) から連続ベクトル空間 (エンベディング) に至るまで、マルチヘッド アテンションと完全な並列化に基づく Transformer の破壊に至るまで、シーケンシャル アーキテクチャの進化を追跡します。"
+        ]
+      },
+      "ch4_llm": {
+        "num": "パート IV",
+        "title": "大規模言語モデル (LLM) と推論エンジニアリング",
+        "short": "LLM、KV キャッシュ、推論サーバー、蒸留および認知限界 (5 モジュール)",
+        "intro": [
+          "数十億のパラメータの規模で、トークンあたりのレイテンシー、メモリ帯域幅 (VRAM/HBM)、同時スループット、リクエストあたりのエネルギーコストなど、業界の課題は推論に向けて急速に進んでいます。",
+          "この第 4 部では、LLM の内部機能について詳しく説明します。自己回帰予測、KV キャッシュによる最適化、最新のサーバー (連続バッチ処理、PagedAttendant)、モデルの蒸留、およびアルゴリズム意識の錯覚の厳密な分析です。"
+        ]
+      },
+      "ch5_agents": {
+        "num": "パート V",
+        "title": "エージェントシステム、プロトコル、新しいアーキテクチャ",
+        "short": "LLM ルーター、エージェント、セキュリティ ハーネス、MCP、JEPA、および System One (6 モジュール)",
+        "intro": [
+          "分離された LLM は、その静的コンテキスト ウィンドウに制限されたままになります。情報システム内で有用かつ安全に動作するには、情報システムをサンドボックス内でルーティング、装備、分離し、決定論的なメカニズムによって監視する必要があります。",
+          "この第 5 部では、マルチモデル ルーティング (LLM ルーター)、エージェント オーケストレーション、セキュリティ ハーネスとヒューマン検証 (HITL)、モデル コンテキスト プロトコル (MCP)、および JEPA や System One モデルなどの LLM 後のアプローチについて説明します。"
+        ]
+      },
+      "ch6_hardware": {
+        "num": "パート VI",
+        "title": "シリコンの物理学、加速器、エコデザイン",
+        "short": "CPU と GPU のアーキテクチャと Green AI デジタル ソブライティ (2 モジュール)",
+        "intro": [
+          "すべての AI モデルは、メモリ帯域幅、熱放散、電力消費の制限を受ける実際のシリコン上で実行されます。",
+          "この最後の部分では、ソフトウェアをハードウェアにリンクします。CPU/GPU アーキテクチャの比較 (レイテンシと大規模 SIMT 並列処理)、メモリ階層、および節酒の具体的な手段 (INT8/INT4 の定量化、適応されたサイジング、二酸化炭素排出量)。"
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "インタラクティブなオンラインツール",
+      "title": "MLP Studio を試してみる",
+      "text": "隠れ層、学習率、正則化、決定境界をリアルタイムで操作するための対話型スタジオは、iaops.fr で利用できます。"
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "実験的な合成",
+        "title": "中心極限定理の経験的収束",
+        "intro": "連続一様法則 $X \\sim \\mathcal{U}(0, 1)$ (平均 $\\mu = 0.5$、分散 $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$) から独立変数を導き出します。 $N$ が増加すると、経験的平均 $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ は急速に正規分布に集中します。",
+        "headers": [
+          "サイズ$N$",
+          "分布形状",
+          "標準偏差 $\\sigma / \\sqrt{N}$",
+          "観察"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "$[0, 1]$ のフラット ユニフォーム",
+            "$0.2887$",
+            "中心集中がない。すべての値の可能性は同等です。"
+          ],
+          [
+            "$N = 5$",
+            "三角形/プレガウス",
+            "$0.1291$",
+            "中央の頂点の形成と尾部の薄化。"
+          ],
+          [
+            "$N = 30$",
+            "対称準ガウス",
+            "$0.0527$",
+            "通常の推論のための信頼できる正規近似。"
+          ],
+          [
+            "$N = 500$",
+            "非常に狭いガウス",
+            "$0.0129$",
+            "実平均 $\\mu = 0.5$ 付近の顕著な集中。"
+          ]
+        ],
+        "conclusion": "覚えておいてください: $N \\ge 30$ から、独立した描画の平均は正規の法則に厳密に従っており、これによりロバストな信頼区間の計算が可能になります。",
+        "svg_caption": "[0, 1] の一様法則に対する中心極限定理の収束の図。"
+      },
+      "loi_normale": {
+        "badge": "エンジニアリングルール",
+        "title": "信頼区間と異常検出 (68 – 95 – 99.7)",
+        "intro": "生産監視 (AIOps) では、正規分布 $\\mathcal{N}(\\mu, \\sigma^2)$ が、標準化スコア $Z = \\frac{x - \\mu}{\\sigma}$ を介して偏差を認定するためのベンチマークとして機能します。",
+        "headers": [
+          "$\\mu$ 付近の間隔",
+          "対象人口",
+          "レートが範囲外です",
+          "運用上の使用"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1/3)",
+            "通常の日変動。"
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1/22)",
+            "警告のしきい値。"
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1/370)",
+            "重大なアラートのしきい値。"
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ 100 万あたり",
+            "シックス シグマ要件 (重要なシステム)。"
+          ]
+        ],
+        "conclusion": "方法論的制限: 太いテールを持つ信号 (カスケード障害、ネットワーク バースト) では、ノンパラメトリック手法 (IQR、アイソレーション フォレスト) を使用して Z スコアを完成させます。",
+        "svg_caption": "標準化されたガウス曲線と標準偏差 σ に従った確率の分布。"
+      },
+      "loi_weibull": {
+        "badge": "信頼性の高いグリッド",
+        "title": "パラメータ$\\beta$によるハードウェア障害の診断",
+        "intro": "ワイブル リスク関数 $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ は、サーバー パークまたは GPU クラスターのライフ フェーズを区別します。",
+        "headers": [
+          "パラメータ$\\beta$",
+          "リスクの進化 $\\lambda(t)$",
+          "バスタブ曲線フェーズ",
+          "推奨されるアクション"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "降順",
+            "乳児死亡率（初期異常）",
+            "本番稼働前のバーンインテストを強化します。"
+          ],
+          [
+            "$\\beta = 1$",
+            "定数 ($1/\\eta$)",
+            "耐用年数（記憶のないランダムな衝撃）",
+            "年齢に基づく予防的交換はありません。冗長性を提供します。"
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "クロワッサン",
+            "熱的または機械的摩耗",
+            "リスクが急速に高まる前に、予知保全を計画します。"
+          ]
+        ],
+        "conclusion": "重要な指標: 障害が発生するまでの平均時間は $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$ で表されます。",
+        "svg_caption": "ワイブル リスク関数 (バスタブ カーブ) の 3 つの領域。"
+      },
+      "vc_dimension": {
+        "badge": "幾何学的概要",
+        "title": "噴霧能力と直線分離性",
+        "intro": "仮説群 $\\mathcal{H}$ の VC 次元は、すべての $2^N$ 個の可能な組み合わせに従ってラベル付けできる点の最大数 $N$ です。",
+        "headers": [
+          "モデル",
+          "テストされたポイント $N$",
+          "組み合わせ",
+          "結果"
+        ],
+        "rows": [
+          [
+            "まさに2D",
+            "$N = 3$ が整列していません",
+            "$2^3 = 8$",
+            "あらゆる二区画へのスプレーに成功。"
+          ],
+          [
+            "まさに2D",
+            "$N = 4$ ポイント",
+            "$2^4 = 16$",
+            "XOR 構成で失敗しました: したがって $d_{\\text{VC}} = 3$。"
+          ],
+          [
+            "$\\mathbb{R}^d$ の超平面",
+            "$N = d + 1$ ポイント",
+            "$2^{d+1}$",
+            "一般定理: $d_{\\text{VC}} = d + 1$。"
+          ]
+        ],
+        "conclusion": "Vapnik 限界: 十分なデータがない状態で容量 $d_{\\text{VC}}$ が増加すると、ペナルティ項が増加し、過剰適合のリスクが悪化します。"
+      },
+      "DataShift": {
+        "badge": "MLOPSコントロール",
+        "title": "PSI ドリフトとアラートしきい値の類型",
+        "intro": "トレーニング分布 $P$ と本番分布 $Q$ の間の安定性は、通常、PSI インデックス $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$ を介して監視されます。",
+        "headers": [
+          "PSI値",
+          "診断",
+          "インパクト",
+          "MLOps アクション"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "安定した",
+            "無視できる程度の劣化",
+            "定期的なモニタリング。"
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "中程度のドリフト",
+            "キャリブレーションダウン",
+            "データ監査と計画的な再トレーニング。"
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "クリティカルドリフト",
+            "パフォーマンスの低下",
+            "再トレーニングまたはフォールバック パイプラインをアラートしてトリガーします。"
+          ]
+        ],
+        "conclusion": "区別するには: 共変量シフト ($P(X)$ 変化)、事前シフト ($P(Y)$ 変化)、およびコンセプト ドリフト ($P(Y|X)$ 変化)。"
+      },
+      "llm_harness": {
+        "badge": "システムセキュリティ",
+        "title": "LLM エージェントの多層防御マトリックス",
+        "intro": "ハーネスは、LLM の確率的出力とホスト システムのリソースの間に決定的な障壁を置きます。",
+        "headers": [
+          "バリア",
+          "脅威をカバー",
+          "技術的な仕組み",
+          "欠席した場合のリスク"
+        ],
+        "rows": [
+          [
+            "スキーマの検証",
+            "幻覚パラメータまたは注射",
+            "厳密な型付け (Pydantic / JSON スキーマ)",
+            "バックエンド エラーまたは制御されていない実行。"
+          ],
+          [
+            "インジェクションフィルタリング",
+            "即時間接注入",
+            "入力制御と命令/データの分離",
+            "エージェントの行為の悪用。"
+          ],
+          [
+            "分離されたサンドボックス",
+            "ホストの侵害",
+            "強化されたコンテナー (gVisor/Firecracker)、FS 読み取り専用",
+            "不正なアクセスまたは永続化。"
+          ],
+          [
+            "下りファイアウォール",
+            "秘密の漏洩",
+            "送信ドメインの厳格なホワイトリスト登録",
+            "APIキーや内部データの漏洩。"
+          ],
+          [
+            "人間参加型",
+            "取り消しできないアクション",
+            "非同期一時停止と明示的な人間による検証",
+            "望ましくない削除または重要な操作。"
+          ]
+        ],
+        "conclusion": "経験則: 特権呼び出しの前に、言語モデルからの出力を信頼性の低い入力として扱います。"
+      },
+      "GreenAI": {
+        "badge": "デジタル禁酒",
+        "title": "エネルギーフットプリントと定量化の向上",
+        "intro": "AI 計算の二酸化炭素排出量は、$E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$ の関係に従います。ここで、$\\text{PUE}$ はデータセンターの効率を測定し、$\\text{CI}$ は電力網の二酸化炭素強度 ($\\text{gCO}_2/\\text{kWh}$) を測定します。",
+        "headers": [
+          "形式",
+          "メモリ（モデル70B）",
+          "相対流量",
+          "エネルギーの増加",
+          "困惑のギャップ"
+        ],
+        "rows": [
+          [
+            "FP16 / BF16",
+            "$140\\text{ Go}$ (2× 80 GB GPU)",
+            "$1.0\\times$",
+            "参照 ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1× 80 GB GPU)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ / GPTQ)",
+            "$35\\text{ Go}$ (1× 48 GB GPU)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "INT4 量子化により、必要な GPU の数、メモリ レイテンシー、および全体的な電力消費が大幅に削減されます。"
+      }
+    },
+    "epilogue": {
+      "badge": "結論",
+      "title": "結論と基本原則",
+      "subtitle": "数学理論から生産における信頼性の高いエンジニアリングまで",
+      "lead": "これら 26 のモジュールを通じて、中心的なアイデアが浮かび上がります。<strong>応用 AI は魔法でも純粋なソフトウェアでもありません</strong>。確率、モデル アーキテクチャ、システム セキュリティ、ハードウェア物理学を結び付けます。",
+      "laws_title": "AIOps の 3 つの重要な原則",
+      "laws": [
+        "<strong>物理はモデルよりも優先されます:</strong> 実際のレイテンシとスループットは主にメモリ帯域幅 (HBM/VRAM)、PCIe 転送、および GPU 並列処理に依存します。",
+        "<strong>不確実性は決して消えません: </strong>有限データでトレーニングされたモデルは、汎化誤差とデータ シフトにさらされたままです。決定的な保護手段 (スキーマ検証、サンドボックス、HITL) が不可欠です。",
+        "<strong>飲酒は技術的な利点です。</strong> 蒸留、INT4/INT8 定量化、およびマルチモデル ルーティングにより、多くの場合、同等の品質でレイテンシーの向上とコストの削減が可能になります。"
+      ],
+      "callout_title": "さらに進むには",
+      "callout_text": "<strong>iaops.fr</strong> で、インタラクティブなシミュレーター、完全なコース カタログ、MoE オンプレミス デモンストレーターを見つけてください。"
+    },
+    "glossary": {
+      "badge": "参照",
+      "title": "技術用語集",
+      "subtitle": "AからZまでのコンパクトな定義と重要な公式",
+      "headers": [
+        "学期",
+        "形式主義 / 定義",
+        "生産における役割"
+      ],
+      "entries": [
+        [
+          "アテンション (スケーリングされたドット積)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "連続した反復を行わずに、トークン間の関係を動的に重み付けします。"
+        ],
+        [
+          "バックプロパゲーション",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "チェーン導出によって誤差を伝播し、ネットワークの重みを更新します。"
+        ],
+        [
+          "連続バッチ処理",
+          "反復時の動的スケジューリング",
+          "推論サーバー (vLLM、TGI) での GPU 使用率を最大化します。"
+        ],
+        [
+          "共変量シフト",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "生産入力データのドリフト。PSI 経由で追跡。"
+        ],
+        [
+          "蒸留",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "大規模なモデルからコンパクトなモデルに動作を転送します。"
+        ],
+        [
+          "埋め込み",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "近接性が意味上の類似性を反映する連続ベクトル表現。"
+        ],
+        [
+          "フラッシュアテンション",
+          "SRAM GPU でのブロック コンピューティング",
+          "HBM での行列 $N\\times N$ の実体化を回避し、メモリ使用量を削減します。"
+        ],
+        [
+          "ジェム",
+          "$C = \\alpha AB + \\beta C$",
+          "Tensor コアによってネイティブに加速される行列乗算。"
+        ],
+        [
+          "GQA (グループ化されたクエリ アテンション)",
+          "$H_Q$ Q ヘッドは $H_{KV}$ K/V ヘッドで共有",
+          "VRAM 内の KV キャッシュのサイズを大幅に削減します。"
+        ],
+        [
+          "ランニングハーネス",
+          "サンドボックス、スキーマ検証、および HITL",
+          "LLM エージェントを隔離し、許可されていない特権アクションをブロックします。"
+        ],
+        [
+          "ジェパ",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "ピクセルごと、またはトークンごとではなく、潜在空間での予測。"
+        ],
+        [
+          "KVキャッシュ",
+          "テンソルのキャッシュ $\\mathbf{K}, \\mathbf{V}$",
+          "生成された各トークンのプレフィックスの再計算を回避します。"
+        ],
+        [
+          "LoRA",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "低ランク行列 $r \\ll d$ による軽量微調整。"
+        ],
+        [
+          "MCP (モデル コンテキスト プロトコル)",
+          "JSON-RPC クライアントサーバー標準",
+          "ツールとコンテキスト ソースの LLM への接続を統合します。"
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "高密度多層ネットワーク、汎用関数近似器。"
+        ],
+        [
+          "ページ化された注意",
+          "不連続なメモリ割り当て",
+          "KV キャッシュ VRAM の断片化を排除します。"
+        ],
+        [
+          "パーセプトロン",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "基本的な線形分類器。線形分離可能な問題に限定されます。"
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "分布ドリフト測定 ($\\text{PSI} \\ge 0.20$ からの重大なアラート)。"
+        ],
+        [
+          "定量化",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "メモリとエネルギーを削減するための FP16 から INT8/INT4 への変換。"
+        ],
+        [
+          "シムト",
+          "32スレッドのワープによる実行",
+          "大規模並列 GPU 実行モデル。"
+        ],
+        [
+          "中心極限定理",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "経験的平均の通常法則の出現を説明します。"
+        ],
+        [
+          "VC寸法",
+          "最大容量$d_{\\text{VC}}$",
+          "サンプル外の汎化誤差の理論的限界。"
+        ],
+        [
+          "ワイブルの法則",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "乳児の死亡率、偶発的な故障、ハードウェアの磨耗をモデル化します。"
+        ]
+      ]
+    }
+  },
+  "it": {
+    "meta": {
+      "doc_title": "Manuale di riferimento AI e IAOps",
+      "running_header": "MANUALE DI RIFERIMENTO AI E IAOPS · IAOPS.FR",
+      "cover_tag": "GUIDA TECNICA E INGEGNERIA DEI SISTEMI",
+      "cover_title": "MANUALE DI RIFERIMENTO\nIA e IAOPS",
+      "cover_subtitle": "Dalla probabilità fondamentale e dalla teoria VC ai sistemi ad agenti e alla fisica del silicio",
+      "cover_author": "Florian Bobo · Tech Lead IA & MLOps",
+      "cover_modules_label": "Riepilogo dei 26 moduli tecnici illustrati",
+      "cover_site": "iaops.fr · Edizione 2026",
+      "cf_label": "cfr.",
+      "module_label": "Modulo",
+      "toc_title": "Riepilogo",
+      "recap_title": "Punti essenziali per l'ingegnere",
+      "recap_items": [
+        "<strong>Motivazione:</strong> comprendere il meccanismo causale sottostante piuttosto che applicare un'euristica.",
+        "<strong>Collo di bottiglia: </strong> identifica se il limite proviene dal calcolo, dalla memoria o dai dati.",
+        "<strong>Convalida sul campo: </strong> verifica ogni ipotesi con metriche riproducibili e test fuori distribuzione."
+      ]
+    },
+    "preface": {
+      "title": "Informazioni su questo manuale",
+      "lead": "Questa guida riunisce tutti i 26 moduli tecnici del repository IA e IAOps pubblicati su iaops.fr. È concepito come materiale di riferimento autonomo, stampabile e strutturato, che spazia dai fondamenti matematici all'architettura dei sistemi ad agenti e all'hardware GPU.",
+      "box_title": "Filo comune",
+      "box_p1": "Molte risorse sull’intelligenza artificiale cadono in uno dei due eccessi: un formalismo teorico disconnesso dai vincoli di esecuzione o tutorial API che diventano rapidamente obsoleti.",
+      "box_p2": "L'obiettivo di questo manuale è mantenere la <strong>continuità fisica e causale</strong> tra gli strati: come una legge statistica (teorema del limite centrale, dimensione VC) inquadra la generalizzazione, come la larghezza di banda della memoria HBM dimensiona una cache KV e perché l'affidabilità di un agente autonomo si basa su un sandbox deterministico piuttosto che sulla sola ingegneria tempestiva.",
+      "structure_title": "Organizzazione del manuale",
+      "interactive_note": "I simulatori interattivi menzionati in alcuni capitoli sono accessibili online su iaops.fr. In questa edizione PDF sono sostituiti da diagrammi vettoriali e tabelle riassuntive pronte per la consultazione offline.",
+      "footer_note": "Florian Bobo – Responsabile tecnico IA e MLOps · iaops.fr · Edizione 2026. Tutti i diritti riservati."
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "PARTE I",
+        "title": "Fondamenti di statistica, probabilità e complessità",
+        "short": "Leggi sulla probabilità, TCL, Weibull e teoria VC (4 moduli)",
+        "intro": [
+          "L’apprendimento automatico si basa su tre secoli di probabilità, statistiche inferenziali e analisi dei rischi. Prima di addestrare un modello o utilizzare un LLM in produzione, è essenziale comprendere le leggi che governano l'incertezza e la dispersione del segnale.",
+          "Questa prima parte pone le basi: il Teorema del Limite Centrale, la geometria della legge normale per il rilevamento delle anomalie, la legge di Weibull per l'affidabilità dell'hardware (AIOps), e la teoria di Vapnik-Chervonenkis (dimensione VC) che formalizza la differenza tra generalizzazione e memorizzazione."
+        ]
+      },
+      "ch2_ml": {
+        "num": "PARTE II",
+        "title": "Apprendimento automatico classico e apprendimento profondo",
+        "short": "Perceptron, MLP, metodi ensemble, Data Shift e formazione (6 moduli)",
+        "intro": [
+          "Passare dalla programmazione di regole esplicite all’apprendimento automatico implica lasciare che l’algoritmo modifichi i suoi parametri sulla base di esempi. Tuttavia, questo approccio richiede il controllo della capacità del modello, della distorsione, della varianza e della deriva dei dati nel tempo.",
+          "Questa seconda parte copre l'apprendimento supervisionato nel suo complesso: dal Perceptron e i suoi limiti lineari alle reti multistrato (MLP), foreste casuali, gradient boosting, algoritmi evolutivi, monitoraggio del Data Shift e ciclo Forward-Loss-Backpropagation."
+        ]
+      },
+      "ch3_archi": {
+        "num": "PARTE III",
+        "title": "Rappresentazioni vettoriali e architetture sequenziali",
+        "short": "RNN/LSTM, Embeddings e Architettura Transformer (3 moduli)",
+        "intro": [
+          "Il linguaggio naturale, il codice sorgente, le serie temporali e la telemetria del server sono sequenze in cui l'ordine degli elementi ha gran parte del significato. Affrontarli in modo efficace richiede la preservazione del contesto senza subire la scomparsa del gradiente.",
+          "Questa terza parte traccia l'evoluzione delle architetture sequenziali: dalle reti ricorrenti (RNN/LSTM) agli spazi vettoriali continui (Embedding), fino alla disgregazione del Transformer basato sull'attenzione multi-head e sulla parallelizzazione completa."
+        ]
+      },
+      "ch4_llm": {
+        "num": "PARTE IV",
+        "title": "Grandi modelli linguistici (LLM) e ingegneria dell'inferenza",
+        "short": "LLM, KV Cache, server di inferenza, distillazione e limiti cognitivi (5 moduli)",
+        "intro": [
+          "Su una scala di miliardi di parametri, la sfida industriale si sta rapidamente spostando verso l’inferenza: latenza per token, larghezza di banda della memoria (VRAM/HBM), throughput simultaneo e costo energetico per richiesta.",
+          "Questa quarta parte descrive in dettaglio il funzionamento interno degli LLM: previsione autoregressiva, ottimizzazione tramite KV Cache, server moderni (Continuous Batching, PagedAttention), distillazione del modello e analisi rigorosa dell'illusione della coscienza algoritmica."
+        ]
+      },
+      "ch5_agents": {
+        "num": "PARTE V",
+        "title": "Sistemi agentici, protocolli e nuove architetture",
+        "short": "Router LLM, agenti, cablaggio di sicurezza, MCP, JEPA e System One (6 moduli)",
+        "intro": [
+          "Un LLM isolato rimane limitato alla sua finestra di contesto statico. Per agire in modo utile e sicuro in un sistema informativo, esso deve essere instradato, equipaggiato, isolato in una sandbox e supervisionato da meccanismi deterministici.",
+          "Questa quinta parte affronta il routing multi-modello (LLM Router), l'orchestrazione degli agenti, il Security Harness and Human Validation (HITL), il Model Context Protocol (MCP), nonché gli approcci post-LLM come i modelli JEPA e System One."
+        ]
+      },
+      "ch6_hardware": {
+        "num": "PARTE VI",
+        "title": "Fisica del silicio, acceleratori ed eco-design",
+        "short": "Architetture CPU vs GPU e sobrietà digitale Green AI (2 moduli)",
+        "intro": [
+          "Qualsiasi modello di intelligenza artificiale funziona su silicio reale soggetto a limiti sulla larghezza di banda della memoria, sulla dissipazione del calore e sul consumo energetico.",
+          "Quest'ultima parte collega il software all'hardware: confronto architetturale CPU/GPU (latenza vs parallelismo SIMT massiccio), gerarchia di memoria e leve concrete di sobrietà (quantificazione INT8/INT4, dimensionamento adattato e impronta di carbonio)."
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "STRUMENTO ONLINE INTERATTIVO",
+      "title": "Sperimentazione con MLP Studio",
+      "text": "Lo studio interattivo per manipolare strati nascosti, tasso di apprendimento, regolarizzazione e confini decisionali in tempo reale è disponibile su iaops.fr."
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "SINTESI SPERIMENTALE",
+        "title": "Convergenza empirica del Teorema del Limite Centrale",
+        "intro": "Traiamo variabili indipendenti da una legge uniforme continua $X \\sim \\mathcal{U}(0, 1)$ (media $\\mu = 0.5$, varianza $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). La media empirica $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ si concentra rapidamente verso una distribuzione normale quando $N$ aumenta.",
+        "headers": [
+          "Taglia $N$",
+          "Forma di distribuzione",
+          "Deviazione standard $\\sigma / \\sqrt{N}$",
+          "Osservazione"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "Uniforme piatta su $[0, 1]$",
+            "$0.2887$",
+            "Nessuna concentrazione centrale; tutti i valori sono ugualmente probabili."
+          ],
+          [
+            "$N = 5$",
+            "Triangolare/pre-gaussiano",
+            "$0.1291$",
+            "Formazione di un picco centrale e assottigliamento delle code."
+          ],
+          [
+            "$N = 30$",
+            "Quasi-gaussiano simmetrico",
+            "$0.0527$",
+            "Approssimazione normale affidabile per l'inferenza usuale."
+          ],
+          [
+            "$N = 500$",
+            "Gaussiana molto stretta",
+            "$0.0129$",
+            "Marcata concentrazione attorno alla media reale $\\mu = 0.5$."
+          ]
+        ],
+        "conclusion": "Ricorda: da $N \\ge 30$, la media dei pareggi indipendenti segue da vicino una legge normale, che consente il calcolo di intervalli di confidenza robusti.",
+        "svg_caption": "Illustrazione della convergenza del Teorema del Limite Centrale per una legge uniforme su [0, 1]."
+      },
+      "loi_normale": {
+        "badge": "REGOLA DI INGEGNERIA",
+        "title": "Intervalli di confidenza e rilevamento anomalie (68 – 95 – 99,7)",
+        "intro": "Nel monitoraggio della produzione (AIOps), la distribuzione normale $\\mathcal{N}(\\mu, \\sigma^2)$ funge da punto di riferimento per qualificare le deviazioni tramite il punteggio standardizzato $Z = \\frac{x - \\mu}{\\sigma}$.",
+        "headers": [
+          "Intervallo intorno a $\\mu$",
+          "Popolazione coperta",
+          "Tasso fuori range",
+          "Uso operativo"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1 di 3)",
+            "Normale fluttuazione giornaliera."
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1 di 22)",
+            "Soglia di avviso."
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1 di 370)",
+            "Soglia di avviso critico."
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ per milione",
+            "Requisito Six Sigma (sistemi critici)."
+          ]
+        ],
+        "conclusion": "Limite metodologico: sui segnali con code spesse (guasti a cascata, burst di rete), completare lo Z-score utilizzando metodi non parametrici (IQR, Isolation Forest).",
+        "svg_caption": "Curva gaussiana standardizzata e distribuzione delle probabilità secondo la deviazione standard σ."
+      },
+      "loi_weibull": {
+        "badge": "GRIGLIA AFFIDABILE",
+        "title": "Diagnosi dei guasti hardware in base al parametro $\\beta$",
+        "intro": "La funzione di rischio Weibull $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ distingue la fase di vita di un parco server o di un cluster GPU.",
+        "headers": [
+          "Parametro $\\beta$",
+          "Evoluzione del rischio $\\lambda(t)$",
+          "Fase della curva della vasca",
+          "Azione consigliata"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "Discendente",
+            "Mortalità infantile (difetti iniziali)",
+            "Rafforzare il test di burn-in prima di metterlo in produzione."
+          ],
+          [
+            "$\\beta = 1$",
+            "Costante ($1/\\eta$)",
+            "Vita utile (shock casuali senza memoria)",
+            "Nessuna sostituzione preventiva in base all'età; prevedere la ridondanza."
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "Croissant",
+            "Usura termica o meccanica",
+            "Pianifica la manutenzione predittiva prima che il rischio aumenti rapidamente."
+          ]
+        ],
+        "conclusion": "Indicatore chiave: il tempo medio prima del guasto è espresso da $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$.",
+        "svg_caption": "I tre regimi della funzione di rischio di Weibull (curva vasca da bagno)."
+      },
+      "vc_dimension": {
+        "badge": "SOMMARIO GEOMETRICO",
+        "title": "Capacità di spruzzatura e separabilità lineare",
+        "intro": "La dimensione VC di una famiglia di ipotesi $\\mathcal{H}$ è il numero massimo $N$ di punti che essa può etichettare secondo tutte le $2^N$ possibili combinazioni.",
+        "headers": [
+          "Modello",
+          "Punti testati $N$",
+          "Combinazioni",
+          "Risultato"
+        ],
+        "rows": [
+          [
+            "Proprio in 2D",
+            "$N = 3$ non allineato",
+            "$2^3 = 8$",
+            "Spruzzatura riuscita per qualsiasi bipartizione."
+          ],
+          [
+            "Proprio in 2D",
+            "$N = 4$ punti",
+            "$2^4 = 16$",
+            "Fallito sulla configurazione XOR: quindi $d_{\\text{VC}} = 3$."
+          ],
+          [
+            "Iperpiano in $\\mathbb{R}^d$",
+            "$N = d + 1$ punti",
+            "$2^{d+1}$",
+            "Teorema generale: $d_{\\text{VC}} = d + 1$."
+          ]
+        ],
+        "conclusion": "Vincolo di Vapnik: quando la capacità $d_{\\text{VC}}$ aumenta senza dati sufficienti, il termine di penalità aumenta e il rischio di overfitting peggiora."
+      },
+      "DataShift": {
+        "badge": "CONTROLLO MLOPS",
+        "title": "Tipologia di derive PSI e soglie di allerta",
+        "intro": "La stabilità tra la distribuzione della formazione $P$ e la distribuzione della produzione $Q$ viene comunemente monitorata tramite l'indice PSI: $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$.",
+        "headers": [
+          "Valore PSI",
+          "Diagnosi",
+          "Impatto",
+          "Azione MLOps"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "Stabile",
+            "Degrado trascurabile",
+            "Monitoraggio di routine."
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "Deriva moderata",
+            "Calibrazione ridotta",
+            "Audit dei dati e riqualificazione pianificata."
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "Deriva critica",
+            "Calo delle prestazioni",
+            "Avvisa e attiva la pipeline di riqualificazione o fallback."
+          ]
+        ],
+        "conclusion": "Per distinguere: spostamento della covariata (cambiamento $P(X)$), spostamento precedente (cambiamento $P(Y)$) e deriva del concetto (cambiamento $P(Y|X)$)."
+      },
+      "llm_harness": {
+        "badge": "SICUREZZA DEL SISTEMA",
+        "title": "Matrice approfondita della difesa per un agente LLM",
+        "intro": "L'imbracatura pone una barriera deterministica tra gli output probabilistici di un LLM e le risorse del sistema host.",
+        "headers": [
+          "Barriera",
+          "Minaccia coperta",
+          "Meccanismo tecnico",
+          "Rischio se assente"
+        ],
+        "rows": [
+          [
+            "Convalida dello schema",
+            "Parametri o iniezioni allucinati",
+            "Tipizzazione rigorosa (schema Pydantic/JSON)",
+            "Errori di backend o esecuzione incontrollata."
+          ],
+          [
+            "Filtraggio dell'iniezione",
+            "Iniezione indiretta immediata",
+            "Controllo degli input e separazione istruzioni/dati",
+            "Uso improprio delle azioni dell'agente."
+          ],
+          [
+            "Sabbiera isolata",
+            "Compromissione dell'ospite",
+            "Contenitore rinforzato (gVisor/Firecracker), sola lettura FS",
+            "Accesso o persistenza non autorizzati."
+          ],
+          [
+            "Firewall in uscita",
+            "Esfiltrazione di segreti",
+            "Whitelist rigorosa dei domini in uscita",
+            "Perdita di chiavi API o dati interni."
+          ],
+          [
+            "Human-in-the-Loop",
+            "Azioni irreversibili",
+            "Pausa asincrona e validazione umana esplicita",
+            "Eliminazioni indesiderate o operazioni critiche."
+          ]
+        ],
+        "conclusion": "Regola pratica: trattare qualsiasi output da un modello linguistico come input inaffidabile prima di qualsiasi chiamata privilegiata."
+      },
+      "GreenAI": {
+        "badge": "SOBRIETÀ DIGITALE",
+        "title": "Impronta energetica e guadagni di quantificazione",
+        "intro": "L'impronta di carbonio di un calcolo AI segue la relazione: $E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$, dove $\\text{PUE}$ misura l'efficienza del data center e $\\text{CI}$ l'intensità di carbonio della rete elettrica ($\\text{gCO}_2/\\text{kWh}$).",
+        "headers": [
+          "Formato",
+          "Memoria (modello 70B)",
+          "Flusso relativo",
+          "Guadagno di energia",
+          "Divario di perplessità"
+        ],
+        "rows": [
+          [
+            "FP16/BF16",
+            "$140\\text{ Go}$ (2×GPU da 80 GB)",
+            "$1.0\\times$",
+            "Riferimento ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1×GPU da 80 GB)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ/GPTQ)",
+            "$35\\text{ Go}$ (1× GPU da 48 GB)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "La quantizzazione INT4 riduce notevolmente il numero di GPU richieste, la latenza della memoria e il consumo energetico complessivo."
+      }
+    },
+    "epilogue": {
+      "badge": "CONCLUSIONE",
+      "title": "Conclusione e principi guida",
+      "subtitle": "Dalla teoria matematica all'ingegneria affidabile nella produzione",
+      "lead": "Attraverso questi 26 moduli emerge un'idea centrale: <strong>L'intelligenza artificiale applicata non è né magica né puramente software</strong>. Collega probabilità, architettura del modello, sicurezza del sistema e fisica dell'hardware.",
+      "laws_title": "Tre principi essenziali in AIOps",
+      "laws": [
+        "<strong>La fisica ha la precedenza sul modello:</strong> La latenza e il throughput effettivi dipendono principalmente dalla larghezza di banda della memoria (HBM/VRAM), dai trasferimenti PCIe e dal parallelismo della GPU.",
+        "<strong>L'incertezza non scompare mai: </strong> qualsiasi modello addestrato su dati finiti rimane esposto a errori di generalizzazione e Data Shift. Le garanzie deterministiche (convalida dello schema, sandbox, HITL) sono essenziali.",
+        "<strong>La sobrietà è un vantaggio tecnico: la distillazione </strong>, la quantificazione INT4/INT8 e il routing multi-modello spesso consentono di ottenere una migliore latenza e costi ridotti con una qualità equivalente."
+      ],
+      "callout_title": "Per andare oltre",
+      "callout_text": "Trova i simulatori interattivi, il catalogo completo dei corsi e il dimostratore MoE On Premise su <strong>iaops.fr</strong>."
+    },
+    "glossary": {
+      "badge": "RIFERIMENTO",
+      "title": "Glossario tecnico",
+      "subtitle": "Definizioni compatte e formule chiave dalla A alla Z",
+      "headers": [
+        "Termine",
+        "Formalismo/Definizione",
+        "Ruolo nella produzione"
+      ],
+      "entries": [
+        [
+          "Attenzione (prodotto punto in scala)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "Pondera dinamicamente le relazioni tra token senza ricorrenza sequenziale."
+        ],
+        [
+          "Propagazione all'indietro",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "Propaga l'errore mediante derivazione a catena per aggiornare i pesi della rete."
+        ],
+        [
+          "Dosaggio continuo",
+          "Schedulazione dinamica sull'iterazione",
+          "Massimizza l'utilizzo della GPU sui server di inferenza (vLLM, TGI)."
+        ],
+        [
+          "Spostamento della covariata",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "Deriva dei dati di input della produzione, monitorata tramite PSI."
+        ],
+        [
+          "Distillazione",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "Trasferisce il comportamento da un modello di grandi dimensioni a un modello compatto."
+        ],
+        [
+          "Incorporamento",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "Rappresentazione vettoriale continua in cui la prossimità riflette la somiglianza semantica."
+        ],
+        [
+          "FlashAttenzione",
+          "Blocca il calcolo nella GPU SRAM",
+          "Evita di materializzare la matrice $N\\times N$ in HBM e riduce l'utilizzo della memoria."
+        ],
+        [
+          "GEMMA",
+          "$C = \\alpha AB + \\beta C$",
+          "Moltiplicazione della matrice accelerata nativamente da Tensor Core."
+        ],
+        [
+          "GQA (attenzione alle query raggruppate)",
+          "$H_Q$ Teste Q condivise su $H_{KV}$ Teste K/V",
+          "Riduce significativamente la dimensione della cache KV nella VRAM."
+        ],
+        [
+          "Imbracatura da corsa",
+          "Sandbox, convalida dello schema e HITL",
+          "Isola l'agente LLM e blocca le azioni privilegiate non autorizzate."
+        ],
+        [
+          "JEPA",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "Previsione nello spazio latente anziché pixel per pixel o token per token."
+        ],
+        [
+          "Cache KV",
+          "Tensori di memorizzazione nella cache $\\mathbf{K}, \\mathbf{V}$",
+          "Evita di ricalcolare il prefisso per ogni token generato."
+        ],
+        [
+          "LoRA",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "Ottimizzazione leggera tramite matrici di rango basso $r \\ll d$."
+        ],
+        [
+          "MCP (protocollo contesto modello)",
+          "Standard client-server JSON-RPC",
+          "Unifica la connessione di strumenti e fonti di contesto ai LLM."
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "Rete multistrato densa, approssimatore di funzioni universale."
+        ],
+        [
+          "Attenzione",
+          "Allocazione di memoria non contigua",
+          "Elimina la frammentazione della VRAM KV Cache."
+        ],
+        [
+          "Percettrone",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "Classificatore lineare di base, limitato a problemi linearmente separabili."
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "Misurazione della deriva della distribuzione (avviso critico da $\\text{PSI} \\ge 0.20$)."
+        ],
+        [
+          "Quantificazione",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "Conversione da FP16 a INT8/INT4 per ridurre memoria ed energia."
+        ],
+        [
+          "SIMT",
+          "Esecuzione per orditi di 32 fili",
+          "Modello di esecuzione GPU massivamente parallela."
+        ],
+        [
+          "Teorema del limite centrale",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "Spiega l'emergere della legge normale dei mezzi empirici."
+        ],
+        [
+          "dimensione VC",
+          "Capacità massima $d_{\\text{VC}}$",
+          "Limite teorico dell'errore di generalizzazione fuori campione."
+        ],
+        [
+          "Legge di Weibull",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "Modella la mortalità infantile, i guasti casuali e l'usura dell'hardware."
+        ]
+      ]
+    }
+  },
+  "pt": {
+    "meta": {
+      "doc_title": "Manual de referência de IA e IAOps",
+      "running_header": "MANUAL DE REFERÊNCIA DE IA E IAOPS · IAOPS.FR",
+      "cover_tag": "GUIA TÉCNICO E ENGENHARIA DE SISTEMAS",
+      "cover_title": "MANUAL DE REFERÊNCIA\nIA e IAOPS",
+      "cover_subtitle": "Da probabilidade fundamental e da teoria VC aos sistemas de agentes e à física do silício",
+      "cover_author": "Florian Bobo · Tech Lead IA & MLOps",
+      "cover_modules_label": "Resumo dos 26 módulos técnicos ilustrados",
+      "cover_site": "iaops.fr · Edição 2026",
+      "cf_label": "cf.",
+      "module_label": "Módulo",
+      "toc_title": "Resumo",
+      "recap_title": "Pontos essenciais para o engenheiro",
+      "recap_items": [
+        "<strong>Lógica:</strong> compreender o mecanismo causal subjacente em vez de aplicar uma heurística.",
+        "<strong>Gargalo: </strong> identifica se o limite vem de limite de computação, limite de memória ou dados.",
+        "<strong>Validação de campo: </strong> verifica cada hipótese com métricas reproduzíveis e testes fora de distribuição."
+      ]
+    },
+    "preface": {
+      "title": "Sobre este manual",
+      "lead": "Este guia reúne todos os 26 módulos técnicos do repositório IA & IAOps publicados em iaops.fr. Ele foi projetado como um material de referência independente, imprimível e estruturado, abrangendo desde fundamentos matemáticos até a arquitetura de sistemas de agente e hardware de GPU.",
+      "box_title": "Tópico comum",
+      "box_p1": "Muitos recursos sobre inteligência artificial caem em um de dois excessos: um formalismo teórico desconectado das restrições de execução ou tutoriais de API que rapidamente se tornam obsoletos.",
+      "box_p2": "O objetivo deste manual é manter <strong>continuidade física e causal</strong> entre camadas: como uma lei estatística (teorema do limite central, dimensão VC) enquadra a generalização, como a largura de banda da memória HBM dimensiona um cache KV e por que a confiabilidade de um agente autônomo depende de uma sandbox determinística em vez de apenas na engenharia imediata.",
+      "structure_title": "Organização do manual",
+      "interactive_note": "Os simuladores interativos mencionados em determinados capítulos estão acessíveis online em iaops.fr. Nesta edição em PDF, eles são substituídos por diagramas vetoriais e tabelas resumos prontos para consulta offline.",
+      "footer_note": "Florian Bobo — Líder Técnico IA & MLOps · iaops.fr · Edição 2026. Todos os direitos reservados."
+    },
+    "part_intros": {
+      "ch1_stats": {
+        "num": "PARTE I",
+        "title": "Fundamentos de Estatística, Probabilidade e Complexidade",
+        "short": "Leis de probabilidade, TCL, Weibull e teoria VC (4 módulos)",
+        "intro": [
+          "O aprendizado de máquina é baseado em três séculos de probabilidade, estatísticas inferenciais e análise de risco. Antes de treinar um modelo ou usar um LLM na produção, é essencial compreender as leis que regem a incerteza e a dispersão do sinal.",
+          "Esta primeira parte estabelece as bases: o Teorema do Limite Central, a geometria da lei normal para detecção de anomalias, a lei de Weibull para confiabilidade de hardware (AIOps) e a teoria de Vapnik-Chervonenkis (dimensão VC) que formaliza a diferença entre generalização e memorização."
+        ]
+      },
+      "ch2_ml": {
+        "num": "PARTE II",
+        "title": "Aprendizado de máquina clássico e aprendizado profundo",
+        "short": "Perceptron, MLP, métodos ensemble, Data Shift e treinamento (6 módulos)",
+        "intro": [
+          "Passar da programação de regras explícitas para o aprendizado de máquina envolve deixar o algoritmo ajustar seus parâmetros com base em exemplos. No entanto, esta abordagem requer o controle da capacidade do modelo, do viés, da variância e do desvio dos dados ao longo do tempo.",
+          "Esta segunda parte cobre a aprendizagem supervisionada como um todo: desde o Perceptron e seus limites lineares até redes multicamadas (MLP), florestas aleatórias, aumento de gradiente, algoritmos evolutivos, monitoramento de deslocamento de dados e o ciclo Forward-Loss-Backpropagation."
+        ]
+      },
+      "ch3_archi": {
+        "num": "PARTE III",
+        "title": "Representações vetoriais e arquiteturas sequenciais",
+        "short": "Arquitetura RNN/LSTM, Embeddings e Transformer (3 módulos)",
+        "intro": [
+          "Linguagem natural, código-fonte, séries temporais e telemetria de servidor são sequências onde a ordem dos elementos carrega grande parte do significado. Lidar com eles de forma eficaz requer preservar o contexto sem sofrer o desaparecimento do gradiente.",
+          "Esta terceira parte traça a evolução das arquiteturas sequenciais: das redes recorrentes (RNN/LSTM) aos espaços vetoriais contínuos (Embeddings), até a disrupção do Transformer baseada na atenção multi-head e na paralelização completa."
+        ]
+      },
+      "ch4_llm": {
+        "num": "PARTE IV",
+        "title": "Modelos de grandes linguagens (LLM) e engenharia de inferência",
+        "short": "LLM, KV Cache, servidores de inferência, destilação e limites cognitivos (5 módulos)",
+        "intro": [
+          "Na escala de bilhões de parâmetros, o desafio industrial está avançando rapidamente em direção à inferência: latência por token, largura de banda de memória (VRAM/HBM), taxa de transferência simultânea e custo de energia por solicitação.",
+          "Esta quarta parte detalha o funcionamento interno dos LLMs: previsão autoregressiva, otimização por KV Cache, servidores modernos (Continuous Batching, PagedAttention), destilação de modelo e análise rigorosa da ilusão de consciência algorítmica."
+        ]
+      },
+      "ch5_agents": {
+        "num": "PARTE V",
+        "title": "Sistemas Agentes, Protocolos e Novas Arquiteturas",
+        "short": "Roteador LLM, Agentes, Chicote de Segurança, MCP, JEPA e System One (6 módulos)",
+        "intro": [
+          "Um LLM isolado permanece limitado à sua janela de contexto estático. Para atuar de forma útil e segura em um sistema de informação, ele deve ser roteado, equipado, isolado em sandbox e supervisionado por mecanismos determinísticos.",
+          "Esta quinta parte aborda roteamento multimodelo (LLM Router), orquestração de agentes, Security Harness and Human Validation (HITL), Model Context Protocol (MCP), bem como abordagens pós-LLM, como modelos JEPA e System One."
+        ]
+      },
+      "ch6_hardware": {
+        "num": "PARTE VI",
+        "title": "Física do Silício, Aceleradores e Ecodesign",
+        "short": "Arquiteturas CPU vs GPU e sobriedade digital Green AI (2 módulos)",
+        "intro": [
+          "Qualquer modelo de IA é executado em silício real, sujeito a limites de largura de banda de memória, dissipação de calor e consumo de energia.",
+          "Esta última parte liga o software ao hardware: comparação arquitetural CPU/GPU (latência vs paralelismo SIMT massivo), hierarquia de memória e alavancas concretas de sobriedade (quantificação INT8/INT4, dimensionamento adaptado e pegada de carbono)."
+        ]
+      }
+    },
+    "studio_note": {
+      "badge": "FERRAMENTA ONLINE INTERATIVA",
+      "title": "Experimentando o MLP Studio",
+      "text": "O estúdio interativo para manipulação de camadas ocultas, taxa de aprendizagem, regularização e limites de decisão em tempo real está disponível em iaops.fr."
+    },
+    "simulator_replacements": {
+      "proba_fondamentales": {
+        "badge": "SÍNTESE EXPERIMENTAL",
+        "title": "Convergência empírica do Teorema do Limite Central",
+        "intro": "Extraímos variáveis ​​independentes de uma lei uniforme contínua $X \\sim \\mathcal{U}(0, 1)$ (média $\\mu = 0.5$, variância $\\sigma^2 = \\frac{1}{12} \\approx 0.0833$). A média empírica $\\bar{X}_N = \\frac{1}{N}\\sum_{i=1}^N X_i$ concentra-se rapidamente em uma distribuição normal quando $N$ aumenta.",
+        "headers": [
+          "Tamanho $N$",
+          "Forma de distribuição",
+          "Desvio padrão $\\sigma / \\sqrt{N}$",
+          "Observação"
+        ],
+        "rows": [
+          [
+            "$N = 1$",
+            "Uniforme plano em $[0, 1]$",
+            "$0.2887$",
+            "Nenhuma concentração central; todos os valores são igualmente prováveis."
+          ],
+          [
+            "$N = 5$",
+            "Triangular/pré-Gaussiano",
+            "$0.1291$",
+            "Formação de pico central e afinamento das caudas."
+          ],
+          [
+            "$N = 30$",
+            "Simétrico quase-Gaussiano",
+            "$0.0527$",
+            "Aproximação normal confiável para inferência usual."
+          ],
+          [
+            "$N = 500$",
+            "Gaussiano muito estreito",
+            "$0.0129$",
+            "Concentração acentuada em torno da média real $\\mu = 0.5$."
+          ]
+        ],
+        "conclusion": "Lembre-se: a partir de $N \\ge 30$, a média dos empates independentes segue de perto uma lei normal, o que permite o cálculo de intervalos de confiança robustos.",
+        "svg_caption": "Ilustração da convergência do Teorema do Limite Central para uma lei uniforme em [0, 1]."
+      },
+      "loi_normale": {
+        "badge": "REGRA DE ENGENHARIA",
+        "title": "Intervalos de confiança e detecção de anomalias (68 – 95 – 99,7)",
+        "intro": "No monitoramento da produção (AIOps), a distribuição normal $\\mathcal{N}(\\mu, \\sigma^2)$ serve como referência para qualificar os desvios através da pontuação padronizada $Z = \\frac{x - \\mu}{\\sigma}$.",
+        "headers": [
+          "Intervalo em torno de $\\mu$",
+          "População abrangida",
+          "Taxa fora do intervalo",
+          "Uso operacional"
+        ],
+        "rows": [
+          [
+            "$[\\mu - 1\\sigma, \\mu + 1\\sigma]$",
+            "$68.27\\%$",
+            "$31.73\\%$ (1 de 3)",
+            "Flutuação diária normal."
+          ],
+          [
+            "$[\\mu - 2\\sigma, \\mu + 2\\sigma]$",
+            "$95.45\\%$",
+            "$4.55\\%$ (1 de 22)",
+            "Limite de aviso."
+          ],
+          [
+            "$[\\mu - 3\\sigma, \\mu + 3\\sigma]$",
+            "$99.73\\%$",
+            "$0.27\\%$ (1 de 370)",
+            "Limite de alerta crítico."
+          ],
+          [
+            "$[\\mu - 6\\sigma, \\mu + 6\\sigma]$",
+            "$99.9999998\\%$",
+            "$3.4$ por milhão",
+            "Requisito Six Sigma (sistemas críticos)."
+          ]
+        ],
+        "conclusion": "Limite metodológico: em sinais com caudas grossas (falhas em cascata, rajadas de rede), completar o Z-score utilizando métodos não paramétricos (IQR, Isolation Forest).",
+        "svg_caption": "Curva gaussiana padronizada e distribuição de probabilidades de acordo com o desvio padrão σ."
+      },
+      "loi_weibull": {
+        "badge": "GRADE CONFIÁVEL",
+        "title": "Diagnóstico de falhas de hardware conforme parâmetro $\\beta$",
+        "intro": "A função de risco Weibull $\\lambda(t) = \\frac{\\beta}{\\eta} \\left(\\frac{t}{\\eta}\\right)^{\\beta - 1}$ distingue a fase de vida de um parque de servidores ou cluster de GPU.",
+        "headers": [
+          "Parâmetro $\\beta$",
+          "Evolução do risco $\\lambda(t)$",
+          "Fase da curva da banheira",
+          "Ação recomendada"
+        ],
+        "rows": [
+          [
+            "$\\beta < 1$ ($\\approx 0.5$)",
+            "Descendente",
+            "Mortalidade infantil (defeitos iniciais)",
+            "Fortaleça o teste de burn-in antes de colocá-lo em produção."
+          ],
+          [
+            "$\\beta = 1$",
+            "Constante ($1/\\eta$)",
+            "Vida útil (choques aleatórios sem memória)",
+            "Nenhuma reposição preventiva com base na idade; prever redundância."
+          ],
+          [
+            "$\\beta > 1$ ($\\approx 2.5 - 4$)",
+            "Croissant",
+            "Desgaste térmico ou mecânico",
+            "Planeje a manutenção preditiva antes que o risco aumente rapidamente."
+          ]
+        ],
+        "conclusion": "Indicador chave: o tempo médio antes da falha é expresso por $\\text{MTTF} = \\eta \\cdot \\Gamma\\left(1 + \\frac{1}{\\beta}\\right)$.",
+        "svg_caption": "Os três regimes da função de risco Weibull (curva da banheira)."
+      },
+      "vc_dimension": {
+        "badge": "RESUMO GEOMÉTRICO",
+        "title": "Capacidade de pulverização e separabilidade linear",
+        "intro": "A dimensão VC de uma família de hipóteses $\\mathcal{H}$ é o número máximo $N$ de pontos que ela pode rotular de acordo com todas $2^N$ combinações possíveis.",
+        "headers": [
+          "Modelo",
+          "Pontos testados $N$",
+          "Combinações",
+          "Resultado"
+        ],
+        "rows": [
+          [
+            "Direto em 2D",
+            "$N = 3$ não alinhado",
+            "$2^3 = 8$",
+            "Pulverização bem-sucedida para qualquer bipartição."
+          ],
+          [
+            "Direto em 2D",
+            "$N = 4$ pontos",
+            "$2^4 = 16$",
+            "Falha na configuração XOR: portanto $d_{\\text{VC}} = 3$."
+          ],
+          [
+            "Hiperplano em $\\mathbb{R}^d$",
+            "$N = d + 1$ pontos",
+            "$2^{d+1}$",
+            "Teorema geral: $d_{\\text{VC}} = d + 1$."
+          ]
+        ],
+        "conclusion": "Limite de Vapnik: quando a capacidade $d_{\\text{VC}}$ aumenta sem dados suficientes, o prazo de penalidade aumenta e o risco de overfitting piora."
+      },
+      "DataShift": {
+        "badge": "CONTROLE DE MLOPS",
+        "title": "Tipologia de desvios PSI e limites de alerta",
+        "intro": "A estabilidade entre a distribuição de treinamento $P$ e a distribuição de produção $Q$ é comumente monitorada através do índice PSI: $\\text{PSI} = \\sum_{b=1}^B (Q(b) - P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$.",
+        "headers": [
+          "Valor PSI",
+          "Diagnóstico",
+          "Impacto",
+          "Ação MLOps"
+        ],
+        "rows": [
+          [
+            "$\\text{PSI} < 0.10$",
+            "Estável",
+            "Degradação insignificante",
+            "Monitoramento de rotina."
+          ],
+          [
+            "$0.10 \\le \\text{PSI} < 0.20$",
+            "Deriva moderada",
+            "Calibração baixa",
+            "Auditoria de dados e reciclagem planejada."
+          ],
+          [
+            "$\\text{PSI} \\ge 0.20$",
+            "Deriva crítica",
+            "Queda de desempenho",
+            "Alerte e acione o pipeline de retreinamento ou fallback."
+          ]
+        ],
+        "conclusion": "Para distinguir: mudança de covariável (mudança $P(X)$, mudança anterior (mudança $P(Y)$) e desvio de conceito (mudança $P(Y|X)$)."
+      },
+      "llm_harness": {
+        "badge": "SEGURANÇA DO SISTEMA",
+        "title": "Matriz de defesa em profundidade para um agente LLM",
+        "intro": "O Harness coloca uma barreira determinística entre as saídas probabilísticas de um LLM e os recursos do sistema host.",
+        "headers": [
+          "Barreira",
+          "Ameaça coberta",
+          "Mecanismo técnico",
+          "Risco se ausente"
+        ],
+        "rows": [
+          [
+            "Validação de esquema",
+            "Parâmetros ou injeções alucinadas",
+            "Digitação estrita (esquema Pydantic / JSON)",
+            "Erros de back-end ou execução descontrolada."
+          ],
+          [
+            "Filtragem de injeção",
+            "Injeção indireta imediata",
+            "Controle de entrada e separação de instruções/dados",
+            "Uso indevido das ações do agente."
+          ],
+          [
+            "Caixa de areia isolada",
+            "Comprometimento do host",
+            "Contêiner reforçado (gVisor/Firecracker), FS somente leitura",
+            "Acesso não autorizado ou persistência."
+          ],
+          [
+            "Firewall de saída",
+            "Exfiltração de segredos",
+            "Lista de permissões estrita de domínios de saída",
+            "Vazamento de chaves de API ou dados internos."
+          ],
+          [
+            "Humano no Loop",
+            "Ações irreversíveis",
+            "Pausa assíncrona e validação humana explícita",
+            "Exclusões indesejadas ou operações críticas."
+          ]
+        ],
+        "conclusion": "Regra prática: trate qualquer saída de um modelo de linguagem como entrada não confiável antes de qualquer chamada privilegiada."
+      },
+      "GreenAI": {
+        "badge": "SOBRIEDADE DIGITAL",
+        "title": "Pegada energética e ganhos de quantificação",
+        "intro": "A pegada de carbono de um cálculo de IA segue a relação: $E = P_{\\text{serveur}} \\times t \\times \\text{PUE} \\times \\text{CI}$, onde $\\text{PUE}$ mede a eficiência do data center e $\\text{CI}$ a intensidade de carbono da rede elétrica ($\\text{gCO}_2/\\text{kWh}$).",
+        "headers": [
+          "Formatar",
+          "Memória (modelo 70B)",
+          "Fluxo relativo",
+          "Ganho de energia",
+          "Lacuna de perplexidade"
+        ],
+        "rows": [
+          [
+            "FP16/BF16",
+            "$140\\text{ Go}$ (GPU de 2 × 80 GB)",
+            "$1.0\\times$",
+            "Referência ($0\\%$)",
+            "$0.00$"
+          ],
+          [
+            "INT8",
+            "$70\\text{ Go}$ (1× GPU de 80 GB)",
+            "$1.8\\times$",
+            "$\\approx 45 - 50\\%$",
+            "$< 0.05$"
+          ],
+          [
+            "INT4 (AWQ/GPTQ)",
+            "$35\\text{ Go}$ (1 × GPU de 48 GB)",
+            "$3.2\\times$",
+            "$\\approx 70 - 78\\%$",
+            "$\\approx 0.10 - 0.20$"
+          ]
+        ],
+        "conclusion": "A quantização INT4 reduz bastante o número de GPUs necessárias, a latência de memória e o consumo geral de energia."
+      }
+    },
+    "epilogue": {
+      "badge": "CONCLUSÃO",
+      "title": "Conclusão e Princípios Orientadores",
+      "subtitle": "Da teoria matemática à engenharia confiável na produção",
+      "lead": "Através destes 26 módulos, surge uma ideia central: <strong>IA aplicada não é mágica nem puramente software</strong>. Ele conecta probabilidade, arquitetura de modelo, segurança de sistema e física de hardware.",
+      "laws_title": "Três princípios essenciais em AIOps",
+      "laws": [
+        "<strong>A física tem precedência sobre o modelo:</strong> A latência e a taxa de transferência reais dependem principalmente da largura de banda da memória (HBM/VRAM), das transferências PCIe e do paralelismo da GPU.",
+        "<strong>A incerteza nunca desaparece: </strong> qualquer modelo treinado em dados finitos permanece exposto a erros de generalização e deslocamento de dados. Salvaguardas determinísticas (validação de esquema, sandbox, HITL) são essenciais.",
+        "<strong>A sobriedade é uma vantagem técnica: a destilação </strong>, a quantificação INT4/INT8 e o roteamento multimodelo muitas vezes permitem obter melhor latência e custo reduzido com qualidade equivalente."
+      ],
+      "callout_title": "Para ir mais longe",
+      "callout_text": "Encontre os simuladores interativos, o catálogo completo de cursos e o demonstrador MoE On Premise em <strong>iaops.fr</strong>."
+    },
+    "glossary": {
+      "badge": "REFERÊNCIA",
+      "title": "Glossário técnico",
+      "subtitle": "Definições compactas e fórmulas principais de A a Z",
+      "headers": [
+        "Prazo",
+        "Formalismo / Definição",
+        "Papel na produção"
+      ],
+      "entries": [
+        [
+          "Atenção (produto escalar escalado)",
+          "$$\\text{Softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$",
+          "Pondera dinamicamente os relacionamentos entre tokens sem recorrência sequencial."
+        ],
+        [
+          "Retropropagação",
+          "$$\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}} = \\frac{\\partial \\mathcal{L}}{\\partial z_j}\\cdot\\frac{\\partial z_j}{\\partial w_{ij}}$$",
+          "Propaga o erro por derivação em cadeia para atualizar os pesos da rede."
+        ],
+        [
+          "Lote Contínuo",
+          "Agendamento dinâmico na iteração",
+          "Maximiza o uso da GPU em servidores de inferência (vLLM, TGI)."
+        ],
+        [
+          "Mudança de covariável",
+          "$P_{\\text{train}}(X) \\neq P_{\\text{prod}}(X)$",
+          "Deriva de dados de entrada de produção, rastreados via PSI."
+        ],
+        [
+          "Destilação",
+          "$$\\mathcal{L}=\\alpha\\mathcal{L}_{CE}+(1-\\alpha)D_{KL}(P_T\\parallel P_S)$$",
+          "Transfere o comportamento de um modelo grande para um modelo compacto."
+        ],
+        [
+          "Incorporação",
+          "$x \\mapsto \\mathbf{e} \\in \\mathbb{R}^D$",
+          "Representação vetorial contínua onde a proximidade reflete semelhança semântica."
+        ],
+        [
+          "FlashAtenção",
+          "Computação em blocos em GPU SRAM",
+          "Evita materializar a matriz $N\\times N$ em HBM e reduz o uso de memória."
+        ],
+        [
+          "GEMA",
+          "$C = \\alpha AB + \\beta C$",
+          "Multiplicação de matrizes acelerada nativamente por Tensor Cores."
+        ],
+        [
+          "GQA (atenção de consulta agrupada)",
+          "$H_Q$ Cabeças Q compartilhadas em $H_{KV}$ Cabeças K/V",
+          "Reduz significativamente o tamanho do cache KV na VRAM."
+        ],
+        [
+          "Arnês de corrida",
+          "Sandbox, validação de esquema e HITL",
+          "Isola o agente LLM e bloqueia ações privilegiadas não autorizadas."
+        ],
+        [
+          "JEPA",
+          "$\\mathcal{S}_y = g(\\mathcal{S}_x)$",
+          "Predição no espaço latente, em vez de pixel por pixel ou token por token."
+        ],
+        [
+          "Cache KV",
+          "Tensores de cache $\\mathbf{K}, \\mathbf{V}$",
+          "Evita recalcular o prefixo de cada token gerado."
+        ],
+        [
+          "LoRA",
+          "$$W = W_0 + \\frac{\\alpha}{r}(B\\cdot A)$$",
+          "Ajuste fino leve por meio de matrizes de classificação baixa $r \\ll d$."
+        ],
+        [
+          "MCP (protocolo de contexto de modelo)",
+          "Padrão cliente-servidor JSON-RPC",
+          "Unifica a conexão de ferramentas e fontes de contexto aos LLMs."
+        ],
+        [
+          "MLP",
+          "$$f(x)=\\sigma(W_2\\sigma(W_1 x+b_1)+b_2)$$",
+          "Rede multicamadas densa, aproximador de função universal."
+        ],
+        [
+          "PagedAtenção",
+          "Alocação de memória não contígua",
+          "Elimina a fragmentação VRAM do KV Cache."
+        ],
+        [
+          "Perceptron",
+          "$y = \\text{sign}(w\\cdot x + b)$",
+          "Classificador linear básico, limitado a problemas linearmente separáveis."
+        ],
+        [
+          "PSI",
+          "$$\\sum_b (Q(b)-P(b))\\ln\\left(\\frac{Q(b)}{P(b)}\\right)$$",
+          "Medição de desvio de distribuição (alerta crítico de $\\text{PSI} \\ge 0.20$)."
+        ],
+        [
+          "Quantificação",
+          "$\\mathbb{R} \\to [-2^{b-1}, 2^{b-1}-1]$",
+          "Conversão de FP16 para INT8/INT4 para reduzir memória e energia."
+        ],
+        [
+          "SIMT",
+          "Execução por warps de 32 threads",
+          "Modelo de execução de GPU massivamente paralelo."
+        ],
+        [
+          "Teorema do Limite Central",
+          "$$\\sqrt{n}\\left(\\frac{\\bar{X}_n-\\mu}{\\sigma}\\right)\\xrightarrow{\\mathcal{D}}\\mathcal{N}(0,1)$$",
+          "Explica o surgimento da lei normal dos meios empíricos."
+        ],
+        [
+          "Dimensão VC",
+          "Capacidade máxima $d_{\\text{VC}}$",
+          "Limite teórico do erro de generalização fora da amostra."
+        ],
+        [
+          "Lei de Weibull",
+          "$$\\lambda(t)=\\frac{\\beta}{\\eta}\\left(\\frac{t}{\\eta}\\right)^{\\beta-1}$$",
+          "Modela mortalidade infantil, falhas aleatórias e desgaste de hardware."
+        ]
+      ]
+    }
+  }
+}
