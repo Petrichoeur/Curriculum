@@ -29,9 +29,9 @@ const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000);
 const RATE_LIMIT_MAX_BUCKETS = 2_000;
 const MAX_INPUT_CHARS = 4_000;
 const MAX_TOTAL_CHARS = 48_000;
-const MAX_OUTPUT_TOKENS = 1200;
+const MAX_OUTPUT_TOKENS = 4096;
 const MIN_OUTPUT_TOKENS = 60;
-const DEFAULT_OUTPUT_TOKENS = 800;
+const DEFAULT_OUTPUT_TOKENS = 2048;
 
 const ALLOWED_ROLES = new Set(['user', 'assistant']);
 const ALLOWED_MODES = new Set(['twin', 'mirza']);

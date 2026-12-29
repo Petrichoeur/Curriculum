@@ -586,7 +586,7 @@ const DigitalTwin = {
                 body: JSON.stringify({
                     messages: messages,
                     temperature: 0.65,
-                    maxTokens: 800,
+                    maxTokens: 2048,
                     frequencyPenalty: 0.35,
                     presencePenalty: 0.25,
                     stream: true,
