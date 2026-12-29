@@ -142,8 +142,8 @@ def build_lang_pages() -> list[str]:
     <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="{prefix}style/core.css?v=8.4">
     <link rel="stylesheet" href="{prefix}style/pedagogy-labs.css?v=8.3">
-    <link rel="stylesheet" href="{prefix}style/theme.css?v=9.0">
-    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.5">
+    <link rel="stylesheet" href="{prefix}style/theme.css?v=9.1">
+    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.6">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
@@ -157,16 +157,14 @@ def build_lang_pages() -> list[str]:
             <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
             <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
         </nav>
-        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
-    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
-        <a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a>
-        <a href="index.html" class="active">{html.escape(courses_lbl)}</a>
-        <a href="{prefix}notes/index.html">{html.escape(notes_lbl)}</a>
-        <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
-        <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
+    <nav class="seo-bottom-nav" aria-label="Mobile navigation">
+        <a href="{prefix}?lang={lang}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>{html.escape(home_lbl)}</span></a>
+        <a href="index.html" class="active"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>{html.escape(courses_lbl)}</span></a>
+        <a href="{prefix}notes/index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>{html.escape(notes_lbl)}</span></a>
+        <a href="{prefix}?lang={lang}#llm-calculator"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>{html.escape(calc_lbl)}</span></a>
+        <a href="{prefix}?lang={lang}#digital-twin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>AI</span></a>
     </nav>
-    <script>(function(){{var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){{var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));}});}})();</script>
     <main class="seo-container">
         <nav class="seo-breadcrumb"><a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a><span>/</span><a href="index.html">{html.escape(cat_lbl)}</a><span>/</span><span>{html.escape(title)}</span></nav>
         <article class="seo-article glass-panel">
@@ -213,8 +211,8 @@ def build_lang_pages() -> list[str]:
     <link rel="canonical" href="{idx_canonical}">
 {hreflang_block(None)}
     <link rel="stylesheet" href="{prefix}style/core.css?v=8.4">
-    <link rel="stylesheet" href="{prefix}style/theme.css?v=9.0">
-    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.5">
+    <link rel="stylesheet" href="{prefix}style/theme.css?v=9.1">
+    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.6">
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="seo-page">
@@ -226,15 +224,14 @@ def build_lang_pages() -> list[str]:
             <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
             <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
         </nav>
-        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
-    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
-        <a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a>
-        <a href="{prefix}notes/index.html">{html.escape(notes_lbl)}</a>
-        <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
-        <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
+    <nav class="seo-bottom-nav" aria-label="Mobile navigation">
+        <a href="{prefix}?lang={lang}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>{html.escape(home_lbl)}</span></a>
+        <a href="index.html" class="active"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>{html.escape(courses_lbl)}</span></a>
+        <a href="{prefix}notes/index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>{html.escape(notes_lbl)}</span></a>
+        <a href="{prefix}?lang={lang}#llm-calculator"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>{html.escape(calc_lbl)}</span></a>
+        <a href="{prefix}?lang={lang}#digital-twin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>AI</span></a>
     </nav>
-    <script>(function(){{var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){{var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));}});}})();</script>
     <main class="seo-container">
         <div class="seo-catalog-header">
             <h1>{html.escape(cat_lbl)} ({lang.upper()})</h1>

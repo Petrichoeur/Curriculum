@@ -1273,18 +1273,25 @@ body {
     transform: rotate(180deg);
 }
 .nav-dropdown-menu {
-    position: fixed;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 280px;
     display: none;
     flex-direction: column;
     gap: 2px;
     padding: 8px;
-    background: rgba(12, 15, 22, 0.96);
+    background: rgba(12, 15, 22, 0.97);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.22);
     border-radius: 10px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56);
     z-index: 2000;
+}
+.nav-dropdown-menu.align-right {
+    left: auto;
+    right: 0;
 }
 .nav-dropdown-menu.open {
     display: flex;
@@ -2507,7 +2514,173 @@ body {
     }
 }
 
-/* ---------- Bouton compétences repliables (mobile uniquement) ---------- */
+/* ---------- Barre de navigation basse mobile (style app) ---------- */
+.mobile-bottom-nav,
+.mobile-labs-sheet,
+.mobile-labs-backdrop {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .top-nav {
+        height: 46px;
+        padding: 0 14px;
+    }
+    .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1600;
+        height: calc(60px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: rgba(9, 11, 16, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .mbn-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        background: none;
+        border: none;
+        padding: 6px 2px;
+        color: #8792a6;
+        text-decoration: none;
+        font-family: var(--font-tech);
+        font-size: 0.62rem;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.15s ease;
+    }
+    .mbn-item svg {
+        flex-shrink: 0;
+    }
+    .mbn-item.active {
+        color: var(--accent-teal);
+    }
+    .mbn-item.active::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 2px;
+        border-radius: 0 0 3px 3px;
+        background: var(--accent-teal);
+    }
+
+    .mobile-labs-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+        z-index: 1550;
+        background: rgba(4, 6, 10, 0.65);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+    }
+    .mobile-labs-backdrop[hidden] {
+        display: none;
+    }
+
+    .mobile-labs-sheet {
+        display: block;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        z-index: 1560;
+        background: rgba(13, 16, 24, 0.98);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.58);
+    }
+    .mobile-labs-sheet[hidden] {
+        display: none;
+    }
+    .mls-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        font-family: var(--font-tech);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #94a3b8;
+    }
+    .mls-close {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(148, 163, 184, 0.08);
+        color: #f1f5f9;
+        font-size: 1.2rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+    .mls-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .mls-tile {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 11px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        text-decoration: none;
+        transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .mls-tile strong {
+        font-family: var(--font-tech);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #f1f5f9;
+    }
+    .mls-tile span {
+        font-size: 0.7rem;
+        color: #8792a6;
+    }
+    .mls-tile.active,
+    .mls-tile:hover {
+        background: rgba(111, 195, 212, 0.1);
+        border-color: rgba(111, 195, 212, 0.45);
+    }
+    .mls-tile.active strong {
+        color: var(--accent-teal);
+    }
+
+    /* Espace sous le contenu et décalage de Mirza au-dessus de la barre basse */
+    .content-wrapper {
+        padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .mirza-launcher-btn {
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 14px !important;
+    }
+    .mirza-chat-window {
+        bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important;
+        height: min(430px, calc(100dvh - 144px)) !important;
+    }
+}
 .mobile-skills-toggle {
     display: none;
 }
@@ -2542,40 +2715,313 @@ body {
     }
 }
 
-/* ---------- Page À propos (#about) ---------- */
-.about-blocks {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+/* =========================================================
+   V5 — SCROLLBARS CUSTOM, WCAG CONTRAST & TECH COCKPIT UI
+   ========================================================= */
+
+/* Barres de scroll sombres et fines sur tout le site */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(111, 195, 212, 0.3) transparent;
 }
-.about-block {
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.26);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(111, 195, 212, 0.55);
+}
+
+/* Lisibilité & contraste WCAG AA/AAA */
+:root {
+    --text-muted: #a8b5c9;
+    --text-main: #dde4ee;
+}
+.top-nav .nav-link {
+    font-size: 0.82rem;
+    color: #b4c0d2;
+}
+.nav-dropdown-menu .nav-dropdown-item strong {
+    font-size: 0.84rem;
+    color: #f1f5f9;
+}
+.nav-dropdown-menu .nav-dropdown-item span {
+    font-size: 0.78rem;
+    color: #a8b5c9;
+}
+.sidebar .tagline,
+.sidebar .bio-line,
+.skill-category h3 {
+    color: #b4c0d2;
+}
+.skill-chip {
+    font-size: 0.76rem;
+    color: #d6deea;
+}
+
+/* ---------- Accueil (#home) & À propos (#about) : Cockpit technique ---------- */
+.home-cockpit,
+.about-cockpit {
+    max-width: 1120px;
+    padding: 36px 40px;
+}
+.hc-header {
     padding-bottom: 24px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
-.about-block:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-.about-block h2 {
+.hc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--font-tech);
     font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent-teal);
-    margin: 0 0 10px;
+    margin-bottom: 12px;
 }
-.about-block p {
-    font-size: 0.98rem;
-    line-height: 1.7;
-    color: #d1d5db;
-    max-width: 66ch;
-    margin: 0;
+.hc-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
 }
-.about-contact-row {
+.hc-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #f8fafc;
+    margin: 0 0 14px;
+}
+.hc-lead {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #d0d9e6;
+    max-width: 68ch;
+    margin: 0 0 22px;
+}
+.hc-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 18px;
-    margin-top: 18px;
+    gap: 12px 18px;
+}
+.hc-action-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-tech);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    border: 1px solid rgba(139, 124, 246, 0.42);
+    background: rgba(139, 124, 246, 0.12);
+    transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+.hc-action-secondary:hover {
+    background: rgba(139, 124, 246, 0.24);
+    border-color: var(--accent-violet);
+    color: #fff;
+}
+.ed-action-primary {
+    font-size: 0.82rem;
+    padding: 9px 16px;
+}
+.ed-action-link {
+    font-size: 0.82rem;
+    color: #d0d9e6;
+}
+
+/* Bandeau télémétrie compact (4 indicateurs) */
+.home-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.hts-item {
+    background: rgba(12, 16, 24, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-left: 2px solid var(--accent-teal);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.hts-item span {
+    display: block;
+    font-family: var(--font-tech);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: #a8b5c9;
+    margin-bottom: 4px;
+}
+.hts-item strong {
+    font-family: var(--font-tech);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sections & cartes techniques */
+.hc-section {
+    margin-bottom: 30px;
+}
+.hc-section:last-child {
+    margin-bottom: 0;
+}
+.hc-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.hc-section-head h2 {
+    font-family: var(--font-tech);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f1f5f9;
+    margin: 0;
+}
+.hc-section-head span {
+    font-family: var(--font-tech);
+    font-size: 0.78rem;
+    color: #a8b5c9;
+}
+
+.home-tech-grid,
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.tech-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(19, 24, 36, 0.86), rgba(12, 15, 23, 0.92));
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-top: 2px solid rgba(111, 195, 212, 0.32);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+}
+a.tech-card:hover {
+    border-color: rgba(111, 195, 212, 0.52);
+    border-top-color: var(--accent-teal);
+    background: linear-gradient(180deg, rgba(23, 29, 44, 0.92), rgba(14, 18, 28, 0.96));
+    transform: translateY(-2px);
+}
+.tc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.tc-tag {
+    font-family: var(--font-tech);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-teal);
+}
+.tc-metric {
+    font-family: var(--font-tech);
+    font-size: 0.74rem;
+    color: #d0d9e6;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-variant-numeric: tabular-nums;
+}
+.tech-card h3 {
+    font-size: 1.08rem;
+    font-weight: 650;
+    color: #f8fafc;
+    margin: 0;
+    line-height: 1.28;
+}
+.tech-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0;
+    flex: 1;
+}
+.tc-cta {
+    font-family: var(--font-tech);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+    margin-top: 4px;
+}
+
+.about-spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 0;
+}
+.about-spec-list > div {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.88rem;
+}
+.about-spec-list dt {
+    font-family: var(--font-tech);
+    font-size: 0.78rem;
+    color: var(--accent-teal);
+    font-weight: 600;
+}
+.about-spec-list dd {
+    margin: 0;
+    color: #dde4ee;
+    line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+    .home-cockpit,
+    .about-cockpit {
+        padding: 22px 16px;
+    }
+    .home-telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .home-tech-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-spec-list > div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .mbn-item {
+        font-size: 0.7rem;
+    }
 }

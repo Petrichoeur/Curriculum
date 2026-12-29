@@ -19,21 +19,28 @@ BASE_URL = "https://www.iaops.fr"
 NOTES_SRC = ROOT / "content" / "notes"
 NOTES_OUT = ROOT / "notes"
 
-NAV_SCRIPT = """<script>
-(function(){
-  var btn=document.getElementById('seo-menu-toggle'),nav=document.getElementById('seo-mobile-nav');
-  if(!btn||!nav)return;
-  function close(){nav.hidden=true;btn.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}
-  btn.addEventListener('click',function(){
-    var open=nav.hidden;
-    nav.hidden=!open;
-    btn.classList.toggle('is-open',open);
-    btn.setAttribute('aria-expanded',String(open));
-  });
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-})();
-</script>"""
+NAV_SCRIPT = """<nav class="seo-bottom-nav" aria-label="Navigation mobile">
+    <a href="../">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Accueil</span>
+    </a>
+    <a href="../#educational">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        <span>Cours</span>
+    </a>
+    <a href="../notes/index.html" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>Notes</span>
+    </a>
+    <a href="../#llm-calculator">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+        <span>Sizing</span>
+    </a>
+    <a href="../#digital-twin">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Jumeau IA</span>
+    </a>
+</nav>"""
 
 
 def load_notes() -> list[dict]:
@@ -50,7 +57,7 @@ def render_page_head(title: str, description: str, canonical: str, tag: str, met
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{html.escape(title)} | iaops.fr</title>
     <meta name="description" content="{html.escape(description, quote=True)}">
     <meta name="author" content="Florian Bobo">
@@ -71,8 +78,8 @@ def render_page_head(title: str, description: str, canonical: str, tag: str, met
     <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../style/theme.css?v=9.0">
-    <link rel="stylesheet" href="../style/seo-page.css?v=8.5">
+    <link rel="stylesheet" href="../style/theme.css?v=9.2">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.7">
 </head>"""
 
 
@@ -81,27 +88,14 @@ def topbar() -> str:
     <a href="../" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="../">Accueil</a>
-        <a href="../cours/index.html">Cours</a>
+        <a href="../#educational">Cours</a>
         <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
-        <a href="../#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../#llm-calculator">Labos</a>
         <a href="../#projects">Projets</a>
+        <a href="../#about">À propos</a>
         <a href="../#digital-twin">Jumeau IA</a>
     </nav>
-    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
-        <span></span><span></span><span></span>
-    </button>
-</header>
-<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
-    <a href="../">Accueil</a>
-    <a href="../cours/index.html">Cours (26)</a>
-    <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
-    <a href="../#llm-calculator">Sizing, Roofline &amp; TCO</a>
-    <a href="../#mlp-studio">MLP Studio</a>
-    <a href="../#hardware-lab">CPU vs GPU</a>
-    <a href="../moe-on-premise.html">MoE On Premise</a>
-    <a href="../#projects">Projets</a>
-    <a href="../#digital-twin">Jumeau IA</a>
-</nav>"""
+</header>"""
 
 
 def build() -> list[str]:
@@ -171,7 +165,7 @@ def build() -> list[str]:
             {cta}
         </article>
         {pager_html}
-        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="index.html">Field Notes</a> · <a href="../feed.xml">RSS</a> · <a href="../cours/index.html">Cours (26)</a></p></footer>
+        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="index.html">Field Notes</a> · <a href="../feed.xml">RSS</a> · <a href="../#educational">Cours (26)</a></p></footer>
     </main>
     {NAV_SCRIPT}
 </body>
@@ -185,17 +179,17 @@ def build() -> list[str]:
     cards = "".join(
         f"""<a href="{n['slug']}.html" class="fn-item">
             <div class="fn-item-meta">
-                <span>{html.escape(n.get('eyebrow', 'FIELD NOTE'))} · {html.escape(n['date'])}</span>
+                <span><strong class="fn-code">FN-{len(notes) - i:02d}</strong> · {html.escape(n.get('eyebrow', 'FIELD NOTE'))} · {html.escape(n['date'])}</span>
                 <span class="fn-metric-pill">{html.escape(n.get('metric', ''))}</span>
             </div>
             <h2>{html.escape(n['title'])}</h2>
             <p>{html.escape(n['summary'])}</p>
             <div class="fn-item-foot">
                 <div class="fn-tags">{"".join(f'<span class="fn-tag">{html.escape(t)}</span>' for t in n.get('tags', [])[:4])}</div>
-                <span class="fn-read-link">Lire le dossier ({html.escape(n.get('readTime', '5 min'))}) →</span>
+                <span class="fn-read-link">Ouvrir le dossier ({html.escape(n.get('readTime', '5 min'))}) →</span>
             </div>
         </a>"""
-        for n in notes
+        for i, n in enumerate(notes)
     )
     idx_ld = {
         "@context": "https://schema.org",
@@ -214,7 +208,7 @@ def build() -> list[str]:
             <p class="fn-lead">Notes techniques, tests et benchmarks locaux : inférence, latence et partage GPU.</p>
         </header>
         <div class="fn-list">{cards}</div>
-        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a> · <a href="../cours/index.html">Cours (26)</a> · <a href="../#llm-calculator">Sizing &amp; TCO</a></p></footer>
+        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a> · <a href="../#educational">Cours (26)</a> · <a href="../#llm-calculator">Sizing &amp; TCO</a></p></footer>
     </main>
     {NAV_SCRIPT}
 </body>

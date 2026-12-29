@@ -43,45 +43,41 @@ let closeLabsMenu = () => {};
 let closeMobileNav = () => {};
 
 function initMobileNav() {
-    const toggle = document.getElementById('nav-mobile-toggle');
-    const drawer = document.getElementById('nav-mobile-drawer');
-    if (!toggle || !drawer) return;
+    const labsBtn = document.getElementById('mbn-labs-btn');
+    const sheet = document.getElementById('mobile-labs-sheet');
+    const backdrop = document.getElementById('mobile-labs-backdrop');
+    const closeBtn = document.getElementById('mls-close-btn');
+    if (!labsBtn || !sheet || !backdrop) return;
 
     const close = () => {
-        drawer.hidden = true;
-        drawer.classList.remove('open');
-        toggle.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Ouvrir le menu');
+        sheet.hidden = true;
+        backdrop.hidden = true;
+        labsBtn.setAttribute('aria-expanded', 'false');
     };
     closeMobileNav = close;
 
-    toggle.addEventListener('click', (e) => {
+    labsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const willOpen = drawer.hidden;
+        const willOpen = sheet.hidden;
         if (willOpen) {
             closeLabsMenu();
-            drawer.hidden = false;
-            drawer.classList.add('open');
-            toggle.classList.add('is-open');
-            toggle.setAttribute('aria-expanded', 'true');
-            toggle.setAttribute('aria-label', 'Fermer le menu');
+            sheet.hidden = false;
+            backdrop.hidden = false;
+            labsBtn.setAttribute('aria-expanded', 'true');
         } else {
             close();
         }
     });
 
-    drawer.addEventListener('click', (e) => {
-        if (e.target === drawer) close();
-    });
-    const closeBtn = document.getElementById('nav-drawer-close');
+    backdrop.addEventListener('click', close);
     if (closeBtn) closeBtn.addEventListener('click', close);
-    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    document.querySelectorAll('#mobile-bottom-nav a.mbn-item').forEach(a => a.addEventListener('click', close));
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') close();
     });
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 900 && !drawer.hidden) close();
+        if (window.innerWidth > 900 && !sheet.hidden) close();
     });
 }
 
@@ -90,18 +86,8 @@ function initNavDropdown() {
     const menu = document.getElementById('nav-labs-menu');
     if (!trigger || !menu) return;
 
-    const positionMenu = () => {
-        const rect = trigger.getBoundingClientRect();
-        const menuW = Math.min(280, window.innerWidth - 24);
-        const left = Math.max(12, Math.min(rect.left, window.innerWidth - menuW - 12));
-        const top = rect.bottom + 8;
-        menu.style.width = `${menuW}px`;
-        menu.style.left = `${left}px`;
-        menu.style.top = `${top}px`;
-    };
-
     const close = () => {
-        menu.classList.remove('open');
+        menu.classList.remove('open', 'align-right');
         trigger.setAttribute('aria-expanded', 'false');
     };
     closeLabsMenu = close;
@@ -110,9 +96,13 @@ function initNavDropdown() {
         e.stopPropagation();
         const willOpen = !menu.classList.contains('open');
         if (willOpen) {
-            positionMenu();
+            menu.classList.remove('align-right');
             menu.classList.add('open');
             trigger.setAttribute('aria-expanded', 'true');
+            const rect = menu.getBoundingClientRect();
+            if (rect.right > window.innerWidth - 12) {
+                menu.classList.add('align-right');
+            }
         } else {
             close();
         }
@@ -125,7 +115,7 @@ function initNavDropdown() {
         if (e.key === 'Escape') close();
     });
     window.addEventListener('resize', () => {
-        if (menu.classList.contains('open')) positionMenu();
+        if (menu.classList.contains('open')) close();
     });
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
 }
@@ -187,9 +177,14 @@ function handleRouting() {
     if (labsTrigger && labsMenu) {
         labsTrigger.classList.toggle('active', Boolean(activeLink && labsMenu.contains(activeLink)));
     }
-    document.querySelectorAll('#nav-mobile-drawer .nav-drawer-link').forEach(el => {
-        const href = el.getAttribute('href') || '';
-        el.classList.toggle('active', href === `#${hash}`);
+    const labsSet = new Set(['llm-calculator', 'mlp-studio', 'hardware-lab', 'moe-on-premise', 'about']);
+    document.querySelectorAll('#mobile-bottom-nav .mbn-item[data-mbn-tab]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-mbn-tab') === hash);
+    });
+    const mbnLabsBtn = document.getElementById('mbn-labs-btn');
+    if (mbnLabsBtn) mbnLabsBtn.classList.toggle('active', labsSet.has(hash));
+    document.querySelectorAll('#mobile-labs-sheet .mls-tile[data-mls-tab]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-mls-tab') === hash);
     });
 
     if (activeLink) {

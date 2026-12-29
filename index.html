@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Florian Bobo - IA &amp; MLOps | Jumeau Numérique, Labo Hardware &amp; Pédagogie</title>
     <meta name="description" content="Portail interactif IA &amp; MLOps de Florian Bobo : Jumeau Numérique, simulateurs MLP Studio et CPU vs GPU, projets open source et 26 cours de vulgarisation IA.">
     <meta name="author" content="Florian Bobo">
@@ -76,10 +76,10 @@
     <link rel="stylesheet" href="style/hardware.css?v=8.3">
     <link rel="stylesheet" href="style/pedagogy-labs.css?v=8.3">
     <link rel="stylesheet" href="style/mirza.css?v=8.3">
-    <link rel="stylesheet" href="style/theme.css?v=9.0">
+    <link rel="stylesheet" href="style/theme.css?v=9.2">
     <link rel="stylesheet" href="style/moe.css?v=8.3">
-    <link rel="stylesheet" href="style/calculator.css?v=1.3">
-    <link rel="stylesheet" href="style/seo-page.css?v=8.5">
+    <link rel="stylesheet" href="style/calculator.css?v=1.4">
+    <link rel="stylesheet" href="style/seo-page.css?v=8.7">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX (non-bloquant + SRI) -->
     <link id="katex-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"></noscript>
@@ -193,173 +193,137 @@
                         <option value="pt">PT</option>
                     </select>
                 </div>
-                <button type="button" id="nav-mobile-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="nav-mobile-drawer" aria-label="Ouvrir le menu">
-                    <span></span><span></span><span></span>
-                </button>
             </div>
         </nav>
 
-        <div id="nav-mobile-drawer" class="nav-mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu de navigation" hidden>
-            <div class="nav-drawer-head">
-                <span class="nav-brand">iaops<span>.fr</span></span>
-                <button type="button" id="nav-drawer-close" class="nav-drawer-close" aria-label="Fermer le menu">&times;</button>
-            </div>
-            <div class="nav-drawer-section">
-                <div class="nav-drawer-label">Navigation</div>
-                <a href="#home" class="nav-drawer-link">Accueil</a>
-                <a href="#educational" class="nav-drawer-link">Cours (26)</a>
-                <a href="notes/index.html" class="nav-drawer-link">Field Notes</a>
-                <a href="#projects" class="nav-drawer-link">Projets</a>
-                <a href="#about" class="nav-drawer-link">À propos</a>
-                <a href="#digital-twin" class="nav-drawer-link">Jumeau IA</a>
-            </div>
-            <div class="nav-drawer-section">
-                <div class="nav-drawer-label">Labos &amp; Outils</div>
-                <a href="#llm-calculator" class="nav-drawer-link">
-                    <strong>Sizing, Roofline &amp; TCO</strong>
-                    <span>VRAM, multi-GPU, KV-cache &amp; FinOps</span>
-                </a>
-                <a href="#mlp-studio" class="nav-drawer-link">
-                    <strong>MLP Studio</strong>
-                    <span>Réseau de neurones from scratch</span>
-                </a>
-                <a href="#hardware-lab" class="nav-drawer-link">
-                    <strong>CPU vs GPU</strong>
-                    <span>Parallélisme SIMT vs séquentiel</span>
-                </a>
-                <a href="#moe-on-premise" class="nav-drawer-link">
-                    <strong>MoE On Premise</strong>
-                    <span>Mistral 5 Nano 95B sur 8 Go VRAM</span>
-                </a>
-            </div>
-            <div class="nav-drawer-footer">
-                <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                <a href="books/iaops-manuel-fr.pdf" data-book-pdf="true" target="_blank" rel="noopener noreferrer">Manuel PDF ↗</a>
-            </div>
-        </div>
-
         <div class="content-wrapper">
             <section id="home" class="tab-content active">
-                <div class="glass-panel home-panel home-editorial">
-                    <header class="ed-header">
-                        <span class="ed-eyebrow">iaops.fr · Ingénierie IA, GPU &amp; MLOps</span>
-                        <h1 class="ed-title">IA appliquée, de la physique GPU à la production.</h1>
-                        <p class="ed-lead">Laboratoire technique indépendant : calculateurs de dimensionnement matériel, simulateurs temps réel, benchmarks d'inférence locale et 26 cours first-principles traduits en 8 langues.</p>
-                        <div class="ed-actions">
-                            <a href="#llm-calculator" class="ed-action-primary">Calculateur Sizing &amp; TCO <span aria-hidden="true">→</span></a>
+                <div class="glass-panel home-panel home-cockpit">
+                    <header class="hc-header">
+                        <div class="hc-eyebrow"><span class="hc-live-dot" aria-hidden="true"></span>iaops.fr · Laboratoire IA, GPU &amp; MLOps</div>
+                        <h1 class="hc-title">Comprendre, dimensionner et exécuter l'IA en local.</h1>
+                        <p class="hc-lead">Un portail technique interactif : simulez votre VRAM et votre TCO, testez des architectures neuronales et GPU en temps réel, parcourez 26 cours d'ingénierie ou interrogez le Jumeau IA.</p>
+                        <div class="hc-actions">
+                            <a href="#llm-calculator" class="ed-action-primary">Ouvrir le Sizing &amp; TCO <span aria-hidden="true">→</span></a>
+                            <a href="#digital-twin" class="hc-action-secondary">Interroger le Jumeau IA</a>
                             <a href="#educational" class="ed-action-link">26 cours</a>
-                            <a href="#digital-twin" class="ed-action-link">Jumeau IA</a>
-                            <a href="#about" class="ed-action-link">À propos</a>
                             <a href="books/iaops-manuel-fr.pdf" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="ed-action-link">Manuel PDF (82 p.)</a>
                         </div>
                     </header>
 
-                    <div class="ed-index">
-                        <section class="ed-group" aria-labelledby="ed-group-systems">
-                            <h2 id="ed-group-systems" class="ed-group-label">Systèmes &amp; Benchmarks</h2>
-                            <a href="#projects" class="ed-row">
-                                <span class="ed-tag">OPEN SOURCE</span>
-                                <span class="ed-row-body">
-                                    <strong>Mirza &amp; Mirza.local</strong>
-                                    <span>Assistant vocal agentique 100 % local (&lt; 200 ms ASR) et station d'inférence headless.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
-                            </a>
-                            <a href="#moe-on-premise" class="ed-row">
-                                <span class="ed-tag">31,7 TOK/S</span>
-                                <span class="ed-row-body">
-                                    <strong>MoE 95B sur 8 Go VRAM</strong>
-                                    <span>Mistral 5 Nano exécuté hors ligne par offload d'experts froids sur RAM.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
-                            </a>
-                            <a href="notes/gpu-as-a-service-multitenant-k8s.html" class="ed-row">
-                                <span class="ed-tag">K8S &amp; GPU</span>
-                                <span class="ed-row-body">
-                                    <strong>Partager un GPU sur Kubernetes</strong>
-                                    <span>Arbitrage MIG vs time-slicing vs MPS et métriques DCGM/Prometheus.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
-                            </a>
-                        </section>
+                    <div class="home-telemetry-strip" aria-label="Vue d'ensemble de la plateforme">
+                        <div class="hts-item"><span>LABOS TEMPS RÉEL</span><strong>4 outils</strong></div>
+                        <div class="hts-item"><span>RÉFÉRENTIEL</span><strong>26 cours · 8 lang</strong></div>
+                        <div class="hts-item"><span>GRAPHRAG</span><strong>72 nœuds · 100 liens</strong></div>
+                        <div class="hts-item"><span>BENCHMARK LOCAL</span><strong>31,7 tok/s · 8 Go</strong></div>
+                    </div>
 
-                        <section class="ed-group" aria-labelledby="ed-group-labs">
-                            <h2 id="ed-group-labs" class="ed-group-label">Labos &amp; Outils</h2>
-                            <a href="#llm-calculator" class="ed-row">
-                                <span class="ed-tag">SIZING &amp; TCO</span>
-                                <span class="ed-row-body">
-                                    <strong>Calculateur LLM, Roofline &amp; FinOps</strong>
-                                    <span>19 modèles + custom, 18 GPUs composables (1× à 16×), KV-cache FP16/FP8 et TCO 3 voies.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
+                    <div class="hc-section">
+                        <div class="hc-section-head">
+                            <h2>01 · Labos &amp; Simulateurs interactifs</h2>
+                            <span>Exécution directe dans le navigateur</span>
+                        </div>
+                        <div class="home-tech-grid">
+                            <a href="#llm-calculator" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">SIZING &amp; TCO</span><span class="tc-metric">19 modèles · 18 GPUs</span></div>
+                                <h3>Calculateur LLM, Roofline &amp; FinOps</h3>
+                                <p>Dimensionnez poids + KV-cache (FP16/FP8), visualisez la courbe Roofline multi-GPU (1× à 16×) et comparez API Cloud, GPU Cloud et On-Prem.</p>
+                                <span class="tc-cta">Lancer le calculateur →</span>
                             </a>
-                            <a href="#mlp-studio" class="ed-row">
-                                <span class="ed-tag">SIMULATEUR</span>
-                                <span class="ed-row-body">
-                                    <strong>MLP Studio</strong>
-                                    <span>Réseau de neurones interactif écrit from scratch avec rétropropagation en direct.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            <a href="#moe-on-premise" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">BENCHMARK MOE</span><span class="tc-metric">31,7 tok/s · 8 Go VRAM</span></div>
+                                <h3>MoE On Premise (95B hors ligne)</h3>
+                                <p>Mistral 5 Nano 95B exécuté localement sur 8 Go de VRAM par offload d'experts froids sur RAM, avec simulateur matériel et mesures réelles.</p>
+                                <span class="tc-cta">Explorer les mesures →</span>
                             </a>
-                            <a href="#hardware-lab" class="ed-row">
-                                <span class="ed-tag">ARCHITECTURE</span>
-                                <span class="ed-row-body">
-                                    <strong>Hardware Lab : CPU vs GPU</strong>
-                                    <span>Comparaison visuelle entre parallélisme SIMT massif et logique séquentielle.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            <a href="#hardware-lab" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">ARCHITECTURE</span><span class="tc-metric">SIMT vs Séquentiel</span></div>
+                                <h3>Hardware Lab : CPU vs GPU</h3>
+                                <p>Simulation visuelle temps réel comparant parallélisme matriciel GEMM, shaders 2D et divergence de warps sur branchements conditionnels.</p>
+                                <span class="tc-cta">Ouvrir le labo →</span>
                             </a>
-                        </section>
+                            <a href="#mlp-studio" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">DEEP LEARNING</span><span class="tc-metric">0 framework · Canvas</span></div>
+                                <h3>MLP Studio (from scratch)</h3>
+                                <p>Construisez et entraînez un réseau de neurones couche par couche en direct : frontières de décision, rétropropagation et courbes de perte.</p>
+                                <span class="tc-cta">Entraîner un modèle →</span>
+                            </a>
+                        </div>
+                    </div>
 
-                        <section class="ed-group" aria-labelledby="ed-group-writing">
-                            <h2 id="ed-group-writing" class="ed-group-label">Écrits &amp; Référentiel</h2>
-                            <a href="#educational" class="ed-row">
-                                <span class="ed-tag">26 COURS · 8 LANG</span>
-                                <span class="ed-row-body">
-                                    <strong>Référentiel IA &amp; MLOps</strong>
-                                    <span>Des probabilités et de la théorie VC jusqu'au KV-cache, aux agents et à la physique GPU.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
+                    <div class="hc-section">
+                        <div class="hc-section-head">
+                            <h2>02 · Jumeau IA, Cours, Projets &amp; Notes</h2>
+                            <span>Connaissances structurées et code open source</span>
+                        </div>
+                        <div class="home-tech-grid">
+                            <a href="#digital-twin" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">GRAPHRAG + SSE</span><span class="tc-metric">Télémétrie live</span></div>
+                                <h3>Jumeau IA &amp; Reasoning Graph</h3>
+                                <p>Dialogue temps réel ancré dans un graphe de connaissances en RAM (&lt; 5 ms), visualiseur interactif et métriques TTFT / tok/s / mWh.</p>
+                                <span class="tc-cta">Ouvrir le chat →</span>
                             </a>
-                            <a href="notes/index.html" class="ed-row">
-                                <span class="ed-tag">3 DOSSIERS</span>
-                                <span class="ed-row-body">
-                                    <strong>Field Notes</strong>
-                                    <span>Notes techniques concises : benchmarks locaux, latence vocale et partage GPU sur Kubernetes.</span>
-                                </span>
-                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            <a href="#educational" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">PÉDAGOGIE</span><span class="tc-metric">26 cours · 18 quiz</span></div>
+                                <h3>Référentiel IA &amp; MLOps</h3>
+                                <p>Des probabilités et de la théorie VC jusqu'au KV-cache, aux serveurs d'inférence, aux agents LLM et à la physique GPU.</p>
+                                <span class="tc-cta">Parcourir les cours →</span>
                             </a>
-                        </section>
+                            <a href="#projects" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">OPEN SOURCE</span><span class="tc-metric">6 projets · GitHub</span></div>
+                                <h3>Mirza, Mirza.local &amp; Outils</h3>
+                                <p>Assistant vocal agentique 100 % local (&lt; 200 ms ASR), station d'inférence headless Metal/Linux, calculateurs et outils CLI.</p>
+                                <span class="tc-cta">Voir les projets →</span>
+                            </a>
+                            <a href="notes/index.html" class="tech-card">
+                                <div class="tc-top"><span class="tc-tag">FIELD NOTES</span><span class="tc-metric">3 dossiers chiffrés</span></div>
+                                <h3>Notes techniques &amp; Benchmarks</h3>
+                                <p>Retours d'expérimentation mesurés : MoE 95B sur laptop 8 Go, budget latence vocale de Mirza et partage GPU sur Kubernetes.</p>
+                                <span class="tc-cta">Lire les notes →</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section id="about" class="tab-content">
-                <div class="glass-panel home-panel about-editorial">
-                    <header class="ed-header">
-                        <span class="ed-eyebrow">iaops.fr · À propos</span>
-                        <h1 class="ed-title">Approche &amp; Contact</h1>
-                        <p class="ed-lead">Ingénieur IA &amp; MLOps basé à Montpellier, ancien enseignant de mathématiques. Ce site rassemble mes expérimentations personnelles, mes outils d'ingénierie et des cours écrits à partir des fondamentaux.</p>
+                <div class="glass-panel home-panel about-cockpit">
+                    <header class="hc-header">
+                        <div class="hc-eyebrow"><span class="hc-live-dot" aria-hidden="true"></span>iaops.fr · À propos &amp; Méthode</div>
+                        <h1 class="hc-title">Ingénierie IA orientée contraintes physiques.</h1>
+                        <p class="hc-lead">Ingénieur IA &amp; MLOps à Montpellier, ancien enseignant de mathématiques. Ce site regroupe mes expérimentations personnelles, des outils de dimensionnement et un référentiel pédagogique libre.</p>
                     </header>
 
-                    <div class="about-blocks">
-                        <section class="about-block">
-                            <h2>Comment je travaille</h2>
-                            <p>Avant d'empiler des abstractions, je regarde les contraintes physiques : bande passante mémoire, taille du KV-cache, latence p95 et coût par million de tokens. Je préfère un script Python typé, testé et mesuré à une stack surdimensionnée.</p>
+                    <div class="about-grid">
+                        <section class="tech-card static-card">
+                            <div class="tc-top"><span class="tc-tag">01 · PRINCIPES</span><span class="tc-metric">First-Principles</span></div>
+                            <h3>Physique matériel avant abstractions</h3>
+                            <p>Avant d'empiler des frameworks, je regarde ce qui limite réellement un système : bande passante mémoire, croissance du KV-cache, latence p95 et coût par million de tokens. Un module Python typé, testé et mesuré vaut toujours mieux qu'une stack surdimensionnée.</p>
                         </section>
 
-                        <section class="about-block">
-                            <h2>Ce que j'explore ici</h2>
-                            <p>Inférence LLM locale et architectures MoE sous contrainte VRAM, assistants vocaux temps réel sur silicium unifié, calcul de dimensionnement matériel (Roofline &amp; TCO) et vulgarisation rigoureuse — 26 cours traduits en 8 langues.</p>
+                        <section class="tech-card static-card">
+                            <div class="tc-top"><span class="tc-tag">02 · RECHERCHE APPLIQUÉE</span><span class="tc-metric">Local &amp; Edge</span></div>
+                            <h3>Inférence locale &amp; outillage</h3>
+                            <p>Exécution de modèles MoE sous contrainte VRAM, assistants vocaux temps réel sur silicium unifié (&lt; 200 ms ASR), modélisation Roofline &amp; TCO et vulgarisation rigoureuse des fondations mathématiques jusqu'à la production.</p>
                         </section>
 
-                        <section class="about-block">
-                            <h2>Contact &amp; échanges</h2>
-                            <p>Pour discuter d'architecture IA, d'inférence locale, de MLOps ou d'un projet open source, vous pouvez passer par LinkedIn, explorer le code sur GitHub ou interroger le Jumeau IA.</p>
+                        <section class="tech-card static-card">
+                            <div class="tc-top"><span class="tc-tag">03 · SPÉCIFICATIONS</span><span class="tc-metric">Stack clé</span></div>
+                            <h3>Boîte à outils technique</h3>
+                            <dl class="about-spec-list">
+                                <div><dt>Langages</dt><dd>Python (typé, Pydantic), Cython, Bash, JS natif</dd></div>
+                                <div><dt>Inférence &amp; GPU</dt><dd>vLLM, llama.cpp, MLX, CUDA, quantification INT4/FP8</dd></div>
+                                <div><dt>Ops &amp; Observabilité</dt><dd>Kubernetes, Docker, Prometheus, Grafana, DCGM</dd></div>
+                            </dl>
+                        </section>
+
+                        <section class="tech-card static-card">
+                            <div class="tc-top"><span class="tc-tag">04 · CONTACT</span><span class="tc-metric">Canaux directs</span></div>
+                            <h3>Échanger ou explorer le code</h3>
+                            <p>Pour discuter d'architecture IA, d'inférence locale, de MLOps ou d'un projet open source, passez directement par l'un de ces canaux :</p>
                             <div class="about-contact-row">
                                 <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer" class="ed-action-primary">LinkedIn ↗</a>
-                                <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer" class="ed-action-link">GitHub ↗</a>
+                                <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer" class="hc-action-secondary">GitHub ↗</a>
                                 <a href="#digital-twin" class="ed-action-link">Jumeau IA →</a>
                             </div>
                         </section>
@@ -1242,7 +1206,64 @@
         </div>
     </div>
 
-    <script defer src="script/i18n.js?v=3.1"></script>
+    <div id="mobile-labs-backdrop" class="mobile-labs-backdrop" hidden></div>
+    <div id="mobile-labs-sheet" class="mobile-labs-sheet" role="dialog" aria-modal="true" aria-label="Labos et outils" hidden>
+        <div class="mls-head">
+            <span>Labos &amp; Outils</span>
+            <button type="button" id="mls-close-btn" class="mls-close" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="mls-grid">
+            <a href="#llm-calculator" class="mls-tile" data-mls-tab="llm-calculator">
+                <strong>Sizing &amp; TCO</strong>
+                <span>VRAM, Roofline, FinOps</span>
+            </a>
+            <a href="#mlp-studio" class="mls-tile" data-mls-tab="mlp-studio">
+                <strong>MLP Studio</strong>
+                <span>Réseau from scratch</span>
+            </a>
+            <a href="#hardware-lab" class="mls-tile" data-mls-tab="hardware-lab">
+                <strong>CPU vs GPU</strong>
+                <span>SIMT vs séquentiel</span>
+            </a>
+            <a href="#moe-on-premise" class="mls-tile" data-mls-tab="moe-on-premise">
+                <strong>MoE On Prem</strong>
+                <span>95B sur 8 Go VRAM</span>
+            </a>
+            <a href="notes/index.html" class="mls-tile">
+                <strong>Field Notes ↗</strong>
+                <span>Mesures &amp; tests</span>
+            </a>
+            <a href="#about" class="mls-tile" data-mls-tab="about">
+                <strong>À propos</strong>
+                <span>Approche &amp; Contact</span>
+            </a>
+        </div>
+    </div>
+
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Navigation mobile">
+        <a href="#home" class="mbn-item active" data-mbn-tab="home">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span>Accueil</span>
+        </a>
+        <a href="#educational" class="mbn-item" data-mbn-tab="educational">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+            <span>Cours</span>
+        </a>
+        <button type="button" id="mbn-labs-btn" class="mbn-item" aria-expanded="false" aria-controls="mobile-labs-sheet">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Labos</span>
+        </button>
+        <a href="#projects" class="mbn-item" data-mbn-tab="projects">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Projets</span>
+        </a>
+        <a href="#digital-twin" class="mbn-item" data-mbn-tab="digital-twin">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Jumeau IA</span>
+        </a>
+    </nav>
+
+    <script defer src="script/i18n.js?v=3.2"></script>
     <script defer src="script/reasoning-graph.js?v=2.0"></script>
     <script defer src="script/command-palette.js?v=1.1"></script>
     <script defer src="script/digital-twin.js?v=6.1"></script>
@@ -1253,7 +1274,7 @@
     <script defer src="script/llm-calculator.js?v=1.2"></script>
     <script defer src="script/moe-on-premise.js?v=5.2"></script>
     <script type="module" src="script/mlp/app.js?v=5.0"></script>
-    <script defer src="script/main.js?v=4.4"></script>
+    <script defer src="script/main.js?v=4.6"></script>
     <script defer src="script/mirza-widget.js?v=4.0"></script>
 </body>
 

@@ -24,15 +24,15 @@
     align-items: center;
     gap: 6px;
     font-family: var(--font-tech);
-    font-size: 0.68rem;
-    letter-spacing: 1.5px;
+    font-size: 0.78rem;
+    letter-spacing: 1.3px;
     color: var(--accent-teal);
     text-transform: uppercase;
     margin-bottom: 8px;
 }
 
 .calc-header h1 {
-    font-size: 1.85rem;
+    font-size: 1.9rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: #f8fafc;
@@ -41,11 +41,11 @@
 }
 
 .calc-lead {
-    font-size: 0.9rem;
-    color: #94a3b8;
+    font-size: 0.96rem;
+    color: #cbd5e1;
     margin: 0;
-    max-width: 66ch;
-    line-height: 1.5;
+    max-width: 68ch;
+    line-height: 1.55;
 }
 
 .calc-header-actions {
@@ -559,9 +559,9 @@
 .calc-kpi span {
     display: block;
     font-family: var(--font-tech);
-    font-size: 0.62rem;
-    letter-spacing: 0.7px;
-    color: #94a3b8;
+    font-size: 0.74rem;
+    letter-spacing: 0.5px;
+    color: #b4c0d2;
     text-transform: uppercase;
     margin-bottom: 6px;
 }
@@ -569,7 +569,7 @@
 .calc-kpi strong {
     display: block;
     font-family: var(--font-tech);
-    font-size: 1.12rem;
+    font-size: 1.18rem;
     font-weight: 700;
     color: #f8fafc;
     font-variant-numeric: tabular-nums;
@@ -581,15 +581,15 @@
 
 .calc-kpi strong em {
     font-style: normal;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 500;
-    color: #94a3b8;
+    color: #b4c0d2;
 }
 
 .calc-kpi small {
     display: block;
-    font-size: 0.68rem;
-    color: #8792a6;
+    font-size: 0.78rem;
+    color: #a8b5c9;
     margin-top: 5px;
     white-space: nowrap;
     overflow: hidden;

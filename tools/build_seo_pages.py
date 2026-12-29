@@ -79,7 +79,7 @@ def rewrite_course_html(content: str, valid_ids: set[str]) -> str:
 
 
 def head_common(title: str, description: str, canonical: str, prefix: str, css_files: list[str], og_type: str, json_ld: dict, include_katex: bool = True, og_tag: str = "IAOPS.FR · COURS", og_metric: str = "26 cours · First-Principles") -> str:
-    css_links = "\n    ".join(f'<link rel="stylesheet" href="{prefix}style/{f}?v=9.0">' for f in css_files)
+    css_links = "\n    ".join(f'<link rel="stylesheet" href="{prefix}style/{f}?v=9.2">' for f in css_files)
     og_img = f"{BASE_URL}/api/og?title={quote(title)}&tag={quote(og_tag)}&metric={quote(og_metric)}"
     katex_block = ""
     if include_katex:
@@ -91,7 +91,7 @@ def head_common(title: str, description: str, canonical: str, prefix: str, css_f
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description, quote=True)}">
     <meta name="author" content="Florian Bobo">
@@ -130,28 +130,36 @@ def topbar_html(prefix: str) -> str:
     <a href="{prefix}" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="{prefix}">Accueil</a>
-        <a href="{prefix}cours/index.html">Cours</a>
+        <a href="{prefix}#educational">Cours</a>
         <a href="{prefix}notes/index.html">Field Notes</a>
-        <a href="{prefix}#llm-calculator">Sizing &amp; TCO</a>
+        <a href="{prefix}#llm-calculator">Labos</a>
         <a href="{prefix}#projects">Projets</a>
+        <a href="{prefix}#about">À propos</a>
         <a href="{prefix}#digital-twin">Jumeau IA</a>
     </nav>
-    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
-        <span></span><span></span><span></span>
-    </button>
 </header>
-<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
-    <a href="{prefix}">Accueil</a>
-    <a href="{prefix}cours/index.html">Cours (26)</a>
-    <a href="{prefix}notes/index.html">Field Notes</a>
-    <a href="{prefix}#llm-calculator">Sizing, Roofline &amp; TCO</a>
-    <a href="{prefix}#mlp-studio">MLP Studio</a>
-    <a href="{prefix}#hardware-lab">CPU vs GPU</a>
-    <a href="{prefix}moe-on-premise.html">MoE On Premise</a>
-    <a href="{prefix}#projects">Projets</a>
-    <a href="{prefix}#digital-twin">Jumeau IA</a>
-</nav>
-<script>(function(){{var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;function c(){{n.hidden=true;b.classList.remove('is-open');b.setAttribute('aria-expanded','false');}}b.addEventListener('click',function(){{var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));}});n.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',c);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c();}});}})();</script>"""
+<nav class="seo-bottom-nav" aria-label="Navigation mobile">
+    <a href="{prefix}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Accueil</span>
+    </a>
+    <a href="{prefix}#educational" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        <span>Cours</span>
+    </a>
+    <a href="{prefix}notes/index.html">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>Notes</span>
+    </a>
+    <a href="{prefix}#llm-calculator">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+        <span>Sizing</span>
+    </a>
+    <a href="{prefix}#digital-twin">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Jumeau IA</span>
+    </a>
+</nav>"""
 
 
 def footer_html(prefix: str) -> str:
