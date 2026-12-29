@@ -76,9 +76,9 @@
     <link rel="stylesheet" href="style/hardware.css?v=8.3">
     <link rel="stylesheet" href="style/pedagogy-labs.css?v=8.3">
     <link rel="stylesheet" href="style/mirza.css?v=8.3">
-    <link rel="stylesheet" href="style/theme.css?v=8.5">
+    <link rel="stylesheet" href="style/theme.css?v=8.6">
     <link rel="stylesheet" href="style/moe.css?v=8.3">
-    <link rel="stylesheet" href="style/calculator.css?v=1.0">
+    <link rel="stylesheet" href="style/calculator.css?v=1.2">
     <link rel="stylesheet" href="style/seo-page.css?v=8.3">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX (avec SRI) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -142,99 +142,142 @@
     <main id="main-content" class="main-container">
         <nav class="top-nav" aria-label="Navigation principale">
             <a href="#home" class="nav-link active" aria-current="page">Accueil</a>
-            <a href="#digital-twin" class="nav-link" data-module="DigitalTwin">Jumeau Numérique</a>
+            <a href="#digital-twin" class="nav-link" data-module="DigitalTwin">Jumeau IA</a>
             <a href="#projects" class="nav-link" data-module="Projects">Projets</a>
             <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
-            <a href="#mlp-studio" class="nav-link" data-module="MLPStudio">MLP Studio</a>
-            <a href="#hardware-lab" class="nav-link" data-module="HardwareLab">CPU vs GPU</a>
-            <a href="#llm-calculator" class="nav-link" data-module="LlmCalculator">Sizing &amp; TCO</a>
-            <a href="#moe-on-premise" class="nav-link" data-module="MoeOnPremise">MoE On Premise</a>
-            <button type="button" id="cmd-palette-trigger" class="cmd-nav-btn" title="Palette de commande (Ctrl+K)" aria-label="Ouvrir la palette de commande rapide">⌘K</button>
-            <div class="lang-quick-toggle" data-no-i18n>
-                <button type="button" class="lang-quick-btn" data-lang-switch="fr" onclick="window.I18n && I18n.setLanguage('fr')">FR</button>
-                <span aria-hidden="true">/</span>
-                <button type="button" class="lang-quick-btn" data-lang-switch="en" onclick="window.I18n && I18n.setLanguage('en')">EN</button>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link nav-dropdown-trigger" id="nav-labs-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="nav-labs-menu">Labos <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div id="nav-labs-menu" class="nav-dropdown-menu" role="menu">
+                    <a href="#llm-calculator" class="nav-link nav-dropdown-item" data-module="LlmCalculator" role="menuitem">
+                        <strong>Sizing, Roofline &amp; TCO</strong>
+                        <span>VRAM, multi-GPU, KV-cache &amp; FinOps</span>
+                    </a>
+                    <a href="#mlp-studio" class="nav-link nav-dropdown-item" data-module="MLPStudio" role="menuitem">
+                        <strong>MLP Studio</strong>
+                        <span>Réseau de neurones from scratch</span>
+                    </a>
+                    <a href="#hardware-lab" class="nav-link nav-dropdown-item" data-module="HardwareLab" role="menuitem">
+                        <strong>CPU vs GPU</strong>
+                        <span>Parallélisme SIMT vs séquentiel</span>
+                    </a>
+                    <a href="#moe-on-premise" class="nav-link nav-dropdown-item" data-module="MoeOnPremise" role="menuitem">
+                        <strong>MoE On Premise</strong>
+                        <span>Mistral 5 Nano 95B sur 8 Go VRAM</span>
+                    </a>
+                    <div class="nav-dropdown-sep" role="separator"></div>
+                    <a href="notes/index.html" class="nav-dropdown-item nav-dropdown-ext" role="menuitem">
+                        <strong>Field Notes ↗</strong>
+                        <span>Benchmarks &amp; retours terrain</span>
+                    </a>
+                </div>
             </div>
+            <button type="button" id="cmd-palette-trigger" class="cmd-nav-btn" title="Palette de commande (Ctrl+K)" aria-label="Ouvrir la palette de commande rapide">⌘K</button>
             <div class="lang-switcher" data-no-i18n>
-                <label for="language-select" class="lang-label">LANG</label>
+                <label for="language-select" class="lang-label sr-only">Langue</label>
                 <select id="language-select" aria-label="Language / Langue">
-                    <option value="fr">FR · Français</option>
-                    <option value="en">EN · English</option>
-                    <option value="es">ES · Español</option>
-                    <option value="de">DE · Deutsch</option>
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
                     <option value="zh">中文</option>
                     <option value="ja">日本語</option>
-                    <option value="it">IT · Italiano</option>
-                    <option value="pt">PT · Português</option>
+                    <option value="it">IT</option>
+                    <option value="pt">PT</option>
                 </select>
             </div>
         </nav>
 
         <div class="content-wrapper">
             <section id="home" class="tab-content active">
-                <div class="glass-panel home-panel">
-                    <header class="home-hero">
-                        <span class="home-eyebrow">Tech Lead IA &amp; MLOps · Montpellier</span>
-                        <h1 class="home-title">FLORIAN BOBO</h1>
-                        <p class="home-lead">Conception de plateformes GPU multi-tenant, inférence LLM locale et vulgarisation rigoureuse de l'IA appliquée.</p>
-                        <div class="home-cta-row">
-                            <a href="#digital-twin" class="home-btn-primary">Discuter avec mon Jumeau IA →</a>
-                            <a href="#educational" class="home-btn-secondary">Explorer les 26 cours</a>
-                            <a href="books/iaops-manuel-fr.pdf" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="home-btn-ghost">Manuel PDF (82 p.)</a>
+                <div class="glass-panel home-panel home-editorial">
+                    <header class="ed-header">
+                        <span class="ed-eyebrow">Montpellier · Tech Lead IA &amp; MLOps</span>
+                        <h1 class="ed-title">Florian Bobo</h1>
+                        <p class="ed-lead">Je conçois des plateformes GPU multi-tenant et de l'inférence LLM locale sous contrainte matérielle. Pas de buzzwords : de la physique silicium, du code maintenable et des métriques mesurées.</p>
+                        <p class="ed-sublead">Ce site rassemble mes systèmes en production et open source, des calculateurs d'ingénierie et un référentiel de 26 cours traduits en 8 langues.</p>
+                        <div class="ed-actions">
+                            <a href="#digital-twin" class="ed-action-primary">Discuter avec le Jumeau IA <span aria-hidden="true">→</span></a>
+                            <a href="books/iaops-manuel-fr.pdf" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="ed-action-link">Manuel PDF (82 p.)</a>
+                            <a href="notes/index.html" class="ed-action-link">Field Notes</a>
                         </div>
                     </header>
 
-                    <div class="home-bento-grid">
-                        <a href="#moe-on-premise" class="bento-card bento-accent-teal">
-                            <span class="bento-badge">BENCHMARK LOCAL</span>
-                            <div class="bento-metric">31,7 tok/s</div>
-                            <h3>MoE On Premise</h3>
-                            <p>Mistral 5 Nano (95B paramètres) exécuté hors ligne sur 8 Go de VRAM, avec simulateur matériel.</p>
-                            <span class="bento-link">Voir les mesures →</span>
-                        </a>
+                    <div class="ed-index">
+                        <section class="ed-group" aria-labelledby="ed-group-systems">
+                            <h2 id="ed-group-systems" class="ed-group-label">Systèmes &amp; Projets</h2>
+                            <a href="#projects" class="ed-row">
+                                <span class="ed-tag">OPEN SOURCE</span>
+                                <span class="ed-row-body">
+                                    <strong>Mirza &amp; Mirza.local</strong>
+                                    <span>Assistant vocal agentique 100 % local (&lt; 200 ms ASR) et station d'inférence headless.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="#moe-on-premise" class="ed-row">
+                                <span class="ed-tag">31,7 TOK/S</span>
+                                <span class="ed-row-body">
+                                    <strong>MoE 95B sur 8 Go VRAM</strong>
+                                    <span>Mistral 5 Nano exécuté hors ligne par offload d'experts froids sur RAM.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="notes/gpu-as-a-service-k8s.html" class="ed-row">
+                                <span class="ed-tag">INFRA</span>
+                                <span class="ed-row-body">
+                                    <strong>Plateforme GPU multi-tenant</strong>
+                                    <span>Orchestration Kubernetes / OpenShift, quotas, isolation et observabilité.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </section>
 
-                        <a href="#educational" class="bento-card bento-accent-violet">
-                            <span class="bento-badge">PÉDAGOGIE</span>
-                            <div class="bento-metric">26 cours · 8 langues</div>
-                            <h3>Référentiel &amp; Manuel PDF</h3>
-                            <p>Des probabilités et de la théorie VC jusqu'au KV Cache, aux agents LLM et à la physique GPU.</p>
-                            <span class="bento-link">Ouvrir les cours →</span>
-                        </a>
+                        <section class="ed-group" aria-labelledby="ed-group-labs">
+                            <h2 id="ed-group-labs" class="ed-group-label">Labos &amp; Outils</h2>
+                            <a href="#llm-calculator" class="ed-row">
+                                <span class="ed-tag">SIZING &amp; TCO</span>
+                                <span class="ed-row-body">
+                                    <strong>Calculateur LLM, Roofline &amp; FinOps</strong>
+                                    <span>20+ modèles, 18+ GPUs composables (1× à 16×), KV-cache FP16/FP8 et TCO 3 voies.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="#mlp-studio" class="ed-row">
+                                <span class="ed-tag">SIMULATEUR</span>
+                                <span class="ed-row-body">
+                                    <strong>MLP Studio</strong>
+                                    <span>Réseau de neurones interactif écrit from scratch avec rétropropagation en direct.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="#hardware-lab" class="ed-row">
+                                <span class="ed-tag">ARCHITECTURE</span>
+                                <span class="ed-row-body">
+                                    <strong>Hardware Lab : CPU vs GPU</strong>
+                                    <span>Comparaison visuelle entre parallélisme SIMT massif et logique séquentielle.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </section>
 
-                        <div class="bento-card bento-accent-amber">
-                            <span class="bento-badge">LABOS INTERACTIFS</span>
-                            <div class="bento-metric">Temps réel</div>
-                            <h3>MLP Studio &amp; CPU vs GPU</h3>
-                            <p>Un réseau de neurones écrit from scratch et un comparateur visuel de parallélisme matériel.</p>
-                            <div class="bento-inline-links">
-                                <a href="#mlp-studio">MLP Studio →</a>
-                                <a href="#hardware-lab">CPU vs GPU →</a>
-                            </div>
-                        </div>
-
-                        <a href="#projects" class="bento-card bento-accent-green">
-                            <span class="bento-badge">OPEN SOURCE</span>
-                            <div class="bento-metric">6 projets</div>
-                            <h3>Mirza, Mirza.local &amp; MLOps</h3>
-                            <p>Assistant vocal agentique 100 % local (&lt; 200 ms ASR), station d'inférence headless et outils GPU.</p>
-                            <span class="bento-link">Explorer les projets →</span>
-                        </a>
-
-                        <a href="notes/index.html" class="bento-card bento-accent-teal">
-                            <span class="bento-badge">FIELD NOTES</span>
-                            <div class="bento-metric">3 dossiers</div>
-                            <h3>Benchmarks &amp; Retours terrain</h3>
-                            <p>MoE 95B sur 8 Go VRAM, budget latence &lt; 200 ms de Mirza et design GPU-as-a-Service multi-tenant.</p>
-                            <span class="bento-link">Lire les Field Notes →</span>
-                        </a>
-
-                        <a href="#llm-calculator" class="bento-card bento-accent-violet">
-                            <span class="bento-badge">OUTIL PARTAGEABLE</span>
-                            <div class="bento-metric">Roofline &amp; TCO</div>
-                            <h3>Calculateur LLM Sizing</h3>
-                            <p>VRAM (poids + KV-cache), courbe Roofline log-log, kWh mensuels et seuil de rentabilité Cloud vs On-Prem.</p>
-                            <span class="bento-link">Ouvrir le calculateur →</span>
-                        </a>
+                        <section class="ed-group" aria-labelledby="ed-group-writing">
+                            <h2 id="ed-group-writing" class="ed-group-label">Écrits &amp; Cours</h2>
+                            <a href="#educational" class="ed-row">
+                                <span class="ed-tag">26 COURS · 8 LANG</span>
+                                <span class="ed-row-body">
+                                    <strong>Référentiel IA &amp; MLOps</strong>
+                                    <span>Des probabilités et de la théorie VC jusqu'au KV-cache, aux agents et à la physique GPU.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="notes/index.html" class="ed-row">
+                                <span class="ed-tag">3 DOSSIERS</span>
+                                <span class="ed-row-body">
+                                    <strong>Field Notes</strong>
+                                    <span>Notes techniques concises : benchmarks locaux, latence vocale et design GPU-as-a-Service.</span>
+                                </span>
+                                <span class="ed-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </section>
                     </div>
 
                     <div id="home-career" class="home-career-section" aria-live="polite"></div>
@@ -544,9 +587,9 @@
                 <div class="glass-panel calc-panel">
                     <header class="calc-header">
                         <div>
-                            <span class="calc-eyebrow">OUTIL D'INGÉNIERIE · URL PARTAGEABLE</span>
-                            <h1>LLM Sizing, Roofline &amp; FinOps</h1>
-                            <p class="calc-lead">Dimensionnez votre VRAM (poids + KV-cache GQA), visualisez le régime Roofline (memory-bound vs compute-bound) et comparez le coût mensuel Cloud API vs On-Prem.</p>
+                            <span class="calc-eyebrow">INGÉNIERIE SYSTÈME · URL PARTAGEABLE</span>
+                            <h1>LLM Sizing, Roofline &amp; TCO</h1>
+                            <p class="calc-lead">Dimensionnement universel (20+ modèles Dense/MoE ou custom, 18+ GPUs composables 1× à 16×, KV-cache séparé), régime Roofline et comparatif TCO 3 voies : API Cloud, GPU Cloud et On-Prem.</p>
                         </div>
                         <div class="calc-header-actions">
                             <button type="button" id="calc-share-btn" class="share-pill-btn">Partager cette config ↗</button>
@@ -1124,10 +1167,10 @@
     <script defer src="script/pedagogy-interactive.js?v=3.0"></script>
     <script defer src="script/educational.js?v=8.0"></script>
     <script defer src="script/hardware-lab.js?v=4.1"></script>
-    <script defer src="script/llm-calculator.js?v=1.0"></script>
+    <script defer src="script/llm-calculator.js?v=1.2"></script>
     <script defer src="script/moe-on-premise.js?v=5.2"></script>
     <script type="module" src="script/mlp/app.js?v=5.0"></script>
-    <script defer src="script/main.js?v=4.0"></script>
+    <script defer src="script/main.js?v=4.1"></script>
     <script defer src="script/mirza-widget.js?v=4.0"></script>
 </body>
 

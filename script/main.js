@@ -17,10 +17,58 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 3. Charger la configuration
     await loadGlobalConfig();
 
-    // 4. Gérer le routing
+    // 4. Gérer le menu déroulant Labos & le routing
+    initNavDropdown();
     handleRouting();
     window.addEventListener('hashchange', handleRouting);
 });
+
+let closeLabsMenu = () => {};
+
+function initNavDropdown() {
+    const trigger = document.getElementById('nav-labs-trigger');
+    const menu = document.getElementById('nav-labs-menu');
+    if (!trigger || !menu) return;
+
+    const positionMenu = () => {
+        const rect = trigger.getBoundingClientRect();
+        const menuW = Math.min(280, window.innerWidth - 24);
+        const left = Math.max(12, Math.min(rect.left, window.innerWidth - menuW - 12));
+        const top = rect.bottom + 8;
+        menu.style.width = `${menuW}px`;
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
+    };
+
+    const close = () => {
+        menu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+    };
+    closeLabsMenu = close;
+
+    trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !menu.classList.contains('open');
+        if (willOpen) {
+            positionMenu();
+            menu.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+        } else {
+            close();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && e.target !== trigger) close();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+    });
+    window.addEventListener('resize', () => {
+        if (menu.classList.contains('open')) positionMenu();
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+}
 
 async function loadGlobalConfig() {
     try {
@@ -48,7 +96,9 @@ async function loadGlobalConfig() {
 }
 
 function handleRouting() {
-    const rawHash = window.location.hash.substring(1) || 'home';
+    const rawHashFull = window.location.hash.substring(1) || 'home';
+    const qIdx = rawHashFull.indexOf('?');
+    const rawHash = qIdx === -1 ? rawHashFull : rawHashFull.slice(0, qIdx);
     const slashIdx = rawHash.indexOf('/');
     let hash = slashIdx === -1 ? rawHash : rawHash.slice(0, slashIdx);
     const subId = slashIdx === -1 ? '' : decodeURIComponent(rawHash.slice(slashIdx + 1));
@@ -70,6 +120,12 @@ function handleRouting() {
         el.removeAttribute('aria-current');
     });
     const activeLink = document.querySelector(`.nav-link[href="#${hash}"]`);
+    const labsTrigger = document.getElementById('nav-labs-trigger');
+    const labsMenu = document.getElementById('nav-labs-menu');
+    closeLabsMenu();
+    if (labsTrigger && labsMenu) {
+        labsTrigger.classList.toggle('active', Boolean(activeLink && labsMenu.contains(activeLink)));
+    }
 
     if (activeLink) {
         activeLink.classList.add('active');
