@@ -23,22 +23,31 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.1 LLM路由器", "description": "调用一个包含数千亿个参数的巨型模型来回复“你好”或从电子邮件中提取日期就像开自卸卡车去取面包：速度慢、成本高且耗能。相反，非常小的模型将无法解决复杂的推理问题。这就是 法学硕士路由器 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/llm_router.html"}</script>
     <link rel="stylesheet" href="../../style/core.css?v=8.4">
     <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
-    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.5">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
-        <nav class="seo-topbar-links">
+        <a href="../../?lang=zh" class="seo-brand">iaops<span>.fr</span></a>
+        <nav class="seo-topbar-links" aria-label="Navigation">
             <a href="../../?lang=zh">首页</a>
-            <a href="index.html">课程 (26)</a>
+            <a href="index.html" class="active">课程 (26)</a>
             <a href="../../notes/index.html">Field Notes</a>
             <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
             <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
         </nav>
+        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
+    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
+        <a href="../../?lang=zh">首页</a>
+        <a href="index.html" class="active">课程 (26)</a>
+        <a href="../../notes/index.html">Field Notes</a>
+        <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+    </nav>
+    <script>(function(){var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});})();</script>
     <main class="seo-container">
         <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>5.1 LLM路由器</span></nav>
         <article class="seo-article glass-panel">

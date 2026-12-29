@@ -17,13 +17,58 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 3. Charger la configuration
     await loadGlobalConfig();
 
-    // 4. Gérer le menu déroulant Labos & le routing
+    // 4. Gérer le menu déroulant Labos, le tiroir mobile & le routing
     initNavDropdown();
+    initMobileNav();
     handleRouting();
     window.addEventListener('hashchange', handleRouting);
 });
 
 let closeLabsMenu = () => {};
+let closeMobileNav = () => {};
+
+function initMobileNav() {
+    const toggle = document.getElementById('nav-mobile-toggle');
+    const drawer = document.getElementById('nav-mobile-drawer');
+    if (!toggle || !drawer) return;
+
+    const close = () => {
+        drawer.hidden = true;
+        drawer.classList.remove('open');
+        toggle.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Ouvrir le menu');
+    };
+    closeMobileNav = close;
+
+    toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = drawer.hidden;
+        if (willOpen) {
+            closeLabsMenu();
+            drawer.hidden = false;
+            drawer.classList.add('open');
+            toggle.classList.add('is-open');
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', 'Fermer le menu');
+        } else {
+            close();
+        }
+    });
+
+    drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) close();
+    });
+    const closeBtn = document.getElementById('nav-drawer-close');
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900 && !drawer.hidden) close();
+    });
+}
 
 function initNavDropdown() {
     const trigger = document.getElementById('nav-labs-trigger');
@@ -123,9 +168,14 @@ function handleRouting() {
     const labsTrigger = document.getElementById('nav-labs-trigger');
     const labsMenu = document.getElementById('nav-labs-menu');
     closeLabsMenu();
+    closeMobileNav();
     if (labsTrigger && labsMenu) {
         labsTrigger.classList.toggle('active', Boolean(activeLink && labsMenu.contains(activeLink)));
     }
+    document.querySelectorAll('#nav-mobile-drawer .nav-drawer-link').forEach(el => {
+        const href = el.getAttribute('href') || '';
+        el.classList.toggle('active', href === `#${hash}`);
+    });
 
     if (activeLink) {
         activeLink.classList.add('active');

@@ -3,65 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Field Notes &amp; Benchmarks IA / MLOps | IAOps</title>
+    <title>Field Notes &amp; Benchmarks | iaops.fr</title>
     <meta name="description" content="Retours d&#x27;expérience chiffrés : MoE sur 8 Go VRAM, latence Voice Agent local Mirza, GPU-as-a-Service multi-tenant.">
     <meta name="author" content="Florian Bobo">
-    <meta name="theme-color" content="#070a10">
+    <meta name="theme-color" content="#090b10">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="canonical" href="https://www.iaops.fr/notes/index.html">
-    <link rel="alternate" type="application/rss+xml" title="IAOps.fr RSS" href="../feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="iaops.fr RSS" href="../feed.xml">
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:site_name" content="iaops.fr">
     <meta property="og:url" content="https://www.iaops.fr/notes/index.html">
-    <meta property="og:title" content="Field Notes &amp; Benchmarks IA / MLOps">
+    <meta property="og:title" content="Field Notes &amp; Benchmarks">
     <meta property="og:description" content="Retours d&#x27;expérience chiffrés : MoE sur 8 Go VRAM, latence Voice Agent local Mirza, GPU-as-a-Service multi-tenant.">
-    <meta property="og:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks%20IA%20/%20MLOps&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks%20IA%20/%20MLOps&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Field Notes & Benchmarks — IAOps", "url": "https://www.iaops.fr/notes/index.html"}</script>
+    <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Field Notes & Benchmarks — iaops.fr", "url": "https://www.iaops.fr/notes/index.html"}</script>
     <link rel="stylesheet" href="../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.5">
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <a href="../" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="../">Accueil</a>
-        <a href="../notes/index.html">Field Notes</a>
-        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../cours/index.html">Cours</a>
+        <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
         <a href="../#llm-calculator">Sizing &amp; TCO</a>
-        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#projects">Projets</a>
+        <a href="../#digital-twin">Jumeau IA</a>
     </nav>
+    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
+<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
+    <a href="../">Accueil</a>
+    <a href="../cours/index.html">Cours (26)</a>
+    <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
+    <a href="../#llm-calculator">Sizing, Roofline &amp; TCO</a>
+    <a href="../#mlp-studio">MLP Studio</a>
+    <a href="../#hardware-lab">CPU vs GPU</a>
+    <a href="../moe-on-premise.html">MoE On Premise</a>
+    <a href="../#projects">Projets</a>
+    <a href="../#digital-twin">Jumeau IA</a>
+</nav>
     <main class="seo-container">
-        <nav class="seo-breadcrumb"><a href="../">Accueil</a><span>/</span><span>Field Notes &amp; Benchmarks</span></nav>
-        <div class="seo-catalog-header">
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span><span>Field Notes</span></nav>
+        <header class="fn-header">
+            <span class="fn-eyebrow">iaops.fr · Retours terrain &amp; mesures</span>
             <h1>Field Notes &amp; Benchmarks</h1>
-            <p>Dossiers techniques chiffrés issus de mesures réelles : inférence locale, budgets latence et architectures MLOps de production.</p>
-        </div>
-        <div class="home-bento-grid"><a href="gpu-as-a-service-multitenant-k8s.html" class="bento-card bento-accent-teal" style="text-decoration:none;">
-            <span class="bento-badge">FIELD NOTE · MLOPS &amp; INFRA · 2026-12-29</span>
-            <div class="bento-metric" style="font-size:1.15rem;">Multi-tenant · MIG vs Time-Slicing · FinOps</div>
-            <h3>Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift</h3>
+            <p class="fn-lead">Dossiers techniques chiffrés issus de mesures réelles : inférence locale, budgets latence et architectures MLOps de production.</p>
+        </header>
+        <div class="fn-list"><a href="gpu-as-a-service-multitenant-k8s.html" class="fn-item">
+            <div class="fn-item-meta">
+                <span>FIELD NOTE · MLOPS &amp; INFRA · 2026-12-29</span>
+                <span class="fn-metric-pill">Multi-tenant · MIG vs Time-Slicing · FinOps</span>
+            </div>
+            <h2>Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift</h2>
             <p>Retours d&#x27;ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d&#x27;observabilité DCGM/Prometheus.</p>
-            <span class="bento-link">Lire le dossier (6 min) →</span>
-        </a><a href="mirza-voice-agent-latency-budget.html" class="bento-card bento-accent-teal" style="text-decoration:none;">
-            <span class="bento-badge">FIELD NOTE · VOICE AI &amp; EDGE · 2026-12-28</span>
-            <div class="bento-metric" style="font-size:1.15rem;">&lt; 200 ms ASR · 28–34 tok/s · ~9 Go VRAM</div>
-            <h3>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</h3>
+            <div class="fn-item-foot">
+                <div class="fn-tags"><span class="fn-tag">Kubernetes</span><span class="fn-tag">Run:AI</span><span class="fn-tag">MIG</span><span class="fn-tag">FinOps</span></div>
+                <span class="fn-read-link">Lire le dossier (6 min) →</span>
+            </div>
+        </a><a href="mirza-voice-agent-latency-budget.html" class="fn-item">
+            <div class="fn-item-meta">
+                <span>FIELD NOTE · VOICE AI &amp; EDGE · 2026-12-28</span>
+                <span class="fn-metric-pill">&lt; 200 ms ASR · 28–34 tok/s · ~9 Go VRAM</span>
+            </div>
+            <h2>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</h2>
             <p>Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.</p>
-            <span class="bento-link">Lire le dossier (5 min) →</span>
-        </a><a href="mistral-5-nano-95b-laptop-8gb.html" class="bento-card bento-accent-teal" style="text-decoration:none;">
-            <span class="bento-badge">FIELD NOTE · BENCHMARK LOCAL · 2026-12-27</span>
-            <div class="bento-metric" style="font-size:1.15rem;">31,7 tok/s · 7 % actifs · 8 Go VRAM</div>
-            <h3>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</h3>
+            <div class="fn-item-foot">
+                <div class="fn-tags"><span class="fn-tag">Voice Agent</span><span class="fn-tag">MLX</span><span class="fn-tag">Apple Silicon</span><span class="fn-tag">RAG</span></div>
+                <span class="fn-read-link">Lire le dossier (5 min) →</span>
+            </div>
+        </a><a href="mistral-5-nano-95b-laptop-8gb.html" class="fn-item">
+            <div class="fn-item-meta">
+                <span>FIELD NOTE · BENCHMARK LOCAL · 2026-12-27</span>
+                <span class="fn-metric-pill">31,7 tok/s · 7 % actifs · 8 Go VRAM</span>
+            </div>
+            <h2>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</h2>
             <p>Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</p>
-            <span class="bento-link">Lire le dossier (6 min) →</span>
+            <div class="fn-item-foot">
+                <div class="fn-tags"><span class="fn-tag">MoE</span><span class="fn-tag">VRAM</span><span class="fn-tag">PCIe</span><span class="fn-tag">On-Prem</span></div>
+                <span class="fn-read-link">Lire le dossier (6 min) →</span>
+            </div>
         </a></div>
-        <footer class="seo-footer"><p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a></p></footer>
+        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a> · <a href="../cours/index.html">Cours (26)</a> · <a href="../#llm-calculator">Sizing &amp; TCO</a></p></footer>
     </main>
+    <script>
+(function(){
+  var btn=document.getElementById('seo-menu-toggle'),nav=document.getElementById('seo-mobile-nav');
+  if(!btn||!nav)return;
+  function close(){nav.hidden=true;btn.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(){
+    var open=nav.hidden;
+    nav.hidden=!open;
+    btn.classList.toggle('is-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>

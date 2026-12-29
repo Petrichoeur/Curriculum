@@ -79,7 +79,7 @@ def rewrite_course_html(content: str, valid_ids: set[str]) -> str:
 
 
 def head_common(title: str, description: str, canonical: str, prefix: str, css_files: list[str], og_type: str, json_ld: dict, include_katex: bool = True) -> str:
-    css_links = "\n    ".join(f'<link rel="stylesheet" href="{prefix}style/{f}?v=8.1">' for f in css_files)
+    css_links = "\n    ".join(f'<link rel="stylesheet" href="{prefix}style/{f}?v=8.8">' for f in css_files)
     katex_block = ""
     if include_katex:
         katex_block = f"""
@@ -124,20 +124,36 @@ def head_common(title: str, description: str, canonical: str, prefix: str, css_f
 
 def topbar_html(prefix: str) -> str:
     return f"""<header class="seo-topbar">
-    <a href="{prefix}" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <a href="{prefix}" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="{prefix}">Accueil</a>
-        <a href="{prefix}cours/index.html">Cours (26)</a>
-        <a href="{prefix}moe-on-premise.html">MoE On Premise</a>
-        <a href="{prefix}#mlp-studio">MLP Studio</a>
-        <a href="{prefix}#hardware-lab">CPU vs GPU</a>
+        <a href="{prefix}cours/index.html">Cours</a>
+        <a href="{prefix}notes/index.html">Field Notes</a>
+        <a href="{prefix}#llm-calculator">Sizing &amp; TCO</a>
+        <a href="{prefix}#projects">Projets</a>
+        <a href="{prefix}#digital-twin">Jumeau IA</a>
     </nav>
-</header>"""
+    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
+    <a href="{prefix}">Accueil</a>
+    <a href="{prefix}cours/index.html">Cours (26)</a>
+    <a href="{prefix}notes/index.html">Field Notes</a>
+    <a href="{prefix}#llm-calculator">Sizing, Roofline &amp; TCO</a>
+    <a href="{prefix}#mlp-studio">MLP Studio</a>
+    <a href="{prefix}#hardware-lab">CPU vs GPU</a>
+    <a href="{prefix}moe-on-premise.html">MoE On Premise</a>
+    <a href="{prefix}#projects">Projets</a>
+    <a href="{prefix}#digital-twin">Jumeau IA</a>
+</nav>
+<script>(function(){{var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;function c(){{n.hidden=true;b.classList.remove('is-open');b.setAttribute('aria-expanded','false');}}b.addEventListener('click',function(){{var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));}});n.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',c);}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c();}});}})();</script>"""
 
 
 def footer_html(prefix: str) -> str:
     return f"""<footer class="seo-footer">
-    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="{prefix}">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{prefix}books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a></p>
+    <p><a href="{prefix}">iaops.fr</a> · <a href="{prefix}notes/index.html">Field Notes</a> · <a href="{prefix}cours/index.html">Cours (26)</a> · <a href="{prefix}books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>"""
 
 

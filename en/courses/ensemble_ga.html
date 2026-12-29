@@ -23,22 +23,31 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.2 Old School Machine Learning", "description": "Before bringing out the heavy artillery of Deep Learning and LLM , the vast majority of industrial problems on tabular data (bank fraud, credit risk, sales…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/ensemble_ga.html"}</script>
     <link rel="stylesheet" href="../../style/core.css?v=8.4">
     <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
-    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.5">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
-        <nav class="seo-topbar-links">
+        <a href="../../?lang=en" class="seo-brand">iaops<span>.fr</span></a>
+        <nav class="seo-topbar-links" aria-label="Navigation">
             <a href="../../?lang=en">Home</a>
-            <a href="index.html">Courses (26)</a>
+            <a href="index.html" class="active">Courses (26)</a>
             <a href="../../notes/index.html">Field Notes</a>
             <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
             <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
         </nav>
+        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
+    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
+        <a href="../../?lang=en">Home</a>
+        <a href="index.html" class="active">Courses (26)</a>
+        <a href="../../notes/index.html">Field Notes</a>
+        <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+    </nav>
+    <script>(function(){var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});})();</script>
     <main class="seo-container">
         <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>2.2 Old School Machine Learning</span></nav>
         <article class="seo-article glass-panel">

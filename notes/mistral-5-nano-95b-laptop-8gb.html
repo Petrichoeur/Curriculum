@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM) | IAOps</title>
+    <title>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM) | iaops.fr</title>
     <meta name="description" content="Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.">
     <meta name="author" content="Florian Bobo">
-    <meta name="theme-color" content="#070a10">
+    <meta name="theme-color" content="#090b10">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="canonical" href="https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html">
-    <link rel="alternate" type="application/rss+xml" title="IAOps.fr RSS" href="../feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="iaops.fr RSS" href="../feed.xml">
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:site_name" content="iaops.fr">
     <meta property="og:url" content="https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html">
     <meta property="og:title" content="Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)">
     <meta property="og:description" content="Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.">
@@ -22,31 +22,62 @@
     <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Mistral%205%20Nano%20%2895B%20MoE%29%20%C3%A0%2031%2C7%20tok/s%20sur%20un%20laptop%20de%202021%20%288%20Go%20VRAM%29&tag=FIELD%20NOTE%20%C2%B7%20BENCHMARK%20LOCAL&metric=31%2C7%20tok/s%20%C2%B7%207%20%25%20actifs%20%C2%B7%208%20Go%20VRAM">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)", "description": "Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l'accélérateur MTP est contre-productif sur 8 Go.", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html"}</script>
     <link rel="stylesheet" href="../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.5">
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <a href="../" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="../">Accueil</a>
-        <a href="../notes/index.html">Field Notes</a>
-        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../cours/index.html">Cours</a>
+        <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
         <a href="../#llm-calculator">Sizing &amp; TCO</a>
-        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#projects">Projets</a>
+        <a href="../#digital-twin">Jumeau IA</a>
     </nav>
+    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
+<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
+    <a href="../">Accueil</a>
+    <a href="../cours/index.html">Cours (26)</a>
+    <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
+    <a href="../#llm-calculator">Sizing, Roofline &amp; TCO</a>
+    <a href="../#mlp-studio">MLP Studio</a>
+    <a href="../#hardware-lab">CPU vs GPU</a>
+    <a href="../moe-on-premise.html">MoE On Premise</a>
+    <a href="../#projects">Projets</a>
+    <a href="../#digital-twin">Jumeau IA</a>
+</nav>
     <main class="seo-container">
-        <nav class="seo-breadcrumb"><a href="../">Accueil</a><span>/</span><a href="index.html">Field Notes</a><span>/</span><span>mistral-5-nano-95b-laptop-8gb</span></nav>
-        <article class="seo-article glass-panel">
-            <span class="home-eyebrow">FIELD NOTE · BENCHMARK LOCAL · 2026-12-27 · 6 min</span>
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span><a href="index.html">Field Notes</a><span>/</span><span>mistral-5-nano-95b-laptop-8gb</span></nav>
+        <article class="fn-article">
+            <span class="fn-eyebrow">FIELD NOTE · BENCHMARK LOCAL · 2026-12-27 · 6 min</span>
             <h1>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</h1>
-            <p class="home-lead" style="margin-top:10px;">Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</p>
-            <div class="project-metrics" style="margin:12px 0 18px;"><span class="project-metric-pill">31,7 tok/s · 7 % actifs · 8 Go VRAM</span><span class="tag">MoE</span><span class="tag">VRAM</span><span class="tag">PCIe</span><span class="tag">On-Prem</span><span class="tag">PolyStrata</span></div>
-            <section style='margin:24px 0;'><h2>1. Pourquoi un 95B tient dans 8 Go de VRAM</h2><p>Un modèle dense de 95B paramètres doit relire 100 % de ses ~53 Go de poids à chaque token généré : sur un laptop équipé de 8 Go de VRAM, tout déborde en RAM/disque et la génération s&#x27;effondre à 1–2 tok/s.</p><p>Mistral 5 Nano adopte une architecture Mixture of Experts (MoE) : 28 couches comportant chacune 512 experts, dont seulement 10 sont activés par token (6,7 milliards de paramètres actifs, soit 7 % du total). Le tronc commun (attention + KV-cache + expert partagé) tient dans ~5 Go de VRAM.</p><div style="overflow-x:auto;"><table class="edu-table"><thead><tr><th>Tier mémoire</th><th>Capacité utilisée</th><th>Bande passante</th><th>Contenu</th></tr></thead><tbody><tr><td>VRAM GPU (RTX A4000)</td><td>7,0 Go</td><td>~384 Go/s</td><td>Tronc commun, KV-cache, 728 experts chauds</td></tr><tr><td>RAM système (DDR4)</td><td>32 Go</td><td>~51 Go/s</td><td>Experts actifs calculés sur place en AVX-512</td></tr><tr><td>Cache OS / NVMe</td><td>~10 Go</td><td>~3 Go/s</td><td>Experts rares chargés à la demande</td></tr></tbody></table></div></section><section style='margin:24px 0;'><h2>2. Résultats des 6 tests fonctionnels mesurés</h2><p>Les mesures ont été réalisées hors ligne sur Linux (i9-11950H, 64 Go DDR4, RTX A4000 8 Go, PolyStrata v0.2.20). Les 6 tests passent avec succès, avec une vitesse moyenne de 31,65 tok/s.</p><div style="overflow-x:auto;"><table class="edu-table"><thead><tr><th>Test</th><th>Prompt</th><th>Génération</th><th>Observation</th></tr></thead><tbody><tr><td>Expliquer un MoE en 5 phrases</td><td>55 tok</td><td>35,1 tok/s</td><td>Réponse complète</td></tr><tr><td>Énigme des trois boîtes</td><td>100 tok</td><td>34,9 tok/s</td><td>Bonne boîte identifiée</td></tr><tr><td>Fonction Python + 4 tests</td><td>87 tok</td><td>32,9 tok/s</td><td>Exécutée, 4/4 OK</td></tr><tr><td>Extraction JSON strict</td><td>102 tok</td><td>30,5 tok/s</td><td>Schéma exact</td></tr><tr><td>Needle in 4K</td><td>4 018 tok</td><td>31,0 tok/s</td><td>Prefill 438 tok/s</td></tr><tr><td>Needle in 15.4K</td><td>15 429 tok</td><td>25,5 tok/s</td><td>TTFT 36 s (prefill 379 tok/s)</td></tr></tbody></table></div></section><section style='margin:24px 0;'><h2>3. Piège réel : laisser MTP désactivé sur 8 Go</h2><p>L&#x27;accélérateur spéculatif MTP pèse 3,29 Go : sur une carte de 8 Go, il chasse 42 experts chauds hors de la VRAM. Résultat mesuré : -13 % à -16 % de débit sur du texte libre et du raisonnement (moyenne -6,3 %), pour seulement +1,8 % à +8,5 % sur du code ou JSON très prédictible.</p></section>
-            <div class="seo-cta-bar"><a class="seo-cta-btn" href="../moe-on-premise.html">Ouvrir le simulateur MoE On Premise →</a></div>
+            <p class="fn-article-summary">Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</p>
+            <div class="fn-article-meta-bar"><span class="fn-metric-pill">31,7 tok/s · 7 % actifs · 8 Go VRAM</span><span class="fn-tag">MoE</span><span class="fn-tag">VRAM</span><span class="fn-tag">PCIe</span><span class="fn-tag">On-Prem</span><span class="fn-tag">PolyStrata</span></div>
+            <section class="fn-section"><h2>1. Pourquoi un 95B tient dans 8 Go de VRAM</h2><p>Un modèle dense de 95B paramètres doit relire 100 % de ses ~53 Go de poids à chaque token généré : sur un laptop équipé de 8 Go de VRAM, tout déborde en RAM/disque et la génération s&#x27;effondre à 1–2 tok/s.</p><p>Mistral 5 Nano adopte une architecture Mixture of Experts (MoE) : 28 couches comportant chacune 512 experts, dont seulement 10 sont activés par token (6,7 milliards de paramètres actifs, soit 7 % du total). Le tronc commun (attention + KV-cache + expert partagé) tient dans ~5 Go de VRAM.</p><div class="fn-table-wrap"><table class="fn-table"><thead><tr><th>Tier mémoire</th><th>Capacité utilisée</th><th>Bande passante</th><th>Contenu</th></tr></thead><tbody><tr><td>VRAM GPU (RTX A4000)</td><td>7,0 Go</td><td>~384 Go/s</td><td>Tronc commun, KV-cache, 728 experts chauds</td></tr><tr><td>RAM système (DDR4)</td><td>32 Go</td><td>~51 Go/s</td><td>Experts actifs calculés sur place en AVX-512</td></tr><tr><td>Cache OS / NVMe</td><td>~10 Go</td><td>~3 Go/s</td><td>Experts rares chargés à la demande</td></tr></tbody></table></div></section><section class="fn-section"><h2>2. Résultats des 6 tests fonctionnels mesurés</h2><p>Les mesures ont été réalisées hors ligne sur Linux (i9-11950H, 64 Go DDR4, RTX A4000 8 Go, PolyStrata v0.2.20). Les 6 tests passent avec succès, avec une vitesse moyenne de 31,65 tok/s.</p><div class="fn-table-wrap"><table class="fn-table"><thead><tr><th>Test</th><th>Prompt</th><th>Génération</th><th>Observation</th></tr></thead><tbody><tr><td>Expliquer un MoE en 5 phrases</td><td>55 tok</td><td>35,1 tok/s</td><td>Réponse complète</td></tr><tr><td>Énigme des trois boîtes</td><td>100 tok</td><td>34,9 tok/s</td><td>Bonne boîte identifiée</td></tr><tr><td>Fonction Python + 4 tests</td><td>87 tok</td><td>32,9 tok/s</td><td>Exécutée, 4/4 OK</td></tr><tr><td>Extraction JSON strict</td><td>102 tok</td><td>30,5 tok/s</td><td>Schéma exact</td></tr><tr><td>Needle in 4K</td><td>4 018 tok</td><td>31,0 tok/s</td><td>Prefill 438 tok/s</td></tr><tr><td>Needle in 15.4K</td><td>15 429 tok</td><td>25,5 tok/s</td><td>TTFT 36 s (prefill 379 tok/s)</td></tr></tbody></table></div></section><section class="fn-section"><h2>3. Piège réel : laisser MTP désactivé sur 8 Go</h2><p>L&#x27;accélérateur spéculatif MTP pèse 3,29 Go : sur une carte de 8 Go, il chasse 42 experts chauds hors de la VRAM. Résultat mesuré : -13 % à -16 % de débit sur du texte libre et du raisonnement (moyenne -6,3 %), pour seulement +1,8 % à +8,5 % sur du code ou JSON très prédictible.</p></section>
+            <div class="seo-cta-bar"><p>Explorer la démonstration interactive associée.</p><a class="seo-cta-btn" href="../moe-on-premise.html">Ouvrir le simulateur MoE On Premise →</a></div>
         </article>
-        <footer class="seo-footer"><p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="index.html">Toutes les Field Notes</a></p></footer>
+        <nav class="seo-pager" aria-label="Navigation entre notes"><a href="mirza-voice-agent-latency-budget.html"><span class="pager-dir">← Précédent</span><span class="pager-title">Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</span></a><span></span></nav>
+        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="index.html">Field Notes</a> · <a href="../feed.xml">RSS</a> · <a href="../cours/index.html">Cours (26)</a></p></footer>
     </main>
+    <script>
+(function(){
+  var btn=document.getElementById('seo-menu-toggle'),nav=document.getElementById('seo-mobile-nav');
+  if(!btn||!nav)return;
+  function close(){nav.hidden=true;btn.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(){
+    var open=nav.hidden;
+    nav.hidden=!open;
+    btn.classList.toggle('is-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>

@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local | IAOps</title>
+    <title>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local | iaops.fr</title>
     <meta name="description" content="Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.">
     <meta name="author" content="Florian Bobo">
-    <meta name="theme-color" content="#070a10">
+    <meta name="theme-color" content="#090b10">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="canonical" href="https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html">
-    <link rel="alternate" type="application/rss+xml" title="IAOps.fr RSS" href="../feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="iaops.fr RSS" href="../feed.xml">
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:site_name" content="iaops.fr">
     <meta property="og:url" content="https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html">
     <meta property="og:title" content="Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local">
     <meta property="og:description" content="Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.">
@@ -22,31 +22,62 @@
     <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Anatomie%20de%20Mirza%20%3A%20budget%20latence%20%3C%20200%20ms%20d%27un%20Voice%20Agent%20100%20%25%20local&tag=FIELD%20NOTE%20%C2%B7%20VOICE%20AI%20%26%20EDGE&metric=%3C%20200%20ms%20ASR%20%C2%B7%2028%E2%80%9334%20tok/s%20%C2%B7%20~9%20Go%20VRAM">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local", "description": "Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html"}</script>
     <link rel="stylesheet" href="../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.5">
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <a href="../" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="../">Accueil</a>
-        <a href="../notes/index.html">Field Notes</a>
-        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../cours/index.html">Cours</a>
+        <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
         <a href="../#llm-calculator">Sizing &amp; TCO</a>
-        <a href="../moe-on-premise.html">MoE On Premise</a>
+        <a href="../#projects">Projets</a>
+        <a href="../#digital-twin">Jumeau IA</a>
     </nav>
+    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
+<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
+    <a href="../">Accueil</a>
+    <a href="../cours/index.html">Cours (26)</a>
+    <a href="../notes/index.html" class="active" aria-current="page">Field Notes</a>
+    <a href="../#llm-calculator">Sizing, Roofline &amp; TCO</a>
+    <a href="../#mlp-studio">MLP Studio</a>
+    <a href="../#hardware-lab">CPU vs GPU</a>
+    <a href="../moe-on-premise.html">MoE On Premise</a>
+    <a href="../#projects">Projets</a>
+    <a href="../#digital-twin">Jumeau IA</a>
+</nav>
     <main class="seo-container">
-        <nav class="seo-breadcrumb"><a href="../">Accueil</a><span>/</span><a href="index.html">Field Notes</a><span>/</span><span>mirza-voice-agent-latency-budget</span></nav>
-        <article class="seo-article glass-panel">
-            <span class="home-eyebrow">FIELD NOTE · VOICE AI &amp; EDGE · 2026-12-28 · 5 min</span>
+        <nav class="seo-breadcrumb" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span>/</span><a href="index.html">Field Notes</a><span>/</span><span>mirza-voice-agent-latency-budget</span></nav>
+        <article class="fn-article">
+            <span class="fn-eyebrow">FIELD NOTE · VOICE AI &amp; EDGE · 2026-12-28 · 5 min</span>
             <h1>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</h1>
-            <p class="home-lead" style="margin-top:10px;">Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.</p>
-            <div class="project-metrics" style="margin:12px 0 18px;"><span class="project-metric-pill">&lt; 200 ms ASR · 28–34 tok/s · ~9 Go VRAM</span><span class="tag">Voice Agent</span><span class="tag">MLX</span><span class="tag">Apple Silicon</span><span class="tag">RAG</span><span class="tag">ASR</span></div>
-            <section style='margin:24px 0;'><h2>1. Pourquoi le protocole bi-canal change tout</h2><p>Un assistant vocal naïf lit à voix haute des blocs JSON, des chemins de fichiers ou 40 lignes de Python. L&#x27;utilisateur coupe immédiatement la parole et la session devient inutilisable.</p><p>Mirza sépare strictement deux canaux de sortie : un canal vocal synthétique (2 phrases max, naturel, optimisé pour TTS) et un canal écran (code complet, diffs, tableaux structurés). Le résultat est un vrai copilote technique mains-libres.</p></section><section style='margin:24px 0;'><h2>2. Budget VRAM &amp; latence bout-en-bout (~9 Go unifiés)</h2><p>Tout le pipeline tourne localement sur Apple Silicon sans cloud ni clé API obligatoire. L&#x27;objectif est de rester sous le seuil conversationnel où le silence devient gênant.</p><div style="overflow-x:auto;"><table class="edu-table"><thead><tr><th>Étage du pipeline</th><th>Composant</th><th>Empreinte mémoire</th><th>Latence / Débit cible</th></tr></thead><tbody><tr><td>ASR (Speech-to-Text)</td><td>Nemotron 3.5 local</td><td>~1,4 Go</td><td>&lt; 200 ms après fin de phrase</td></tr><tr><td>LLM + Raisonnement</td><td>Qwen 3.8 9B quantifié (MTPLX Turbo)</td><td>~6,2 Go</td><td>28–34 tok/s</td></tr><tr><td>RAG &amp; Agent</td><td>smolagents + index vectoriel local</td><td>~0,6 Go</td><td>&lt; 35 ms retrieval</td></tr><tr><td>TTS (Text-to-Speech)</td><td>Edge / Kokoro local</td><td>~0,8 Go</td><td>Streaming dès la 1re phrase</td></tr></tbody></table></div></section><section style='margin:24px 0;'><h2>3. Fiabilité logicielle : 14 800 lignes Python &amp; 446 tests</h2><p>Contrairement aux démos de week-end, la boucle audio + WebSocket + outils doit survivre aux coupures micro, interruptions (barge-in) et timeouts outils. Chaque contrat de message est typé, isolé et couvert par une suite de 446 tests automatisés.</p></section>
-            <div class="seo-cta-bar"><a class="seo-cta-btn" href="../#projects">Voir Mirza dans Projets →</a></div>
+            <p class="fn-article-summary">Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.</p>
+            <div class="fn-article-meta-bar"><span class="fn-metric-pill">&lt; 200 ms ASR · 28–34 tok/s · ~9 Go VRAM</span><span class="fn-tag">Voice Agent</span><span class="fn-tag">MLX</span><span class="fn-tag">Apple Silicon</span><span class="fn-tag">RAG</span><span class="fn-tag">ASR</span></div>
+            <section class="fn-section"><h2>1. Pourquoi le protocole bi-canal change tout</h2><p>Un assistant vocal naïf lit à voix haute des blocs JSON, des chemins de fichiers ou 40 lignes de Python. L&#x27;utilisateur coupe immédiatement la parole et la session devient inutilisable.</p><p>Mirza sépare strictement deux canaux de sortie : un canal vocal synthétique (2 phrases max, naturel, optimisé pour TTS) et un canal écran (code complet, diffs, tableaux structurés). Le résultat est un vrai copilote technique mains-libres.</p></section><section class="fn-section"><h2>2. Budget VRAM &amp; latence bout-en-bout (~9 Go unifiés)</h2><p>Tout le pipeline tourne localement sur Apple Silicon sans cloud ni clé API obligatoire. L&#x27;objectif est de rester sous le seuil conversationnel où le silence devient gênant.</p><div class="fn-table-wrap"><table class="fn-table"><thead><tr><th>Étage du pipeline</th><th>Composant</th><th>Empreinte mémoire</th><th>Latence / Débit cible</th></tr></thead><tbody><tr><td>ASR (Speech-to-Text)</td><td>Nemotron 3.5 local</td><td>~1,4 Go</td><td>&lt; 200 ms après fin de phrase</td></tr><tr><td>LLM + Raisonnement</td><td>Qwen 3.8 9B quantifié (MTPLX Turbo)</td><td>~6,2 Go</td><td>28–34 tok/s</td></tr><tr><td>RAG &amp; Agent</td><td>smolagents + index vectoriel local</td><td>~0,6 Go</td><td>&lt; 35 ms retrieval</td></tr><tr><td>TTS (Text-to-Speech)</td><td>Edge / Kokoro local</td><td>~0,8 Go</td><td>Streaming dès la 1re phrase</td></tr></tbody></table></div></section><section class="fn-section"><h2>3. Fiabilité logicielle : 14 800 lignes Python &amp; 446 tests</h2><p>Contrairement aux démos de week-end, la boucle audio + WebSocket + outils doit survivre aux coupures micro, interruptions (barge-in) et timeouts outils. Chaque contrat de message est typé, isolé et couvert par une suite de 446 tests automatisés.</p></section>
+            <div class="seo-cta-bar"><p>Explorer la démonstration interactive associée.</p><a class="seo-cta-btn" href="../#projects">Voir Mirza dans Projets →</a></div>
         </article>
-        <footer class="seo-footer"><p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="index.html">Toutes les Field Notes</a></p></footer>
+        <nav class="seo-pager" aria-label="Navigation entre notes"><a href="gpu-as-a-service-multitenant-k8s.html"><span class="pager-dir">← Précédent</span><span class="pager-title">Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift</span></a><a href="mistral-5-nano-95b-laptop-8gb.html" class="pager-next"><span class="pager-dir">Suivant →</span><span class="pager-title">Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</span></a></nav>
+        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="index.html">Field Notes</a> · <a href="../feed.xml">RSS</a> · <a href="../cours/index.html">Cours (26)</a></p></footer>
     </main>
+    <script>
+(function(){
+  var btn=document.getElementById('seo-menu-toggle'),nav=document.getElementById('seo-mobile-nav');
+  if(!btn||!nav)return;
+  function close(){nav.hidden=true;btn.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(){
+    var open=nav.hidden;
+    nav.hidden=!open;
+    btn.classList.toggle('is-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>

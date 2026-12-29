@@ -23,22 +23,31 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.5 多层感知器（深度学习）", "description": "为了克服异或问题突出的线性可分离性的历史僵局，研究人员将级联架构中的多个神经元互连起来： 多层感知器 （MLP，对于 多层感知器 ）。通过插入一个或多个配备非线性激活函数的中间层（“隐藏层”），网络能够使几何空间变形并建模任意复杂度的决策边界。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/mlp.html"}</script>
     <link rel="stylesheet" href="../../style/core.css?v=8.4">
     <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
-    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.5">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
-        <nav class="seo-topbar-links">
+        <a href="../../?lang=zh" class="seo-brand">iaops<span>.fr</span></a>
+        <nav class="seo-topbar-links" aria-label="Navigation">
             <a href="../../?lang=zh">首页</a>
-            <a href="index.html">课程 (26)</a>
+            <a href="index.html" class="active">课程 (26)</a>
             <a href="../../notes/index.html">Field Notes</a>
             <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
             <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
         </nav>
+        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
+    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
+        <a href="../../?lang=zh">首页</a>
+        <a href="index.html" class="active">课程 (26)</a>
+        <a href="../../notes/index.html">Field Notes</a>
+        <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+    </nav>
+    <script>(function(){var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});})();</script>
     <main class="seo-container">
         <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>2.5 多层感知器（深度学习）</span></nav>
         <article class="seo-article glass-panel">

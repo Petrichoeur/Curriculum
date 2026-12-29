@@ -141,22 +141,31 @@ def build_lang_pages() -> list[str]:
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
     <link rel="stylesheet" href="{prefix}style/core.css?v=8.4">
     <link rel="stylesheet" href="{prefix}style/pedagogy-labs.css?v=8.3">
-    <link rel="stylesheet" href="{prefix}style/theme.css?v=8.5">
-    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="{prefix}style/theme.css?v=8.8">
+    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.5">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-        <a href="{prefix}?lang={lang}" class="seo-brand">IAOPS.FR // {lang.upper()}</a>
-        <nav class="seo-topbar-links">
+        <a href="{prefix}?lang={lang}" class="seo-brand">iaops<span>.fr</span></a>
+        <nav class="seo-topbar-links" aria-label="Navigation">
             <a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a>
-            <a href="index.html">{html.escape(courses_lbl)}</a>
+            <a href="index.html" class="active">{html.escape(courses_lbl)}</a>
             <a href="{prefix}notes/index.html">{html.escape(notes_lbl)}</a>
             <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
             <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
         </nav>
+        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
+    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
+        <a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a>
+        <a href="index.html" class="active">{html.escape(courses_lbl)}</a>
+        <a href="{prefix}notes/index.html">{html.escape(notes_lbl)}</a>
+        <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
+        <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
+    </nav>
+    <script>(function(){{var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){{var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));}});}})();</script>
     <main class="seo-container">
         <nav class="seo-breadcrumb"><a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a><span>/</span><a href="index.html">{html.escape(cat_lbl)}</a><span>/</span><span>{html.escape(title)}</span></nav>
         <article class="seo-article glass-panel">
@@ -203,18 +212,27 @@ def build_lang_pages() -> list[str]:
     <link rel="canonical" href="{idx_canonical}">
 {hreflang_block(None)}
     <link rel="stylesheet" href="{prefix}style/core.css?v=8.4">
-    <link rel="stylesheet" href="{prefix}style/theme.css?v=8.5">
-    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="{prefix}style/theme.css?v=8.8">
+    <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.5">
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-        <a href="{prefix}?lang={lang}" class="seo-brand">IAOPS.FR // {lang.upper()}</a>
-        <nav class="seo-topbar-links">
+        <a href="{prefix}?lang={lang}" class="seo-brand">iaops<span>.fr</span></a>
+        <nav class="seo-topbar-links" aria-label="Navigation">
             <a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a>
             <a href="{prefix}notes/index.html">{html.escape(notes_lbl)}</a>
+            <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
             <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
         </nav>
+        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
+    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
+        <a href="{prefix}?lang={lang}">{html.escape(home_lbl)}</a>
+        <a href="{prefix}notes/index.html">{html.escape(notes_lbl)}</a>
+        <a href="{prefix}?lang={lang}#llm-calculator">{html.escape(calc_lbl)}</a>
+        <a href="{prefix}books/iaops-manuel-{lang}.pdf" target="_blank" rel="noopener noreferrer">{html.escape(pdf_lbl)}</a>
+    </nav>
+    <script>(function(){{var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){{var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));}});}})();</script>
     <main class="seo-container">
         <div class="seo-catalog-header">
             <h1>{html.escape(cat_lbl)} ({lang.upper()})</h1>

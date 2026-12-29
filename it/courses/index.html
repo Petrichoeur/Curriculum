@@ -17,18 +17,27 @@
     <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/index.html">
     <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/index.html">
     <link rel="stylesheet" href="../../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
-    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.5">
 </head>
 <body class="seo-page">
     <header class="seo-topbar">
-        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
-        <nav class="seo-topbar-links">
+        <a href="../../?lang=it" class="seo-brand">iaops<span>.fr</span></a>
+        <nav class="seo-topbar-links" aria-label="Navigation">
             <a href="../../?lang=it">Home</a>
             <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
             <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
         </nav>
+        <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
+    <nav id="seo-mobile-nav" class="seo-mobile-nav" hidden>
+        <a href="../../?lang=it">Home</a>
+        <a href="../../notes/index.html">Field Notes</a>
+        <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+    </nav>
+    <script>(function(){var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});})();</script>
     <main class="seo-container">
         <div class="seo-catalog-header">
             <h1>Catalogo corsi (IT)</h1>

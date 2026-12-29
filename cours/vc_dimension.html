@@ -76,25 +76,41 @@
 }
     </script>
 
-    <link rel="stylesheet" href="../style/core.css?v=8.1">
-    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.1">
-    <link rel="stylesheet" href="../style/theme.css?v=8.1">
-    <link rel="stylesheet" href="../style/seo-page.css?v=8.1">
+    <link rel="stylesheet" href="../style/core.css?v=8.8">
+    <link rel="stylesheet" href="../style/pedagogy-labs.css?v=8.8">
+    <link rel="stylesheet" href="../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.8">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 </head>
 <body class="seo-page" data-course-id="vc_dimension">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <header class="seo-topbar">
-    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <a href="../" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="../">Accueil</a>
-        <a href="../cours/index.html">Cours (26)</a>
-        <a href="../moe-on-premise.html">MoE On Premise</a>
-        <a href="../#mlp-studio">MLP Studio</a>
-        <a href="../#hardware-lab">CPU vs GPU</a>
+        <a href="../cours/index.html">Cours</a>
+        <a href="../notes/index.html">Field Notes</a>
+        <a href="../#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../#projects">Projets</a>
+        <a href="../#digital-twin">Jumeau IA</a>
     </nav>
+    <button type="button" id="seo-menu-toggle" class="seo-menu-toggle" aria-expanded="false" aria-controls="seo-mobile-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
+<nav id="seo-mobile-nav" class="seo-mobile-nav" aria-label="Menu mobile" hidden>
+    <a href="../">Accueil</a>
+    <a href="../cours/index.html">Cours (26)</a>
+    <a href="../notes/index.html">Field Notes</a>
+    <a href="../#llm-calculator">Sizing, Roofline &amp; TCO</a>
+    <a href="../#mlp-studio">MLP Studio</a>
+    <a href="../#hardware-lab">CPU vs GPU</a>
+    <a href="../moe-on-premise.html">MoE On Premise</a>
+    <a href="../#projects">Projets</a>
+    <a href="../#digital-twin">Jumeau IA</a>
+</nav>
+<script>(function(){var b=document.getElementById('seo-menu-toggle'),n=document.getElementById('seo-mobile-nav');if(!b||!n)return;function c(){n.hidden=true;b.classList.remove('is-open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(){var o=n.hidden;n.hidden=!o;b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',String(o));});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',c);});document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();</script>
     <main id="main-content" class="seo-container">
         <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
             <a href="../">Accueil</a><span>/</span>
@@ -276,7 +292,7 @@
         </nav>
 
         <footer class="seo-footer">
-    <p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a></p>
+    <p><a href="../">iaops.fr</a> · <a href="../notes/index.html">Field Notes</a> · <a href="../cours/index.html">Cours (26)</a> · <a href="../books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>
     </main>
     <script defer src="../script/pedagogy-interactive.js?v=3.0"></script>
