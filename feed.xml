@@ -10,77 +10,77 @@
     <link>https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html</link>
     <guid>https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html</guid>
     <description>Note technique personnelle sur le partage de GPU dans un cluster Kubernetes : arbitrage MIG vs time-slicing vs MPS, isolation VRAM et 3 métriques DCGM/Prometheus utiles pour dimensionner sa flotte.</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</title>
     <link>https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html</link>
     <guid>https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html</guid>
     <description>Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</title>
     <link>https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html</link>
     <guid>https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html</guid>
     <description>Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>1.1 Probabilités &amp; Théorème Central Limite</title>
     <link>https://www.iaops.fr/cours/proba_fondamentales.html</link>
     <guid>https://www.iaops.fr/cours/proba_fondamentales.html</guid>
     <description>L’Intelligence Artificielle et l&#x27;apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des statistiques et de l’optimisation mathématique. Dès lors que l’on…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>1.2 La Loi Normale (Gaussienne &amp; IA)</title>
     <link>https://www.iaops.fr/cours/loi_normale.html</link>
     <guid>https://www.iaops.fr/cours/loi_normale.html</guid>
     <description>Formalisée par Carl Friedrich Gauss et Pierre-Simon de Laplace, la loi normale (la fameuse courbe en cloche) est la distribution la plus célèbre des mathématiques appliquées. Elle décrit avec une…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>1.3 La Loi de Weibull (Fiabilité &amp; AIOps)</title>
     <link>https://www.iaops.fr/cours/loi_weibull.html</link>
     <guid>https://www.iaops.fr/cours/loi_weibull.html</guid>
     <description>Dans un monde idéal, les équipements informatiques et mécaniques fonctionneraient éternellement sans jamais défaillir. Dans la réalité, les circuits chauffent, les composants mécaniques s&#x27;usent, les…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>1.4 Théorie VC (Complexité Statistique)</title>
     <link>https://www.iaops.fr/cours/vc_dimension.html</link>
     <guid>https://www.iaops.fr/cours/vc_dimension.html</guid>
     <description>La théorie de Vapnik-Chervonenkis (fondée en 1971 par Vladimir Vapnik et Alexey Chervonenkis) apporte l&#x27;une des réponses mathématiques les plus profondes à la question : pourquoi et comment un…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>2.1 Introduction au Machine Learning</title>
     <link>https://www.iaops.fr/cours/intro.html</link>
     <guid>https://www.iaops.fr/cours/intro.html</guid>
     <description>L&#x27;Intelligence Artificielle n&#x27;a rien d&#x27;une boîte magique : ce sont des mathématiques appliquées, de l&#x27;optimisation numérique et du calcul matriciel . À la racine, l&#x27;objectif fondamental consiste à…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>2.2 Machine Learning Old School</title>
     <link>https://www.iaops.fr/cours/ensemble_ga.html</link>
     <guid>https://www.iaops.fr/cours/ensemble_ga.html</guid>
     <description>Avant de sortir l’artillerie lourde du Deep Learning et des LLM , l’immense majorité des problèmes industriels sur données tabulaires (fraude bancaire, risque de crédit, prévision des ventes…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>2.3 Data Shift (Dérives de données)</title>
     <link>https://www.iaops.fr/cours/DataShift.html</link>
     <guid>https://www.iaops.fr/cours/DataShift.html</guid>
     <description>En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement calibré. Pourtant, quelques semaines après sa…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
   <item>
     <title>2.4 Le Perceptron</title>
     <link>https://www.iaops.fr/cours/perceptron.html</link>
     <guid>https://www.iaops.fr/cours/perceptron.html</guid>
     <description>Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le Perceptron est l&#x27;ancêtre historique de tous les réseaux de neurones artificiels. Conçu à…</description>
-    <pubDate>Tue, 29 Dec 2026 16:02:13 GMT</pubDate>
+    <pubDate>Tue, 29 Dec 2026 16:08:02 GMT</pubDate>
   </item>
 </channel>
 </rss>
