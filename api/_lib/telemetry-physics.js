@@ -8,7 +8,8 @@
 export const FREE_MODELS = [
   {
     id: 'nvidia/nemotron-3-ultra-550b-a55b:free',
-    label: 'Nemotron-3 Ultra 550B (MoE · défaut)',
+    label: 'Nemotron-3 Ultra 550B (NVIDIA · défaut)',
+    provider: 'nvidia',
     arch: 'moe',
     totalParamsB: 550,
     activeParamsB: 55,
@@ -16,26 +17,9 @@ export const FREE_MODELS = [
     outputUsdPer1M: 0,
   },
   {
-    id: 'google/gemma-4-31b-it:free',
-    label: 'Gemma 4 31B IT (Dense)',
-    arch: 'dense',
-    totalParamsB: 31,
-    activeParamsB: 31,
-    inputUsdPer1M: 0,
-    outputUsdPer1M: 0,
-  },
-  {
-    id: 'google/gemma-4-26b-a4b-it:free',
-    label: 'Gemma 4 26B A4B (MoE)',
-    arch: 'moe',
-    totalParamsB: 26,
-    activeParamsB: 4,
-    inputUsdPer1M: 0,
-    outputUsdPer1M: 0,
-  },
-  {
     id: 'z-ai/glm-5.3:free',
-    label: 'GLM 5.3 (Free)',
+    label: 'GLM 5.3 (Z.ai · Free)',
+    provider: 'z-ai',
     arch: 'moe',
     totalParamsB: 100,
     activeParamsB: 24,
@@ -43,8 +27,39 @@ export const FREE_MODELS = [
     outputUsdPer1M: 0,
   },
   {
+    id: 'google/gemma-4-31b-it:free',
+    label: 'Gemma 4 31B IT (Google · Dense)',
+    provider: 'google',
+    arch: 'dense',
+    totalParamsB: 31,
+    activeParamsB: 31,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'prime-intellect/intellect-4:free',
+    label: 'INTELLECT-4 (Prime Intellect)',
+    provider: 'prime-intellect',
+    arch: 'moe',
+    totalParamsB: 120,
+    activeParamsB: 20,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'google/gemma-4-26b-a4b-it:free',
+    label: 'Gemma 4 26B A4B (Google · MoE)',
+    provider: 'google',
+    arch: 'moe',
+    totalParamsB: 26,
+    activeParamsB: 4,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
     id: 'nvidia/nemotron-3.5-super-vl:free',
-    label: 'Nemotron 3.5 Super VL',
+    label: 'Nemotron 3.5 Super VL (NVIDIA)',
+    provider: 'nvidia',
     arch: 'moe',
     totalParamsB: 120,
     activeParamsB: 12,
@@ -52,11 +67,12 @@ export const FREE_MODELS = [
     outputUsdPer1M: 0,
   },
   {
-    id: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
-    label: 'Nemotron-3 Nano 30B (MoE)',
+    id: 'openrouter/free',
+    label: 'Routeur Auto Free (OpenRouter)',
+    provider: 'openrouter',
     arch: 'moe',
-    totalParamsB: 30,
-    activeParamsB: 3,
+    totalParamsB: 100,
+    activeParamsB: 30,
     inputUsdPer1M: 0,
     outputUsdPer1M: 0,
   },
@@ -71,10 +87,11 @@ export function isAllowedFreeModel(modelId) {
 
 export function getModelSpec(modelId) {
   if (MODEL_MAP.has(modelId)) return MODEL_MAP.get(modelId);
-  const isFree = typeof modelId === 'string' && modelId.endsWith(':free');
+  const isFree = typeof modelId === 'string' && (modelId.endsWith(':free') || modelId === 'openrouter/free');
   return {
     id: modelId || DEFAULT_FREE_MODEL,
     label: modelId || DEFAULT_FREE_MODEL,
+    provider: String(modelId || '').split('/')[0] || 'unknown',
     arch: 'moe',
     totalParamsB: 100,
     activeParamsB: 35,
@@ -84,15 +101,27 @@ export function getModelSpec(modelId) {
 }
 
 export function getFallbackModel(failedModelId) {
-  for (const m of FREE_MODELS) {
-    if (m.id !== failedModelId) return m.id;
-  }
-  return DEFAULT_FREE_MODEL;
+  const chain = getFallbackChain(failedModelId, 2);
+  return chain[1] || DEFAULT_FREE_MODEL;
 }
 
-export function getFallbackChain(selectedModelId, maxTries = 3) {
-  const rest = FREE_MODELS.map(m => m.id).filter(id => id !== selectedModelId);
-  return [selectedModelId, ...rest].slice(0, maxTries);
+export function getFallbackChain(selectedModelId, maxTries = 5) {
+  const selected = getModelSpec(selectedModelId);
+  const usedProviders = new Set([selected.provider]);
+  const firstPass = [];
+  const secondPass = [];
+
+  for (const m of FREE_MODELS) {
+    if (m.id === selectedModelId) continue;
+    if (!usedProviders.has(m.provider)) {
+      usedProviders.add(m.provider);
+      firstPass.push(m.id);
+    } else {
+      secondPass.push(m.id);
+    }
+  }
+
+  return [selectedModelId, ...firstPass, ...secondPass].slice(0, maxTries);
 }
 
 /**

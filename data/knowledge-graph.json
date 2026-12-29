@@ -473,6 +473,16 @@
       "navTarget": { "tab": "educational", "courseId": "llm_harness" }
     },
     {
+      "id": "mirza_voice_agent",
+      "label": "Mirza (Voice Agent local)",
+      "label_en": "Mirza (Local Voice Agent)",
+      "type": "Concept",
+      "summary": "Assistant vocal agentique 100 % local (Apple Silicon/MLX) : ASR < 200 ms, LLM 9B quantifié, TTS et RAG.",
+      "summary_en": "100% local agentic voice assistant (Apple Silicon/MLX): < 200 ms ASR, quantized 9B LLM, TTS, and RAG.",
+      "aliases": ["mirza", "mirza.local", "assistant vocal", "voice agent", "asr", "tts", "mlx", "apple silicon"],
+      "navTarget": { "tab": "projects" }
+    },
+    {
       "id": "gpu_hbm",
       "label": "GPU & Mémoire HBM",
       "label_en": "GPU & HBM Memory",
@@ -766,6 +776,11 @@
     { "source": "quantization", "target": "gpu_hbm", "type": "mitigates" },
     { "source": "pcie_bus", "target": "memory_bandwidth", "type": "contrasts_with" },
     { "source": "compute_bound", "target": "ttft_metric", "type": "measured_by" },
-    { "source": "memory_bandwidth", "target": "tokens_per_sec", "type": "measured_by" }
+    { "source": "memory_bandwidth", "target": "tokens_per_sec", "type": "measured_by" },
+    { "source": "mirza_voice_agent", "target": "mod_agentic", "type": "depends_on" },
+    { "source": "mirza_voice_agent", "target": "mod_llm_harness", "type": "depends_on" },
+    { "source": "mirza_voice_agent", "target": "quantization", "type": "depends_on" },
+    { "source": "mirza_voice_agent", "target": "gpu_hbm", "type": "depends_on" },
+    { "source": "mirza_voice_agent", "target": "vector_embeddings", "type": "depends_on" }
   ]
 }

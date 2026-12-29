@@ -22,7 +22,7 @@ import { recordTelemetry } from './_lib/telemetry-store.js';
  */
 const DEFAULT_BASE_URL = 'https://openrouter.ai/api/v1';
 const DEFAULT_MODEL = DEFAULT_FREE_MODEL;
-const LEGACY_MODELS = new Set(['openrouter/free', 'nvidia/nemotron-3.5-lightning:free']);
+const LEGACY_MODELS = new Set(['nvidia/nemotron-3.5-lightning:free']);
 
 const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX || 10);
 const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000);
@@ -391,10 +391,12 @@ export default async function handler(req, res) {
         }
 
         const tStart = performance.now();
-        const candidateModels = getFallbackChain(selectedModel, 3);
+        const candidateModels = getFallbackChain(selectedModel, 5);
         let activeModel = selectedModel;
         let response = null;
         let lastStatus = 0;
+        let lastErrData = null;
+        let accountLimitReason = null;
 
         for (const candidate of candidateModels) {
             const payload = { ...upstreamBody, model: candidate };
@@ -425,15 +427,35 @@ export default async function handler(req, res) {
             }
 
             if (response.ok) break;
-            console.warn(`Modele ${candidate} a echoue (HTTP ${response.status}), essai suivant...`);
+
+            lastErrData = await response.json().catch(() => ({ error: 'Erreur amont OpenRouter' }));
+            const rawMsg = `${lastErrData?.error?.message || ''} ${lastErrData?.error?.metadata?.raw || ''}`.toLowerCase();
+            console.warn(`Modele ${candidate} a echoue (HTTP ${response.status}): ${rawMsg.slice(0, 240)}`);
+
+            // Stopper immédiatement si c'est une limite du compte / clé API OpenRouter
+            if (lastStatus === 429 || lastStatus === 402) {
+                if (rawMsg.includes('free-models-per-day')) {
+                    accountLimitReason = 'Quota journalier du tier gratuit OpenRouter atteint sur cette clé API (réinitialisation à 00h UTC).';
+                    break;
+                }
+                if (rawMsg.includes('free-models-per-min')) {
+                    accountLimitReason = 'Limite par minute du tier gratuit OpenRouter atteinte. Réessayez dans quelques secondes.';
+                    break;
+                }
+                if (rawMsg.includes('insufficient') || rawMsg.includes('quota')) {
+                    accountLimitReason = 'Quota de la clé API OpenRouter temporairement épuisé.';
+                    break;
+                }
+            }
         }
 
         if (!response || !response.ok) {
-            const errData = response ? await response.json().catch(() => ({ error: 'Erreur amont OpenRouter' })) : {};
-            console.error('Erreur OpenRouter:', lastStatus, JSON.stringify(errData).slice(0, 500));
-            const userMsg = lastStatus === 429
-                ? 'Limite de requêtes OpenRouter atteinte temporairement (HTTP 429). Réessayez dans quelques secondes ou changez de modèle.'
-                : 'Service IA temporairement indisponible.';
+            console.error('Erreur OpenRouter finale:', lastStatus, JSON.stringify(lastErrData || {}).slice(0, 500));
+            const userMsg = accountLimitReason || (
+                lastStatus === 429
+                    ? 'Tous les fournisseurs gratuits essayés sont temporairement saturés (HTTP 429). Réessayez dans quelques secondes ou changez de modèle.'
+                    : 'Service IA temporairement indisponible.'
+            );
             if (isStreaming && res.headersSent) {
                 res.write(`data: ${JSON.stringify({ type: 'error', error: userMsg })}\n\n`);
                 res.end();
