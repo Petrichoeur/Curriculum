@@ -76,9 +76,9 @@
     <link rel="stylesheet" href="style/hardware.css?v=8.3">
     <link rel="stylesheet" href="style/pedagogy-labs.css?v=8.3">
     <link rel="stylesheet" href="style/mirza.css?v=8.3">
-    <link rel="stylesheet" href="style/theme.css?v=8.6">
+    <link rel="stylesheet" href="style/theme.css?v=8.7">
     <link rel="stylesheet" href="style/moe.css?v=8.3">
-    <link rel="stylesheet" href="style/calculator.css?v=1.2">
+    <link rel="stylesheet" href="style/calculator.css?v=1.3">
     <link rel="stylesheet" href="style/seo-page.css?v=8.3">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX (avec SRI) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -88,102 +88,58 @@
 <body>
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-    <aside class="sidebar">
-        <div class="profile-section">
-            <div class="photo-container">
-                <picture>
-                    <source srcset="data/profil.webp" type="image/webp">
-                    <img src="data/profil.jpg" alt="Florian Bobo" class="profile-pic" width="100" height="100" fetchpriority="high" decoding="async">
-                </picture>
-                <div class="ring-one"></div>
-                <div class="ring-two"></div>
-            </div>
-            <!-- Nom, rôle et tagline regroupés : sans ce conteneur, nom et rôle sont deux
-                 flex items distincts de .profile-section, et le bouton LinkedIn
-                 ne peut plus s'aligner sur une seule ligne. -->
-            <div class="profile-text">
-                <p id="name-placeholder" class="sidebar-name" data-text="Florian Bobo">Florian Bobo</p>
-                <h2 id="title-placeholder">Tech Lead IA &amp; MLOps</h2>
-                <p id="tagline-placeholder" class="tagline">"Ingénieur passionné. Allergique au bullshit linkedin, obsédé par le Clean Code et la rentabilité des algos."</p>
-            </div>
-
-            <div class="social-links">
-                <a id="linkedin-btn" href="https://linkedin.com/in/fb66" target="_blank" class="social-btn" rel="noopener noreferrer">LinkedIn</a>
-                <a id="github-btn" href="https://github.com/Petrichoeur" target="_blank" class="social-btn" rel="noopener noreferrer">GitHub</a>
-            </div>
-        </div>
-
-        <div class="info-section" id="bio-text">
-            <div class="bio-line">Localisation : Montpellier, France</div>
-        </div>
-
-        <div class="skills-section">
-            <div class="skill-category">
-                <h3>Core Stack &amp; MLOps</h3>
-                <div id="skills-core" class="skill-chips"></div>
-            </div>
-
-            <div class="skill-category">
-                <h3>LLM, GenAI &amp; Data</h3>
-                <div id="skills-genai" class="skill-chips"></div>
-            </div>
-
-            <div class="skill-category">
-                <h3>Infra, Systèmes &amp; Hobbies</h3>
-                <div id="skills-infra" class="skill-chips"></div>
-            </div>
-        </div>
-        <div class="interests-section">
-            <h3>Intérêts</h3>
-            <div id="skills-interests" class="skill-chips compact"></div>
-        </div>
-    </aside>
-
     <main id="main-content" class="main-container">
         <nav class="top-nav" aria-label="Navigation principale">
-            <a href="#home" class="nav-link active" aria-current="page">Accueil</a>
-            <a href="#digital-twin" class="nav-link" data-module="DigitalTwin">Jumeau IA</a>
-            <a href="#projects" class="nav-link" data-module="Projects">Projets</a>
-            <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
-            <div class="nav-dropdown">
-                <button type="button" class="nav-link nav-dropdown-trigger" id="nav-labs-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="nav-labs-menu">Labos <span class="nav-caret" aria-hidden="true">▾</span></button>
-                <div id="nav-labs-menu" class="nav-dropdown-menu" role="menu">
-                    <a href="#llm-calculator" class="nav-link nav-dropdown-item" data-module="LlmCalculator" role="menuitem">
-                        <strong>Sizing, Roofline &amp; TCO</strong>
-                        <span>VRAM, multi-GPU, KV-cache &amp; FinOps</span>
-                    </a>
-                    <a href="#mlp-studio" class="nav-link nav-dropdown-item" data-module="MLPStudio" role="menuitem">
-                        <strong>MLP Studio</strong>
-                        <span>Réseau de neurones from scratch</span>
-                    </a>
-                    <a href="#hardware-lab" class="nav-link nav-dropdown-item" data-module="HardwareLab" role="menuitem">
-                        <strong>CPU vs GPU</strong>
-                        <span>Parallélisme SIMT vs séquentiel</span>
-                    </a>
-                    <a href="#moe-on-premise" class="nav-link nav-dropdown-item" data-module="MoeOnPremise" role="menuitem">
-                        <strong>MoE On Premise</strong>
-                        <span>Mistral 5 Nano 95B sur 8 Go VRAM</span>
-                    </a>
-                    <div class="nav-dropdown-sep" role="separator"></div>
-                    <a href="notes/index.html" class="nav-dropdown-item nav-dropdown-ext" role="menuitem">
-                        <strong>Field Notes ↗</strong>
-                        <span>Benchmarks &amp; retours terrain</span>
-                    </a>
+            <a href="#home" class="nav-brand" aria-label="iaops.fr accueil">iaops<span>.fr</span></a>
+            <div class="nav-links-group">
+                <a href="#home" class="nav-link active" aria-current="page">Accueil</a>
+                <a href="#digital-twin" class="nav-link" data-module="DigitalTwin">Jumeau IA</a>
+                <a href="#projects" class="nav-link" data-module="Projects">Projets</a>
+                <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-link nav-dropdown-trigger" id="nav-labs-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="nav-labs-menu">Labos <span class="nav-caret" aria-hidden="true">▾</span></button>
+                    <div id="nav-labs-menu" class="nav-dropdown-menu" role="menu">
+                        <a href="#llm-calculator" class="nav-link nav-dropdown-item" data-module="LlmCalculator" role="menuitem">
+                            <strong>Sizing, Roofline &amp; TCO</strong>
+                            <span>VRAM, multi-GPU, KV-cache &amp; FinOps</span>
+                        </a>
+                        <a href="#mlp-studio" class="nav-link nav-dropdown-item" data-module="MLPStudio" role="menuitem">
+                            <strong>MLP Studio</strong>
+                            <span>Réseau de neurones from scratch</span>
+                        </a>
+                        <a href="#hardware-lab" class="nav-link nav-dropdown-item" data-module="HardwareLab" role="menuitem">
+                            <strong>CPU vs GPU</strong>
+                            <span>Parallélisme SIMT vs séquentiel</span>
+                        </a>
+                        <a href="#moe-on-premise" class="nav-link nav-dropdown-item" data-module="MoeOnPremise" role="menuitem">
+                            <strong>MoE On Premise</strong>
+                            <span>Mistral 5 Nano 95B sur 8 Go VRAM</span>
+                        </a>
+                        <div class="nav-dropdown-sep" role="separator"></div>
+                        <a href="notes/index.html" class="nav-dropdown-item nav-dropdown-ext" role="menuitem">
+                            <strong>Field Notes ↗</strong>
+                            <span>Benchmarks &amp; retours terrain</span>
+                        </a>
+                    </div>
                 </div>
             </div>
-            <button type="button" id="cmd-palette-trigger" class="cmd-nav-btn" title="Palette de commande (Ctrl+K)" aria-label="Ouvrir la palette de commande rapide">⌘K</button>
-            <div class="lang-switcher" data-no-i18n>
-                <label for="language-select" class="lang-label sr-only">Langue</label>
-                <select id="language-select" aria-label="Language / Langue">
-                    <option value="fr">FR</option>
-                    <option value="en">EN</option>
-                    <option value="es">ES</option>
-                    <option value="de">DE</option>
-                    <option value="zh">中文</option>
-                    <option value="ja">日本語</option>
-                    <option value="it">IT</option>
-                    <option value="pt">PT</option>
-                </select>
+            <div class="nav-utils">
+                <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer" class="nav-ext-link">GitHub</a>
+                <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer" class="nav-ext-link">LinkedIn</a>
+                <button type="button" id="cmd-palette-trigger" class="cmd-nav-btn" title="Palette de commande (Ctrl+K)" aria-label="Ouvrir la palette de commande rapide">⌘K</button>
+                <div class="lang-switcher" data-no-i18n>
+                    <label for="language-select" class="lang-label sr-only">Langue</label>
+                    <select id="language-select" aria-label="Language / Langue">
+                        <option value="fr">FR</option>
+                        <option value="en">EN</option>
+                        <option value="es">ES</option>
+                        <option value="de">DE</option>
+                        <option value="zh">中文</option>
+                        <option value="ja">日本語</option>
+                        <option value="it">IT</option>
+                        <option value="pt">PT</option>
+                    </select>
+                </div>
             </div>
         </nav>
 
@@ -191,20 +147,20 @@
             <section id="home" class="tab-content active">
                 <div class="glass-panel home-panel home-editorial">
                     <header class="ed-header">
-                        <span class="ed-eyebrow">Montpellier · Tech Lead IA &amp; MLOps</span>
-                        <h1 class="ed-title">Florian Bobo</h1>
-                        <p class="ed-lead">Je conçois des plateformes GPU multi-tenant et de l'inférence LLM locale sous contrainte matérielle. Pas de buzzwords : de la physique silicium, du code maintenable et des métriques mesurées.</p>
-                        <p class="ed-sublead">Ce site rassemble mes systèmes en production et open source, des calculateurs d'ingénierie et un référentiel de 26 cours traduits en 8 langues.</p>
+                        <span class="ed-eyebrow">iaops.fr · Ingénierie IA, GPU &amp; MLOps</span>
+                        <h1 class="ed-title">IA appliquée, de la physique GPU à la production.</h1>
+                        <p class="ed-lead">Laboratoire technique indépendant : calculateurs de dimensionnement matériel, simulateurs temps réel, benchmarks d'inférence locale et 26 cours first-principles traduits en 8 langues.</p>
                         <div class="ed-actions">
-                            <a href="#digital-twin" class="ed-action-primary">Discuter avec le Jumeau IA <span aria-hidden="true">→</span></a>
+                            <a href="#llm-calculator" class="ed-action-primary">Calculateur Sizing &amp; TCO <span aria-hidden="true">→</span></a>
+                            <a href="#educational" class="ed-action-link">26 cours</a>
+                            <a href="#digital-twin" class="ed-action-link">Jumeau IA</a>
                             <a href="books/iaops-manuel-fr.pdf" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="ed-action-link">Manuel PDF (82 p.)</a>
-                            <a href="notes/index.html" class="ed-action-link">Field Notes</a>
                         </div>
                     </header>
 
                     <div class="ed-index">
                         <section class="ed-group" aria-labelledby="ed-group-systems">
-                            <h2 id="ed-group-systems" class="ed-group-label">Systèmes &amp; Projets</h2>
+                            <h2 id="ed-group-systems" class="ed-group-label">Systèmes &amp; Benchmarks</h2>
                             <a href="#projects" class="ed-row">
                                 <span class="ed-tag">OPEN SOURCE</span>
                                 <span class="ed-row-body">
@@ -237,7 +193,7 @@
                                 <span class="ed-tag">SIZING &amp; TCO</span>
                                 <span class="ed-row-body">
                                     <strong>Calculateur LLM, Roofline &amp; FinOps</strong>
-                                    <span>20+ modèles, 18+ GPUs composables (1× à 16×), KV-cache FP16/FP8 et TCO 3 voies.</span>
+                                    <span>19 modèles + custom, 18 GPUs composables (1× à 16×), KV-cache FP16/FP8 et TCO 3 voies.</span>
                                 </span>
                                 <span class="ed-arrow" aria-hidden="true">→</span>
                             </a>
@@ -260,7 +216,7 @@
                         </section>
 
                         <section class="ed-group" aria-labelledby="ed-group-writing">
-                            <h2 id="ed-group-writing" class="ed-group-label">Écrits &amp; Cours</h2>
+                            <h2 id="ed-group-writing" class="ed-group-label">Écrits &amp; Référentiel</h2>
                             <a href="#educational" class="ed-row">
                                 <span class="ed-tag">26 COURS · 8 LANG</span>
                                 <span class="ed-row-body">
@@ -280,7 +236,20 @@
                         </section>
                     </div>
 
-                    <div id="home-career" class="home-career-section" aria-live="polite"></div>
+                    <footer class="ed-colophon">
+                        <div class="ed-colophon-author">
+                            <picture>
+                                <source srcset="data/profil.webp" type="image/webp">
+                                <img src="data/profil.jpg" alt="Florian Bobo" width="28" height="28" loading="lazy" decoding="async">
+                            </picture>
+                            <span>Maintenu par <strong>Florian Bobo</strong> · Ingénierie IA &amp; MLOps</span>
+                        </div>
+                        <div class="ed-colophon-links">
+                            <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://linkedin.com/in/fb66" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="#digital-twin">Jumeau IA</a>
+                        </div>
+                    </footer>
                 </div>
             </section>
 
