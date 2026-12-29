@@ -2,7 +2,7 @@
   "slug": "gpu-as-a-service-multitenant-k8s",
   "title": "Partager un GPU sur Kubernetes : MIG, Time-Slicing et métriques DCGM",
   "eyebrow": "FIELD NOTE · KUBERNETES & GPU",
-  "date": "2026-12-29",
+  "date": "2026-11-15",
   "readTime": "5 min",
   "metric": "MIG vs Time-Slicing · DCGM · FinOps",
   "summary": "Note technique personnelle sur le partage de GPU dans un cluster Kubernetes : arbitrage MIG vs time-slicing vs MPS, isolation VRAM et 3 métriques DCGM/Prometheus utiles pour dimensionner sa flotte.",

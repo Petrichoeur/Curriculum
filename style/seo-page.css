@@ -160,7 +160,7 @@ body.seo-page {
     margin-bottom: 22px;
     font-family: var(--font-tech);
     font-size: 0.72rem;
-    color: #64748b;
+    color: #8792a6;
 }
 
 .seo-breadcrumb a {
@@ -242,7 +242,7 @@ body.seo-page {
     font-size: 0.68rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #64748b;
+    color: #8792a6;
 }
 
 .fn-metric-pill {
@@ -505,7 +505,7 @@ body.seo-page {
 .seo-pager .pager-dir {
     font-family: var(--font-tech);
     font-size: 0.66rem;
-    color: #64748b;
+    color: #8792a6;
     text-transform: uppercase;
     letter-spacing: 0.06em;
 }
@@ -598,7 +598,7 @@ body.seo-page {
     text-align: center;
     font-size: 0.78rem;
     font-family: var(--font-tech);
-    color: #64748b;
+    color: #8792a6;
 }
 
 .seo-footer a {

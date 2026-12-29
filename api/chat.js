@@ -14,6 +14,15 @@ import {
 } from './_lib/telemetry-physics.js';
 import { recordTelemetry } from './_lib/telemetry-store.js';
 import { getCachedResponse, setCachedResponse } from './_lib/response-cache.js';
+import { buildLocalFallbackAnswer } from './_lib/local-fallback.js';
+
+const LOCAL_FALLBACK_MODEL = 'iaops/local-graphrag';
+
+// Règle de confidentialité injectée à l'exécution (invisible côté visiteur).
+const CONFIDENTIALITY_RULES = {
+    fr: "[CONFIDENTIALITÉ]\nTu peux citer ton poste et ton employeur tels qu'ils figurent dans ton parcours, mais tu ne décris JAMAIS l'architecture interne, les projets, les outils, les chiffres, les clients ou l'organisation de tes employeurs actuels ou passés. Si on te pose la question, recentre poliment sur tes projets personnels, tes tests sur ton propre matériel et ton expertise générale.",
+    en: "[CONFIDENTIALITY]\nYou may state your job title and employer as listed in your career timeline, but you NEVER describe the internal architecture, projects, tools, figures, clients or organisation of your current or past employers. If asked, politely steer back to your personal projects, tests on your own hardware and your general expertise."
+};
 
 /**
  * Proxy OpenRouter (API compatible OpenAI) avec :
@@ -144,6 +153,7 @@ function buildServerSystemPrompt(languageCode, mode, pageContext, graphContext) 
             if (safeCtx) extras.push(`[PAGE ACTIVE DU VISITEUR]\n${safeCtx}`);
         }
         if (graphContext) extras.push(graphContext);
+        extras.push(CONFIDENTIALITY_RULES[language] || CONFIDENTIALITY_RULES.en);
 
         return extras.length ? `${base}\n\n${extras.join('\n\n')}` : base;
     } catch (e) {
@@ -506,18 +516,26 @@ export default async function handler(req, res) {
         }
 
         if (!response || !response.ok) {
-            console.error('Erreur OpenRouter finale:', lastStatus, JSON.stringify(lastErrData || {}).slice(0, 500));
-            const userMsg = accountLimitReason || (
-                lastStatus === 429
-                    ? 'Tous les fournisseurs gratuits essayés sont temporairement saturés (HTTP 429). Réessayez dans quelques secondes ou changez de modèle.'
-                    : 'Service IA temporairement indisponible.'
+            console.error('Erreur OpenRouter finale:', lastStatus, accountLimitReason || '', JSON.stringify(lastErrData || {}).slice(0, 500));
+            // Réponse de secours locale (GraphRAG + projets publics) au lieu d'un message d'erreur.
+            const fallbackAnswer = buildLocalFallbackAnswer(
+                langNorm,
+                sanitized.graph,
+                PROJECTS_BY_LANG[langNorm] || PROJECTS_BY_LANG.fr
             );
             if (isStreaming && res.headersSent) {
-                res.write(`data: ${JSON.stringify({ type: 'error', error: userMsg })}\n\n`);
+                res.write(`data: ${JSON.stringify({ model: LOCAL_FALLBACK_MODEL, choices: [{ delta: { content: fallbackAnswer } }] })}\n\n`);
+                res.write(`data: ${JSON.stringify({ type: 'notice', notice: 'local-fallback' })}\n\n`);
+                res.write('data: [DONE]\n\n');
                 res.end();
                 return;
             }
-            return res.status(lastStatus >= 500 ? 502 : (lastStatus || 502)).json({ error: userMsg });
+            return res.status(200).json({
+                model: LOCAL_FALLBACK_MODEL,
+                choices: [{ message: { role: 'assistant', content: fallbackAnswer } }],
+                graph: { nodes: sanitized.graph.nodes, edges: sanitized.graph.edges },
+                fallback: true
+            });
         }
 
         if (isStreaming && response.body) {
@@ -583,13 +601,19 @@ export default async function handler(req, res) {
                 });
                 telemetry.retrieval_ms = sanitized.retrievalMs;
 
-                res.write(`data: ${JSON.stringify({ type: 'telemetry', telemetry })}\n\n`);
                 if (!hasVisibleContent) {
-                    res.write(`data: ${JSON.stringify({
-                        type: 'error',
-                        error: "Le modèle sélectionné a épuisé son budget dans sa réflexion interne. Changez de modèle dans l'en-tête ou réessayez."
-                    })}\n\n`);
-                } else if (isSingleTurn) {
+                    // Réponse vide (budget consommé en raisonnement interne) : secours local, pas de télémétrie trompeuse.
+                    const fallbackAnswer = buildLocalFallbackAnswer(
+                        langNorm,
+                        sanitized.graph,
+                        PROJECTS_BY_LANG[langNorm] || PROJECTS_BY_LANG.fr
+                    );
+                    res.write(`data: ${JSON.stringify({ model: LOCAL_FALLBACK_MODEL, choices: [{ delta: { content: fallbackAnswer } }] })}\n\n`);
+                    res.write(`data: ${JSON.stringify({ type: 'notice', notice: 'local-fallback' })}\n\n`);
+                } else {
+                    res.write(`data: ${JSON.stringify({ type: 'telemetry', telemetry })}\n\n`);
+                }
+                if (hasVisibleContent && isSingleTurn) {
                     setCachedResponse(langNorm, mode, singleQuery, completionText, activeModel).catch(() => {});
                 }
                 // Persistance asynchrone non bloquante si POSTGRES_URL est configuré

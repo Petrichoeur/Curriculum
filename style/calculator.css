@@ -69,7 +69,7 @@
     font-size: 0.66rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #64748b;
+    color: #8792a6;
     margin-right: 4px;
 }
 
@@ -147,7 +147,7 @@
     font-size: 0.66rem;
     letter-spacing: 1.3px;
     text-transform: uppercase;
-    color: #64748b;
+    color: #8792a6;
     padding-bottom: 10px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     margin: 0;
@@ -327,7 +327,7 @@
     justify-content: space-between;
     font-family: var(--font-tech);
     font-size: 0.6rem;
-    color: #64748b;
+    color: #8792a6;
     margin-top: 5px;
     font-variant-numeric: tabular-nums;
 }
@@ -589,7 +589,7 @@
 .calc-kpi small {
     display: block;
     font-size: 0.68rem;
-    color: #64748b;
+    color: #8792a6;
     margin-top: 5px;
     white-space: nowrap;
     overflow: hidden;

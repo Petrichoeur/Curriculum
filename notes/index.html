@@ -21,8 +21,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Field Notes & Benchmarks — iaops.fr", "url": "https://www.iaops.fr/notes/index.html"}</script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../style/theme.css?v=9.0">
     <link rel="stylesheet" href="../style/seo-page.css?v=8.5">
 </head>
 <body class="seo-page">
@@ -58,9 +59,20 @@
             <h1>Field Notes &amp; Benchmarks</h1>
             <p class="fn-lead">Notes techniques, tests et benchmarks locaux : inférence, latence et partage GPU.</p>
         </header>
-        <div class="fn-list"><a href="gpu-as-a-service-multitenant-k8s.html" class="fn-item">
+        <div class="fn-list"><a href="mistral-5-nano-95b-laptop-8gb.html" class="fn-item">
             <div class="fn-item-meta">
-                <span>FIELD NOTE · KUBERNETES &amp; GPU · 2026-12-29</span>
+                <span>FIELD NOTE · BENCHMARK LOCAL · 2026-12-27</span>
+                <span class="fn-metric-pill">31,7 tok/s · 7 % actifs · 8 Go VRAM</span>
+            </div>
+            <h2>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</h2>
+            <p>Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</p>
+            <div class="fn-item-foot">
+                <div class="fn-tags"><span class="fn-tag">MoE</span><span class="fn-tag">VRAM</span><span class="fn-tag">PCIe</span><span class="fn-tag">On-Prem</span></div>
+                <span class="fn-read-link">Lire le dossier (6 min) →</span>
+            </div>
+        </a><a href="gpu-as-a-service-multitenant-k8s.html" class="fn-item">
+            <div class="fn-item-meta">
+                <span>FIELD NOTE · KUBERNETES &amp; GPU · 2026-11-15</span>
                 <span class="fn-metric-pill">MIG vs Time-Slicing · DCGM · FinOps</span>
             </div>
             <h2>Partager un GPU sur Kubernetes : MIG, Time-Slicing et métriques DCGM</h2>
@@ -71,7 +83,7 @@
             </div>
         </a><a href="mirza-voice-agent-latency-budget.html" class="fn-item">
             <div class="fn-item-meta">
-                <span>FIELD NOTE · VOICE AI &amp; EDGE · 2026-12-28</span>
+                <span>FIELD NOTE · VOICE AI &amp; EDGE · 2026-10-25</span>
                 <span class="fn-metric-pill">&lt; 200 ms ASR · 28–34 tok/s · ~9 Go VRAM</span>
             </div>
             <h2>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</h2>
@@ -79,17 +91,6 @@
             <div class="fn-item-foot">
                 <div class="fn-tags"><span class="fn-tag">Voice Agent</span><span class="fn-tag">MLX</span><span class="fn-tag">Apple Silicon</span><span class="fn-tag">RAG</span></div>
                 <span class="fn-read-link">Lire le dossier (5 min) →</span>
-            </div>
-        </a><a href="mistral-5-nano-95b-laptop-8gb.html" class="fn-item">
-            <div class="fn-item-meta">
-                <span>FIELD NOTE · BENCHMARK LOCAL · 2026-12-27</span>
-                <span class="fn-metric-pill">31,7 tok/s · 7 % actifs · 8 Go VRAM</span>
-            </div>
-            <h2>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</h2>
-            <p>Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</p>
-            <div class="fn-item-foot">
-                <div class="fn-tags"><span class="fn-tag">MoE</span><span class="fn-tag">VRAM</span><span class="fn-tag">PCIe</span><span class="fn-tag">On-Prem</span></div>
-                <span class="fn-read-link">Lire le dossier (6 min) →</span>
             </div>
         </a></div>
         <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a> · <a href="../cours/index.html">Cours (26)</a> · <a href="../#llm-calculator">Sizing &amp; TCO</a></p></footer>

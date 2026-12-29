@@ -139,9 +139,10 @@ def build_lang_pages() -> list[str]:
     <meta property="og:description" content="{html.escape(excerpt, quote=True)}">
     <meta property="og:image" content="{og_img}">
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="{prefix}style/core.css?v=8.4">
     <link rel="stylesheet" href="{prefix}style/pedagogy-labs.css?v=8.3">
-    <link rel="stylesheet" href="{prefix}style/theme.css?v=8.8">
+    <link rel="stylesheet" href="{prefix}style/theme.css?v=9.0">
     <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.5">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -212,8 +213,9 @@ def build_lang_pages() -> list[str]:
     <link rel="canonical" href="{idx_canonical}">
 {hreflang_block(None)}
     <link rel="stylesheet" href="{prefix}style/core.css?v=8.4">
-    <link rel="stylesheet" href="{prefix}style/theme.css?v=8.8">
+    <link rel="stylesheet" href="{prefix}style/theme.css?v=9.0">
     <link rel="stylesheet" href="{prefix}style/seo-page.css?v=8.5">
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="seo-page">
     <header class="seo-topbar">

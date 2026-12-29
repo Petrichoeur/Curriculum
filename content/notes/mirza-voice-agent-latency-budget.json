@@ -2,7 +2,7 @@
   "slug": "mirza-voice-agent-latency-budget",
   "title": "Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local",
   "eyebrow": "FIELD NOTE · VOICE AI & EDGE",
-  "date": "2026-12-28",
+  "date": "2026-10-25",
   "readTime": "5 min",
   "metric": "< 200 ms ASR · 28–34 tok/s · ~9 Go VRAM",
   "summary": "Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.",

@@ -10,6 +10,7 @@
         { group: 'Navigation', label: 'Accueil', hint: 'Bento Grid & Parcours', action: () => { window.location.hash = '#home'; } },
         { group: 'Navigation', label: 'Jumeau Numérique', hint: 'Chat + GraphRAG + Télémétrie', action: () => { window.location.hash = '#digital-twin'; } },
         { group: 'Navigation', label: 'Projets', hint: 'Mirza, Mirza.local, Flop-o-Matic', action: () => { window.location.hash = '#projects'; } },
+        { group: 'Navigation', label: 'À propos & Contact', hint: 'Approche, LinkedIn, GitHub', action: () => { window.location.hash = '#about'; } },
         { group: 'Navigation', label: 'Pédagogie (26 cours)', hint: 'Catalogue complet', action: () => { window.location.hash = '#educational'; } },
         { group: 'Labos', label: 'MLP Studio', hint: 'Réseau de neurones from scratch', action: () => { window.location.hash = '#mlp-studio'; } },
         { group: 'Labos', label: 'Hardware Lab (CPU vs GPU)', hint: 'GEMM, Shaders, Divergence Warp', action: () => { window.location.hash = '#hardware-lab'; } },

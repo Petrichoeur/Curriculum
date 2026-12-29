@@ -64,7 +64,7 @@
             // Le français n'a pas besoin de dictionnaire : le site est écrit en FR.
             if (this.lang !== 'fr') {
                 try {
-                    const res = await fetch(`config/i18n/ui.${this.lang}.json?v=3.0`);
+                    const res = await fetch(`config/i18n/ui.${this.lang}.json?v=3.1`);
                     if (res.ok) {
                         const dict = await res.json();
                         this.strings = dict.strings || Object.create(null);

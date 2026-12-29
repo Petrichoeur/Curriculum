@@ -78,8 +78,9 @@ def rewrite_course_html(content: str, valid_ids: set[str]) -> str:
     return out
 
 
-def head_common(title: str, description: str, canonical: str, prefix: str, css_files: list[str], og_type: str, json_ld: dict, include_katex: bool = True) -> str:
-    css_links = "\n    ".join(f'<link rel="stylesheet" href="{prefix}style/{f}?v=8.8">' for f in css_files)
+def head_common(title: str, description: str, canonical: str, prefix: str, css_files: list[str], og_type: str, json_ld: dict, include_katex: bool = True, og_tag: str = "IAOPS.FR · COURS", og_metric: str = "26 cours · First-Principles") -> str:
+    css_links = "\n    ".join(f'<link rel="stylesheet" href="{prefix}style/{f}?v=9.0">' for f in css_files)
+    og_img = f"{BASE_URL}/api/og?title={quote(title)}&tag={quote(og_tag)}&metric={quote(og_metric)}"
     katex_block = ""
     if include_katex:
         katex_block = f"""
@@ -105,18 +106,20 @@ def head_common(title: str, description: str, canonical: str, prefix: str, css_f
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="{html.escape(title, quote=True)}">
     <meta property="og:description" content="{html.escape(description, quote=True)}">
-    <meta property="og:image" content="{BASE_URL}/data/1792676251311.jpg">
+    <meta property="og:image" content="{og_img}">
+    <meta property="og:image:type" content="image/svg+xml">
     <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="634">
+    <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{html.escape(title, quote=True)}">
     <meta name="twitter:description" content="{html.escape(description, quote=True)}">
-    <meta name="twitter:image" content="{BASE_URL}/data/1792676251311.jpg">
+    <meta name="twitter:image" content="{og_img}">
 
     <script type="application/ld+json">
 {ld_str}
     </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 
     {css_links}{katex_block}
 </head>"""

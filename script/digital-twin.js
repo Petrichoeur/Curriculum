@@ -108,6 +108,8 @@ const DigitalTwin = {
 
     updateTelemetryHUD: function (tel) {
         if (!tel) return;
+        const hud = document.getElementById('telemetry-hud');
+        if (hud) hud.hidden = false;
         const ttftEl = document.getElementById('tel-ttft');
         const tpsEl = document.getElementById('tel-tps');
         const tokEl = document.getElementById('tel-tokens');
@@ -165,6 +167,9 @@ const DigitalTwin = {
 
     formatModelName: function (rawModel) {
         if (!rawModel) return '';
+        const isEn = window.I18n && window.I18n.lang && window.I18n.lang !== 'fr';
+        if (rawModel === 'iaops/local-graphrag') return isEn ? 'Local knowledge base' : 'Base locale';
+        if (rawModel === 'iaops-cache/canonical') return isEn ? 'Cached answer' : 'Réponse en cache';
         const stripped = String(rawModel).replace(/:free$/i, '');
         const afterSlash = stripped.includes('/') ? stripped.split('/').pop() : stripped;
         return afterSlash
@@ -182,11 +187,17 @@ const DigitalTwin = {
     renderStarters: function () {
         const container = document.getElementById('chat-starters');
         if (!container) return;
-        const starters = [
-            "Comment tu as conçu la plateforme GPU-as-a-Service chez CA-GIP ?",
+        const lang = window.I18n ? window.I18n.lang : 'fr';
+        const starters = lang === 'fr' ? [
+            "Comment dimensionner la VRAM d'un LLM en local ?",
             "Pourquoi tu refuses les notebooks Jupyter en production ?",
             "Explique-moi l'architecture vocale locale de Mirza",
             "Cloud vs On-Prem pour des LLM : ton retour terrain ?"
+        ] : [
+            "How do you size VRAM for a local LLM?",
+            "Why do you refuse Jupyter notebooks in production?",
+            "Explain Mirza's local voice architecture",
+            "Cloud vs On-Prem for LLMs: your field feedback?"
         ];
         container.innerHTML = starters.map(q =>
             `<button type="button" class="chat-starter-chip">${this.escapeHtml(q)}</button>`
@@ -230,7 +241,8 @@ const DigitalTwin = {
 
     updateModelDisplay: function (modelName) {
         if (!modelName) return;
-        this.currentModel = modelName;
+        // Ne jamais remplacer le modèle choisi par un pseudo-modèle (cache / base locale)
+        if (String(modelName).endsWith(':free')) this.currentModel = modelName;
         const el = document.getElementById('active-model-display');
         if (el) {
             el.textContent = this.formatModelName(modelName);
@@ -265,17 +277,11 @@ const DigitalTwin = {
             liBtn.href = id.linkedin.startsWith('http') ? id.linkedin : `https://${id.linkedin}`;
         }
 
-        // Bio & Age (sans date de naissance exacte exposée)
-        const age = id.birth_year
-            ? (new Date().getFullYear() - Number(id.birth_year))
-            : this.computeAge(id.birth_date);
-
+        // Bio (localisation uniquement : l'âge n'est pas affiché publiquement)
         const bioEl = document.getElementById('bio-text');
         if (bioEl) {
-            const ageLine = age ? `<div class="bio-line">Âge : ${this.escapeHtml(age)} ans</div>` : '';
             bioEl.innerHTML = `
                 <div class="bio-line">Localisation : ${this.escapeHtml(id.location)}</div>
-                ${ageLine}
             `;
         }
 
@@ -284,15 +290,15 @@ const DigitalTwin = {
         this.renderSkillChips('skills-core', [
             ...(hs.god_tier || []),
             ...(hs.expert || []).slice(0, 4)
-        ], 8);
+        ], 5);
         this.renderSkillChips('skills-genai', [
             ...(hs.agentic_genai || []),
             ...(hs.expert || []).slice(4)
-        ], 8);
+        ], 5);
         this.renderSkillChips('skills-infra', [
             ...(hs.competent || []),
             ...(hs.notions_hobbies || [])
-        ], 7);
+        ], 5);
         const interests = data.interests || {};
         this.renderSkillChips('skills-interests', [
             ...(interests.music || []).slice(0, 2),
@@ -413,6 +419,10 @@ const DigitalTwin = {
         });
     },
 
+    msg: function (fr, en) {
+        return (window.I18n && window.I18n.lang && window.I18n.lang !== 'fr') ? en : fr;
+    },
+
     /**
      * Échappe le HTML pour prévenir les injections.
      */
@@ -447,6 +457,9 @@ const DigitalTwin = {
 
         // 4. Italique *texte*
         text = text.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+
+        // 4b. Liens internes uniquement [texte](#ancre) (aucune URL externe injectée)
+        text = text.replace(/\[([^\]\n]{1,80})\]\((#[a-zA-Z0-9_\-/]{1,80})\)/g, '<a href="$2" class="chat-internal-link">$1</a>');
 
         // 5. Retours à la ligne
         text = text.replace(/\n/g, '<br>');
@@ -606,14 +619,14 @@ const DigitalTwin = {
 
                 if (!response.ok || data.error) {
                     console.error("Erreur API:", data);
-                    const errorDetail = data?.error?.message || (typeof data?.error === 'string' ? data.error : null) || "Erreur critique du système Bio-Numérique.";
-                    this.addMessage('system', `<strong>ERREUR SYSTEME :</strong> ${this.escapeHtml(errorDetail)}`, true);
+                    const errorDetail = data?.error?.message || (typeof data?.error === 'string' ? data.error : null) || this.msg("Le service ne répond pas pour l'instant. Réessaie dans un instant.", "The service is not responding right now. Please try again in a moment.");
+                    this.addMessage('system', this.escapeHtml(errorDetail), true);
                     return;
                 }
 
                 const botReply = data.choices?.[0]?.message?.content;
                 if (!botReply) {
-                    this.addMessage('system', "Données corrompues (Réponse vide).", true);
+                    this.addMessage('system', this.msg("Pas de réponse cette fois. Réessaie ou change de modèle dans l'en-tête.", "No answer this time. Try again or switch model in the header."), true);
                     return;
                 }
                 const usedModel = data.model || this.currentModel || 'nvidia/nemotron-3-ultra-550b-a55b:free';
@@ -661,10 +674,11 @@ const DigitalTwin = {
                             this.recordSessionTelemetry(parsed.telemetry);
                             continue;
                         }
+                        if (parsed.type === 'notice') continue;
                         if (parsed.type === 'error') {
                             hadStreamError = true;
                             cleanupLoader();
-                            this.addMessage('system', `<strong>ERREUR SYSTEME :</strong> ${this.escapeHtml(parsed.error || 'Erreur')}`, true);
+                            this.addMessage('system', this.escapeHtml(parsed.error || this.msg('Erreur inattendue.', 'Unexpected error.')), true);
                             continue;
                         }
                         if (parsed.model && parsed.model !== this.currentModel) {
@@ -692,7 +706,7 @@ const DigitalTwin = {
 
             if (!fullReply.trim()) {
                 if (!hadStreamError) {
-                    this.addMessage('system', "Données corrompues (Réponse vide).", true);
+                    this.addMessage('system', this.msg("Pas de réponse cette fois. Réessaie ou change de modèle dans l'en-tête.", "No answer this time. Try again or switch model in the header."), true);
                 }
                 return;
             }
@@ -704,7 +718,7 @@ const DigitalTwin = {
             cleanupLoader();
             this.setLoadingState(false);
             console.error("Erreur Réseau:", error);
-            this.addMessage('system', "Échec de connexion au réseau neural.", true);
+            this.addMessage('system', this.msg("Connexion impossible. Vérifie ton réseau et réessaie.", "Connection failed. Check your network and try again."), true);
         }
     },
 

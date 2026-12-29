@@ -69,8 +69,9 @@ def render_page_head(title: str, description: str, canonical: str, tag: str, met
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{og_img}">
     <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="../style/core.css?v=8.4">
-    <link rel="stylesheet" href="../style/theme.css?v=8.8">
+    <link rel="stylesheet" href="../style/theme.css?v=9.0">
     <link rel="stylesheet" href="../style/seo-page.css?v=8.5">
 </head>"""
 

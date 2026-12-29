@@ -916,7 +916,7 @@ body {
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #64748b;
+    color: #8792a6;
     margin: 0 0 8px 0;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.16);
@@ -941,7 +941,7 @@ body {
     font-family: var(--font-tech);
     font-size: 0.66rem;
     letter-spacing: 0.8px;
-    color: #64748b;
+    color: #8792a6;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -969,7 +969,7 @@ body {
 .ed-arrow {
     font-family: var(--font-tech);
     font-size: 0.82rem;
-    color: #64748b;
+    color: #8792a6;
     transition: transform 0.15s ease, color 0.15s ease;
 }
 .ed-row:hover .ed-arrow {
@@ -1164,7 +1164,7 @@ body {
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #64748b;
+    color: #8792a6;
     padding: 0 10px 8px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     margin-bottom: 4px;
@@ -2108,7 +2108,7 @@ body {
 .rg-exp-deg {
     font-family: var(--font-tech);
     font-size: 0.62rem;
-    color: #64748b;
+    color: #8792a6;
 }
 .rg-exp-card h4 {
     margin: 0;
@@ -2208,7 +2208,7 @@ body {
 .cmd-item-hint {
     font-family: var(--font-tech);
     font-size: 0.66rem;
-    color: #64748b;
+    color: #8792a6;
 }
 .cmd-palette-empty {
     padding: 18px;
@@ -2434,3 +2434,148 @@ body {
     color: #fecaca;
 }
 
+
+/* =========================================================
+   V4 POLISH — sobriété, lisibilité, mobile
+   ========================================================= */
+
+/* Nom dans la sidebar : net, sans néon */
+.sidebar h1,
+.sidebar .sidebar-name {
+    color: #f1f5f9;
+    text-shadow: none;
+    letter-spacing: -0.01em;
+}
+
+/* Lanceur Mirza : plus petit et plus calme */
+.mirza-launcher-btn {
+    width: 52px;
+    height: 52px;
+    bottom: 20px;
+    right: 20px;
+    border-color: rgba(239, 68, 68, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.mirza-launcher-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+.mirza-launcher-canvas {
+    width: 52px;
+    height: 52px;
+}
+.mirza-launcher-ring {
+    display: none;
+}
+
+/* Télémétrie : masquée tant qu'aucune inférence n'a eu lieu */
+.telemetry-hud[hidden] {
+    display: none !important;
+}
+
+/* Liens internes dans les réponses du Jumeau IA */
+.chat-internal-link {
+    color: var(--accent-teal);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(111, 195, 212, 0.35);
+}
+.chat-internal-link:hover {
+    border-bottom-color: var(--accent-teal);
+}
+
+@media (max-width: 900px) {
+    /* Sidebar plus compacte : la navigation remonte */
+    .sidebar .info-section {
+        display: none;
+    }
+    .sidebar .tagline {
+        display: none;
+    }
+    /* Le bouton Mirza ne recouvre plus le texte en bas de page */
+    .content-wrapper {
+        padding-bottom: 84px;
+    }
+    .mirza-launcher-btn {
+        width: 46px;
+        height: 46px;
+        bottom: 16px;
+        right: 16px;
+    }
+    .mirza-launcher-canvas {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* ---------- Bouton compétences repliables (mobile uniquement) ---------- */
+.mobile-skills-toggle {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .mobile-skills-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 7px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(148, 163, 184, 0.06);
+        color: #cbd5e1;
+        font-family: var(--font-tech);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+    }
+    .mobile-skills-toggle[aria-expanded="true"] .nav-caret {
+        transform: rotate(180deg);
+    }
+    .sidebar.mobile-skills-open .skills-section {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+}
+
+/* ---------- Page À propos (#about) ---------- */
+.about-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.about-block {
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.about-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.about-block h2 {
+    font-family: var(--font-tech);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    margin: 0 0 10px;
+}
+.about-block p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #d1d5db;
+    max-width: 66ch;
+    margin: 0;
+}
+.about-contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+}

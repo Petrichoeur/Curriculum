@@ -26,16 +26,16 @@ const CANONICAL_RESPONSES = [
   {
     lang: 'fr',
     keys: [
-      'comment tu as concu la plateforme gpu as a service chez ca gip',
-      'comment as tu concu la plateforme gpu as a service chez ca gip',
+      'comment dimensionner la vram d un llm en local',
+      'comment dimensionner la vram d un llm',
     ],
-    answer: `Chez **CA-GIP**, l'objectif était d'industrialiser l'usage GPU à l'échelle bancaire sans gaspillage de VRAM ni silos par équipe :
+    answer: `Trois blocs à additionner, rien de magique :
 
-- **Socle multi-tenant** : Kubernetes / OpenShift avec isolation stricte par namespace, quotas mémoire/compute et **Nvidia Run:AI** pour le partage dynamique des GPU.
-- **Stockage & registries** : **MinIO** (S3 on-prem) pour les datasets et poids de modèles, pipelines **Infra-as-Code** (Ansible, GitLab CI).
-- **Observabilité & FinOps** : métrologie temps réel de l'occupation GPU (éviter les GPU réservés à 100 % mais utilisés à 5 %), monitoring Prometheus/Grafana et traçabilité complète des déploiements vLLM / RAG.
+1. **Poids** = paramètres × octets par paramètre : ~2 octets en FP16, ~1 en FP8/Q8, ~0,56 en INT4. Un 70B en INT4 pèse donc ~40 Go.
+2. **KV-cache** = 2 × couches × têtes KV × dim. de tête × contexte × octets, **par utilisateur simultané**. Sur Llama 3.3 70B (GQA, 8 têtes KV), 32K de contexte en FP8 coûtent ~5 Go par utilisateur.
+3. **Overhead** (activations, buffers CUDA, fragmentation) : compte 1 à 2 Go minimum, davantage en multi-GPU.
 
-Tu peux retrouver les compromis d'architecture détaillés (**MIG vs Time-Slicing**, quotas, pièges réseau) dans la Field Note dédiée sur \`iaops.fr/notes/\`.`,
+Ensuite, le débit en décodage est quasi toujours **memory-bound** : tokens/s ≈ bande passante mémoire / octets lus par token. Tu peux tester tes propres configurations dans le calculateur **Sizing & TCO** du site.`,
   },
   {
     lang: 'fr',
@@ -81,13 +81,16 @@ C'est exactement ce que j'ai mesuré dans **MoE On Premise** (*Mistral 5 Nano 95
   {
     lang: 'en',
     keys: [
-      'how did you design the gpu as a service platform at ca gip',
+      'how do you size vram for a local llm',
+      'how to size vram for a local llm',
     ],
-    answer: `At **CA-GIP**, the goal was to industrialize GPU usage at banking scale without wasting VRAM or creating silos:
+    answer: `Three blocks to add up, nothing magic:
 
-- **Multi-tenant core**: Kubernetes / OpenShift with strict namespace isolation, quotas, and **Nvidia Run:AI** for dynamic GPU sharing.
-- **Storage & automation**: **MinIO** (on-prem S3) for datasets and model weights, driven by **Infra-as-Code** (Ansible, GitLab CI).
-- **Observability & FinOps**: real-time GPU utilization metrics (eliminating idle 100%-reserved GPUs), Prometheus/Grafana monitoring, and reproducible vLLM/RAG deployments.`,
+1. **Weights** = parameters × bytes per parameter: ~2 bytes in FP16, ~1 in FP8/Q8, ~0.56 in INT4. A 70B model in INT4 is ~40 GB.
+2. **KV-cache** = 2 × layers × KV heads × head dim × context × bytes, **per concurrent user**. On Llama 3.3 70B (GQA, 8 KV heads), 32K context in FP8 costs ~5 GB per user.
+3. **Overhead** (activations, CUDA buffers, fragmentation): budget at least 1–2 GB, more with multi-GPU.
+
+Decode throughput is almost always **memory-bound**: tokens/s ≈ memory bandwidth / bytes read per token. Try your own setup in the **Sizing & TCO** calculator on this site.`,
   },
   {
     lang: 'en',

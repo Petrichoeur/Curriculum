@@ -5,7 +5,11 @@
 let globalConfig = {};
 
 document.addEventListener("DOMContentLoaded", async () => {
-    // 1. Initialiser le visuel (Canvas Aurora)
+    // 1. Activer KaTeX CSS en non-bloquant (respecte la CSP sans onload inline)
+    const katexCss = document.getElementById('katex-css');
+    if (katexCss) katexCss.media = 'all';
+
+    // 1b. Initialiser le visuel (Canvas Aurora)
     initNeuralNetwork();
 
     // 2. Attendre le dictionnaire i18n avant de charger les contenus
@@ -17,12 +21,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 3. Charger la configuration
     await loadGlobalConfig();
 
-    // 4. Gérer le menu déroulant Labos, le tiroir mobile & le routing
+    // 4. Gérer le menu déroulant Labos, le tiroir mobile, les skills mobiles & le routing
     initNavDropdown();
     initMobileNav();
+    initMobileSkillsToggle();
     handleRouting();
     window.addEventListener('hashchange', handleRouting);
 });
+
+function initMobileSkillsToggle() {
+    const btn = document.getElementById('mobile-skills-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    if (!btn || !sidebar) return;
+    btn.addEventListener('click', () => {
+        const open = sidebar.classList.toggle('mobile-skills-open');
+        btn.setAttribute('aria-expanded', String(open));
+    });
+}
 
 let closeLabsMenu = () => {};
 let closeMobileNav = () => {};
@@ -236,10 +251,10 @@ function initNeuralNetwork() {
         count: window.innerWidth < 1200 ? 80 : 130, // Adaptatif mobile/desktop
         connectionDist: 140,
         mouseRadius: 300,    // Rayon d'interaction souris
-        baseAlpha: 0.15,     // Opacité au repos
-        activeAlpha: 0.8,    // Opacité quand activé
-        speed: 0.4,
-        hueSpeed: 0.3        // Vitesse changement couleur
+        baseAlpha: 0.10,     // Opacité au repos (fond discret)
+        activeAlpha: 0.45,   // Opacité quand activé
+        speed: 0.15,
+        hueSpeed: 0          // Palette fixe teal / violet (pas d'arc-en-ciel)
     };
 
     function resize() {
@@ -264,7 +279,8 @@ function initNeuralNetwork() {
             this.vx = (Math.random() - 0.5) * config.speed;
             this.vy = (Math.random() - 0.5) * config.speed;
             this.size = Math.random() * 2 + 1;
-            this.baseHue = Math.random() * 360; // Chaque particule a sa teinte de base
+            // Palette du site : teal (~190) ou violet (~250), légère variation
+            this.baseHue = (Math.random() < 0.6 ? 190 : 250) + (Math.random() * 16 - 8);
             this.energy = 0; // Energie liée à la souris
         }
 
@@ -301,16 +317,16 @@ function initNeuralNetwork() {
             // Hue = teinte base + rotation globale
             const currentHue = (this.baseHue + globalHue) % 360;
             // Luminosité : plus y'a d'énergie, plus c'est blanc/lumineux
-            const lightness = 30 + (this.energy * 50); 
+            const lightness = 45 + (this.energy * 25);
             // Opacité
             const alpha = config.baseAlpha + (this.energy * (config.activeAlpha - config.baseAlpha));
 
-            ctx.fillStyle = `hsla(${currentHue}, 80%, ${lightness}%, ${alpha})`;
+            ctx.fillStyle = `hsla(${currentHue}, 45%, ${lightness}%, ${alpha})`;
             
             // Effet Glow si proche souris
             if (this.energy > 0.1) {
-                ctx.shadowBlur = 15 * this.energy;
-                ctx.shadowColor = `hsla(${currentHue}, 80%, 60%, 0.8)`;
+                ctx.shadowBlur = 6 * this.energy;
+                ctx.shadowColor = `hsla(${currentHue}, 45%, 60%, 0.5)`;
             } else {
                 ctx.shadowBlur = 0;
             }
@@ -365,7 +381,7 @@ function initNeuralNetwork() {
                         const avgHue = ((p.baseHue + p2.baseHue) / 2 + globalHue) % 360;
                         const opacity = (1 - distSq / (config.connectionDist**2)) * (config.baseAlpha + combinedEnergy);
 
-                        ctx.strokeStyle = `hsla(${avgHue}, 70%, 50%, ${opacity})`;
+                        ctx.strokeStyle = `hsla(${avgHue}, 40%, 55%, ${opacity})`;
                         ctx.lineWidth = 0.5 + combinedEnergy; // Trait plus épais si énergie
                         
                         ctx.moveTo(p.x, p.y);
@@ -390,7 +406,8 @@ function initNeuralNetwork() {
     }
 
     function start() {
-        if (reducedMotionMq && reducedMotionMq.matches) {
+        // Mobile : fond statique (batterie + lisibilité)
+        if ((reducedMotionMq && reducedMotionMq.matches) || window.innerWidth < 900) {
             drawStatic();
             return;
         }
@@ -422,7 +439,12 @@ function initNeuralNetwork() {
 
     window.addEventListener('resize', () => {
         resize();
-        if (reducedMotionMq && reducedMotionMq.matches) drawStatic();
+        if ((reducedMotionMq && reducedMotionMq.matches) || window.innerWidth < 900) {
+            stop();
+            drawStatic();
+        } else if (!document.hidden) {
+            start();
+        }
     });
     resize();
     start();
