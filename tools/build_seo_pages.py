@@ -130,12 +130,11 @@ def topbar_html(prefix: str) -> str:
     <a href="{prefix}" class="seo-brand">iaops<span>.fr</span></a>
     <nav class="seo-topbar-links" aria-label="Navigation principale">
         <a href="{prefix}">Accueil</a>
-        <a href="{prefix}#educational">Cours</a>
-        <a href="{prefix}notes/index.html">Field Notes</a>
         <a href="{prefix}#llm-calculator">Labos</a>
+        <a href="{prefix}#educational">Cours</a>
         <a href="{prefix}#projects">Projets</a>
-        <a href="{prefix}#about">À propos</a>
         <a href="{prefix}#digital-twin">Jumeau IA</a>
+        <a href="{prefix}#about">À propos</a>
     </nav>
 </header>
 <nav class="seo-bottom-nav" aria-label="Navigation mobile">
@@ -147,13 +146,13 @@ def topbar_html(prefix: str) -> str:
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
         <span>Cours</span>
     </a>
-    <a href="{prefix}notes/index.html">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-        <span>Notes</span>
-    </a>
     <a href="{prefix}#llm-calculator">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
         <span>Sizing</span>
+    </a>
+    <a href="{prefix}#projects">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Projets</span>
     </a>
     <a href="{prefix}#digital-twin">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -164,7 +163,7 @@ def topbar_html(prefix: str) -> str:
 
 def footer_html(prefix: str) -> str:
     return f"""<footer class="seo-footer">
-    <p><a href="{prefix}">iaops.fr</a> · <a href="{prefix}notes/index.html">Field Notes</a> · <a href="{prefix}cours/index.html">Cours (26)</a> · <a href="{prefix}books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <p><a href="{prefix}">iaops.fr</a> · <a href="{prefix}#educational">Cours (26)</a> · <a href="{prefix}books/iaops-manuel-fr.pdf" target="_blank" rel="noopener noreferrer">Manuel PDF</a> · <a href="https://github.com/Petrichoeur" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </footer>"""
 
 

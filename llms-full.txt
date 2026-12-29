@@ -3,19 +3,13 @@
 > Technical portal focused on first-principles AI, MLOps, LLM inference optimization, CPU/GPU architecture, and local agentic systems. Available in 8 languages (FR, EN, ES, DE, ZH, JA, IT, PT).
 
 ## Core Tools & Benchmarks
-- [Digital Twin + GraphRAG Chat](https://www.iaops.fr/#digital-twin): Real-time GraphRAG (69 nodes, 88 edges) + live IAOps telemetry (TTFT, decode tok/s, mWh estimate).
+- [Digital Twin + GraphRAG Chat](https://www.iaops.fr/#digital-twin): Real-time GraphRAG (72 nodes, 100 edges) + live IAOps telemetry (TTFT, decode tok/s, mWh estimate).
 - [LLM Sizing, Roofline & FinOps Calculator](https://www.iaops.fr/#llm-calculator): Shareable VRAM (weights + GQA KV-cache), log-log Roofline chart, and Cloud vs On-Prem break-even.
 - [MoE On Premise Benchmark](https://www.iaops.fr/moe-on-premise.html): Mistral 5 Nano (95.2B MoE, 6.7B active) running at 31.7 tok/s on 8 GB VRAM + 64 GB RAM.
 - [MLP Studio](https://www.iaops.fr/#mlp-studio): From-scratch neural network simulator (Swish, Adam, L1 pruning, weight heatmap).
 - [CPU vs GPU Hardware Lab](https://www.iaops.fr/#hardware-lab): Visual comparison of SIMT parallelism, GEMM, shaders, and warp divergence.
-- [Field Notes & Benchmarks](https://www.iaops.fr/notes/index.html): Measured engineering write-ups.
 - [Knowledge Graph JSON](https://www.iaops.fr/data/knowledge-graph.json): Static GraphRAG schema (72 nodes, 100 edges).
-- [PDF Reference Manual (8 languages)](https://www.iaops.fr/books/iaops-manuel-en.pdf): 80-page typeset manual with vector diagrams & KaTeX math.
-
-## Field Notes
-- [Partager un GPU sur Kubernetes : MIG, Time-Slicing et métriques DCGM](https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html): Note technique personnelle sur le partage de GPU dans un cluster Kubernetes : arbitrage MIG vs time-slicing vs MPS, isolation VRAM et 3 métriques DCGM/Prometheus utiles pour dimensionner sa flotte.
-- [Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local](https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html): Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.
-- [Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)](https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html): Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l'accélérateur MTP est contre-productif sur 8 Go.
+- [PDF Reference Manual (8 languages)](https://www.iaops.fr/books/iaops-manuel-en.pdf): 82-page typeset manual with vector diagrams & KaTeX math.
 
 ## 26 Courses (FR & EN)
 - [1.1 Probabilités & Théorème Central Limite](https://www.iaops.fr/cours/proba_fondamentales.html) · [EN](https://www.iaops.fr/en/courses/proba_fondamentales.html)

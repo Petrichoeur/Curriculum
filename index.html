@@ -151,32 +151,32 @@
             <a href="#home" class="nav-brand" aria-label="iaops.fr accueil">iaops<span>.fr</span></a>
             <div class="nav-links-group">
                 <a href="#home" class="nav-link active" aria-current="page">Accueil</a>
-                <a href="#educational" class="nav-link" data-module="Educational">Cours</a>
-                <a href="notes/index.html" class="nav-link nav-link-static">Field Notes</a>
                 <div class="nav-dropdown">
                     <button type="button" class="nav-link nav-dropdown-trigger" id="nav-labs-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="nav-labs-menu">Labos <span class="nav-caret" aria-hidden="true">▾</span></button>
                     <div id="nav-labs-menu" class="nav-dropdown-menu" role="menu">
+                        <div class="nav-dropdown-head">4 outils interactifs</div>
                         <a href="#llm-calculator" class="nav-link nav-dropdown-item" data-module="LlmCalculator" role="menuitem">
-                            <strong>Sizing, Roofline &amp; TCO</strong>
-                            <span>VRAM, multi-GPU, KV-cache &amp; FinOps</span>
-                        </a>
-                        <a href="#mlp-studio" class="nav-link nav-dropdown-item" data-module="MLPStudio" role="menuitem">
-                            <strong>MLP Studio</strong>
-                            <span>Réseau de neurones from scratch</span>
-                        </a>
-                        <a href="#hardware-lab" class="nav-link nav-dropdown-item" data-module="HardwareLab" role="menuitem">
-                            <strong>CPU vs GPU</strong>
-                            <span>Parallélisme SIMT vs séquentiel</span>
+                            <strong>Sizing &amp; TCO <span class="dd-arrow">→</span></strong>
+                            <span>Estimer VRAM, vitesse et coût GPU</span>
                         </a>
                         <a href="#moe-on-premise" class="nav-link nav-dropdown-item" data-module="MoeOnPremise" role="menuitem">
-                            <strong>MoE On Premise</strong>
-                            <span>Mistral 5 Nano 95B sur 8 Go VRAM</span>
+                            <strong>MoE On Premise <span class="dd-arrow">→</span></strong>
+                            <span>Faire tourner un 95B sur 8 Go VRAM</span>
+                        </a>
+                        <a href="#hardware-lab" class="nav-link nav-dropdown-item" data-module="HardwareLab" role="menuitem">
+                            <strong>CPU vs GPU <span class="dd-arrow">→</span></strong>
+                            <span>Visualiser le parallélisme matériel</span>
+                        </a>
+                        <a href="#mlp-studio" class="nav-link nav-dropdown-item" data-module="MLPStudio" role="menuitem">
+                            <strong>MLP Studio <span class="dd-arrow">→</span></strong>
+                            <span>Entraîner un réseau from scratch</span>
                         </a>
                     </div>
                 </div>
+                <a href="#educational" class="nav-link" data-module="Educational">Cours</a>
                 <a href="#projects" class="nav-link" data-module="Projects">Projets</a>
-                <a href="#about" class="nav-link">À propos</a>
                 <a href="#digital-twin" class="nav-link" data-module="DigitalTwin">Jumeau IA</a>
+                <a href="#about" class="nav-link">À propos</a>
             </div>
             <div class="nav-utils">
                 <button type="button" id="cmd-palette-trigger" class="cmd-nav-btn" title="Palette de commande (Ctrl+K)" aria-label="Ouvrir la palette de commande rapide">⌘K</button>
@@ -253,33 +253,27 @@
 
                     <div class="hc-section">
                         <div class="hc-section-head">
-                            <h2>02 · Jumeau IA, Cours, Projets &amp; Notes</h2>
+                            <h2>02 · Jumeau IA, Cours &amp; Projets</h2>
                             <span>Connaissances structurées et code open source</span>
                         </div>
-                        <div class="home-tech-grid">
+                        <div class="home-tech-grid cols-3">
                             <a href="#digital-twin" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">GRAPHRAG + SSE</span><span class="tc-metric">Télémétrie live</span></div>
-                                <h3>Jumeau IA &amp; Reasoning Graph</h3>
-                                <p>Dialogue temps réel ancré dans un graphe de connaissances en RAM (&lt; 5 ms), visualiseur interactif et métriques TTFT / tok/s / mWh.</p>
+                                <div class="tc-top"><span class="tc-tag">GRAPHRAG + SSE</span><span class="tc-metric">Live</span></div>
+                                <h3>Jumeau IA</h3>
+                                <p>Chat temps réel ancré dans un graphe en RAM (&lt; 5 ms), Reasoning Graph et télémétrie TTFT / tok/s / mWh.</p>
                                 <span class="tc-cta">Ouvrir le chat →</span>
                             </a>
                             <a href="#educational" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">PÉDAGOGIE</span><span class="tc-metric">26 cours · 18 quiz</span></div>
-                                <h3>Référentiel IA &amp; MLOps</h3>
-                                <p>Des probabilités et de la théorie VC jusqu'au KV-cache, aux serveurs d'inférence, aux agents LLM et à la physique GPU.</p>
+                                <div class="tc-top"><span class="tc-tag">PÉDAGOGIE</span><span class="tc-metric">26 cours</span></div>
+                                <h3>Cours IA &amp; MLOps</h3>
+                                <p>Des probabilités et de la théorie VC jusqu'au KV-cache, aux agents LLM et à la physique GPU (18 quiz).</p>
                                 <span class="tc-cta">Parcourir les cours →</span>
                             </a>
                             <a href="#projects" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">OPEN SOURCE</span><span class="tc-metric">6 projets · GitHub</span></div>
-                                <h3>Mirza, Mirza.local &amp; Outils</h3>
-                                <p>Assistant vocal agentique 100 % local (&lt; 200 ms ASR), station d'inférence headless Metal/Linux, calculateurs et outils CLI.</p>
+                                <div class="tc-top"><span class="tc-tag">OPEN SOURCE</span><span class="tc-metric">6 projets</span></div>
+                                <h3>Mirza &amp; Outils</h3>
+                                <p>Assistant vocal agentique 100 % local (&lt; 200 ms ASR), station headless Metal/Linux et outils CLI.</p>
                                 <span class="tc-cta">Voir les projets →</span>
-                            </a>
-                            <a href="notes/index.html" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">FIELD NOTES</span><span class="tc-metric">3 dossiers chiffrés</span></div>
-                                <h3>Notes techniques &amp; Benchmarks</h3>
-                                <p>Retours d'expérimentation mesurés : MoE 95B sur laptop 8 Go, budget latence vocale de Mirza et partage GPU sur Kubernetes.</p>
-                                <span class="tc-cta">Lire les notes →</span>
                             </a>
                         </div>
                     </div>
@@ -1215,27 +1209,19 @@
         <div class="mls-grid">
             <a href="#llm-calculator" class="mls-tile" data-mls-tab="llm-calculator">
                 <strong>Sizing &amp; TCO</strong>
-                <span>VRAM, Roofline, FinOps</span>
+                <span>Estimer VRAM, vitesse et coût</span>
+            </a>
+            <a href="#moe-on-premise" class="mls-tile" data-mls-tab="moe-on-premise">
+                <strong>MoE On Premise</strong>
+                <span>95B sur 8 Go VRAM</span>
+            </a>
+            <a href="#hardware-lab" class="mls-tile" data-mls-tab="hardware-lab">
+                <strong>CPU vs GPU</strong>
+                <span>Parallélisme matériel</span>
             </a>
             <a href="#mlp-studio" class="mls-tile" data-mls-tab="mlp-studio">
                 <strong>MLP Studio</strong>
                 <span>Réseau from scratch</span>
-            </a>
-            <a href="#hardware-lab" class="mls-tile" data-mls-tab="hardware-lab">
-                <strong>CPU vs GPU</strong>
-                <span>SIMT vs séquentiel</span>
-            </a>
-            <a href="#moe-on-premise" class="mls-tile" data-mls-tab="moe-on-premise">
-                <strong>MoE On Prem</strong>
-                <span>95B sur 8 Go VRAM</span>
-            </a>
-            <a href="notes/index.html" class="mls-tile">
-                <strong>Field Notes ↗</strong>
-                <span>Mesures &amp; tests</span>
-            </a>
-            <a href="#about" class="mls-tile" data-mls-tab="about">
-                <strong>À propos</strong>
-                <span>Approche &amp; Contact</span>
             </a>
         </div>
     </div>

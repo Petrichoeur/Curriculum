@@ -2914,6 +2914,31 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
+.home-tech-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nav-dropdown-head {
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    padding: 4px 10px 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.nav-dropdown-menu .nav-dropdown-item strong {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-dropdown-menu .dd-arrow {
+    color: var(--accent-teal);
+    font-weight: 400;
+    opacity: 0.8;
+}
 .tech-card {
     display: flex;
     flex-direction: column;
@@ -3014,6 +3039,7 @@ a.tech-card:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .home-tech-grid,
+    .home-tech-grid.cols-3,
     .about-grid {
         grid-template-columns: 1fr;
     }

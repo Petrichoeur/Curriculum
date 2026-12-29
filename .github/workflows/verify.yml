@@ -38,6 +38,5 @@ jobs:
           test -s llms.txt
           test -s llms-full.txt
           test -s feed.xml
-          test -s notes/index.html
           test -s en/courses/index.html
           echo "All scaling artifacts present."

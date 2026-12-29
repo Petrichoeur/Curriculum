@@ -177,7 +177,7 @@ function handleRouting() {
     if (labsTrigger && labsMenu) {
         labsTrigger.classList.toggle('active', Boolean(activeLink && labsMenu.contains(activeLink)));
     }
-    const labsSet = new Set(['llm-calculator', 'mlp-studio', 'hardware-lab', 'moe-on-premise', 'about']);
+    const labsSet = new Set(['llm-calculator', 'mlp-studio', 'hardware-lab', 'moe-on-premise']);
     document.querySelectorAll('#mobile-bottom-nav .mbn-item[data-mbn-tab]').forEach(el => {
         el.classList.toggle('active', el.getAttribute('data-mbn-tab') === hash);
     });
