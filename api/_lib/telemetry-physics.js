@@ -142,17 +142,20 @@ export function computeTelemetry({
   promptTokens = 0,
   completionTokens = 0,
   usageExact = false,
+  hasVisibleContent = true,
 }) {
   const spec = getModelSpec(modelId);
   const safeTotalMs = Math.max(1, Math.round(totalMs));
   const safeTtftMs = Math.max(0, Math.min(safeTotalMs, Math.round(ttftMs)));
-  const decodeMs = Math.max(1, safeTotalMs - safeTtftMs);
+  const decodeMs = Math.max(0, safeTotalMs - safeTtftMs);
   const safePrompt = Math.max(0, Math.round(promptTokens));
   const safeCompletion = Math.max(0, Math.round(completionTokens));
 
-  const tokensPerSec = safeCompletion > 0
-    ? Number(((safeCompletion / decodeMs) * 1000).toFixed(1))
-    : 0;
+  let tokensPerSec = 0;
+  if (hasVisibleContent && safeCompletion > 0) {
+    const effectiveMs = decodeMs < 50 ? safeTotalMs : decodeMs;
+    tokensPerSec = Number(((safeCompletion / effectiveMs) * 1000).toFixed(1));
+  }
 
   const costUsd = Number(
     ((safePrompt / 1_000_000) * spec.inputUsdPer1M + (safeCompletion / 1_000_000) * spec.outputUsdPer1M).toFixed(6)

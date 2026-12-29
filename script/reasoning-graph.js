@@ -122,15 +122,15 @@
                 this._rafId = null;
             }
 
-            const W = 380;
-            const H = 310;
+            const W = 440;
+            const H = 340;
             const cx = W / 2;
             const cy = H / 2;
 
             // Cloner les positions initiales en cercle
             const nodes = rawNodes.map((n, idx) => {
                 const angle = (idx / Math.max(1, rawNodes.length)) * Math.PI * 2;
-                const r = n.isSeed ? 36 : 108;
+                const r = n.isSeed ? 42 : 124;
                 return {
                     ...n,
                     x: cx + Math.cos(angle) * r,
@@ -279,7 +279,7 @@
                         let dy = b.y - a.y;
                         let d2 = dx * dx + dy * dy + 0.01;
                         const d = Math.sqrt(d2);
-                        const rep = 2400 / d2;
+                        const rep = 3200 / d2;
                         const fx = (dx / d) * rep;
                         const fy = (dy / d) * rep;
                         a.vx -= fx; a.vy -= fy;
@@ -293,7 +293,7 @@
                     const dx = b.x - a.x;
                     const dy = b.y - a.y;
                     const d = Math.hypot(dx, dy) || 1;
-                    const targetLen = 96;
+                    const targetLen = 112;
                     const force = (d - targetLen) * 0.045;
                     const fx = (dx / d) * force;
                     const fy = (dy / d) * force;

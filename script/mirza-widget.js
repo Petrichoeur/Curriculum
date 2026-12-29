@@ -24,7 +24,7 @@
     // -------------------------------------------------------------
     const CONFIG = {
         chatEndpoint: '/api/chat',
-        maxTokens: 140,
+        maxTokens: 450,
         temperature: 0.65,
         defaultWelcome: 'Mirza connecte. Posez votre question par ecrit, je vous reponds de maniere concise.'
     };

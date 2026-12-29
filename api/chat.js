@@ -29,9 +29,9 @@ const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000);
 const RATE_LIMIT_MAX_BUCKETS = 2_000;
 const MAX_INPUT_CHARS = 4_000;
 const MAX_TOTAL_CHARS = 48_000;
-const MAX_OUTPUT_TOKENS = 420;
+const MAX_OUTPUT_TOKENS = 1200;
 const MIN_OUTPUT_TOKENS = 60;
-const DEFAULT_OUTPUT_TOKENS = 350;
+const DEFAULT_OUTPUT_TOKENS = 800;
 
 const ALLOWED_ROLES = new Set(['user', 'assistant']);
 const ALLOWED_MODES = new Set(['twin', 'mirza']);
@@ -400,10 +400,6 @@ export default async function handler(req, res) {
 
         for (const candidate of candidateModels) {
             const payload = { ...upstreamBody, model: candidate };
-            // Certains providers :free rejettent `reasoning` sur les modèles non-reasoning
-            if (!candidate.includes('nemotron-3-ultra') && !candidate.includes('reasoning')) {
-                delete payload.reasoning;
-            }
             activeModel = candidate;
             response = await fetch(apiUrl, {
                 method: 'POST',
@@ -513,6 +509,7 @@ export default async function handler(req, res) {
                 }
 
                 const totalMs = performance.now() - tStart;
+                const hasVisibleContent = completionText.trim().length > 0;
                 const finalPromptTokens = promptTokens ?? Math.ceil(sanitized.promptChars / 4);
                 const finalCompletionTokens = completionTokens ?? estimateTokensFromText(completionText);
                 const telemetry = computeTelemetry({
@@ -521,11 +518,18 @@ export default async function handler(req, res) {
                     totalMs,
                     promptTokens: finalPromptTokens,
                     completionTokens: finalCompletionTokens,
-                    usageExact
+                    usageExact,
+                    hasVisibleContent
                 });
                 telemetry.retrieval_ms = sanitized.retrievalMs;
 
                 res.write(`data: ${JSON.stringify({ type: 'telemetry', telemetry })}\n\n`);
+                if (!hasVisibleContent) {
+                    res.write(`data: ${JSON.stringify({
+                        type: 'error',
+                        error: "Le modèle sélectionné a épuisé son budget dans sa réflexion interne. Changez de modèle dans l'en-tête ou réessayez."
+                    })}\n\n`);
+                }
                 // Persistance asynchrone non bloquante si POSTGRES_URL est configuré
                 recordTelemetry(telemetry).catch(() => {});
             } catch (streamErr) {
