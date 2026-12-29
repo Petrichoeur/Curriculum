@@ -631,6 +631,7 @@ const DigitalTwin = {
             let buffer = '';
             let fullReply = '';
             let msgUI = null;
+            let hadStreamError = false;
 
             while (true) {
                 const { done, value } = await reader.read();
@@ -659,6 +660,7 @@ const DigitalTwin = {
                             continue;
                         }
                         if (parsed.type === 'error') {
+                            hadStreamError = true;
                             cleanupLoader();
                             this.addMessage('system', `<strong>ERREUR SYSTEME :</strong> ${this.escapeHtml(parsed.error || 'Erreur')}`, true);
                             continue;
@@ -687,7 +689,9 @@ const DigitalTwin = {
             this.setLoadingState(false);
 
             if (!fullReply.trim()) {
-                this.addMessage('system', "Données corrompues (Réponse vide).", true);
+                if (!hadStreamError) {
+                    this.addMessage('system', "Données corrompues (Réponse vide).", true);
+                }
                 return;
             }
 

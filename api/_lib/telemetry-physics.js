@@ -16,47 +16,47 @@ export const FREE_MODELS = [
     outputUsdPer1M: 0,
   },
   {
-    id: 'meta-llama/llama-3.3-70b-instruct:free',
-    label: 'Llama 3.3 70B Instruct (Dense)',
+    id: 'google/gemma-4-31b-it:free',
+    label: 'Gemma 4 31B IT (Dense)',
     arch: 'dense',
-    totalParamsB: 70,
-    activeParamsB: 70,
+    totalParamsB: 31,
+    activeParamsB: 31,
     inputUsdPer1M: 0,
     outputUsdPer1M: 0,
   },
   {
-    id: 'qwen/qwen3-235b-a22b:free',
-    label: 'Qwen3 235B (MoE)',
+    id: 'google/gemma-4-26b-a4b-it:free',
+    label: 'Gemma 4 26B A4B (MoE)',
     arch: 'moe',
-    totalParamsB: 235,
-    activeParamsB: 22,
+    totalParamsB: 26,
+    activeParamsB: 4,
     inputUsdPer1M: 0,
     outputUsdPer1M: 0,
   },
   {
-    id: 'deepseek/deepseek-r1-0528:free',
-    label: 'DeepSeek R1 0528 (MoE)',
+    id: 'z-ai/glm-5.3:free',
+    label: 'GLM 5.3 (Free)',
     arch: 'moe',
-    totalParamsB: 671,
-    activeParamsB: 37,
-    inputUsdPer1M: 0,
-    outputUsdPer1M: 0,
-  },
-  {
-    id: 'mistralai/mistral-small-3.1-24b-instruct:free',
-    label: 'Mistral Small 3.1 24B (Dense)',
-    arch: 'dense',
-    totalParamsB: 24,
+    totalParamsB: 100,
     activeParamsB: 24,
     inputUsdPer1M: 0,
     outputUsdPer1M: 0,
   },
   {
-    id: 'google/gemma-3-27b-it:free',
-    label: 'Gemma 3 27B IT (Dense)',
-    arch: 'dense',
-    totalParamsB: 27,
-    activeParamsB: 27,
+    id: 'nvidia/nemotron-3.5-super-vl:free',
+    label: 'Nemotron 3.5 Super VL',
+    arch: 'moe',
+    totalParamsB: 120,
+    activeParamsB: 12,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
+    label: 'Nemotron-3 Nano 30B (MoE)',
+    arch: 'moe',
+    totalParamsB: 30,
+    activeParamsB: 3,
     inputUsdPer1M: 0,
     outputUsdPer1M: 0,
   },
@@ -88,6 +88,11 @@ export function getFallbackModel(failedModelId) {
     if (m.id !== failedModelId) return m.id;
   }
   return DEFAULT_FREE_MODEL;
+}
+
+export function getFallbackChain(selectedModelId, maxTries = 3) {
+  const rest = FREE_MODELS.map(m => m.id).filter(id => id !== selectedModelId);
+  return [selectedModelId, ...rest].slice(0, maxTries);
 }
 
 /**

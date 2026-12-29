@@ -8,7 +8,7 @@ import {
     FREE_MODELS,
     DEFAULT_FREE_MODEL,
     isAllowedFreeModel,
-    getFallbackModel,
+    getFallbackChain,
     computeTelemetry,
     estimateTokensFromText
 } from './_lib/telemetry-physics.js';
@@ -391,39 +391,55 @@ export default async function handler(req, res) {
         }
 
         const tStart = performance.now();
+        const candidateModels = getFallbackChain(selectedModel, 3);
         let activeModel = selectedModel;
-        let response = await fetch(apiUrl, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(upstreamBody),
-            signal: abortController.signal
-        });
+        let response = null;
+        let lastStatus = 0;
 
-        // Fallback vers un autre modèle :free (jamais payant)
-        if (!response.ok) {
-            const fallbackModel = getFallbackModel(selectedModel);
-            console.warn(`Modele ${selectedModel} a echoue (HTTP ${response.status}), bascule vers ${fallbackModel}`);
-            upstreamBody.model = fallbackModel;
-            activeModel = fallbackModel;
+        for (const candidate of candidateModels) {
+            const payload = { ...upstreamBody, model: candidate };
+            // Certains providers :free rejettent `reasoning` sur les modèles non-reasoning
+            if (!candidate.includes('nemotron-3-ultra') && !candidate.includes('reasoning')) {
+                delete payload.reasoning;
+            }
+            activeModel = candidate;
             response = await fetch(apiUrl, {
                 method: 'POST',
                 headers,
-                body: JSON.stringify(upstreamBody),
+                body: JSON.stringify(payload),
                 signal: abortController.signal
             });
+            lastStatus = response.status;
+
+            // Si HTTP 400 (paramètre non supporté), retenter une fois sans reasoning/stream_options
+            if (response.status === 400 && (payload.reasoning || payload.stream_options)) {
+                delete payload.reasoning;
+                delete payload.stream_options;
+                response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify(payload),
+                    signal: abortController.signal
+                });
+                lastStatus = response.status;
+            }
+
+            if (response.ok) break;
+            console.warn(`Modele ${candidate} a echoue (HTTP ${response.status}), essai suivant...`);
         }
 
-        if (!response.ok) {
-            const errData = await response.json().catch(() => ({ error: 'Erreur amont OpenRouter' }));
-            console.error('Erreur OpenRouter:', response.status, JSON.stringify(errData).slice(0, 500));
+        if (!response || !response.ok) {
+            const errData = response ? await response.json().catch(() => ({ error: 'Erreur amont OpenRouter' })) : {};
+            console.error('Erreur OpenRouter:', lastStatus, JSON.stringify(errData).slice(0, 500));
+            const userMsg = lastStatus === 429
+                ? 'Limite de requêtes OpenRouter atteinte temporairement (HTTP 429). Réessayez dans quelques secondes ou changez de modèle.'
+                : 'Service IA temporairement indisponible.';
             if (isStreaming && res.headersSent) {
-                res.write(`data: ${JSON.stringify({ type: 'error', error: 'Service IA temporairement indisponible.' })}\n\n`);
+                res.write(`data: ${JSON.stringify({ type: 'error', error: userMsg })}\n\n`);
                 res.end();
                 return;
             }
-            return res.status(response.status >= 500 ? 502 : response.status).json({
-                error: 'Service IA temporairement indisponible.'
-            });
+            return res.status(lastStatus >= 500 ? 502 : (lastStatus || 502)).json({ error: userMsg });
         }
 
         if (isStreaming && response.body) {
