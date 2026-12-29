@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2 Das Normalverteilung (Gauß &amp; KI) | IAOps (DE)</title>
+    <meta name="description" content="Formalisiert von Carl Friedrich Gauss und Pierre-Simon de Laplace normales Gesetz (die berühmte Glockenkurve) ist die bekannteste Verteilung in der…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/de/courses/loi_normale.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/loi_normale.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/loi_normale.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/loi_normale.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/loi_normale.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/loi_normale.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/loi_normale.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/loi_normale.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/loi_normale.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/loi_normale.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.2 Das Normalverteilung (Gauß &amp; KI)">
+    <meta property="og:description" content="Formalisiert von Carl Friedrich Gauss und Pierre-Simon de Laplace normales Gesetz (die berühmte Glockenkurve) ist die bekannteste Verteilung in der…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.2%20Das%20Normalverteilung%20%28Gau%C3%9F%20%26%20KI%29&tag=DE%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.2 Das Normalverteilung (Gauß & KI)", "description": "Formalisiert von Carl Friedrich Gauss und Pierre-Simon de Laplace normales Gesetz (die berühmte Glockenkurve) ist die bekannteste Verteilung in der…", "inLanguage": "de", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/de/courses/loi_normale.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=de" class="seo-brand">IAOPS.FR // DE</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=de">Start</a>
+            <a href="index.html">Kurse (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=de#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">PDF-Handbuch</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=de">Start</a><span>/</span><a href="index.html">Kurskatalog</a><span>/</span><span>1.2 Das Normalverteilung (Gauß &amp; KI)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · Kapitel 1: Statistik und Wahrscheinlichkeit</span>
+                <span><a href="../../?lang=de#educational/loi_normale" style="color:#6fc3d4;">Interaktive Version öffnen →</a></span>
+            </div>
+            <h1>1.2 Das Normalverteilung (Gauß &amp; KI)</h1>
+            <h2>Das Normalverteilung: Die Königin der Verteilungen</h2>
+<p>Formalisiert von Carl Friedrich Gauss und Pierre-Simon de Laplace <strong>normales Gesetz</strong> (die berühmte Glockenkurve) ist die bekannteste Verteilung in der angewandten Mathematik. Es beschreibt mit bemerkenswerter Präzision die Größenverteilung in einer Population, Messfehler in der Physik und dient als Grundlage für maschinelle Lernalgorithmen.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Warum eine Glocke?</strong>
+    <span>Die Glockenkurve drückt eine universelle Realität aus: Bei jedem Phänomen, das mehreren unabhängigen Einflüssen unterliegt, gruppiert sich die überwiegende Mehrheit der Beobachtungen um einen zentralen Wert (den Peak), während sehr kleine oder sehr große Werte auf vollkommen symmetrische Weise immer seltener werden.</span>
+</div>
+
+<h3>1. Die beiden Einstellregler: Durchschnitt (μ) und Standardabweichung (σ)</h3>
+<p>Die Silhouette eines Normalverteilunges wird vollständig von nur zwei Parametern bestimmt:</p>
+<ul>
+    <li><strong>Erwartung μ (Mu)</strong> : Dies ist der Schwerpunkt der Glocke. Durch Variieren von μ wird die Glocke einfach entlang der horizontalen Achse nach links oder rechts bewegt, ohne ihre Form zu ändern.</li>
+    <li><strong>Die Standardabweichung σ (Sigma)</strong> : Dies ist die Breite der Glocke. Ein kleines σ ergibt eine große, scharfe und sehr fokussierte Glocke. Ein großes σ flacht die Glocke ab und verteilt die Beobachtungen zu den Seiten hin.</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)">f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)</div>
+    <span class="formula-note">Gaußsche Wahrscheinlichkeitsdichte: Profil der Glockenkurve am Punkt x</span>
+</div>
+
+<p>Lassen Sie uns diese Formel ohne Panik aufschlüsseln:</p>
+<ul>
+    <li>Das Teil <span class="math-tex" data-tex="\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)">\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)</span> ist das Kernstück des Motors: Je weiter wir uns vom Zentrum entfernen <span class="math-tex" data-tex="\mu">\mu</span>, plus dem quadrierten Wert <span class="math-tex" data-tex="(x - \mu)^2">(x - \mu)^2</span> wächst, und je mehr die negative Exponentialfunktion gegen Null kollabiert. Dadurch entsteht das symmetrische Gefälle auf beiden Seiten des Gipfels.</li>
+    <li>Der Bruch <span class="math-tex" data-tex="\frac{1}{\sigma \sqrt{2\pi}}">\frac{1}{\sigma \sqrt{2\pi}}</span> ist einfach eine Normalisierungskonstante: Sie garantiert, dass die Gesamtoberfläche unter der Glocke genau 1 ist (d. h. 100 % Wahrscheinlichkeit).</li>
+</ul>
+
+<h3>2. Die empirische Regel der 3 Sigmas (68 - 95 - 99,7%)</h3>
+<p>Die Fläche unter der Kurve zwischen zwei Grenzen entspricht genau der Wahrscheinlichkeit, dass ein Wert in dieses Intervall fällt. Alle Gauß-Operatoren auf der Welt gehorchen derselben universellen geometrischen Regel:</p>
+
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>Bereich um den Durchschnitt</th>
+            <th>Anteil der Beobachtungen</th>
+            <th>Konkrete Bedeutung</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>[μ − σ , μ + σ]</strong></td>
+            <td><strong>68.3 %</strong> (ca. 2 Drittel)</td>
+            <td>Der normale Alltagsbereich, das Kernstück der Distribution.</td>
+        </tr>
+        <tr>
+            <td><strong>[μ − 2σ , μ + 2σ]</strong></td>
+            <td><strong>95.5 %</strong> (die überwiegende Mehrheit)</td>
+            <td>Fast alle aktuellen Daten finden Sie hier.</td>
+        </tr>
+        <tr>
+            <td><strong>[μ − 3σ , μ + 3σ]</strong></td>
+            <td><strong>99.7 %</strong> (fast alle)</td>
+            <td>Alles über 3 Standardabweichungen ist ein sehr seltenes Ereignis (weniger als 3 Chancen von 1000).</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="edu-callout edu-g">
+    <strong>Automatische Anomalieerkennung</strong>
+    <span>Diese Regel ist der einfachste und leistungsstärkste verfügbare Anomaliedetektor. Wenn die Temperatur eines Motors oder die Reaktionszeit einer Website den Durchschnitt um mehr als 3 Standardabweichungen (über 3σ) überschreitet, wissen Sie sofort, dass es sich nicht um eine einfache vorübergehende Abweichung handelt, sondern um eine statistische Anomalie, die eine Warnung wert ist.</span>
+</div>
+
+<h3>3. Zentrieren und reduzieren: Z-SKern (StandardScaler)</h3>
+<p>Stellen Sie sich vor, Sie trainieren ein Modell mit zwei Variablen: dem Alter der Kunden (von 18 bis 75 Jahren) und ihrem Jahresgehalt (von 20.000 bis 150.000 Euro). Die Gehaltszahlen sind tausendmal größer als die Alterszahlen! Beim direkten Vergleich achtet das Modell voll und ganz auf das Gehalt und ignoriert das Alter.</p>
+<p>Um alle Variablen gleichzustellen, wenden wir die Zentrierungsreduktion an:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)">Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)</div>
+    <span class="formula-note">Standardisierter Z-SKern: Abstand vom Mittelwert, gemessen in Standardabweichungseinheiten</span>
+</div>
+
+<ul>
+    <li>Durch Subtrahieren des Durchschnitts <strong>μ</strong>, verschieben wir den Mittelpunkt aller Variablen auf Null (Zentrierung).</li>
+    <li>Durch Division durch die Standardabweichung <strong>σ</strong>, geben wir allen Variablen die gleiche Streuungsskala (Reduzierung auf eine Standardabweichung von 1).</li>
+</ul>
+
+<h3>4. Wo finden wir das normale Gesetz beim maschinellen Lernen?</h3>
+<ul>
+    <li><strong>Initialisierung der Gewichte eines Netzwerks</strong> : Zunächst sind die Gewichte der Verbindungen von a <a href="mlp.html" class="edu-inline-link"mlp')">mehrschichtiges Perzeptron</a> werden zufällig nach einem normalen Gesetz mit der Mitte 0 gezogen, um die Symmetrie zu brechen, ohne die Neuronen zu sättigen.</li>
+    <li><strong>Generative Bildmodelle (Diffusion, stabile Diffusion)</strong> : Diese Modelle lernen, reines Gaußsches Rauschen in ein detailliertes Bild umzuwandeln und dieses Rauschen dann Schritt für Schritt zu entfernen.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-normal">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // STATS_02</span>
+            <h3>SIMULATOR DES NORMALGESETZES (GAUSS)</h3>
+        </div>
+        <span class="sim-status-pulse">LIVE-SIMULATION</span>
+    </div>
+    <p class="sim-desc">
+        Passen Sie die Erwartung an <strong>μ</strong> und die Standardabweichung <strong>σ</strong> um die Verformung der Glockenkurve zu visualisieren. Verschieben Sie den Messpunkt <strong>X</strong> um das sofort zu berechnen <strong>Z-SKern</strong>, Dichte <strong>f(x)</strong> und die kumulative Wahrscheinlichkeit <strong>P(X ≤ x)</strong> dargestellt durch den hellen Bereich.
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="norm-mu-slider">ERWARTUNG (μ): <span id="norm-mu-val" class="sim-val">0.0</span></label>
+            <input type="range" id="norm-mu-slider" min="-3.0" max="3.0" step="0.1" value="0.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="norm-sigma-slider">STANDARDABWEICHUNG (σ): <span id="norm-sigma-val" class="sim-val">1.0</span></label>
+            <input type="range" id="norm-sigma-slider" min="0.3" max="2.5" step="0.1" value="1.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="norm-x-slider">MESSPUNKT (x): <span id="norm-x-val" class="sim-val">1.0</span></label>
+            <input type="range" id="norm-x-slider" min="-5.0" max="5.0" step="0.1" value="1.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label>HIGHLIGHT-BEREICH:</label>
+            <div class="sim-btn-group">
+                <button id="norm-mode-cdf" class="sim-pill-btn active">Kumulativ P(X ≤ x)</button>
+                <button id="norm-mode-sigma" class="sim-pill-btn">Intervalle ±kσ</button>
+            </div>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="norm-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">Z-SKERN (x − μ) / σ</span>
+            <span id="norm-z-stat" class="metric-val">+1.00</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">KUMULATIVE WAHRSCHEINLICHKEIT</span>
+            <span id="norm-prob-stat" class="metric-val">84.13 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">DICHTE f(x)</span>
+            <span id="norm-pdf-stat" class="metric-val">0.242</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">VERTRAUENSPOSITION</span>
+            <span id="norm-zone-stat" class="metric-val accent">In [μ − σ, μ + σ] (68,2 %)</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="proba_fondamentales.html">← Zurück: 1.1 Wahrscheinlichkeit und zentraler Grenzwertsatz</a><a class="seo-pn-link" href="loi_weibull.html">Weiter: 1.3 Weibulls Gesetz (Zuverlässigkeit und AIOps) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Zurück zum Katalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="color:#6fc3d4;font-weight:700;">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

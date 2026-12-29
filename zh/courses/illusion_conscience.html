@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.5 意识幻觉（法学硕士） | IAOps (ZH)</title>
+    <meta name="description" content="当聊天机器人说“我认为”、“我感觉”或“我理解”时，人们很容易相信其背后隐藏着良心。要理解为什么这只是机制产生的幻觉，我们只需看看文本实际上是如何制作的。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/illusion_conscience.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/illusion_conscience.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.5 意识幻觉（法学硕士）">
+    <meta property="og:description" content="当聊天机器人说“我认为”、“我感觉”或“我理解”时，人们很容易相信其背后隐藏着良心。要理解为什么这只是机制产生的幻觉，我们只需看看文本实际上是如何制作的。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.5%20%E6%84%8F%E8%AF%86%E5%B9%BB%E8%A7%89%EF%BC%88%E6%B3%95%E5%AD%A6%E7%A1%95%E5%A3%AB%EF%BC%89&tag=ZH%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.5 意识幻觉（法学硕士）", "description": "当聊天机器人说“我认为”、“我感觉”或“我理解”时，人们很容易相信其背后隐藏着良心。要理解为什么这只是机制产生的幻觉，我们只需看看文本实际上是如何制作的。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/illusion_conscience.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>4.5 意识幻觉（法学硕士）</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章：大型语言模型 (LLM) 和推理</span>
+                <span><a href="../../?lang=zh#educational/illusion_conscience" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>4.5 意识幻觉（法学硕士）</h1>
+            <h2>法学硕士中的意识错觉</h2><p>当聊天机器人说“我认为”、“我感觉”或“我理解”时，人们很容易相信其背后隐藏着良心。要理解为什么这只是机制产生的幻觉，我们只需看看文本实际上是如何制作的。</p><h3>机制：自回归过程</h3><p>法学硕士在循环中只做一件事： <strong>从所有先前的标记中预测下一个标记</strong>。它将这个标记添加到文本中，然后重新开始。就这样。这就是所谓的一个过程 <strong>自回归</strong> ：模型刚刚编写的内容将成为下一步的输入。</p><figure class="edu-figure"><svg viewBox="0 0 520 226" role="img" aria-label="自回归文本生成循环" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="30" y="40" width="150" height="50" rx="6" class="b-c"/><text x="105" y="62" class="tc" text-anchor="middle">当前背景</text><text x="105" y="80" class="ts" text-anchor="middle">“你好，我是”</text><line x1="182" y1="65" x2="238" y2="65" class="l-w" marker-end="url(#ah-w)"/><rect x="240" y="30" width="140" height="70" rx="6" class="b-p"/><text x="310" y="58" class="tp" text-anchor="middle">模型</text><text x="310" y="76" class="ts" text-anchor="middle">冻结、无国籍</text><text x="310" y="90" class="ts" text-anchor="middle">（固定重量）</text><line x1="382" y1="65" x2="430" y2="65" class="l-g" marker-end="url(#ah-g)"/><rect x="432" y="40" width="70" height="50" rx="6" class="b-g"/><text x="467" y="62" class="tg" text-anchor="middle">代币</text><text x="467" y="78" class="ts" text-anchor="middle">“一个”</text><path d="M467 90 C467 138 105 138 105 90" class="l-a" fill="none" marker-end="url(#ah-a)"/><text x="286" y="162" class="ta" text-anchor="middle">令牌被添加到上下文中，然后我们重新开始</text><text x="260" y="198" class="ts" text-anchor="middle">自回归循环：输出成为下一个输入</text></svg><figcaption>循环中没有“思考者”：固定模型将文本转换为标记，然后重新开始。</figcaption></figure><figure class="edu-figure"><svg viewBox="0 0 520 98" role="img" aria-label="逐个令牌生成" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="100" y="20" class="tc" text-anchor="middle">由用户给出</text><text x="400" y="20" class="tg" text-anchor="middle">按令牌生成令牌</text><rect x="12" y="30" width="76" height="30" rx="4" class="b-c"/><text x="50" y="50" class="t" text-anchor="middle">我</text><rect x="96" y="30" width="76" height="30" rx="4" class="b-c"/><text x="134" y="50" class="t" text-anchor="middle">是</text><rect x="180" y="30" width="76" height="30" rx="4" class="b-g"/><text x="218" y="50" class="t" text-anchor="middle">一个</text><text x="218" y="78" class="ts" text-anchor="middle">步骤1</text><rect x="264" y="30" width="76" height="30" rx="4" class="b-g"/><text x="302" y="50" class="t" text-anchor="middle">模型</text><text x="302" y="78" class="ts" text-anchor="middle">步骤2</text><rect x="348" y="30" width="76" height="30" rx="4" class="b-g"/><text x="386" y="50" class="t" text-anchor="middle">的</text><text x="386" y="78" class="ts" text-anchor="middle">步骤3</text><rect x="432" y="30" width="76" height="30" rx="4" class="b-g"/><text x="470" y="50" class="t" text-anchor="middle">语言</text><text x="470" y="78" class="ts" text-anchor="middle">步骤4</text></svg><figcaption>回复是逐字组装的。没有什么是提前“决定”的。</figcaption></figure><div class="edu-callout edu-a"><strong>关键点</strong><span>“我是语言模型”这句话并不是内省的结果。考虑到训练数据和收到的指令，这只是“我是”之后最有可能的延续。</span></div><h3>为什么幻觉如此强烈？</h3><ul><li><strong>他学会了像我们一样说话。</strong> 数十亿的训练文本是由人类写的，他们会说“我感觉”、“我犹豫”、“我很难过”。该模型再现了这些短语，因为它们是经过统计调整的，而不是因为它经历过它们。</li><li><strong>伊丽莎效应。</strong> 早在 1966 年，一个程序就用一些规则重新表述了用户的句子，让人们相信它能够理解这些句子。我们自然而然地将意图投射到与我们交谈的一切事物上。</li><li><strong>流畅是为了理解。</strong> 在我们看来，一篇写得好的文字似乎来自于心灵。</li><li><strong>对准（RLHF）</strong> 明确地训练模型变得热情、有同理心和礼貌，因为人类评估者更喜欢这样。</li></ul><h3>我们相信什么，以及真实发生的事情</h3><table class="edu-table"><thead><tr><th>我们归因于什么</th><th>到底发生了什么</th></tr></thead><tbody><tr><td>他还记得我</td><td>否：整个历史记录都会复制到每条消息的上下文中。脱离上下文，什么都不会保留。</td></tr><tr><td>他在两条信息之间思考</td><td>否：在两个请求之间，模型不运行。没有计算，就没有状态。</td></tr><tr><td>他想要一些东西</td><td>否：它没有特定的目标或动机，只有预测功能。</td></tr><tr><td>他有经历</td><td>该机制中没有任何内容需要它来解释其响应。</td></tr><tr><td>他知道真相</td><td>它产生了似是而非的东西：因此，幻觉可以泰然自若地断言。</td></tr></tbody></table><h3>一次说服自己的经历</h3><p>让法学硕士扮演海盗，然后是诗人，然后是会计师：他们会立即并同样沉着地采用每种声音。如果背后有一个稳定的人格，那是不可能的：他只是按照要求的风格继续文本。同样，如果对话中出现了一个他从未写过的句子，他会接受它并坚定地证明其理由：没有内部记忆可供参考，只需产生一个看似合理的序列。</p><h3>保持诚实</h3><p>一般来说，意识的本质仍然是一个开放的哲学问题，我们在这里不予解决。但要点是： <strong>LLM 的行为完全可以通过下一个 token 的预测来解释</strong>。比机器 <em>说话</em> 因此，意识的存在并不能证明它有意识：同样的单词会从一个除了人类语言的良好统计数据之外什么也没有的模型中产生。</p><p>实际结论：将法学硕士视为强大的语言操作工具，而不是了解您的人。检查他的陈述，并记住课程中描述的机制 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a>.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="distillation.html">← 上一课: 4.4 蒸馏</a><a class="seo-pn-link" href="llm_router.html">下一课: 5.1 LLM路由器 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

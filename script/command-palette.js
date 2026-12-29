@@ -13,7 +13,9 @@
         { group: 'Navigation', label: 'Pédagogie (26 cours)', hint: 'Catalogue complet', action: () => { window.location.hash = '#educational'; } },
         { group: 'Labos', label: 'MLP Studio', hint: 'Réseau de neurones from scratch', action: () => { window.location.hash = '#mlp-studio'; } },
         { group: 'Labos', label: 'Hardware Lab (CPU vs GPU)', hint: 'GEMM, Shaders, Divergence Warp', action: () => { window.location.hash = '#hardware-lab'; } },
+        { group: 'Labos', label: 'LLM Sizing, Roofline & TCO', hint: 'Calculateur VRAM & Break-even', action: () => { window.location.hash = '#llm-calculator'; } },
         { group: 'Labos', label: 'MoE On Premise', hint: 'Mistral 5 Nano 95B sur 8 Go VRAM', action: () => { window.location.hash = '#moe-on-premise'; } },
+        { group: 'Outils', label: 'Field Notes & Benchmarks', hint: '3 dossiers techniques mesurés', action: () => { window.location.href = 'notes/index.html'; } },
         { group: 'Outils', label: 'Explorer le GraphRAG complet', hint: '68 nœuds · 83 relations', action: () => { if (window.ReasoningGraph) window.ReasoningGraph.openExplorer(); } },
         { group: 'Outils', label: 'Ouvrir le Manuel PDF', hint: '8 langues disponibles', action: () => {
             const url = (window.I18n && window.I18n.bookPdfUrl) ? window.I18n.bookPdfUrl() : 'books/iaops-manuel-fr.pdf';

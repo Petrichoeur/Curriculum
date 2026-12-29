@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 Data Shift | IAOps (EN)</title>
+    <meta name="description" content="In the research and development phase, a machine learning model can display a spectacular 98% accuracy on a carefully calibrated test set. However, a few…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/DataShift.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/DataShift.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/DataShift.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/DataShift.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/DataShift.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/DataShift.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/DataShift.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/DataShift.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/DataShift.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/DataShift.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.3 Data Shift">
+    <meta property="og:description" content="In the research and development phase, a machine learning model can display a spectacular 98% accuracy on a carefully calibrated test set. However, a few…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.3%20Data%20Shift&tag=EN%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.3 Data Shift", "description": "In the research and development phase, a machine learning model can display a spectacular 98% accuracy on a carefully calibrated test set. However, a few…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/DataShift.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>2.3 Data Shift</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Chapter 2: Machine Learning Foundations</span>
+                <span><a href="../../?lang=en#educational/DataShift" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>2.3 Data Shift</h1>
+            <h2>Data Shift &amp; Data Drifts</h2>
+<p>In the research and development phase, a machine learning model can display a spectacular 98% accuracy on a carefully calibrated test set. However, a few weeks after its implementation in a real infrastructure, its performance often collapses without any software bug appearing in the logs. It is the phenomenon of <strong>Data Shift</strong>.</p>
+
+<div class="edu-callout edu-a">
+    <strong>The weather map analogy</strong>
+    <span>A predictive model is comparable to a weather map calculated from records from the last ten years. If global warming alters wind circulation or if a historic heatwave occurs, the map becomes false not because the calculation was wrong, but because the real physical world has changed. The mission of AIOps is to continuously measure whether today's data still resembles yesterday's data.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="The three types of data drift" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Cadre 1: Covariate Shift -->
+    <rect x="15" y="20" width="155" height="140" rx="8" class="b-c"/>
+    <text x="92" y="42" class="tc" text-anchor="middle">1. Covariate Shift</text>
+    <path d="M30,120 Q60,50 92,120" stroke="#00f3ff" stroke-width="1.8" fill="none"/>
+    <path d="M60,120 Q92,70 145,120" stroke="#e879f9" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+    <text x="92" y="138" class="ts" text-anchor="middle">P(X) varies</text>
+    <text x="92" y="152" class="ts" text-anchor="middle">P(Y|X) remains stable</text>
+
+    <!-- Cadre 2: Prior Shift -->
+    <rect x="182" y="20" width="155" height="140" rx="8" class="b-p"/>
+    <text x="260" y="42" class="tp" text-anchor="middle">2. Prior Shift</text>
+    <rect x="200" y="70" width="45" height="50" class="b-c"/>
+    <rect x="275" y="95" width="45" height="25" class="b-p"/>
+    <text x="260" y="138" class="ts" text-anchor="middle">P(Y) varies</text>
+    <text x="260" y="152" class="ts" text-anchor="middle">Proportion of classes</text>
+
+    <!-- Cadre 3: Concept Drift -->
+    <rect x="350" y="20" width="155" height="140" rx="8" class="b-a"/>
+    <text x="427" y="42" class="ta" text-anchor="middle">3. Concept Drift</text>
+    <line x1="370" y1="120" x2="480" y2="60" stroke="#00ffaa" stroke-width="2"/>
+    <line x1="370" y1="60" x2="480" y2="120" stroke="#ffaa00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="427" y="138" class="ts" text-anchor="middle">P(Y|X) changes!</text>
+    <text x="427" y="152" class="ts" text-anchor="middle">The underlying law mutates</text>
+</svg>
+<figcaption>Schematic illustration of the three faces of drift in production: inputs, targets or underlying logic.</figcaption>
+</figure>
+
+<h3>1. The three faces of statistical drift</h3>
+<p>From a probabilistic point of view, a model models the joint distribution <span class="math-tex" data-tex="P(X, Y) = P(X) \cdot P(Y \mid X)">P(X, Y) = P(X) \cdot P(Y \mid X)</span>. Drift comes in three distinct forms:</p>
+<ul>
+    <li><strong>Covariate Shift</strong> : the distribution of entries <span class="math-tex" data-tex="P(X)">P(X)</span> changes, but the causal relationship with the output <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> remains unchanged. <em>Example:</em> a credit granting model trained on employees in their thirties suddenly receives a majority of requests from students or retirees.</li>
+    <li><strong>Prior Probability Shift</strong> : the a priori proportion of classes <span class="math-tex" data-tex="P(Y)">P(Y)</span> changes while <span class="math-tex" data-tex="P(X \mid Y)">P(X \mid Y)</span> remains stable. <em>Example:</em> during a wave of cyber attacks or an economic crisis, the rate of fraudulent events suddenly increases from 0.1% to 8% of total traffic.</li>
+    <li><strong>Concept Drift</strong> : this is the most insidious form. The intimate relationship <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> modifies itself. Behavior once characteristic of a legitimate user now becomes a vehicle for fraud.</li>
+</ul>
+
+<h3>2. Real-time detection statistical indicators</h3>
+<p>To detect drift before users experience chain errors, infrastructure engineers use quantitative statistical distance metrics:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)">\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)</div>
+    <span class="formula-note">Population Stability Index (PSI) comparing the reference distribution P to the current distribution Q</span>
+</div>
+
+<p>The industrial interpretation threshold of <strong>Population Stability Index (PSI)</strong> is universally standardized:</p>
+<ul>
+    <li><span class="math-tex" data-tex="\text{PSI} < 0{,}1">\text{PSI} < 0{,}1</span> : distribution parfaitement stable, aucune dérive détectable.</li>
+    <li><span class="math-tex" data-tex="0{,}1 \le \text{PSI} \le 0{,}25">0{,}1 \le \text{PSI} \le 0{,}25</span> : dérive modérée, mise sous surveillance renforcée des prédictions.</li>
+    <li><span class="math-tex" data-tex="\text{PSI} > 0{,}25">\text{PSI} > 0{,}25</span> : dérive significative critique, réentraînement immédiat ou bascule sur modèle de secours.</li>
+</ul>
+
+<h3>3. Ongoing Engineering and Remediation Strategies</h3>
+<p>Faced with a constantly changing world, several technical solutions are deployed:</p>
+<ul>
+    <li><strong>Sliding Windows</strong> : instead of training on the complete history for five years, the model is retrained regularly on the <span class="math-tex" data-tex="N">N</span> last rolling weeks.</li>
+    <li><strong>Shadow Deployment</strong> : a freshly retrained model receives production traffic in mirror image without acting directly, allowing its decisions to be compared in real time to those of the stable version.</li>
+    <li><strong>Weighting by importance</strong> : rebalance the loss function by multiplying each historical example by the likelihood ratio <span class="math-tex" data-tex="P_{\text{prod}}(x) / P_{\text{train}}(x)">P_{\text{prod}}(x) / P_{\text{train}}(x)</span>.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-datashift">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // MLOPS_01</span>
+            <h3>DATA SHIFT SIMULATOR &amp; REAL-TIME PSI DETECTION</h3>
+        </div>
+        <span class="sim-status-pulse">PRODUCTION MONITORING</span>
+    </div>
+    <p class="sim-desc">
+        Inject different drift scenarios on your production data and observe the divergence between the training distribution (Train) and the real distribution (Prod). Watch for the clue <strong>PSI</strong> (Population Stability Index) and trigger MLOps remediation actions.
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>TYPE OF SIMULATED DRIFT:</label>
+            <div class="sim-btn-group" id="ds-drift-type-btns">
+                <button class="sim-pill-btn active" data-drift="covariate">COVARIATE SHIFT</button>
+                <button class="sim-pill-btn" data-drift="prior">PRIOR SHIFT</button>
+                <button class="sim-pill-btn" data-drift="concept">DRIFT CONCEPT</button>
+            </div>
+        </div>
+
+        <div class="sim-control-item">
+            <label>DRIFT INTENSITY: <span id="ds-intensity-val" class="sim-val">45 %</span></label>
+            <input type="range" id="ds-intensity-slider" class="sim-slider" min="0" max="100" value="45" step="1">
+        </div>
+
+        <div class="sim-control-item sim-btn-cell">
+            <label>AIOPS CONTROL:</label>
+            <div class="sim-btn-group">
+                <button id="ds-retrain-btn" class="sim-action-btn">RETRAIN THE MODEL</button>
+                <button id="ds-noise-btn" class="sim-action-btn">INJECT PROD NOISE</button>
+                <button id="ds-reset-btn" class="sim-action-btn">RESET</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="ds-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">PSI INDEX</span>
+            <span id="ds-psi-val" class="sim-metric-val">0.28</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">DIAGNOSIS STATUS</span>
+            <span id="ds-status-val" class="sim-metric-val">CRITICAL DEVIATION</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">MODEL ACCURACY (ACCURACY)</span>
+            <span id="ds-acc-val" class="sim-metric-val">68.4 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">RECOMMENDED ACTION</span>
+            <span id="ds-action-val" class="sim-metric-val">RE-TRAINING REQUIRED</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>What to remember about the Data Shift</strong>
+    <span>Deploying a model without drift monitoring is like flying a plane without an altimeter. Production infrastructure must continuously audit distribution distances (PSI, Wasserstein) to retrain models before erroneous decisions impact users.</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="ensemble_ga.html">← Prev: 2.2 Old School Machine Learning</a><a class="seo-pn-link" href="perceptron.html">Next: 2.4 The Perceptron →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

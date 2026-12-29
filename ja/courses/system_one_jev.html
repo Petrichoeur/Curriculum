@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.6 System One モデル (Jev タイプ) と LLM の比較 | IAOps (JA)</title>
+    <meta name="description" content="現在、開発者はよく使用します LLM ソフトウェアの中心にある巨人は、顧客チケットの分類、リクエストのルーティングなど、単純な論理的意思決定を行うことができます (「 LLMルーター )、異常を検出するか、コンテンツをフィルタリングします。これを行うには、モデルに要求する長いプロンプトを作成します。…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/system_one_jev.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/system_one_jev.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.6 System One モデル (Jev タイプ) と LLM の比較">
+    <meta property="og:description" content="現在、開発者はよく使用します LLM ソフトウェアの中心にある巨人は、顧客チケットの分類、リクエストのルーティングなど、単純な論理的意思決定を行うことができます (「 LLMルーター )、異常を検出するか、コンテンツをフィルタリングします。これを行うには、モデルに要求する長いプロンプトを作成します。…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.6%20System%20One%20%E3%83%A2%E3%83%87%E3%83%AB%20%28Jev%20%E3%82%BF%E3%82%A4%E3%83%97%29%20%E3%81%A8%20LLM%20%E3%81%AE%E6%AF%94%E8%BC%83&tag=JA%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.6 System One モデル (Jev タイプ) と LLM の比較", "description": "現在、開発者はよく使用します LLM ソフトウェアの中心にある巨人は、顧客チケットの分類、リクエストのルーティングなど、単純な論理的意思決定を行うことができます (「 LLMルーター )、異常を検出するか、コンテンツをフィルタリングします。これを行うには、モデルに要求する長いプロンプトを作成します。…", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/system_one_jev.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>5.6 System One モデル (Jev タイプ) と LLM の比較</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章: 高度なシステム、エージェント、および新しいフロンティア</span>
+                <span><a href="../../?lang=ja#educational/system_one_jev" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>5.6 System One モデル (Jev タイプ) と LLM の比較</h1>
+            <h2>「System One」モデル (Jev タイプ) と従来の LLM の比較</h2><p>現在、開発者はよく使用します <a href="llm.html" class="edu-inline-link"llm')">LLM</a> ソフトウェアの中心にある巨人は、顧客チケットの分類、リクエストのルーティングなど、単純な論理的意思決定を行うことができます (「 <a href="llm_router.html" class="edu-inline-link"llm_router')">LLMルーター</a>)、異常を検出するか、コンテンツをフィルタリングします。これを行うには、モデルに要求する長いプロンプトを作成します。 <em>「ブールキーを含む有効な JSON のみで返信する」</em>。それは遅く、高価で、アーキテクチャ的に不合理です。私たちはスイッチを入れるために生成詩人を使用しています。</p><p>この行き詰まりから抜け出すために、新しいカテゴリーのモデルが登場しました。 <strong>ジェブ</strong> (TypeSafe AI によって導入): <strong>システム 1 モデル</strong> (システム 1 モデル)。</p><h3>1. システム 1 とシステム 2: 認知的インスピレーション</h3><div class="edu-callout edu-c"><strong>ダニエル・カーネマンの比喩 (システム 1 とシステム 2)</strong><span>私たちの脳には 2 つの速度があります。システム 2 は遅く、分析的および言語的 (17 × 24 の問題を解くかエッセイを書く) です。システム 1 は、私たちの超高速、非言語的、即時反射です (障害物の前でブレーキをかけ、瞬時に危険を判断します)。</span></div><p>「合理的」LLM の競争は、 <strong>システム2</strong> 応答する前に何千ものリフレクション トークンを生成することで、モデル <strong>システムワン</strong> として <strong>ジェブ</strong> まったく逆のことをします。 <strong>テキストの一文も生成しない</strong>。これは、構造化され、型指定され、調整されたソフトウェアの決定をミリ秒単位で行うことのみを目的として設計されています。</p><h3>2. なぜ「ジェブ」なのか?ジェボンズのパラドックスを AI に適用する</h3><p>名前 <strong>ジェブ</strong> 経済学者のウィリアム・スタンリー・ジェボンズに敬意を表しています。資源の効率が向上し、コストが下落すると、全体の消費量が爆発的に増加します。 AI による各マイクロ決定を LLM 呼び出しよりも 10 ～ 100 倍高速かつ安価に行うことで、各決定にインテリジェンスを組み込むことができるようになりました。 <code>if / else</code> プログラムの。</p><h3>3. System One (Jev) モデルはどのように機能しますか?</h3><p>自動回帰 (左から右に単語を 1 つずつ予測する) の代わりに、次を参照してください。 <a href="illusion_conscience.html" class="edu-inline-link"illusion_conscience')">自己回帰幻想</a>)、モデルに状態 (<code>state</code>) と入力された質問のリスト。モデルはすべての質問を評価します <strong>単一の並列パスで</strong> 3 つのネイティブの決定プリミティブを介して:</p><ul><li><strong><code>Noul</code> (はい / いいえ)</strong> : 二項命題を評価します (例: <em>「このメッセージには個人データが含まれていますか?」</em>) を返し、0 から 1 までの数学的確率を返します。</li><li><strong><code>Choice</code> (複数選択)</strong> : コードで定義されたオプションの閉じたリストの間で入力を、各オプションの正確な確率で分類します。</li><li><strong><code>Score</code> (オーダースケール)</strong> : 段階的なスケールでレベルを評価します (例: <em>低、中、重大</em>) とその分布および信頼性指数。</li></ul><figure class="edu-figure"><svg viewBox="0 0 520 192" role="img" aria-label="トークンごとの生成 LLM トークンと、Jev のような意思決定 System One モデルとの比較" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="ta" text-anchor="middle">Classic LLM (生成的: コードが遅くて壊れやすい)</text><rect x="8" y="28" width="128" height="42" rx="5" class="b-c"/><text x="72" y="46" class="tc" text-anchor="middle">プロンプトテキスト</text><text x="72" y="62" class="ts" text-anchor="middle">「JSON を返信」</text><line x1="138" y1="49" x2="158" y2="49" class="l-a" marker-end="url(#ah-a)"/><rect x="160" y="28" width="196" height="42" rx="5" class="b-a"/><text x="258" y="46" class="ta" text-anchor="middle">トークンごとのループ</text><text x="258" y="62" class="ts" text-anchor="middle">{" 、 "緊急" ...</text><line x1="358" y1="49" x2="378" y2="49" class="l-a" marker-end="url(#ah-a)"/><rect x="380" y="28" width="132" height="42" rx="5" class="b-p"/><text x="446" y="46" class="tp" text-anchor="middle">JSON の解析</text><text x="446" y="62" class="ts" text-anchor="middle">クラッシュ/遅延</text><line x1="12" y1="86" x2="508" y2="86" class="l-w" stroke-dasharray="4 4"/><text x="260" y="106" class="tg" text-anchor="middle">System One モデル (Jev タイプ: 1 パラレル パス、型指定およびキャリブレーション済み)</text><rect x="8" y="118" width="144" height="56" rx="5" class="b-c"/><text x="80" y="140" class="tc" text-anchor="middle">状態 + スキーマ</text><text x="80" y="158" class="ts" text-anchor="middle">入力された質問</text><line x1="154" y1="146" x2="174" y2="146" class="l-g" marker-end="url(#ah-g)"/><rect x="176" y="118" width="146" height="56" rx="5" class="b-g"/><text x="249" y="140" class="tg" text-anchor="middle">システムワンモデル</text><text x="249" y="158" class="ts" text-anchor="middle">1パス(RLCD)</text><line x1="324" y1="130" x2="346" y2="122" class="l-g" marker-end="url(#ah-g)"/><line x1="324" y1="146" x2="346" y2="146" class="l-g" marker-end="url(#ah-g)"/><line x1="324" y1="162" x2="346" y2="170" class="l-g" marker-end="url(#ah-g)"/><rect x="348" y="110" width="164" height="22" rx="4" class="b-g"/><text x="430" y="125" class="tg" text-anchor="middle">ヌール: p(はい)=0.94</text><rect x="348" y="135" width="164" height="22" rx="4" class="b-c"/><text x="430" y="150" class="tc" text-anchor="middle">選択肢: 詐欺 0.88</text><rect x="348" y="160" width="164" height="22" rx="4" class="b-p"/><text x="430" y="175" class="tp" text-anchor="middle">スコア: クリティカル 0.91</text></svg><figcaption>一般的な LLM は、手間をかけて JSON テキストを 1 文字ずつ記述します。 System One (Jev) モデルは、単一パスで型付きプリミティブを直接評価します。</figcaption></figure><h3>4. 技術的秘密: 真に校正された確率 (RLCD)</h3><p>古典的なLLMに尋ねると <em>「答えに対する確信度は 0 ～ 100% ですか?」 »</em>、彼はランダムに数字を発明します（多くの場合、 <code>95 %</code>たとえ彼が完全に幻覚を見ているとしても）。逆に、Jev のような System One モデルは、 <strong>RLCD</strong> (<em>調整された意思決定のための強化学習</em>): その確率は <strong>校正された</strong>。もし彼が確率を発表したら、 <code>0.80</code>、これは統計的に、彼が 80% の確率で正しいことを意味します。したがって、コードは信頼できるしきい値を設定できます (例: を超えると自動的に動作します)。 <code>0.92</code>、以下の人間または大きな LLM の意見を求めてください)。</p><h3>5. 比較: System One (Jev) モデルと LLM Classic</h3><table class="edu-table"><thead><tr><th>基準</th><th>LLM クラシック (GPT、クロード、ラマ)</th><th>システムワンモデル（Jevタイプ）</th></tr></thead><tbody><tr><td>モデルの性質</td><td>生成的自己回帰 (テキストを単語ごとに書き込みます)</td><td>識別的意思決定 (1 パスで図を評価)</td></tr><tr><td>生成される出力</td><td>文字列（散文、コード、脆弱なJSON）</td><td>ネイティブ型付きプリミティブ (<code>Noul</code>, <code>Choice</code>, <code>Score</code>)</td></tr><tr><td>構文/入力エラー</td><td>共通 (切り捨てられた JSON、偽のマークダウン タグ)</td><td>構造上不可能</td></tr><tr><td>信頼性 / 確率</td><td>キャリブレーションが不十分（モデルがテキストで「ブラフ」している）</td><td>数学的に校正された確率 (RLCD)</td></tr><tr><td>レイテンシ</td><td>秒 (生成されたトークンの数にリンク)</td><td>超低時間 (&lt; 200 ～ 500 ミリ秒、複数の質問を並行して)</td></tr><tr><td>理想的な使い方</td><td>書き込み、合成、コード生成、対話</td><td>並べ替え、ルーティング、モデレーション、ガードレール、ロジック <code>if/else</code> コードの中で</td></tr></tbody></table><div class="edu-callout edu-g"><strong>生産における補完性</strong><span>System One モデルは、書き込みやコーディングを行う LLM に代わるものではありません。LLM は、上流および下流の反射神経システムとして機能します (フィルター、ルーティング、検証、および GPU 生成によるチャタリングを無駄にすることなく即座に決定します)。</span></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="jepa_latent.html">← 前へ: 5.5 JEPAモデルと潜在空間</a><a class="seo-pn-link" href="cpu_gpu.html">次へ: 6.1 CPU と GPU →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

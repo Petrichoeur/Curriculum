@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1 Roteadores LLM | IAOps (PT)</title>
+    <meta name="description" content="Chamar um modelo gigante de várias centenas de bilhões de parâmetros para responder “Olá” ou extrair uma data de um e-mail é como pegar um caminhão…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/pt/courses/llm_router.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_router.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_router.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_router.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_router.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_router.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_router.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_router.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_router.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_router.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.1 Roteadores LLM">
+    <meta property="og:description" content="Chamar um modelo gigante de várias centenas de bilhões de parâmetros para responder “Olá” ou extrair uma data de um e-mail é como pegar um caminhão…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.1%20Roteadores%20LLM&tag=PT%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.1 Roteadores LLM", "description": "Chamar um modelo gigante de várias centenas de bilhões de parâmetros para responder “Olá” ou extrair uma data de um e-mail é como pegar um caminhão…", "inLanguage": "pt", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/pt/courses/llm_router.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=pt" class="seo-brand">IAOPS.FR // PT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=pt">Início</a>
+            <a href="index.html">Cursos (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=pt#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-pt.pdf" target="_blank" rel="noopener noreferrer">Manual PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=pt">Início</a><span>/</span><a href="index.html">Catálogo de cursos</a><span>/</span><span>5.1 Roteadores LLM</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · Capítulo 5: Sistemas Avançados, Agentes e Novas Fronteiras</span>
+                <span><a href="../../?lang=pt#educational/llm_router" style="color:#6fc3d4;">Abrir versão interativa →</a></span>
+            </div>
+            <h1>5.1 Roteadores LLM</h1>
+            <h2>Roteadores LLM: o modelo certo para a tarefa certa</h2><p>Chamar um modelo gigante de várias centenas de bilhões de parâmetros para responder “Olá” ou extrair uma data de um e-mail é como pegar um caminhão basculante para buscar pão: é lento, caro e consome muita energia. Por outro lado, um modelo muito pequeno falhará em um problema de raciocínio complexo. É aqui que <strong>Roteador LLM</strong>.</p><h3>O princípio: um switcher upstream</h3><div class="edu-callout edu-c"><strong>Analogia</strong><span>Assim como o médico emergencista: ele avalia a solicitação em um segundo para direcionar o caso leve para o atendimento rápido, e o caso crítico para o especialista equipado.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 200" role="img" aria-label="Diagrama de um roteador LLM direcionando a solicitação para o modelo apropriado" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="74" width="96" height="52" rx="6" class="b-c"/><text x="56" y="96" class="tc" text-anchor="middle">Incitar</text><text x="56" y="114" class="ts" text-anchor="middle">usuário</text><line x1="106" y1="100" x2="134" y2="100" class="l-w" marker-end="url(#ah-w)"/><rect x="136" y="58" width="128" height="84" rx="8" class="b-a"/><text x="200" y="82" class="ta" text-anchor="middle">Roteador LLM</text><text x="200" y="102" class="ts" text-anchor="middle">Intenção, custo,</text><text x="200" y="118" class="ts" text-anchor="middle">dificuldade</text><line x1="266" y1="100" x2="300" y2="38" class="l-g" marker-end="url(#ah-g)"/><rect x="302" y="14" width="210" height="48" rx="6" class="b-g"/><text x="407" y="34" class="tg" text-anchor="middle">Modelo pequeno e rápido</text><text x="407" y="52" class="ts" text-anchor="middle">Saudações, classificação, resumo</text><line x1="266" y1="100" x2="300" y2="100" class="l-c" marker-end="url(#ah-c)"/><rect x="302" y="76" width="210" height="48" rx="6" class="b-c"/><text x="407" y="96" class="tc" text-anchor="middle">Modelo especializado</text><text x="407" y="114" class="ts" text-anchor="middle">Extração de código, SQL, JSON</text><line x1="266" y1="100" x2="300" y2="162" class="l-p" marker-end="url(#ah-p)"/><rect x="302" y="138" width="210" height="48" rx="6" class="b-p"/><text x="407" y="158" class="tp" text-anchor="middle">Modelo de raciocínio</text><text x="407" y="176" class="ts" text-anchor="middle">Matemática, arquitetura complexa</text></svg><figcaption>O roteador examina a solicitação e escolhe dinamicamente qual modelo chamar.</figcaption></figure><h3>Como o roteador toma sua decisão?</h3><p>O roteador deve ser quase instantâneo e muito barato. Existem várias abordagens:</p><ul><li><strong>Classificador em incorporações</strong> : o prompt é transformado em um vetor (veja <a href="embedding.html" class="edu-inline-link"embedding')">Incorporações</a>), então uma pequena rede prevê uma pontuação de dificuldade ou detecta a categoria (código, discussão, matemática).</li><li><strong>Modelo de juiz pequeno</strong> : um modelo compacto (por exemplo, 1 bilhão de parâmetros) avalia em alguns milissegundos se a questão requer um modelo pesado.</li><li><strong>Regras e métricas do sistema</strong> : roteamento de acordo com comprimento do prompt, disponibilidade do servidor, orçamento restante ou latência alvo (gateways como OpenRouter).</li><li><strong>Cachoeira (substituição)</strong> : questionamos primeiro o modelo pequeno; se sua confiança for muito baixa ou se seu código não for compilado, escalamos para o modelo grande.</li></ul><h3>Por que usar um roteador?</h3><table class="edu-table"><thead><tr><th>Critérios</th><th>Modelo grande sozinho</th><th>Com roteador LLM</th></tr></thead><tbody><tr><td>Custo financeiro</td><td>No topo em todas as consultas</td><td>Reduzido em 50% a 85% (a maioria das consultas são simples)</td></tr><tr><td>Tempo de resposta</td><td>Lento até para “Olá”</td><td>Ultrarrápido em tarefas comuns</td></tr><tr><td>Confiabilidade (SLA)</td><td>Avaria se o fornecedor cair</td><td>Mudança automática para um modelo de backup</td></tr><tr><td>Pegada de carbono</td><td>Máximo</td><td>Sobriedade energética (ver <a href="GreenAI.html" class="edu-inline-link"GreenAI')">IA e design ecológico</a>)</td></tr></tbody></table><h3>Tenha cuidado para não confundir: roteador externo vs MoE</h3><p>Encontramos a palavra “roteador” em duas escalas diferentes:</p><ul><li><strong>O roteador LLM (sistema)</strong> : escolhe <em>qual modelo completo</em> recebe toda a solicitação.</li><li><strong>O roteador interno de um modelo MoE (Mixture-of-Experts)</strong> : localizado <em>dentro</em> a partir de um único modelo, direciona cada token, camada por camada, para 2 ou 4 sub-redes “especialistas” entre dezenas (o que nos permite ter um modelo de 30 bilhões de parâmetros que ativa apenas 3 bilhões por token).</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="illusion_conscience.html">← Anterior: 4.5 Ilusão de consciência (LLM)</a><a class="seo-pn-link" href="agentic.html">Próximo: 5.2 IA e ferramentas Agentic →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Voltar ao catálogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="color:#6fc3d4;font-weight:700;">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

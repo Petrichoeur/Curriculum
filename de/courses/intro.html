@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 Einführung in maschinelles Lernen | IAOps (DE)</title>
+    <meta name="description" content="Künstliche Intelligenz ist kein Zauberkasten: Dies sind angewandte Mathematik, numerische Optimierung und Matrizenrechnung . Im Grunde besteht das…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/de/courses/intro.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/intro.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/intro.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/intro.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/intro.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/intro.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/intro.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/intro.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/intro.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/intro.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.1 Einführung in maschinelles Lernen">
+    <meta property="og:description" content="Künstliche Intelligenz ist kein Zauberkasten: Dies sind angewandte Mathematik, numerische Optimierung und Matrizenrechnung . Im Grunde besteht das…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.1%20Einf%C3%BChrung%20in%20maschinelles%20Lernen&tag=DE%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.1 Einführung in maschinelles Lernen", "description": "Künstliche Intelligenz ist kein Zauberkasten: Dies sind angewandte Mathematik, numerische Optimierung und Matrizenrechnung . Im Grunde besteht das…", "inLanguage": "de", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/de/courses/intro.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=de" class="seo-brand">IAOPS.FR // DE</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=de">Start</a>
+            <a href="index.html">Kurse (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=de#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">PDF-Handbuch</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=de">Start</a><span>/</span><a href="index.html">Kurskatalog</a><span>/</span><span>2.1 Einführung in maschinelles Lernen</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Kapitel 2: Grundlagen des maschinellen Lernens</span>
+                <span><a href="../../?lang=de#educational/intro" style="color:#6fc3d4;">Interaktive Version öffnen →</a></span>
+            </div>
+            <h1>2.1 Einführung in maschinelles Lernen</h1>
+            <h2>Einführung in maschinelles Lernen</h2>
+<p>Künstliche Intelligenz ist kein Zauberkasten: <strong>Dies sind angewandte Mathematik, numerische Optimierung und Matrizenrechnung</strong>. Im Grunde besteht das grundlegende Ziel darin, Algorithmen zu entwerfen, die selbstständig statistische Regelmäßigkeiten in Daten entdecken können, ohne dass ein Mensch jede logische Bedingung handschriftlich aufschreiben muss.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Programmieren vs. Lernen: Die Paradigmenumkehr</strong>
+    <span>Beim herkömmlichen Rechnen entwirft der Entwickler explizite Regeln (bedingte Anweisungen). <code>si ... alors</code>). Beim maschinellen Lernen ist der Ablauf umgekehrt: Rohdaten und beobachtete Reaktionen werden in das System eingespeist, und der mathematische Optimierer passt seine digitalen Cursor an, um die Transformationsregeln abzuleiten.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Klassische Programmierung vs. maschinelles Lernen" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="in-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+        <marker id="in-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/>
+        </marker>
+    </defs>
+    <!-- Approche classique -->
+    <rect x="20" y="20" width="225" height="140" rx="8" class="b-c"/>
+    <text x="132" y="42" class="tc" text-anchor="middle">Klassische Programmierung</text>
+    <rect x="35" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="77" class="ts" text-anchor="middle">Regeln (Kodex)</text>
+    <rect x="35" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="113" class="ts" text-anchor="middle">Daten</text>
+    <line x1="120" y1="91" x2="155" y2="91" class="l-c" marker-end="url(#in-c)"/>
+    <rect x="160" y="75" width="70" height="34" rx="4" class="b-c"/>
+    <text x="195" y="96" class="t" text-anchor="middle">Ergebnisse</text>
+
+    <!-- Approche Machine Learning -->
+    <rect x="275" y="20" width="225" height="140" rx="8" class="b-p"/>
+    <text x="387" y="42" class="tp" text-anchor="middle">Maschinelles Lernen</text>
+    <rect x="290" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="77" class="ts" text-anchor="middle">Daten</text>
+    <rect x="290" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="113" class="ts" text-anchor="middle">Ergebnisse (Beschriftungen)</text>
+    <line x1="375" y1="91" x2="410" y2="91" class="l-p" marker-end="url(#in-p)"/>
+    <rect x="415" y="75" width="70" height="34" rx="4" class="b-p"/>
+    <text x="450" y="96" class="t" text-anchor="middle">Modell (Regeln)</text>
+</svg>
+<figcaption>Vergleich zwischen deterministischer Softwareentwicklung und datenüberwachtem Lernen.</figcaption>
+</figure>
+
+<h3>1. Die drei Hauptsäulen des Lernens</h3>
+<p>Alle Modelle der künstlichen Intelligenz fallen in eines der folgenden drei Paradigmen:</p>
+<ul>
+    <li><strong>Überwachtes Lernen</strong> : Der Algorithmus lernt aus von Menschen beschrifteten Beispielen (Eingabe-/Ausgabepaare). <span class="math-tex" data-tex="(X, y)">(X, y)</span>). Es löst beide Probleme von <em>Einstufung</em> (Spam diskriminieren oder eine Pathologie erkennen), oder <em>Rückschritt</em> (Schätzen Sie eine Reisezeit oder einen Preis).</li>
+    <li><strong>Unüberwachtes Lernen</strong> : Es wird kein Etikett bereitgestellt. Das Modell untersucht die rohe interne Struktur der Daten, um natürliche Gruppen zu entdecken (<em>Clusterbildung</em>), Anomalien erkennen oder Dimensionen komprimieren (PCA, Autoencoder).</li>
+    <li><strong>Verstärkungslernen</strong> : Ein autonomer Agent erkundet eine Umgebung, führt Aktionen aus und passt seine Strategie basierend auf einem Signal an. <em>belohnen</em> oder <em>Strafe</em> (Schachspiel, Robotik oder RLHF-Ausrichtung von LLMs).</li>
+</ul>
+
+<h3>2. Die mathematische Formulierung der Anpassung</h3>
+<p>Lernen besteht mathematisch darin, nach dem Satz von Parametern zu suchen <span class="math-tex" data-tex="\theta^*">\theta^*</span> Dadurch wird die durchschnittliche Abweichung zwischen der Modellvorhersage minimiert <span class="math-tex" data-tex="f_\theta(x_i)">f_\theta(x_i)</span> und die beobachtete Realität <span class="math-tex" data-tex="y_i">y_i</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]">\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]</div>
+    <span class="formula-note">Grundlegendes Optimierungsproblem: Minimierung der Verlustfunktion ℒ mit Regularisierung Ω</span>
+</div>
+
+<p>Der Begriff <span class="math-tex" data-tex="\Omega(\theta)">\Omega(\theta)</span> bestraft übermäßige Parameterkomplexität, um das Modell vor Überanpassung zu schützen.</p>
+
+<h3>3. Der Lebenszyklus eines Modells in der Produktion</h3>
+<p>Bei einem erfolgreichen KI-Projekt geht es um mehr als das Training eines Algorithmus in einem Forschungsnotizbuch. Es ist Teil einer strengen Industriekette (MLOps / AIOps):</p>
+<ul>
+    <li><strong>Sammlung und Hygiene</strong> : Eliminierung von Duplikaten, Behandlung fehlender Werte und statistische Normalisierung.</li>
+    <li><strong>Wasserdichte Trennung</strong> : Aufteilung der Daten in Trainingssatz (Train), Validierung (Hyperparameter-Tuning) und Test (abschließende Auswertung ohne Voreingenommenheit).</li>
+    <li><strong>Optimierung und Konvergenz</strong> : Gradientenabstieg, Beobachtung von Verlustkurven und Anpassung der Lernrate.</li>
+    <li><strong>Bereitstellung und kontinuierliche Überwachung</strong> : Früherkennung statistischer Abweichungen (Data Shift) auf der Host-Infrastruktur.</li>
+</ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="vc_dimension.html">← Zurück: 1.4 VC-Theorie (Statistische Komplexität)</a><a class="seo-pn-link" href="ensemble_ga.html">Weiter: 2.2 Maschinelles Lernen der alten Schule →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Zurück zum Katalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="color:#6fc3d4;font-weight:700;">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.6 System One 模型（Jev 型）与 LLM | IAOps (ZH)</title>
+    <meta name="description" content="如今，开发人员经常使用 法学硕士 巨头们在其软件的核心做出简单的逻辑决策：对客户票进行排序，路由请求（请参阅 法学硕士路由器 ），检测异常或过滤内容。为此，我们编写一个长提示来请求模型： “仅使用带有布尔键的有效 JSON 进行回复” 。它缓慢、昂贵，而且在建筑上是荒谬的：我们正在使用一位生成诗人来翻转开关。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/system_one_jev.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/system_one_jev.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/system_one_jev.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.6 System One 模型（Jev 型）与 LLM">
+    <meta property="og:description" content="如今，开发人员经常使用 法学硕士 巨头们在其软件的核心做出简单的逻辑决策：对客户票进行排序，路由请求（请参阅 法学硕士路由器 ），检测异常或过滤内容。为此，我们编写一个长提示来请求模型： “仅使用带有布尔键的有效 JSON 进行回复” 。它缓慢、昂贵，而且在建筑上是荒谬的：我们正在使用一位生成诗人来翻转开关。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.6%20System%20One%20%E6%A8%A1%E5%9E%8B%EF%BC%88Jev%20%E5%9E%8B%EF%BC%89%E4%B8%8E%20LLM&tag=ZH%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.6 System One 模型（Jev 型）与 LLM", "description": "如今，开发人员经常使用 法学硕士 巨头们在其软件的核心做出简单的逻辑决策：对客户票进行排序，路由请求（请参阅 法学硕士路由器 ），检测异常或过滤内容。为此，我们编写一个长提示来请求模型： “仅使用带有布尔键的有效 JSON 进行回复” 。它缓慢、昂贵，而且在建筑上是荒谬的：我们正在使用一位生成诗人来翻转开关。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/system_one_jev.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>5.6 System One 模型（Jev 型）与 LLM</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章：先进系统、代理和新领域</span>
+                <span><a href="../../?lang=zh#educational/system_one_jev" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>5.6 System One 模型（Jev 型）与 LLM</h1>
+            <h2>“System One”模型（Jev 类型）与经典法学硕士</h2><p>如今，开发人员经常使用 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a> 巨头们在其软件的核心做出简单的逻辑决策：对客户票进行排序，路由请求（请参阅 <a href="llm_router.html" class="edu-inline-link"llm_router')">法学硕士路由器</a>），检测异常或过滤内容。为此，我们编写一个长提示来请求模型： <em>“仅使用带有布尔键的有效 JSON 进行回复”</em>。它缓慢、昂贵，而且在建筑上是荒谬的：我们正在使用一位生成诗人来翻转开关。</p><p>为了摆脱这种僵局，一类新的模型应运而生。 <strong>杰夫</strong> （由TypeSafe AI推出）： <strong>系统一模型</strong> （系统 1 型号）。</p><h3>1. 系统1与系统2：认知灵感</h3><div class="edu-callout edu-c"><strong>丹尼尔·卡尼曼的隐喻（系统 1 与系统 2）</strong><span>我们的大脑有两种速度：系统 2 是慢速的、分析性的和语言性的（解决 17 × 24 问题或写一篇文章）。系统 1 是我们的超快速、非语言和即时反射（在障碍物前刹车，瞬间判断危险）。</span></div><p>虽然“推理者”法学硕士的竞赛试图模仿 <strong>系统2</strong> 通过在响应之前生成数千个反射标记，模型 <strong>系统一</strong> 作为 <strong>杰夫</strong> 恰恰相反：它 <strong>从不生成单个文本句子</strong>。它专门设计用于在几毫秒内做出结构化、类型化和校准的软件决策。</p><h3>2. 为什么是“杰夫”？杰文斯悖论应用于人工智能</h3><p>名称 <strong>杰夫</strong> 向经济学家威廉·斯坦利·杰文斯致敬：当一种资源的效率提高且其成本大幅下降时，其总体消耗量就会爆炸式增长。通过使每个 AI 微观决策比 LLM 调用快 10 到 100 倍且成本更低，我们现在可以将智能融入到每个决策中 <code>if / else</code> 一个程序的。</p><h3>3. System One (Jev) 模型如何运作？</h3><p>而不是自动回归（从左到右一一预测单词，请参阅 <a href="illusion_conscience.html" class="edu-inline-link"illusion_conscience')">自回归错觉</a>），您向模型发送一个状态（<code>state</code>）和输入的问题列表。该模型评估所有问题 <strong>在一次并行传递中</strong> 通过三个本机决策原语：</p><ul><li><strong><code>Noul</code> （是/否）</strong> ：评估二元命题（例如 <em>“此消息是否包含个人数据？”</em>) 并返回 0 到 1 之间的数学概率。</li><li><strong><code>Choice</code> （多选）</strong> ：将输入分类到由代码定义的封闭选项列表中，并具有每个选项的确切概率。</li><li><strong><code>Score</code> （订购比例）</strong> ：以分级标准评估水平（例如 <em>低、中、严重</em>）及其分布和置信指数。</li></ul><figure class="edu-figure"><svg viewBox="0 0 520 192" role="img" aria-label="生成式 LLM 代币与 Jev 等决策系统一模型之间的比较" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="ta" text-anchor="middle">经典 LLM（生成式：代码缓慢且脆弱）</text><rect x="8" y="28" width="128" height="42" rx="5" class="b-c"/><text x="72" y="46" class="tc" text-anchor="middle">提示文字</text><text x="72" y="62" class="ts" text-anchor="middle">“回复 JSON”</text><line x1="138" y1="49" x2="158" y2="49" class="l-a" marker-end="url(#ah-a)"/><rect x="160" y="28" width="196" height="42" rx="5" class="b-a"/><text x="258" y="46" class="ta" text-anchor="middle">令牌循环</text><text x="258" y="62" class="ts" text-anchor="middle">{“ ， “紧迫的” ...</text><line x1="358" y1="49" x2="378" y2="49" class="l-a" marker-end="url(#ah-a)"/><rect x="380" y="28" width="132" height="42" rx="5" class="b-p"/><text x="446" y="46" class="tp" text-anchor="middle">解析 JSON</text><text x="446" y="62" class="ts" text-anchor="middle">崩溃/延迟</text><line x1="12" y1="86" x2="508" y2="86" class="l-w" stroke-dasharray="4 4"/><text x="260" y="106" class="tg" text-anchor="middle">系统一模型（Jev 类型：1 次并行通过，类型化和校准）</text><rect x="8" y="118" width="144" height="56" rx="5" class="b-c"/><text x="80" y="140" class="tc" text-anchor="middle">状态+模式</text><text x="80" y="158" class="ts" text-anchor="middle">输入问题</text><line x1="154" y1="146" x2="174" y2="146" class="l-g" marker-end="url(#ah-g)"/><rect x="176" y="118" width="146" height="56" rx="5" class="b-g"/><text x="249" y="140" class="tg" text-anchor="middle">系统一模型</text><text x="249" y="158" class="ts" text-anchor="middle">1 次（RLCD）</text><line x1="324" y1="130" x2="346" y2="122" class="l-g" marker-end="url(#ah-g)"/><line x1="324" y1="146" x2="346" y2="146" class="l-g" marker-end="url(#ah-g)"/><line x1="324" y1="162" x2="346" y2="170" class="l-g" marker-end="url(#ah-g)"/><rect x="348" y="110" width="164" height="22" rx="4" class="b-g"/><text x="430" y="125" class="tg" text-anchor="middle">努尔：p(是)=0.94</text><rect x="348" y="135" width="164" height="22" rx="4" class="b-c"/><text x="430" y="150" class="tc" text-anchor="middle">选择：欺诈 0.88</text><rect x="348" y="160" width="164" height="22" rx="4" class="b-p"/><text x="430" y="175" class="tp" text-anchor="middle">评分：严重0.91</text></svg><figcaption>典型的 LLM 需要费力地逐个字符地编写 JSON 文本； System One (Jev) 模型直接在一次传递中评估类型化原语。</figcaption></figure><h3>4. 技术秘密：真正校准的概率（RLCD）</h3><p>如果你问一个经典的LLM <em>“你对你的答案有0-100%的把握吗？” »</em>，他会随机发明一个数字（通常 <code>95 %</code>，即使他完全出现幻觉）。相反，像 Jev 这样的系统一模型是由 <strong>液晶显示器</strong> (<em>用于校准决策的强化学习</em>): 其概率为 <strong>校准的</strong>。如果他宣布一个概率 <code>0.80</code>，这意味着从统计数据来看，他在 80% 的时间内是正确的。因此，您的代码可以设置可靠的阈值（例如：在高于 <code>0.92</code>，并征求下面的人或大法学硕士的意见）。</p><h3>5. 比较：System One (Jev) 模型与 LLM Classic 模型</h3><table class="edu-table"><thead><tr><th>标准</th><th>法学硕士经典（GPT、克劳德、拉马）</th><th>系统一型（JEV型）</th></tr></thead><tbody><tr><td>模型的性质</td><td>生成自回归（逐字写入文本）</td><td>判别性决策（一次性评估图表）</td></tr><tr><td>产生的产出</td><td>字符串（散文、代码、脆弱的 JSON）</td><td>本机类型原语 (<code>Noul</code>, <code>Choice</code>, <code>Score</code>)</td></tr><tr><td>语法/打字错误</td><td>常见（截断的 JSON、虚假的 Markdown 标签）</td><td>施工不可能</td></tr><tr><td>置信度/概率</td><td>校准不佳（模型在文本中“虚张声势”）</td><td>数学校准概率 (RLCD)</td></tr><tr><td>延迟</td><td>秒（与生成的代币数量相关）</td><td>超低（&lt; 200 到 500 毫秒，几个问题并行）</td></tr><tr><td>理想用途</td><td>写作、综合、代码生成、对话</td><td>排序、路由、审核、护栏、逻辑 <code>if/else</code> 在代码中</td></tr></tbody></table><div class="edu-callout edu-g"><strong>生产互补</strong><span>系统一模型不会取代负责写作或编码的法学硕士：它们充当上游和下游的反射神经系统（立即过滤、路由、验证和决策，而不会浪费 GPU 生成的喋喋不休）。</span></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="jepa_latent.html">← 上一课: 5.5 JEPA模型和潜在空间</a><a class="seo-pn-link" href="cpu_gpu.html">下一课: 6.1 CPU 与 GPU →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

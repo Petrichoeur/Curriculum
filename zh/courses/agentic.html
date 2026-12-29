@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.2 代理人工智能和工具 | IAOps (ZH)</title>
+    <meta name="description" content="一个 法学硕士 经典被锁在一个罐子里：你给它文本，它一次就会用文本响应。他既不能检查时间，也不能查询数据库，也不能检查他刚刚编写的代码是否有效。 L&#x27; 代理人工智能 包括将该法学硕士置于 动作循环 配备工具。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/agentic.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/agentic.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/agentic.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/agentic.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/agentic.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/agentic.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/agentic.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/agentic.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/agentic.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/agentic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.2 代理人工智能和工具">
+    <meta property="og:description" content="一个 法学硕士 经典被锁在一个罐子里：你给它文本，它一次就会用文本响应。他既不能检查时间，也不能查询数据库，也不能检查他刚刚编写的代码是否有效。 L&#x27; 代理人工智能 包括将该法学硕士置于 动作循环 配备工具。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.2%20%E4%BB%A3%E7%90%86%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%92%8C%E5%B7%A5%E5%85%B7&tag=ZH%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.2 代理人工智能和工具", "description": "一个 法学硕士 经典被锁在一个罐子里：你给它文本，它一次就会用文本响应。他既不能检查时间，也不能查询数据库，也不能检查他刚刚编写的代码是否有效。 L' 代理人工智能 包括将该法学硕士置于 动作循环 配备工具。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/agentic.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>5.2 代理人工智能和工具</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章：先进系统、代理和新领域</span>
+                <span><a href="../../?lang=zh#educational/agentic" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>5.2 代理人工智能和工具</h1>
+            <h2>Agentic AI：当模型使用工具时</h2><p>一个 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a> 经典被锁在一个罐子里：你给它文本，它一次就会用文本响应。他既不能检查时间，也不能查询数据库，也不能检查他刚刚编写的代码是否有效。 L'<strong>代理人工智能</strong> 包括将该法学硕士置于 <strong>动作循环</strong> 配备工具。</p><h3>揭秘“工具调用”：法学硕士本身什么也不做</h3><p>与普遍看法相反，法学硕士不会直接“点击”或启动任何程序：它仍然是一个文本生成器。这是当你给它工具时实际发生的事情：</p><ol><li>可用函数的列表在其提示中进行了描述（名称、描述、预期参数）。</li><li>当法学硕士认为需要一个工具时，它会发布一个特殊的结构化文本（例如 <code>{"tool": "calculatrice", "expr": "487 * 913"}</code>） 和 <strong>停止产生</strong>.</li><li>这 <strong>宿主程序</strong> （LLM周围的真实代码）拦截这个请求，实际在机器上执行该函数，并粘贴结果（<code>444631</code>) 进行对话后。</li><li>然后 LLM 继续生成，并在其前面显示准确的结果。</li></ol><h3>ReAct 循环：思考、行动、观察</h3><div class="edu-callout edu-c"><strong>ReAct原则（理性+行动）</strong><span>代理不会立即盲目地做出响应，而是根据需要多次交替进行内部推理、调用工具和读取结果，直到实现目标。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 210" role="img" aria-label="AI 代理的 ReAct 循环：反射、操作、执行、观察" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="76" width="98" height="52" rx="6" class="b-c"/><text x="57" y="98" class="tc" text-anchor="middle">客观的</text><text x="57" y="116" class="ts" text-anchor="middle">用户</text><line x1="108" y1="102" x2="138" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="140" y="16" width="228" height="56" rx="8" class="b-p"/><text x="254" y="38" class="tp" text-anchor="middle">1. 法学硕士：思想</text><text x="254" y="58" class="ts" text-anchor="middle">“我们来检查一下文件”</text><line x1="370" y1="44" x2="410" y2="76" class="l-a" marker-end="url(#ah-a)"/><rect x="304" y="78" width="208" height="52" rx="8" class="b-a"/><text x="408" y="100" class="ta" text-anchor="middle">2.工具调用（Action）</text><text x="408" y="118" class="ts" text-anchor="middle">JSON：run_tests()</text><line x1="408" y1="132" x2="368" y2="168" class="l-g" marker-end="url(#ah-g)"/><rect x="140" y="146" width="228" height="52" rx="8" class="b-g"/><text x="254" y="168" class="tg" text-anchor="middle">3. 执行（系统）</text><text x="254" y="186" class="ts" text-anchor="middle">终端、API、SQL 库</text><path d="M140 172 C112 172 112 44 138 44" class="l-c" fill="none" marker-end="url(#ah-c)"/><text x="74" y="162" class="tc" text-anchor="middle">4. 观察</text><text x="74" y="178" class="ts" text-anchor="middle">（结果）</text></svg><figcaption>代理循环：对真实结果的观察纠正了其余的推理。</figcaption></figure><h3>被动法学硕士与自主代理</h3><table class="edu-table"><thead><tr><th></th><th>经典法学硕士（猫）</th><th>代理系统</th></tr></thead><tbody><tr><td>执行</td><td>单个段落（问题→答案）</td><td>多步循环（工具 10 至 50 转）</td></tr><tr><td>与现实的关系</td><td>记忆猜测（产生幻觉的风险）</td><td>通过网络搜索、SQL、文件或测试进行验证</td></tr><tr><td>错误</td><td>给出有错误的代码并停止</td><td>运行测试，阅读错误消息并更正其代码</td></tr><tr><td>记忆</td><td>仅限于当前提示</td><td>可以读取和写入外部文件或数据库</td></tr></tbody></table><h3>代理架构的 4 个支柱</h3><ul><li><strong>规划</strong> ：将复杂的目标划分为有序的子任务。</li><li><strong>工具的使用</strong> ：读/写文件、在沙箱中执行代码、查询 API（请参阅课程 <a href="mcp.html" class="edu-inline-link"mcp')">MCP协议</a>).</li><li><strong>自我修正（反思）</strong> ：使用编译器、单元测试或第二个关键代理来处理其输出。</li><li><strong>子代理</strong> ：将详细搜索委托给辅助代理，以免其自己的上下文窗口饱和。</li></ul><h3>必要的保障措施</h3><p>可以行动的代理也可以造成损害（删除文件、无限循环并爆炸 API 账单）。在实践中，我们总是通过最大步数、隔离环境（沙箱）和人工验证来监督代理（<em>人在回路</em>）在任何不可逆转的行动之前（在课程中详细介绍） <a href="llm_harness.html" class="edu-inline-link"llm_harness')">法学硕士的利用和安全</a>).</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="llm_router.html">← 上一课: 5.1 LLM路由器</a><a class="seo-pn-link" href="llm_harness.html">下一课: 5.3 法学硕士的“利用”（执行与安全） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

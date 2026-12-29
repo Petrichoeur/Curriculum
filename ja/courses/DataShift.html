@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 データシフト | IAOps (JA)</title>
+    <meta name="description" content="研究開発段階では、機械学習モデルは慎重に調整されたテストセットで 98% という驚異的な精度を示すことができます。しかし、実際のインフラストラクチャに実装してから数週間後には、ソフトウェアのバグがログに記録されずにパフォーマンスが低下することがよくあります。という現象です データシフト .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/DataShift.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/DataShift.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/DataShift.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/DataShift.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/DataShift.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/DataShift.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/DataShift.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/DataShift.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/DataShift.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/DataShift.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.3 データシフト">
+    <meta property="og:description" content="研究開発段階では、機械学習モデルは慎重に調整されたテストセットで 98% という驚異的な精度を示すことができます。しかし、実際のインフラストラクチャに実装してから数週間後には、ソフトウェアのバグがログに記録されずにパフォーマンスが低下することがよくあります。という現象です データシフト .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.3%20%E3%83%87%E3%83%BC%E3%82%BF%E3%82%B7%E3%83%95%E3%83%88&tag=JA%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.3 データシフト", "description": "研究開発段階では、機械学習モデルは慎重に調整されたテストセットで 98% という驚異的な精度を示すことができます。しかし、実際のインフラストラクチャに実装してから数週間後には、ソフトウェアのバグがログに記録されずにパフォーマンスが低下することがよくあります。という現象です データシフト .", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/DataShift.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>2.3 データシフト</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章: 機械学習の基礎</span>
+                <span><a href="../../?lang=ja#educational/DataShift" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>2.3 データシフト</h1>
+            <h2>データシフトとデータドリフト</h2>
+<p>研究開発段階では、機械学習モデルは慎重に調整されたテストセットで 98% という驚異的な精度を示すことができます。しかし、実際のインフラストラクチャに実装してから数週間後には、ソフトウェアのバグがログに記録されずにパフォーマンスが低下することがよくあります。という現象です <strong>データシフト</strong>.</p>
+
+<div class="edu-callout edu-a">
+    <strong>天気図のたとえ</strong>
+    <span>予測モデルは、過去 10 年間の記録から計算された天気図に相当します。地球温暖化によって風の循環が変化したり、歴史的な熱波が発生したりすると、計算が間違っていたからではなく、実際の物理世界が変化したため、地図は誤りになります。 AIOps の使命は、今日のデータが昨日のデータにまだ似ているかどうかを継続的に測定することです。</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="3 種類のデータドリフト" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Cadre 1: Covariate Shift -->
+    <rect x="15" y="20" width="155" height="140" rx="8" class="b-c"/>
+    <text x="92" y="42" class="tc" text-anchor="middle">1. 共変量シフト</text>
+    <path d="M30,120 Q60,50 92,120" stroke="#00f3ff" stroke-width="1.8" fill="none"/>
+    <path d="M60,120 Q92,70 145,120" stroke="#e879f9" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+    <text x="92" y="138" class="ts" text-anchor="middle">P(X)は変化します</text>
+    <text x="92" y="152" class="ts" text-anchor="middle">P(Y|X) は安定したまま</text>
+
+    <!-- Cadre 2: Prior Shift -->
+    <rect x="182" y="20" width="155" height="140" rx="8" class="b-p"/>
+    <text x="260" y="42" class="tp" text-anchor="middle">2. 前のシフト</text>
+    <rect x="200" y="70" width="45" height="50" class="b-c"/>
+    <rect x="275" y="95" width="45" height="25" class="b-p"/>
+    <text x="260" y="138" class="ts" text-anchor="middle">P(Y)は変化します</text>
+    <text x="260" y="152" class="ts" text-anchor="middle">クラスの割合</text>
+
+    <!-- Cadre 3: Concept Drift -->
+    <rect x="350" y="20" width="155" height="140" rx="8" class="b-a"/>
+    <text x="427" y="42" class="ta" text-anchor="middle">3. コンセプトドリフト</text>
+    <line x1="370" y1="120" x2="480" y2="60" stroke="#00ffaa" stroke-width="2"/>
+    <line x1="370" y1="60" x2="480" y2="120" stroke="#ffaa00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="427" y="138" class="ts" text-anchor="middle">P(Y|X) が変化します!</text>
+    <text x="427" y="152" class="ts" text-anchor="middle">根底にある法則は変化する</text>
+</svg>
+<figcaption>実稼働環境におけるドリフトの 3 つの側面 (入力、ターゲット、または基礎となるロジック) の概略図。</figcaption>
+</figure>
+
+<h3>1. 統計的ドリフトの 3 つの側面</h3>
+<p>確率論的な観点から、モデルは同時分布をモデル化します。 <span class="math-tex" data-tex="P(X, Y) = P(X) \cdot P(Y \mid X)">P(X, Y) = P(X) \cdot P(Y \mid X)</span>。ドリフトには 3 つの異なる形式があります。</p>
+<ul>
+    <li><strong>共変量シフト</strong> : エントリーの配布 <span class="math-tex" data-tex="P(X)">P(X)</span> 変化するが出力との因果関係 <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> は変わらないままです。 <em>例 ：</em> 30 代の従業員を対象にトレーニングされた単位付与モデルは、突然学生や退職者からのリクエストの大多数を受け取ります。</li>
+    <li><strong>事前確率シフト</strong> : クラスのアプリオリな割合 <span class="math-tex" data-tex="P(Y)">P(Y)</span> その間変化します <span class="math-tex" data-tex="P(X \mid Y)">P(X \mid Y)</span> 安定したままです。 <em>例 ：</em> サイバー攻撃の波や経済危機が発生すると、不正イベントの割合がトラフィック全体の 0.1% から 8% に突然増加します。</li>
+    <li><strong>コンセプトドリフト</strong> : これは最も狡猾な形式です。親密な関係 <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> それ自体を変更します。かつては正規ユーザーの特徴だった行動が、今では詐欺の手段となっています。</li>
+</ul>
+
+<h3>2. リアルタイム検出統計指標</h3>
+<p>ユーザーがチェーン エラーを経験する前にドリフトを検出するために、インフラストラクチャ エンジニアは定量的な統計的距離メトリクスを使用します。</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)">\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)</div>
+    <span class="formula-note">基準分布 P と現在の分布 Q を比較する人口安定指数 (PSI)</span>
+</div>
+
+<p>産業上の解釈の閾値は、 <strong>人口安定指数 (PSI)</strong> は世界的に標準化されています:</p>
+<ul>
+    <li><span class="math-tex" data-tex="\text{PSI} < 0{,}1">\text{PSI} < 0{,}1</span> : distribution parfaitement stable, aucune dérive détectable.</li>
+    <li><span class="math-tex" data-tex="0{,}1 \le \text{PSI} \le 0{,}25">0{,}1 \le \text{PSI} \le 0{,}25</span> : dérive modérée, mise sous surveillance renforcée des prédictions.</li>
+    <li><span class="math-tex" data-tex="\text{PSI} > 0{,}25">\text{PSI} > 0{,}25</span> : dérive significative critique, réentraînement immédiat ou bascule sur modèle de secours.</li>
+</ul>
+
+<h3>3. 継続的なエンジニアリングおよび修復戦略</h3>
+<p>絶えず変化する世界に直面して、いくつかの技術的ソリューションが導入されています。</p>
+<ul>
+    <li><strong>引き違い窓</strong> : モデルは 5 年間の完全な履歴でトレーニングするのではなく、定期的に再トレーニングされます。 <span class="math-tex" data-tex="N">N</span> ここ数週間。</li>
+    <li><strong>シャドウ展開</strong> : 新たに再トレーニングされたモデルは、直接動作せずに実稼働トラフィックをミラー イメージで受信するため、その決定を安定バージョンの決定とリアルタイムで比較できます。</li>
+    <li><strong>重要度による重み付け</strong> : 過去の各例に尤度比を乗算して損失関数のバランスを再調整します。 <span class="math-tex" data-tex="P_{\text{prod}}(x) / P_{\text{train}}(x)">P_{\text{prod}}(x) / P_{\text{train}}(x)</span>.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-datashift">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // MLOPS_01</span>
+            <h3>データ シフト シミュレーターとリアルタイム PSI 検出</h3>
+        </div>
+        <span class="sim-status-pulse">生産監視</span>
+    </div>
+    <p class="sim-desc">
+        実稼働データにさまざまなドリフト シナリオを注入し、トレーニング分布 (Train) と実際の分布 (Prod) の間の相違を観察します。手がかりを探してください <strong>PSI</strong> (Population Stability Index) を作成し、MLOps 修復アクションをトリガーします。
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>シミュレートされたドリフトの種類:</label>
+            <div class="sim-btn-group" id="ds-drift-type-btns">
+                <button class="sim-pill-btn active" data-drift="covariate">共変量シフト</button>
+                <button class="sim-pill-btn" data-drift="prior">前のシフト</button>
+                <button class="sim-pill-btn" data-drift="concept">ドリフトコンセプト</button>
+            </div>
+        </div>
+
+        <div class="sim-control-item">
+            <label>ドリフト強度: <span id="ds-intensity-val" class="sim-val">45 %</span></label>
+            <input type="range" id="ds-intensity-slider" class="sim-slider" min="0" max="100" value="45" step="1">
+        </div>
+
+        <div class="sim-control-item sim-btn-cell">
+            <label>AIOPS コントロール:</label>
+            <div class="sim-btn-group">
+                <button id="ds-retrain-btn" class="sim-action-btn">モデルを再トレーニングする</button>
+                <button id="ds-noise-btn" class="sim-action-btn">プロダクトノイズを注入</button>
+                <button id="ds-reset-btn" class="sim-action-btn">リセット</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="ds-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">PSI指数</span>
+            <span id="ds-psi-val" class="sim-metric-val">0.28</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">診断ステータス</span>
+            <span id="ds-status-val" class="sim-metric-val">重大な逸脱</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">モデル精度 (精度)</span>
+            <span id="ds-acc-val" class="sim-metric-val">68.4 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">推奨されるアクション</span>
+            <span id="ds-action-val" class="sim-metric-val">再トレーニングが必要です</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>データシフトについて覚えておくべきこと</strong>
+    <span>ドリフト監視なしでモデルを展開することは、高度計なしで飛行機を飛行させるようなものです。運用インフラストラクチャは、誤った決定がユーザーに影響を与える前に、配布距離 (PSI、Wasserstein) を継続的に監査してモデルを再トレーニングする必要があります。</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="ensemble_ga.html">← 前へ: 2.2 オールドスクールな機械学習</a><a class="seo-pn-link" href="perceptron.html">次へ: 2.4 パーセプトロン →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

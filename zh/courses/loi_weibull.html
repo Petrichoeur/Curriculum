@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.3 威布尔定律（可靠性和 AIOps） | IAOps (ZH)</title>
+    <meta name="description" content="在理想的世界中，计算机和机械设备将永远工作而不会出现故障。实际上，电路会升温，机械部件会磨损，存储驱动器会磨损，并且会发生故障。为了理解、预测和预测这些故障，工程师使用了一种重要的数学工具： 威布尔定律 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/loi_weibull.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/loi_weibull.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.3 威布尔定律（可靠性和 AIOps）">
+    <meta property="og:description" content="在理想的世界中，计算机和机械设备将永远工作而不会出现故障。实际上，电路会升温，机械部件会磨损，存储驱动器会磨损，并且会发生故障。为了理解、预测和预测这些故障，工程师使用了一种重要的数学工具： 威布尔定律 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.3%20%E5%A8%81%E5%B8%83%E5%B0%94%E5%AE%9A%E5%BE%8B%EF%BC%88%E5%8F%AF%E9%9D%A0%E6%80%A7%E5%92%8C%20AIOps%EF%BC%89&tag=ZH%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.3 威布尔定律（可靠性和 AIOps）", "description": "在理想的世界中，计算机和机械设备将永远工作而不会出现故障。实际上，电路会升温，机械部件会磨损，存储驱动器会磨损，并且会发生故障。为了理解、预测和预测这些故障，工程师使用了一种重要的数学工具： 威布尔定律 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/loi_weibull.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>1.3 威布尔定律（可靠性和 AIOps）</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · 第一章：统计与概率</span>
+                <span><a href="../../?lang=zh#educational/loi_weibull" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>1.3 威布尔定律（可靠性和 AIOps）</h1>
+            <h2>威布尔定律：模拟磨损、老化和可靠性</h2>
+<p>在理想的世界中，计算机和机械设备将永远工作而不会出现故障。实际上，电路会升温，机械部件会磨损，存储驱动器会磨损，并且会发生故障。为了理解、预测和预测这些故障，工程师使用了一种重要的数学工具： <strong>威布尔定律</strong>.</p>
+
+<div class="edu-callout edu-c">
+    <strong>为什么简单的模型还不够？</strong>
+    <span>等待时间最基本的模型是指数定律。但它有一个很大的缺陷：它“没有记忆”。它指出，已经日夜运行了5年的设备在接下来的一个小时内出现故障的概率与10分钟前开箱的全新设备完全相同！然而，在现实生活中，年龄和穿着会改变一切。</span>
+</div>
+
+<h3>1. 大师直觉：浴缸曲线</h3>
+<p>1951 年，瑞典工程师兼数学家 Waloddi Weibull 发表了一个引人注目的分布。它的优势在于能够建模 <strong>三个年龄</strong> 任何技术组件在其存在期间都会经历：</p>
+
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>生命阶段</th>
+            <th>参数k</th>
+            <th>危险行为</th>
+            <th>实际的身体原因</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>1. 青年（婴儿死亡率）</strong></td>
+            <td><strong>k&lt;1</strong></td>
+            <td>风险 <strong>减少</strong> 随着时间的推移</td>
+            <td>制造缺陷、装配错误或错误接触。如果组件能顺利度过磨合期，其未来的可靠性就会提高。</td>
+        </tr>
+        <tr>
+            <td><strong>2.成年期（有用期）</strong></td>
+            <td><strong>k = 1</strong></td>
+            <td>风险是 <strong>持续的</strong></td>
+            <td>系统坏了。故障并不取决于年龄，而是取决于不可预见的外部危险（停电、闪电、电击）。</td>
+        </tr>
+        <tr>
+            <td><strong>3.年老（磨损和疲劳）</strong></td>
+            <td><strong>k &gt; 1</strong></td>
+            <td>风险 <strong>增加</strong> 随着时间的推移</td>
+            <td>材料降解、机械疲劳、过热。组件越旧，即将发生故障的可能性就越高。</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>2. 两个神奇参数：形状（k）和尺度（λ）</h3>
+<p>威布尔定律仅用两个正参数就能捕捉到所有这些变化：</p>
+<ul>
+    <li><strong>形状参数k（Shape）</strong> ：它确定物理失效状态（k &lt; 1 表示磨合，k = 1 表示恒定速率，k &gt; 1 表示磨损）。值得注意的事实：当 <span class="math-tex" data-tex="k \approx 3{,}5">k \approx 3{,}5</span>，曲线变得完全对称，几乎与正常定律融合！</li>
+    <li><strong>尺度参数 λ (Lambda / Scale)</strong> ：定义系统的特征时间单位（例如1000小时或5年）。</li>
+</ul>
+
+<div class="edu-callout edu-g">
+    <strong>63.2%的普遍规则</strong>
+    <span>在经过时间达到刻度值的精确时刻（<span class="math-tex" data-tex="t = \lambda">t = \lambda</span>），仍处于正常工作状态的设备比例恰好为 <span class="math-tex" data-tex="\exp(-1) \approx 36{,}8\,\%">\exp(-1) \approx 36{,}8\,\%</span>。这意味着 <strong>无论 k 的值是多少</strong>， 确切地 <strong>63.2% 的组件在时间 t = λ 时已经失效</strong>。这就是为什么 λ 被称为特征寿命。</span>
+</div>
+
+<h3>3.揭秘3个生存方程</h3>
+<p>为了监控设备随时间的使用寿命（记为 t），我们使用三个互补功能：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} \exp\left( -\left(\frac{t}{\lambda}\right)^k \right) \quad (t \ge 0)">f(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} \exp\left( -\left(\frac{t}{\lambda}\right)^k \right) \quad (t \ge 0)</div>
+    <span class="formula-note">威布尔概率密度：故障的时间分布</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="R(t) = \mathbb{P}(T > t) = \exp\left( -\left(\frac{t}{\lambda}\right)^k \right)">R(t) = \mathbb{P}(T > t) = \exp\left( -\left(\frac{t}{\lambda}\right)^k \right)</div>
+    <span class="formula-note">可靠性/生存 R(t)：持续时间 t 后无故障运行的概率</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="h(t) = \frac{f(t)}{R(t)} = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1}">h(t) = \frac{f(t)}{R(t)} = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1}</div>
+    <span class="formula-note">瞬时故障率（Hazard Rate）：立即故障的条件风险</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{MTTF} = \mathbb{E}[T] = \lambda \cdot \Gamma\left(1 + \frac{1}{k}\right)">\text{MTTF} = \mathbb{E}[T] = \lambda \cdot \Gamma\left(1 + \frac{1}{k}\right)</div>
+    <span class="formula-note">平均故障前时间 (MTTF)：平均预期寿命（使用欧拉伽玛函数）</span>
+</div>
+
+<h3>4.工程和计算机科学中的具体应用</h3>
+<ul>
+    <li><strong>预测性维护</strong> ：不用等待硬盘驱动器或风扇在关键计算中损坏，而是将威布尔定律与故障历史记录相匹配，使您可以在其进入加速磨损阶段 (k &gt; 1) 之前计划其更换。</li>
+    <li><strong>备份策略（检查点）</strong> ：当分布式计算在数百台服务器上运行数周时，至少一台机器发生故障的概率随着节点数量的增加而增加。通过估计平均故障间隔时间 (MTTF)，您可以计算将作业状态保存到磁盘的固定时间间隔，以免丢失任何内容。</li>
+    <li><strong>老化测试</strong> ：在工厂中，新电子元件在高压力下运行 48 小时，可以消除婴儿死亡率 (k &lt; 1)，并且只向客户提供可靠的设备。</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-weibull">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // STATS_03</span>
+            <h3>威布尔模拟器 // 可靠性和统计</h3>
+        </div>
+        <span class="sim-status-pulse">现场模拟</span>
+    </div>
+    <p class="sim-desc">
+        调整一下 <strong>形状参数k</strong> 在三种物理状态之间切换（婴儿死亡率 k &lt; 1，恒定速率 k = 1，磨损 k &gt; 1）。改变比例 <strong>λ</strong> 并观察密度、瞬时故障率（Hazard Rate）和生存曲线的联合演化。
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="weibull-k-slider">形状（k/形状）： <span id="weibull-k-val" class="sim-val">1.5</span></label>
+            <input type="range" id="weibull-k-slider" min="0.5" max="4.5" step="0.1" value="1.5" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="weibull-lambda-slider">比例（λ/比例）： <span id="weibull-lambda-val" class="sim-val">5.0</span></label>
+            <input type="range" id="weibull-lambda-slider" min="1.0" max="10.0" step="0.5" value="5.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="weibull-t-slider">目标时间（t）： <span id="weibull-t-val" class="sim-val">3.0</span></label>
+            <input type="range" id="weibull-t-slider" min="0.1" max="15.0" step="0.1" value="3.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label>绘制函数：</label>
+            <div class="sim-btn-group">
+                <button id="weibull-view-pdf" class="sim-pill-btn active">密度f(t)</button>
+                <button id="weibull-view-hazard" class="sim-pill-btn">故障率h(t)</button>
+                <button id="weibull-view-survival" class="sim-pill-btn">生存率 R(t)</button>
+            </div>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="weibull-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">目前的饮食</span>
+            <span id="weibull-regime-stat" class="metric-val accent">渐进磨损 (k &gt; 1)</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">计算出的 MTTF（平均持续时间）</span>
+            <span id="weibull-mttf-stat" class="metric-val">4.51 单位</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">时间 t 时的生存率：R(t)</span>
+            <span id="weibull-survival-stat" class="metric-val">74.2 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">即时速率 h(t)</span>
+            <span id="weibull-hazard-stat" class="metric-val">0.23/个</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="loi_normale.html">← 上一课: 1.2 正常定律（高斯和人工智能）</a><a class="seo-pn-link" href="vc_dimension.html">下一课: 1.4 VC理论（统计复杂性） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

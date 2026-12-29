@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 Perceptron multistrato (apprendimento profondo) | IAOps (IT)</title>
+    <meta name="description" content="Per superare l’impasse storica della separabilità lineare evidenziata dal problema XOR, i ricercatori hanno interconnesso diversi neuroni all’interno di…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/mlp.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/mlp.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/mlp.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/mlp.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/mlp.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/mlp.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/mlp.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/mlp.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/mlp.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/mlp.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.5 Perceptron multistrato (apprendimento profondo)">
+    <meta property="og:description" content="Per superare l’impasse storica della separabilità lineare evidenziata dal problema XOR, i ricercatori hanno interconnesso diversi neuroni all’interno di…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.5%20Perceptron%20multistrato%20%28apprendimento%20profondo%29&tag=IT%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.5 Perceptron multistrato (apprendimento profondo)", "description": "Per superare l’impasse storica della separabilità lineare evidenziata dal problema XOR, i ricercatori hanno interconnesso diversi neuroni all’interno di…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/mlp.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>2.5 Perceptron multistrato (apprendimento profondo)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Capitolo 2: Fondamenti dell&#x27;apprendimento automatico</span>
+                <span><a href="../../?lang=it#educational/mlp" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>2.5 Perceptron multistrato (apprendimento profondo)</h1>
+            <h2>Perceptron multistrato (MLP): la nascita del deep learning</h2>
+<p>Per superare l’impasse storica della separabilità lineare evidenziata dal problema XOR, i ricercatori hanno interconnesso diversi neuroni all’interno di un’architettura a cascata: il <strong>Percettrone multistrato</strong> (MLP, per <em>Percettrone multistrato</em>). Interponendo uno o più strati intermedi (gli “strati nascosti”) dotati di funzioni di attivazione non lineare, la rete diventa capace di deformare lo spazio geometrico e modellare confini decisionali di complessità arbitraria.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogia della gerarchia visiva</strong>
+    <span>Uno strato isolato può tracciare solo una singola linea rigida. Ma quando si concatenano più livelli insieme, il primo livello suddivide i dati in segmenti elementari, lo strato intermedio combina questi segmenti per identificare angoli e poligoni e lo strato finale aggrega quelle forme per riconoscere oggetti completi. La profondità algoritmica consente l’astrazione gerarchica del significato.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Architettura a strati di un percettrone multistrato" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="mlp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Couche d'entrée -->
+    <circle cx="50" cy="55" r="14" class="b-c"/>
+    <text x="50" y="59" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="125" r="14" class="b-c"/>
+    <text x="50" y="129" class="tc" text-anchor="middle">x₂</text>
+    <text x="50" y="165" class="ts" text-anchor="middle">Antipasti</text>
+
+    <!-- Couche Cachée 1 -->
+    <circle cx="180" cy="35" r="14" class="b-p"/>
+    <circle cx="180" cy="90" r="14" class="b-p"/>
+    <circle cx="180" cy="145" r="14" class="b-p"/>
+    <text x="180" y="165" class="ts" text-anchor="middle">Nascosto 1 (h¹)</text>
+
+    <!-- Couche Cachée 2 -->
+    <circle cx="320" cy="45" r="14" class="b-p"/>
+    <circle cx="320" cy="90" r="14" class="b-p"/>
+    <circle cx="320" cy="135" r="14" class="b-p"/>
+    <text x="320" y="165" class="ts" text-anchor="middle">Nascosto 2 (h²)</text>
+
+    <!-- Sortie -->
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="165" class="ts" text-anchor="middle">Uscita</text>
+
+    <!-- Lignes interconnexions -->
+    <line x1="64" y1="55" x2="166" y2="35" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="55" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="145" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+
+    <line x1="194" y1="90" x2="306" y2="90" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="35" x2="306" y2="45" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="145" x2="306" y2="135" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+
+    <line x1="334" y1="90" x2="444" y2="90" stroke="rgba(0,255,170,0.6)" stroke-width="1.5"/>
+</svg>
+<figcaption>Rete neurale profonda (Deep MLP): passaggio di un vettore di input attraverso successive rappresentazioni nascoste.</figcaption>
+</figure>
+
+<h3>1. Le equazioni matriciali della propagazione in avanti (Forward Pass)</h3>
+<p>Per ogni strato <span class="math-tex" data-tex="l \in \{1, \dots, L\}">l \in \{1, \dots, L\}</span>, il segnale si propaga secondo una matrice vettorizzata:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)">\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Combinazione lineare di matrici seguita da una funzione di attivazione non lineare σ</span>
+</div>
+
+<p>Con notazioni formali:</p>
+<ul>
+    <li><span class="math-tex" data-tex="\mathbf{a}^{(0)} = \mathbf{x}">\mathbf{a}^{(0)} = \mathbf{x}</span> : il vettore di input iniziale.</li>
+    <li><span class="math-tex" data-tex="\mathbf{W}^{(l)}">\mathbf{W}^{(l)}</span> : la matrice dei pesi sinaptici che collega lo strato <span class="math-tex" data-tex="l-1">l-1</span> al pannolino <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\mathbf{b}^{(l)}">\mathbf{b}^{(l)}</span> : il vettore di polarizzazione dello strato <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\sigma">\sigma</span> : la funzione di attivazione non lineare elemento per elemento.</li>
+    <li><span class="math-tex" data-tex="\hat{\mathbf{y}} = \mathbf{a}^{(L)}">\hat{\mathbf{y}} = \mathbf{a}^{(L)}</span> : la previsione finale emessa dallo strato di output.</li>
+</ul>
+
+<h3>2. Perché la non linearità è essenziale?</h3>
+<p>Se la funzione di attivazione <span class="math-tex" data-tex="\sigma">\sigma</span> era una funzione lineare semplice (ad esempio l'identità <span class="math-tex" data-tex="\sigma(z) = z">\sigma(z) = z</span>), allora qualunque sia la profondità della rete (anche se fosse composta da mille strati), la sequenza delle moltiplicazioni di matrici si ridurrebbe matematicamente ad un'unica trasformazione lineare:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)">\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)</div>
+    <span class="formula-note">Prova del collasso lineare: senza attivazione non lineare, 100 strati sono strettamente equivalenti a uno</span>
+</div>
+
+<p>È l'introduzione di non linearità come <strong>ReLU</strong> (<span class="math-tex" data-tex="\text{ReLU}(z) = \max(0, z)">\text{ReLU}(z) = \max(0, z)</span>), la tangente iperbolica (<span class="math-tex" data-tex="\tanh">\tanh</span>) O <strong>GELU</strong> che consente alla rete di piegare e contorcere lo spazio per avvolgere distribuzioni complesse.</p>
+
+<h3>3. Il motore di apprendimento: la retropropagazione del gradiente</h3>
+<p>Reso popolare da Rumelhart, Hinton e Williams nel 1986, l'algoritmo <strong>Propagazione all'indietro</strong> applica ricorsivamente la regola di derivazione della catena (<em>Regola della catena</em>) per calcolare il gradiente dell'errore rispetto ad ogni singolo peso:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)">\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Backpropagation dell'errore δ dall'output all'input con prodotto di Hadamard ⊙</span>
+</div>
+
+<p>Ciascuna matrice di peso viene quindi corretta mediante la discesa del gradiente: <span class="math-tex" data-tex="\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}">\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}</span>.</p>
+
+<h3>4. Il Teorema dell'Approssimazione Universale (Cybenko, 1989)</h3>
+<p>Il teorema fondamentale di George Cybenko (esteso da Kurt Hornik nel 1991) dimostra che una rete MLP dotata di<strong>solo uno strato nascosto</strong> contenente un numero sufficiente di neuroni non lineari è in grado di approssimare qualsiasi funzione continua su un insieme compatto con precisione arbitrariamente fine. La profondità (più strati successivi) permette di raggiungere questa stessa capacità con un numero esponenzialmente inferiore di neuroni.</p>
+
+<div class="studio-card"><div class="studio-info"><h4>SIMULAZIONE INTERATTIVA DISPONIBILE</h4><p>Sperimenta da zero l'approssimazione delle funzioni in tempo reale con la rete profonda.</p></div><a href="../../#mlp-studio" class="studio-btn">APRIRE LO STUDIO MLP_</a></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="perceptron.html">← Prec.: 2.4 Il Percettrone</a><a class="seo-pn-link" href="training.html">Succ.: 2.6 Addestramento di un modello AI →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

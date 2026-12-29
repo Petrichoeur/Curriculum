@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1 enrutadores LLM | IAOps (ES)</title>
+    <meta name="description" content="Llamar a un modelo gigante de varios cientos de miles de millones de parámetros para responder “Hola” o extraer una fecha de un correo electrónico es como…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/es/courses/llm_router.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_router.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_router.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_router.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_router.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_router.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_router.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_router.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_router.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_router.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.1 enrutadores LLM">
+    <meta property="og:description" content="Llamar a un modelo gigante de varios cientos de miles de millones de parámetros para responder “Hola” o extraer una fecha de un correo electrónico es como…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.1%20enrutadores%20LLM&tag=ES%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.1 enrutadores LLM", "description": "Llamar a un modelo gigante de varios cientos de miles de millones de parámetros para responder “Hola” o extraer una fecha de un correo electrónico es como…", "inLanguage": "es", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/es/courses/llm_router.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=es" class="seo-brand">IAOPS.FR // ES</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=es">Inicio</a>
+            <a href="index.html">Cursos (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=es#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-es.pdf" target="_blank" rel="noopener noreferrer">Manual PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=es">Inicio</a><span>/</span><a href="index.html">Catálogo de cursos</a><span>/</span><span>5.1 enrutadores LLM</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · Capítulo 5: Sistemas avanzados, agentes y nuevas fronteras</span>
+                <span><a href="../../?lang=es#educational/llm_router" style="color:#6fc3d4;">Abrir versión interactiva →</a></span>
+            </div>
+            <h1>5.1 enrutadores LLM</h1>
+            <h2>Enrutadores LLM: el modelo adecuado para la tarea adecuada</h2><p>Llamar a un modelo gigante de varios cientos de miles de millones de parámetros para responder “Hola” o extraer una fecha de un correo electrónico es como tomar un camión volquete para ir a buscar pan: es lento, costoso y consume mucha energía. Por el contrario, un modelo muy pequeño fallará en un problema de razonamiento complejo. Aquí es donde el <strong>Enrutador LLM</strong>.</p><h3>El principio: un conmutador aguas arriba</h3><div class="edu-callout edu-c"><strong>Analogía</strong><span>Como el médico de urgencias: evalúa la petición en un segundo para dirigir el caso leve hacia una atención rápida y el caso crítico hacia el especialista equipado.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 200" role="img" aria-label="Diagrama de un enrutador LLM que dirige la solicitud al modelo apropiado" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="74" width="96" height="52" rx="6" class="b-c"/><text x="56" y="96" class="tc" text-anchor="middle">Inmediato</text><text x="56" y="114" class="ts" text-anchor="middle">usuario</text><line x1="106" y1="100" x2="134" y2="100" class="l-w" marker-end="url(#ah-w)"/><rect x="136" y="58" width="128" height="84" rx="8" class="b-a"/><text x="200" y="82" class="ta" text-anchor="middle">Enrutador LLM</text><text x="200" y="102" class="ts" text-anchor="middle">Intención, costo,</text><text x="200" y="118" class="ts" text-anchor="middle">dificultad</text><line x1="266" y1="100" x2="300" y2="38" class="l-g" marker-end="url(#ah-g)"/><rect x="302" y="14" width="210" height="48" rx="6" class="b-g"/><text x="407" y="34" class="tg" text-anchor="middle">Modelo pequeño y rápido</text><text x="407" y="52" class="ts" text-anchor="middle">Saludos, clasificación, resumen.</text><line x1="266" y1="100" x2="300" y2="100" class="l-c" marker-end="url(#ah-c)"/><rect x="302" y="76" width="210" height="48" rx="6" class="b-c"/><text x="407" y="96" class="tc" text-anchor="middle">modelo especializado</text><text x="407" y="114" class="ts" text-anchor="middle">Código, SQL, extracción JSON</text><line x1="266" y1="100" x2="300" y2="162" class="l-p" marker-end="url(#ah-p)"/><rect x="302" y="138" width="210" height="48" rx="6" class="b-p"/><text x="407" y="158" class="tp" text-anchor="middle">Modelo de razonamiento</text><text x="407" y="176" class="ts" text-anchor="middle">Matemáticas, arquitectura compleja.</text></svg><figcaption>El enrutador examina la solicitud y elige dinámicamente a qué modelo llamar.</figcaption></figure><h3>¿Cómo toma el enrutador su decisión?</h3><p>El enrutador debería ser casi instantáneo y muy económico. Existen varios enfoques:</p><ul><li><strong>Clasificador sobre incrustaciones</strong> : el mensaje se transforma en un vector (ver <a href="embedding.html" class="edu-inline-link"embedding')">Incrustaciones</a>), luego una pequeña red predice una puntuación de dificultad o detecta la categoría (código, discusión, matemáticas).</li><li><strong>Modelo de juez pequeño</strong> : un modelo compacto (por ejemplo, mil millones de parámetros) evalúa en unos pocos milisegundos si la pregunta requiere un modelo pesado.</li><li><strong>Reglas y métricas del sistema.</strong> : enrutamiento según la duración del mensaje, la disponibilidad del servidor, el presupuesto restante o la latencia objetivo (puertas de enlace como OpenRouter).</li><li><strong>Cascada (alternativa)</strong> : primero cuestionamos el modelo pequeño; si su confianza es demasiado baja o si su código no se compila, escalamos al modelo grande.</li></ul><h3>¿Por qué utilizar un enrutador?</h3><table class="edu-table"><thead><tr><th>Criterios</th><th>Modelo grande solo</th><th>Con enrutador LLM</th></tr></thead><tbody><tr><td>Costo financiero</td><td>Alto en todas las consultas</td><td>Reducido del 50% al 85% (la mayoría de consultas son sencillas)</td></tr><tr><td>Tiempo de respuesta</td><td>Lento incluso para "Hola"</td><td>Ultrarrápido en tareas comunes</td></tr><tr><td>Confiabilidad (SLA)</td><td>Avería si cae el proveedor</td><td>Cambio automático a un modelo de respaldo</td></tr><tr><td>Huella de carbono</td><td>Máximo</td><td>Sobriedad energética (ver <a href="GreenAI.html" class="edu-inline-link"GreenAI')">IA y ecodiseño</a>)</td></tr></tbody></table><h3>Tenga cuidado de no confundir: enrutador externo vs MoE</h3><p>Encontramos la palabra “enrutador” en dos escalas diferentes:</p><ul><li><strong>El enrutador LLM (sistema)</strong> : elige <em>que modelo completo</em> recibe la solicitud completa.</li><li><strong>El enrutador interno de un modelo MoE (Mixture-of-Experts)</strong> : ubicado <em>adentro</em> a partir de un único modelo, dirige cada token, capa por capa, hacia 2 o 4 subredes “expertas” entre decenas (lo que nos permite tener un modelo de 30 mil millones de parámetros que solo activa 3 mil millones por token).</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="illusion_conscience.html">← Anterior: 4.5 Ilusión de conciencia (LLM)</a><a class="seo-pn-link" href="agentic.html">Siguiente: 5.2 IA agente y herramientas →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Volver al catálogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="color:#6fc3d4;font-weight:700;">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

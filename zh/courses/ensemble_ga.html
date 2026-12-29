@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.2 老派机器学习 | IAOps (ZH)</title>
+    <meta name="description" content="在推出深度学习的重炮之前 法学硕士 ，表格数据上的绝大多数工业问题（银行欺诈、信用风险、销售预测、预测性维护）以及组合优化问题都由两大算法家族主导： 决策树森林 和 进化算法 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/ensemble_ga.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/ensemble_ga.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/ensemble_ga.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.2 老派机器学习">
+    <meta property="og:description" content="在推出深度学习的重炮之前 法学硕士 ，表格数据上的绝大多数工业问题（银行欺诈、信用风险、销售预测、预测性维护）以及组合优化问题都由两大算法家族主导： 决策树森林 和 进化算法 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.2%20%E8%80%81%E6%B4%BE%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0&tag=ZH%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.2 老派机器学习", "description": "在推出深度学习的重炮之前 法学硕士 ，表格数据上的绝大多数工业问题（银行欺诈、信用风险、销售预测、预测性维护）以及组合优化问题都由两大算法家族主导： 决策树森林 和 进化算法 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/ensemble_ga.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>2.2 老派机器学习</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章：机器学习基础</span>
+                <span><a href="../../?lang=zh#educational/ensemble_ga" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>2.2 老派机器学习</h1>
+            <h2>老派机器学习（不流行但仍然强大）</h2><p>在推出深度学习的重炮之前 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a>，表格数据上的绝大多数工业问题（银行欺诈、信用风险、销售预测、预测性维护）以及组合优化问题都由两大算法家族主导： <strong>决策树森林</strong> 和 <strong>进化算法</strong>.</p><h3>1. 基本构建块：决策树（及其限制）</h3><p>决策树的工作原理就像“这是谁？”的游戏。 »：他针对表格的列提出了一系列简单的问题（<em>“收入 &gt; 2,500 欧元？”</em> → <em>“工龄 &gt; 2 年？”</em>）直至做出最终决定。它速度快，可读性强，但是单棵树有一个很大的缺陷：如果太深，它就会背诵表格（<strong>过拟合</strong> 或者 <em>过拟合</em>）并且一旦有新客户到来就会出错。</p><h3>2. 随机森林：群体的智慧</h3><div class="edu-callout edu-c"><strong>类比：独立陪审团（Bagging）</strong><span>与其相信某个有自己偏见的专家，不如让 500 名医生坐在不同的房间里。给每个人一份不同的医疗档案摘录，然后让他们以多数票投票：他们的个人错误相互抵消。</span></div><p>一个 <strong>随机森林</strong> 结果产生数百个决策树 <strong>并联</strong>，通过故意注入双重机会（因此这个词 <em>随机的</em>) :</p><ul><li><strong>Bootstrap（画线）</strong> ：每棵树只能看到数据的随机样本。</li><li><strong>特征装袋（列拖运）</strong> ：在每个分支上，树只有权从变量的随机子集中进行选择。</li></ul><p>结果：树木都不同（装饰相关）。通过对他们的预测进行平均，我们获得了一个极其稳健的模型，几乎不会过度学习。</p><h3>3.梯度增强森林（XGBoost、LightGBM、CatBoost）</h3><div class="edu-callout edu-c"><strong>类比：专家接力（Boosting）</strong><span>第一个高尔夫球手从远处击球并落在距球洞 15 米处。第二名选手不再重新开始：他从剩余的 15 米处开始比赛并接近 1 米。第三个推杆完成。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 276" role="img" aria-label="并行随机森林和串行梯度提升之间的比较" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">随机森林（Bagging）：并行的独立树</text><rect x="24" y="28" width="132" height="42" rx="6" class="b-c"/><text x="90" y="46" class="tc" text-anchor="middle">树1</text><text x="90" y="63" class="ts" text-anchor="middle">随机抽取</text><line x1="90" y1="72" x2="260" y2="96" class="l-c" marker-end="url(#ah-c)"/><rect x="194" y="28" width="132" height="42" rx="6" class="b-c"/><text x="260" y="46" class="tc" text-anchor="middle">树2</text><text x="260" y="63" class="ts" text-anchor="middle">随机抽取</text><line x1="260" y1="72" x2="260" y2="96" class="l-c" marker-end="url(#ah-c)"/><rect x="364" y="28" width="132" height="42" rx="6" class="b-c"/><text x="430" y="46" class="tc" text-anchor="middle">树3</text><text x="430" y="63" class="ts" text-anchor="middle">随机抽取</text><line x1="430" y1="72" x2="260" y2="96" class="l-c" marker-end="url(#ah-c)"/><rect x="140" y="98" width="240" height="28" rx="6" class="b-g"/><text x="260" y="117" class="tg" text-anchor="middle">多数票/平均数</text><line x1="16" y1="140" x2="504" y2="140" class="l-w" stroke-dasharray="4 4"/><text x="260" y="160" class="tp" text-anchor="middle">梯度提升：纠正错误的串行树</text><rect x="22" y="170" width="136" height="42" rx="6" class="b-c"/><text x="90" y="188" class="tc" text-anchor="middle">1. 树1</text><text x="90" y="205" class="ts" text-anchor="middle">原始预测</text><line x1="160" y1="191" x2="190" y2="191" class="l-a" marker-end="url(#ah-a)"/><line x1="90" y1="214" x2="260" y2="238" class="l-c" marker-end="url(#ah-c)"/><rect x="192" y="170" width="136" height="42" rx="6" class="b-a"/><text x="260" y="188" class="ta" text-anchor="middle">2.树2</text><text x="260" y="205" class="ts" text-anchor="middle">修复错误1</text><line x1="330" y1="191" x2="360" y2="191" class="l-a" marker-end="url(#ah-a)"/><line x1="260" y1="214" x2="260" y2="238" class="l-a" marker-end="url(#ah-a)"/><rect x="362" y="170" width="136" height="42" rx="6" class="b-p"/><text x="430" y="188" class="tp" text-anchor="middle">3.树3</text><text x="430" y="205" class="ts" text-anchor="middle">修复错误2</text><line x1="430" y1="214" x2="260" y2="238" class="l-p" marker-end="url(#ah-p)"/><rect x="130" y="240" width="260" height="28" rx="6" class="b-g"/><text x="260" y="259" class="tg" text-anchor="middle">高精度加权和</text></svg><figcaption>随机森林并行投票独立树；梯度提升链接树来纠正残留错误。</figcaption></figure><p>在 <strong>梯度提升</strong>，树木已建成 <strong>一个接一个（连续）</strong> :</p><ol><li>第一棵树做出了粗略的预测。</li><li>我们计算出<strong>残差</strong> （现实与预测之间的差距或成本函数的梯度）。</li><li>下一棵树不是针对初始目标进行训练，而是 <strong>预测并纠正错误</strong> 以前的树。</li></ol><p>图书馆喜欢 <strong>XGBoost</strong>, <strong>光GBM</strong> 或者 <strong>猫助推器</strong> 时至今日，它们仍然是 Excel/SQL 表上无可争议的女王：它们经常击败神经网络，同时在几秒钟内进行简单的训练 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">中央处理器</a>.</p><h3>4. 遗传算法：达尔文的代码进化</h3><p>当您不是要预测数字而是要找到数字时该怎么办 <strong>最优组合</strong> 在数十亿种可能性中（设计一个空间天线、组织 200 辆卡车的巡视、安排没有冲突的时间表）并且不存在可推导的数学公式？</p><div class="edu-callout edu-c"><strong>进化原理</strong><span>我们复制自然选择：我们随机创建一组解决方案，保留最好的，我们交叉它们的“DNA”，并一代又一代地添加小的随机突变。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 160" role="img" aria-label="遗传算法的进化周期：种群、适应度、交叉、变异" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="22" width="116" height="52" rx="6" class="b-c"/><text x="66" y="45" class="tc" text-anchor="middle">1. 人口</text><text x="66" y="64" class="ts" text-anchor="middle">N 个人</text><line x1="126" y1="48" x2="136" y2="48" class="l-w" marker-end="url(#ah-w)"/><rect x="138" y="22" width="116" height="52" rx="6" class="b-g"/><text x="196" y="45" class="tg" text-anchor="middle">2.健身</text><text x="196" y="64" class="ts" text-anchor="middle">生存分数</text><line x1="256" y1="48" x2="266" y2="48" class="l-w" marker-end="url(#ah-w)"/><rect x="268" y="22" width="116" height="52" rx="6" class="b-p"/><text x="326" y="45" class="tp" text-anchor="middle">3. 穿越</text><text x="326" y="64" class="ts" text-anchor="middle">混血父母</text><line x1="386" y1="48" x2="396" y2="48" class="l-w" marker-end="url(#ah-w)"/><rect x="398" y="22" width="114" height="52" rx="6" class="b-a"/><text x="455" y="45" class="ta" text-anchor="middle">4.突变</text><text x="455" y="64" class="ts" text-anchor="middle">危险 (1-5%)</text><path d="M455 76 C455 116 66 116 66 76" class="l-g" fill="none" marker-end="url(#ah-g)"/><text x="260" y="142" class="tg" text-anchor="middle">新一代（重复数百次循环）</text></svg><figcaption>遗传算法的4个步骤：初始生成、适应度选择、交叉和变异。</figcaption></figure><p>遗传算法的循环由四个操作组成：</p><ul><li><strong>人口和染色体</strong> ：每个候选解决方案都以基因序列的形式进行编码（数字或位的列表，例如送货员访问的城市的顺序）。</li><li><strong>适应度函数（适应）</strong> ：客观分数评估每个人（例如：总行驶距离 + 迟到处罚）。只有最好的才能生存。</li><li><strong>交叉</strong> ：两个成功的父母结合了他们一半的参数，生下了一个结合了他们的优点的“孩子”。</li><li><strong>突变</strong> ：我们以较低的概率（通常为 1% 到 5%）随机修改参数。这对于摆脱僵局（局部最小值）并发现新的解决方案至关重要。</li></ul><h3>摘要：选择哪种算法？</h3><table class="edu-table"><thead><tr><th>算法</th><th>机制</th><th>亮点</th><th>典型用例</th></tr></thead><tbody><tr><td><strong>随机森林</strong></td><td>并行的独立树（投票）</td><td>非常稳定，调整少，抗噪音</td><td>快速诊断，噪声传感器</td></tr><tr><td><strong>梯度提升</strong> （LightGBM、XGBoost）</td><td>纠正错误的串行树</td><td>表格数据的最大精度</td><td>银行评分、欺诈、销售预测</td></tr><tr><td><strong>遗传算法</strong></td><td>自然选择（杂交+突变）</td><td>在离散问题上无需梯度即可工作</td><td>物流、进度、硬件设计、超参数调整</td></tr></tbody></table>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="intro.html">← 上一课: 2.1 机器学习简介</a><a class="seo-pn-link" href="DataShift.html">下一课: 2.3 数据转移 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

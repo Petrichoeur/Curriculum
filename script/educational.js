@@ -13,7 +13,97 @@ const Educational = {
     activeFilter: 'ALL',
     searchQuery: '',
     readStorageKey: 'iaops_read_courses',
+    quizStorageKey: 'iaops_quiz_progress',
+    quizzes: null,
     readCourses: new Set(),
+
+    loadQuizzes: async function() {
+        if (this.quizzes) return this.quizzes;
+        try {
+            const res = await fetch('data/chapter-quizzes.json');
+            if (res.ok) this.quizzes = await res.json();
+        } catch (_) {}
+        return this.quizzes || {};
+    },
+
+    renderChapterQuiz: function(container, domainId) {
+        if (!container || !domainId || !this.quizzes || !this.quizzes[domainId]) return;
+        const items = this.quizzes[domainId];
+        if (!Array.isArray(items) || items.length === 0) return;
+
+        const isEn = Boolean(window.I18n && window.I18n.lang === 'en');
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(this.quizStorageKey) || '{}') || {}; } catch (_) {}
+
+        const block = document.createElement('section');
+        block.className = 'edu-quiz-box';
+        const correctTotal = items.filter(q => saved[q.id] === q.answer).length;
+        block.innerHTML = `
+            <div class="edu-quiz-head">
+                <span class="edu-bridge-badge">FIRST-PRINCIPLES CHECK</span>
+                <span class="edu-quiz-score" id="edu-quiz-score">${correctTotal} / ${items.length}</span>
+            </div>
+            <h3>${isEn ? 'Chapter quick check' : 'Vérification rapide du chapitre'}</h3>
+            <div class="edu-quiz-list"></div>
+        `;
+        const listEl = block.querySelector('.edu-quiz-list');
+
+        items.forEach((q, qi) => {
+            const qEl = document.createElement('div');
+            qEl.className = 'edu-quiz-item';
+            const qText = isEn ? q.q_en : q.q_fr;
+            const choices = isEn ? q.choices_en : q.choices_fr;
+            const explain = isEn ? q.explain_en : q.explain_fr;
+            const chosenPrev = saved[q.id];
+
+            qEl.innerHTML = `
+                <p class="edu-quiz-q"><strong>${qi + 1}.</strong> ${qText}</p>
+                <div class="edu-quiz-choices">
+                    ${choices.map((c, ci) => `<button type="button" class="edu-quiz-btn" data-ci="${ci}">${c}</button>`).join('')}
+                </div>
+                <div class="edu-quiz-feedback" style="display:none;"></div>
+            `;
+            const fb = qEl.querySelector('.edu-quiz-feedback');
+            const btns = qEl.querySelectorAll('.edu-quiz-btn');
+
+            const applyChoice = (ci) => {
+                const ok = ci === q.answer;
+                btns.forEach((b, idx) => {
+                    b.classList.remove('correct', 'wrong');
+                    if (idx === q.answer) b.classList.add('correct');
+                    else if (idx === ci && !ok) b.classList.add('wrong');
+                });
+                fb.style.display = 'block';
+                fb.className = `edu-quiz-feedback ${ok ? 'ok' : 'ko'}`;
+                fb.textContent = `${ok ? '✓ ' : '✗ '}${explain}`;
+            };
+
+            if (chosenPrev !== undefined) applyChoice(chosenPrev);
+
+            btns.forEach(b => {
+                b.addEventListener('click', () => {
+                    const ci = Number(b.dataset.ci);
+                    saved[q.id] = ci;
+                    try { localStorage.setItem(this.quizStorageKey, JSON.stringify(saved)); } catch (_) {}
+                    applyChoice(ci);
+                    const scoreEl = block.querySelector('#edu-quiz-score');
+                    if (scoreEl) {
+                        const cNow = items.filter(it => saved[it.id] === it.answer).length;
+                        scoreEl.textContent = `${cNow} / ${items.length}`;
+                    }
+                });
+            });
+
+            listEl.appendChild(qEl);
+        });
+
+        const permalink = container.querySelector('.edu-permalink');
+        if (permalink && permalink.parentElement) {
+            container.insertBefore(block, permalink.parentElement);
+        } else {
+            container.appendChild(block);
+        }
+    },
 
     loadReadCourses: function() {
         try {
@@ -173,8 +263,9 @@ const Educational = {
             });
             this.chapters = Array.from(chapterMap.values());
 
-            // Charger la progression de lecture sauvegardée
+            // Charger la progression de lecture sauvegardée + quiz de chapitres
             this.loadReadCourses();
+            this.loadQuizzes();
 
             // Construction du Menu par Chapitres
             this.renderMenu();
@@ -583,6 +674,9 @@ const Educational = {
 
             // Bouton "Copier" sur chaque bloc <pre><code>
             this.attachCopyButtons(display);
+
+            // Micro-quiz First-Principles Check du chapitre
+            this.loadQuizzes().then(() => this.renderChapterQuiz(display, course.domainId));
 
             // Montage des simulations interactives Canvas
             if (window.PedagogyInteractive) {

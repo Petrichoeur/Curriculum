@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 多層パーセプトロン (深層学習) | IAOps (JA)</title>
+    <meta name="description" content="XOR 問題によって浮き彫りになった線形分離可能性の歴史的な行き詰まりを克服するために、研究者はカスケード アーキテクチャ内でいくつかのニューロンを相互接続しました。 多層パーセプトロン (MLP、for 多層パーセプトロン ）。非線形活性化関数を備えた 1 つ以上の中間層 (「隠れ層」)…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/mlp.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/mlp.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/mlp.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/mlp.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/mlp.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/mlp.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/mlp.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/mlp.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/mlp.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/mlp.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.5 多層パーセプトロン (深層学習)">
+    <meta property="og:description" content="XOR 問題によって浮き彫りになった線形分離可能性の歴史的な行き詰まりを克服するために、研究者はカスケード アーキテクチャ内でいくつかのニューロンを相互接続しました。 多層パーセプトロン (MLP、for 多層パーセプトロン ）。非線形活性化関数を備えた 1 つ以上の中間層 (「隠れ層」)…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.5%20%E5%A4%9A%E5%B1%A4%E3%83%91%E3%83%BC%E3%82%BB%E3%83%97%E3%83%88%E3%83%AD%E3%83%B3%20%28%E6%B7%B1%E5%B1%A4%E5%AD%A6%E7%BF%92%29&tag=JA%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.5 多層パーセプトロン (深層学習)", "description": "XOR 問題によって浮き彫りになった線形分離可能性の歴史的な行き詰まりを克服するために、研究者はカスケード アーキテクチャ内でいくつかのニューロンを相互接続しました。 多層パーセプトロン (MLP、for 多層パーセプトロン ）。非線形活性化関数を備えた 1 つ以上の中間層 (「隠れ層」)…", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/mlp.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>2.5 多層パーセプトロン (深層学習)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章: 機械学習の基礎</span>
+                <span><a href="../../?lang=ja#educational/mlp" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>2.5 多層パーセプトロン (深層学習)</h1>
+            <h2>多層パーセプトロン (MLP): 深層学習の誕生</h2>
+<p>XOR 問題によって浮き彫りになった線形分離可能性の歴史的な行き詰まりを克服するために、研究者はカスケード アーキテクチャ内でいくつかのニューロンを相互接続しました。 <strong>多層パーセプトロン</strong> (MLP、for <em>多層パーセプトロン</em>）。非線形活性化関数を備えた 1 つ以上の中間層 (「隠れ層」) を挿入することにより、ネットワークは幾何学的空間を変形し、任意の複雑さの決定境界をモデル化できるようになります。</p>
+
+<div class="edu-callout edu-c">
+    <strong>ビジュアル階層のアナロジー</strong>
+    <span>孤立したレイヤーは単一の剛線のみをトレースできます。しかし、複数のレイヤーを連結すると、最初のレイヤーはデータを基本セグメントに分割し、中間レイヤーはそれらのセグメントを結合して角度と多角形を識別し、最後のレイヤーはそれらの形状を集約して完全なオブジェクトを認識します。アルゴリズムの深さにより、意味の階層的な抽象化が可能になります。</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="多層パーセプトロンの階層化アーキテクチャ" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="mlp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Couche d'entrée -->
+    <circle cx="50" cy="55" r="14" class="b-c"/>
+    <text x="50" y="59" class="tc" text-anchor="middle">×₁</text>
+    <circle cx="50" cy="125" r="14" class="b-c"/>
+    <text x="50" y="129" class="tc" text-anchor="middle">×₂</text>
+    <text x="50" y="165" class="ts" text-anchor="middle">スターター</text>
+
+    <!-- Couche Cachée 1 -->
+    <circle cx="180" cy="35" r="14" class="b-p"/>
+    <circle cx="180" cy="90" r="14" class="b-p"/>
+    <circle cx="180" cy="145" r="14" class="b-p"/>
+    <text x="180" y="165" class="ts" text-anchor="middle">隠し 1 (h¹)</text>
+
+    <!-- Couche Cachée 2 -->
+    <circle cx="320" cy="45" r="14" class="b-p"/>
+    <circle cx="320" cy="90" r="14" class="b-p"/>
+    <circle cx="320" cy="135" r="14" class="b-p"/>
+    <text x="320" y="165" class="ts" text-anchor="middle">隠し 2 (h²)</text>
+
+    <!-- Sortie -->
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="165" class="ts" text-anchor="middle">出口</text>
+
+    <!-- Lignes interconnexions -->
+    <line x1="64" y1="55" x2="166" y2="35" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="55" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="145" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+
+    <line x1="194" y1="90" x2="306" y2="90" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="35" x2="306" y2="45" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="145" x2="306" y2="135" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+
+    <line x1="334" y1="90" x2="444" y2="90" stroke="rgba(0,255,170,0.6)" stroke-width="1.5"/>
+</svg>
+<figcaption>ディープ ニューラル ネットワーク (Deep MLP): 入力ベクトルを連続した隠れた表現に渡します。</figcaption>
+</figure>
+
+<h3>1. 順伝播（Forward Pass）の行列方程式</h3>
+<p>各層ごとに <span class="math-tex" data-tex="l \in \{1, \dots, L\}">l \in \{1, \dots, L\}</span>、信号はベクトル化された行列方式で伝播されます。</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)">\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">非線形活性化関数 σ が後に続く行列の線形結合</span>
+</div>
+
+<p>正式な表記法を使用すると、次のようになります。</p>
+<ul>
+    <li><span class="math-tex" data-tex="\mathbf{a}^{(0)} = \mathbf{x}">\mathbf{a}^{(0)} = \mathbf{x}</span> : 初期入力ベクトル。</li>
+    <li><span class="math-tex" data-tex="\mathbf{W}^{(l)}">\mathbf{W}^{(l)}</span> : 層を接続するシナプス重みの行列 <span class="math-tex" data-tex="l-1">l-1</span> おむつに <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\mathbf{b}^{(l)}">\mathbf{b}^{(l)}</span> : レイヤーのバイアス ベクトル <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\sigma">\sigma</span> : 要素ごとの非線形活性化関数。</li>
+    <li><span class="math-tex" data-tex="\hat{\mathbf{y}} = \mathbf{a}^{(L)}">\hat{\mathbf{y}} = \mathbf{a}^{(L)}</span> : 出力層によって出力される最終予測。</li>
+</ul>
+
+<h3>2. 非線形性が重要なのはなぜですか?</h3>
+<p>活性化関数の場合 <span class="math-tex" data-tex="\sigma">\sigma</span> 単純な線形関数でした (たとえば、恒等式 <span class="math-tex" data-tex="\sigma(z) = z">\sigma(z) = z</span>)、ネットワークの深さが何であれ (たとえネットワークが 1,000 層で構成されていたとしても)、一連の行列乗算は数学的に単一の線形変換に還元されます。</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)">\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)</div>
+    <span class="formula-note">線形崩壊の証明: 非線形活性化がなければ、100 層は厳密に 1 層と同等です。</span>
+</div>
+
+<p>それは次のような非線形性の導入です。 <strong>ReLU</strong> (<span class="math-tex" data-tex="\text{ReLU}(z) = \max(0, z)">\text{ReLU}(z) = \max(0, z)</span>)、双曲線正接 (<span class="math-tex" data-tex="\tanh">\tanh</span>） または <strong>ゲル</strong> これにより、ネットワークが空間を曲げたり歪めたりして、複雑な分布を包み込むことが可能になります。</p>
+
+<h3>3. 学習エンジン: 勾配逆伝播</h3>
+<p>このアルゴリズムは 1986 年に Rumelhart、Hinton、Williams によって普及されました。 <strong>バックプロパゲーション</strong> チェーン導出ルールを再帰的に適用します (<em>チェーンルール</em>) 個々の重みに関する誤差の勾配を計算します。</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)">\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">アダマール積による出力から入力への誤差 δ の逆伝播 ⊙</span>
+</div>
+
+<p>次に、各重み行列は勾配降下法によって調整されます。 <span class="math-tex" data-tex="\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}">\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}</span>.</p>
+
+<h3>4.普遍近似定理 (Cybenko、1989)</h3>
+<p>George Cybenko の基本定理 (1991 年に Kurt Hornik によって拡張) は、MLP ネットワークが<strong>隠れ層は 1 つだけ</strong> 十分な数の非線形ニューロンを含むものは、任意の精度でコンパクトなセット上の任意の連続関数を近似することができます。深さ (いくつかの連続した層) により、指数関数的に少ないニューロンでこれと同じ容量を達成することが可能になります。</p>
+
+<div class="studio-card"><div class="studio-info"><h4>インタラクティブなシミュレーションが利用可能</h4><p>ディープネットワークを使用したリアルタイム関数近似をゼロから実験します。</p></div><a href="../../#mlp-studio" class="studio-btn">MLP スタジオを開く_</a></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="perceptron.html">← 前へ: 2.4 パーセプトロン</a><a class="seo-pn-link" href="training.html">次へ: 2.6 AI モデルのトレーニング →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

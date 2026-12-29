@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.4 Distillation | IAOps (EN)</title>
+    <meta name="description" content="The largest models (see LLM ) are very efficient but slow, expensive and energy-consuming. There distillation consists of training a small model, the pupil…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/distillation.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/distillation.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/distillation.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/distillation.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/distillation.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/distillation.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/distillation.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/distillation.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/distillation.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/distillation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.4 Distillation">
+    <meta property="og:description" content="The largest models (see LLM ) are very efficient but slow, expensive and energy-consuming. There distillation consists of training a small model, the pupil…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.4%20Distillation&tag=EN%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.4 Distillation", "description": "The largest models (see LLM ) are very efficient but slow, expensive and energy-consuming. There distillation consists of training a small model, the pupil…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/distillation.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>4.4 Distillation</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · Chapter 4: Large Language Models (LLM) &amp; Inference</span>
+                <span><a href="../../?lang=en#educational/distillation" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>4.4 Distillation</h1>
+            <h2>Distillation: transmitting knowledge from a large model to a small one</h2><p>The largest models (see <a href="llm.html" class="edu-inline-link"llm')">LLM</a>) are very efficient but slow, expensive and energy-consuming. There <strong>distillation</strong> consists of training a small model, the<em>pupil</em>, to imitate a large model, the <em>teacher</em>, to get almost the same quality at a fraction of the cost.</p><h3>The Professor Analogy</h3><div class="edu-callout edu-c"><strong>Analogy</strong><span>An expert takes years to master his field. Rather than making the student read the entire library, the expert directly explains the essentials and his way of reasoning. The student learns much faster.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 185" role="img" aria-label="Scheme of the teacher-student distillation" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="20" y="30" width="150" height="110" rx="10" class="b-p"/><text x="95" y="56" class="tp" text-anchor="middle">Teacher</text><text x="95" y="76" class="ts" text-anchor="middle">Large model</text><text x="95" y="92" class="ts" text-anchor="middle">175 billion</text><text x="95" y="108" class="ts" text-anchor="middle">of parameters</text><text x="95" y="128" class="ts" text-anchor="middle">Slow and expensive</text><rect x="350" y="55" width="150" height="60" rx="10" class="b-g"/><text x="425" y="80" class="tg" text-anchor="middle">Pupil</text><text x="425" y="98" class="ts" text-anchor="middle">Small model, 7 Md</text><line x1="172" y1="85" x2="346" y2="85" class="l-a" marker-end="url(#ah-a)"/><text x="260" y="72" class="ta" text-anchor="middle">answers + probabilities</text><text x="260" y="108" class="ts" text-anchor="middle">(“soft labels”)</text><text x="260" y="170" class="ts" text-anchor="middle">The student learns to imitate the teacher</text></svg><figcaption>The teacher generates answers; the student practices reproducing his outputs.</figcaption></figure><h3>Why probabilities are richer than answers</h3><p>With traditional training, the correct answer is “hard”: 100% cat, 0% the rest. But the professor gives a distribution: 70% cat, 25% dog, 4% fox. This additional information is valuable: it indicates that the cat resembles a dog, more than a fox, and even more than a car. Geoffrey Hinton calls this “obscure knowledge” (<em>dark knowledge</em>).</p><figure class="edu-figure"><svg viewBox="0 0 520 165" role="img" aria-label="Comparison between hard and soft labels" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="130" y="18" class="tc" text-anchor="middle">Hard label</text><text x="390" y="18" class="tp" text-anchor="middle">Soft Etiquette (Teacher)</text><text x="10" y="51" class="t" text-anchor="start">cat</text><rect x="70" y="36" width="150.0" height="20" rx="3" class="b-c"/><text x="226.0" y="51" class="ts" text-anchor="start">100 %</text><text x="270" y="51" class="t" text-anchor="start">cat</text><rect x="330" y="36" width="126.0" height="20" rx="3" class="b-p"/><text x="462.0" y="51" class="ts" text-anchor="start">70 %</text><text x="10" y="85" class="t" text-anchor="start">dog</text><rect x="70" y="70" width="2" height="20" rx="3" class="b-c"/><text x="78" y="85" class="ts" text-anchor="start">0 %</text><text x="270" y="85" class="t" text-anchor="start">dog</text><rect x="330" y="70" width="45.0" height="20" rx="3" class="b-p"/><text x="381.0" y="85" class="ts" text-anchor="start">25 %</text><text x="10" y="119" class="t" text-anchor="start">fox</text><rect x="70" y="104" width="2" height="20" rx="3" class="b-c"/><text x="78" y="119" class="ts" text-anchor="start">0 %</text><text x="270" y="119" class="t" text-anchor="start">fox</text><rect x="330" y="104" width="7.2" height="20" rx="3" class="b-p"/><text x="343.2" y="119" class="ts" text-anchor="start">4 %</text><text x="130" y="150" class="ts" text-anchor="middle">“It’s a cat. Point. »</text><text x="390" y="150" class="ts" text-anchor="middle">“Mostly cat, a little dog”</text></svg><figcaption>Soft labels convey similarities between classes.</figcaption></figure><h3>The role of temperature</h3><p>We “soften” the teacher’s probabilities with a high temperature, so that the small values ​​(25%, 4%) become visible enough for the student to learn them. His loss then combines two objectives: imitating the professor and remaining faithful to the real answers.</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})">\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})</div>
+    <span class="formula-note">Combined loss function: soft knowledge distillation (KD) and real labels (CE)</span>
+</div><h3>Variants for LLMs</h3><ul><li><strong>Distillation of logits</strong> : the student copies the probabilities from the teacher (case above).</li><li><strong>Data Distillation</strong> : the teacher writes thousands of answers and explanations, and the student is trained on them like a data set. This is the most common method today.</li><li><strong>Distillation of reasoning</strong> : the student learns to reproduce the teacher’s thinking steps.</li></ul><h3>Why it is important</h3><ul><li><strong>Cost</strong> : a model 10 to 50 times smaller costs much less to run.</li><li><strong>Speed</strong> : faster response, sometimes directly to a phone or laptop.</li><li><strong>Energy</strong> : less calculation, therefore less CO2 (see <a href="GreenAI.html" class="edu-inline-link"GreenAI')">AI and eco-design</a>).</li><li><strong>Confidentiality</strong> : a small model can run locally, without sending its data.</li></ul><h3>The limits</h3><ul><li>The student generally does not surpass the teacher: he also inherits his errors and biases.</li><li>It loses capacity on rare or very complex tasks.</li><li>You must first have a large model, the training of which has already had its cost.</li></ul><p>Distillation is one of the building blocks of frugal AI, along with quantification and pruning.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="inference_servers.html">← Prev: 4.3 Inference, Servers and Continuous Batching</a><a class="seo-pn-link" href="illusion_conscience.html">Next: 4.5 Illusion of consciousness (LLM) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

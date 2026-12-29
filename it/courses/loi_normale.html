@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2 La legge normale (gaussiana e AI) | IAOps (IT)</title>
+    <meta name="description" content="Formalizzato da Carl Friedrich Gauss e Pierre-Simon de Laplace, il legge normale (la famosa curva a campana) è la distribuzione più famosa nella matematica…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/loi_normale.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/loi_normale.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/loi_normale.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/loi_normale.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/loi_normale.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/loi_normale.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/loi_normale.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/loi_normale.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/loi_normale.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/loi_normale.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.2 La legge normale (gaussiana e AI)">
+    <meta property="og:description" content="Formalizzato da Carl Friedrich Gauss e Pierre-Simon de Laplace, il legge normale (la famosa curva a campana) è la distribuzione più famosa nella matematica…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.2%20La%20legge%20normale%20%28gaussiana%20e%20AI%29&tag=IT%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.2 La legge normale (gaussiana e AI)", "description": "Formalizzato da Carl Friedrich Gauss e Pierre-Simon de Laplace, il legge normale (la famosa curva a campana) è la distribuzione più famosa nella matematica…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/loi_normale.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>1.2 La legge normale (gaussiana e AI)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · Capitolo 1: Statistiche e probabilità</span>
+                <span><a href="../../?lang=it#educational/loi_normale" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>1.2 La legge normale (gaussiana e AI)</h1>
+            <h2>La Legge Normale: la regina delle distribuzioni</h2>
+<p>Formalizzato da Carl Friedrich Gauss e Pierre-Simon de Laplace, il <strong>legge normale</strong> (la famosa curva a campana) è la distribuzione più famosa nella matematica applicata. Descrive con notevole precisione la distribuzione delle dimensioni di una popolazione, gli errori di misurazione in fisica e funge da base per algoritmi di apprendimento automatico.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Perché una campana?</strong>
+    <span>La curva a campana esprime una realtà universale: in qualsiasi fenomeno soggetto a molteplici influenze indipendenti, la stragrande maggioranza delle osservazioni si raggruppa attorno a un valore centrale (il picco), mentre valori molto piccoli o molto grandi diventano sempre più rari in maniera perfettamente simmetrica.</span>
+</div>
+
+<h3>1. I due cursori di regolazione: Media (μ) e Deviazione standard (σ)</h3>
+<p>La sagoma di una legge normale è interamente determinata da due soli parametri:</p>
+<ul>
+    <li><strong>Aspettativa μ (Mu)</strong> : questo è il baricentro della campana. Variando μ si sposta semplicemente la campana a sinistra o a destra lungo l'asse orizzontale, senza cambiarne la forma.</li>
+    <li><strong>La deviazione standard σ (Sigma)</strong> : questa è la larghezza della campana. Una σ piccola produce una campana alta, acuta e molto focalizzata. Una grande σ appiattisce la campana e allarga le osservazioni ai lati.</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)">f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)</div>
+    <span class="formula-note">Densità di probabilità gaussiana: profilo della curva a campana nel punto x</span>
+</div>
+
+<p>Analizziamo questa formula senza panico:</p>
+<ul>
+    <li>La parte <span class="math-tex" data-tex="\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)">\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)</span> è il nucleo del motore: più ci allontaniamo dal centro <span class="math-tex" data-tex="\mu">\mu</span>, più il valore al quadrato <span class="math-tex" data-tex="(x - \mu)^2">(x - \mu)^2</span> cresce, e più l’esponenziale negativo crolla verso lo zero. Questo è ciò che crea la pendenza simmetrica verso il basso su entrambi i lati del picco.</li>
+    <li>La frazione <span class="math-tex" data-tex="\frac{1}{\sigma \sqrt{2\pi}}">\frac{1}{\sigma \sqrt{2\pi}}</span> è semplicemente una costante di normalizzazione: garantisce che la superficie totale sotto la campana sia esattamente 1 (cioè probabilità del 100%).</li>
+</ul>
+
+<h3>2. La regola empirica dei 3 Sigma (68 - 95 - 99,7%)</h3>
+<p>L'area sotto la curva tra due limiti corrisponde esattamente alla probabilità che un valore rientri in questo intervallo. Tutti i gaussiani nel mondo obbediscono alla stessa regola geometrica universale:</p>
+
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>Area intorno alla media</th>
+            <th>Quota di osservazioni</th>
+            <th>Significato concreto</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>[μ − σ , μ + σ]</strong></td>
+            <td><strong>68.3 %</strong> (circa 2 terzi)</td>
+            <td>Lo spazio della normale quotidianità, al centro della distribuzione.</td>
+        </tr>
+        <tr>
+            <td><strong>[μ − 2σ , μ + 2σ]</strong></td>
+            <td><strong>95.5 %</strong> (la stragrande maggioranza)</td>
+            <td>Quasi tutti i dati attuali possono essere trovati qui.</td>
+        </tr>
+        <tr>
+            <td><strong>[μ − 3σ , μ + 3σ]</strong></td>
+            <td><strong>99.7 %</strong> (quasi tutti)</td>
+            <td>Qualunque cosa superiore a 3 deviazioni standard è un evento molto raro (meno di 3 possibilità su 1000).</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="edu-callout edu-g">
+    <strong>Rilevamento automatico delle anomalie</strong>
+    <span>Questa regola è il rilevatore di anomalie più semplice e potente disponibile. Se la temperatura di un motore o il tempo di risposta di un sito web supera la media di oltre 3 deviazioni standard (oltre 3σ), sai subito che non si tratta di una semplice variazione temporanea, ma di un'anomalia statistica meritevole di allerta.</span>
+</div>
+
+<h3>3. Centrare e ridurre: Z-Snucleo (StandardScaler)</h3>
+<p>Immagina di formare un modello con due variabili: l'età dei clienti (da 18 a 75 anni) e il loro stipendio annuo (da 20.000 a 150.000 euro). I numeri relativi allo stipendio sono migliaia di volte più grandi dei numeri relativi all’età! Se confrontato direttamente, il modello presterà tutta l’attenzione allo stipendio e ignorerà l’età.</p>
+<p>Per mettere tutte le variabili su un piano di parità, applichiamo la riduzione-centratura:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)">Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)</div>
+    <span class="formula-note">Punteggio Z standardizzato: distanza dalla media misurata in unità di deviazione standard</span>
+</div>
+
+<ul>
+    <li>Sottraendo la media <strong>μ</strong>, spostiamo il centro di tutte le variabili a zero (centratura).</li>
+    <li>Dividendo per la deviazione standard <strong>σ</strong>, diamo a tutte le variabili la stessa scala di dispersione (riduzione a una deviazione standard di 1).</li>
+</ul>
+
+<h3>4. Dove troviamo la legge normale nel Machine Learning?</h3>
+<ul>
+    <li><strong>Inizializzazione dei pesi di una rete</strong> : Inizialmente, i pesi delle connessioni di a <a href="mlp.html" class="edu-inline-link"mlp')">percettrone multistrato</a> vengono estratti a caso secondo una legge normale centrata sullo 0 per rompere la simmetria senza saturare i neuroni.</li>
+    <li><strong>Modelli generativi di immagini (Diffusione, Diffusione Stabile)</strong> : Questi modelli imparano a trasformare il rumore gaussiano puro in un'immagine dettagliata, quindi rimuovono questo rumore passo dopo passo.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-normal">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // STATS_02</span>
+            <h3>SIMULATORE DELLA LEGGE NORMALE (GAUSSiana)</h3>
+        </div>
+        <span class="sim-status-pulse">SIMULAZIONE DAL VIVO</span>
+    </div>
+    <p class="sim-desc">
+        Regola le aspettative <strong>μ</strong> e la deviazione standard <strong>σ</strong> per visualizzare la deformazione della curva a campana. Spostare il punto di misurazione <strong>X</strong> per calcolare istantaneamente il <strong>Punteggio Z</strong>, densità <strong>f(x)</strong> e la probabilità cumulativa <strong>P(X ≤ x)</strong> rappresentato dall'area luminosa.
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="norm-mu-slider">ASPETTATIVA (μ): <span id="norm-mu-val" class="sim-val">0.0</span></label>
+            <input type="range" id="norm-mu-slider" min="-3.0" max="3.0" step="0.1" value="0.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="norm-sigma-slider">DEVIAZIONE STANDARD (σ): <span id="norm-sigma-val" class="sim-val">1.0</span></label>
+            <input type="range" id="norm-sigma-slider" min="0.3" max="2.5" step="0.1" value="1.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="norm-x-slider">PUNTO DI MISURA (x): <span id="norm-x-val" class="sim-val">1.0</span></label>
+            <input type="range" id="norm-x-slider" min="-5.0" max="5.0" step="0.1" value="1.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label>AREA IN EVIDENZA:</label>
+            <div class="sim-btn-group">
+                <button id="norm-mode-cdf" class="sim-pill-btn active">P(X ≤ x) cumulativo</button>
+                <button id="norm-mode-sigma" class="sim-pill-btn">Intervalli ±kσ</button>
+            </div>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="norm-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">PUNTEGGIO Z (x − μ) / σ</span>
+            <span id="norm-z-stat" class="metric-val">+1.00</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">PROBABILITÀ CUMULATIVA</span>
+            <span id="norm-prob-stat" class="metric-val">84.13 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">DENSITÀ f(x)</span>
+            <span id="norm-pdf-stat" class="metric-val">0.242</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">POSIZIONE DI FIDUCIA</span>
+            <span id="norm-zone-stat" class="metric-val accent">In [μ − σ, μ + σ] (68,2%)</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="proba_fondamentales.html">← Prec.: 1.1 Probabilità e Teorema del Limite Centrale</a><a class="seo-pn-link" href="loi_weibull.html">Succ.: 1.3 Legge di Weibull (affidabilità e AIOps) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -10,6 +10,7 @@
     <meta name="theme-color" content="#07020a">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.webmanifest">
+    <link rel="alternate" type="application/rss+xml" title="IAOps.fr RSS" href="feed.xml">
     <link rel="canonical" href="https://www.iaops.fr/">
     <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/">
     <link rel="alternate" hreflang="en" href="https://www.iaops.fr/?lang=en">
@@ -75,8 +76,9 @@
     <link rel="stylesheet" href="style/hardware.css?v=8.3">
     <link rel="stylesheet" href="style/pedagogy-labs.css?v=8.3">
     <link rel="stylesheet" href="style/mirza.css?v=8.3">
-    <link rel="stylesheet" href="style/theme.css?v=8.4">
+    <link rel="stylesheet" href="style/theme.css?v=8.5">
     <link rel="stylesheet" href="style/moe.css?v=8.3">
+    <link rel="stylesheet" href="style/calculator.css?v=1.0">
     <link rel="stylesheet" href="style/seo-page.css?v=8.3">
     <!-- KaTeX pour le rendu des formules mathematiques LaTeX (avec SRI) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -145,6 +147,7 @@
             <a href="#educational" class="nav-link" data-module="Educational">Pédagogie</a>
             <a href="#mlp-studio" class="nav-link" data-module="MLPStudio">MLP Studio</a>
             <a href="#hardware-lab" class="nav-link" data-module="HardwareLab">CPU vs GPU</a>
+            <a href="#llm-calculator" class="nav-link" data-module="LlmCalculator">Sizing &amp; TCO</a>
             <a href="#moe-on-premise" class="nav-link" data-module="MoeOnPremise">MoE On Premise</a>
             <button type="button" id="cmd-palette-trigger" class="cmd-nav-btn" title="Palette de commande (Ctrl+K)" aria-label="Ouvrir la palette de commande rapide">⌘K</button>
             <div class="lang-quick-toggle" data-no-i18n>
@@ -215,6 +218,22 @@
                             <h3>Mirza, Mirza.local &amp; MLOps</h3>
                             <p>Assistant vocal agentique 100 % local (&lt; 200 ms ASR), station d'inférence headless et outils GPU.</p>
                             <span class="bento-link">Explorer les projets →</span>
+                        </a>
+
+                        <a href="notes/index.html" class="bento-card bento-accent-teal">
+                            <span class="bento-badge">FIELD NOTES</span>
+                            <div class="bento-metric">3 dossiers</div>
+                            <h3>Benchmarks &amp; Retours terrain</h3>
+                            <p>MoE 95B sur 8 Go VRAM, budget latence &lt; 200 ms de Mirza et design GPU-as-a-Service multi-tenant.</p>
+                            <span class="bento-link">Lire les Field Notes →</span>
+                        </a>
+
+                        <a href="#llm-calculator" class="bento-card bento-accent-violet">
+                            <span class="bento-badge">OUTIL PARTAGEABLE</span>
+                            <div class="bento-metric">Roofline &amp; TCO</div>
+                            <h3>Calculateur LLM Sizing</h3>
+                            <p>VRAM (poids + KV-cache), courbe Roofline log-log, kWh mensuels et seuil de rentabilité Cloud vs On-Prem.</p>
+                            <span class="bento-link">Ouvrir le calculateur →</span>
                         </a>
                     </div>
 
@@ -517,6 +536,26 @@
                                 <canvas id="hardware-canvas" class="responsive-canvas hw-canvas"></canvas>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="llm-calculator" class="tab-content">
+                <div class="glass-panel calc-panel">
+                    <header class="calc-header">
+                        <div>
+                            <span class="calc-eyebrow">OUTIL D'INGÉNIERIE · URL PARTAGEABLE</span>
+                            <h1>LLM Sizing, Roofline &amp; FinOps</h1>
+                            <p class="calc-lead">Dimensionnez votre VRAM (poids + KV-cache GQA), visualisez le régime Roofline (memory-bound vs compute-bound) et comparez le coût mensuel Cloud API vs On-Prem.</p>
+                        </div>
+                        <div class="calc-header-actions">
+                            <button type="button" id="calc-share-btn" class="share-pill-btn">Partager cette config ↗</button>
+                            <button type="button" id="calc-og-btn" class="edu-meta-pdf-btn">Carte OG</button>
+                        </div>
+                    </header>
+                    <div class="calc-grid">
+                        <div id="llm-calc-controls" class="calc-controls"></div>
+                        <div id="calc-results-root" class="calc-results" aria-live="polite"></div>
                     </div>
                 </div>
             </section>
@@ -1085,6 +1124,7 @@
     <script defer src="script/pedagogy-interactive.js?v=3.0"></script>
     <script defer src="script/educational.js?v=8.0"></script>
     <script defer src="script/hardware-lab.js?v=4.1"></script>
+    <script defer src="script/llm-calculator.js?v=1.0"></script>
     <script defer src="script/moe-on-premise.js?v=5.2"></script>
     <script type="module" src="script/mlp/app.js?v=5.0"></script>
     <script defer src="script/main.js?v=4.0"></script>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Einbettungen (Vektorräume) | IAOps (DE)</title>
+    <meta name="description" content="Ein neuronales Netzwerk kann nur Zahlen manipulieren. Wie bringt man ihn dazu, Texte zu lesen? Erste naive Idee: Nummerieren Sie die Wörter (Katze = 1342…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/de/courses/embedding.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/embedding.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/embedding.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/embedding.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/embedding.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/embedding.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/embedding.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/embedding.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/embedding.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/embedding.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.2 Einbettungen (Vektorräume)">
+    <meta property="og:description" content="Ein neuronales Netzwerk kann nur Zahlen manipulieren. Wie bringt man ihn dazu, Texte zu lesen? Erste naive Idee: Nummerieren Sie die Wörter (Katze = 1342…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=3.2%20Einbettungen%20%28Vektorr%C3%A4ume%29&tag=DE%20%C2%B7%20CH%2003&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3.2 Einbettungen (Vektorräume)", "description": "Ein neuronales Netzwerk kann nur Zahlen manipulieren. Wie bringt man ihn dazu, Texte zu lesen? Erste naive Idee: Nummerieren Sie die Wörter (Katze = 1342…", "inLanguage": "de", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/de/courses/embedding.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=de" class="seo-brand">IAOPS.FR // DE</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=de">Start</a>
+            <a href="index.html">Kurse (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=de#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">PDF-Handbuch</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=de">Start</a><span>/</span><a href="index.html">Kurskatalog</a><span>/</span><span>3.2 Einbettungen (Vektorräume)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 03 · Kapitel 3: Sequentielle Architekturen und Darstellungen</span>
+                <span><a href="../../?lang=de#educational/embedding" style="color:#6fc3d4;">Interaktive Version öffnen →</a></span>
+            </div>
+            <h1>3.2 Einbettungen (Vektorräume)</h1>
+            <h2>Einbettung: Zahlen eine Bedeutung geben</h2><p>Ein neuronales Netzwerk kann nur Zahlen manipulieren. Wie bringt man ihn dazu, Texte zu lesen? Erste naive Idee: Nummerieren Sie die Wörter (Katze = 1342, Hund = 2871). Problem: Diese Zahlen ergeben keinen Sinn. Nichts deutet darauf hin, dass „Katze“ und „Hund“ ähnlicher sind als „Katze“ und „Auto“.</p><h3>Die Idee: eine Adresse im Bedeutungsraum</h3><div class="edu-callout edu-c"><strong>Analogie</strong><span>Jedem Wort sind Koordinaten zugeordnet, wie einer Stadt auf einer Karte. Wörter mit ähnlicher Bedeutung sind Nachbarn, nicht verwandte Wörter sind entfernt. Allerdings hat diese Karte Hunderte statt zwei Dimensionen.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 270" role="img" aria-label="2D-Karte von Wörtern, deren Bedeutung nahe oder weit auseinander liegt" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><line x1="330" y1="114" x2="330" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="420" y1="114" x2="420" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="338" y1="120" x2="412" y2="120" class="l-a" marker-end="url(#ah-a)"/><line x1="338" y1="50" x2="412" y2="50" class="l-a" marker-end="url(#ah-a)"/><circle cx="330" cy="50" r="6" class="d-p"/><text x="330" y="39" class="t" text-anchor="middle">König</text><circle cx="420" cy="50" r="6" class="d-p"/><text x="420" y="39" class="t" text-anchor="middle">Königin</text><circle cx="330" cy="120" r="6" class="d-c"/><text x="330" y="142" class="t" text-anchor="middle">Mann</text><circle cx="420" cy="120" r="6" class="d-c"/><text x="420" y="142" class="t" text-anchor="middle">Frauen</text><circle cx="90" cy="60" r="6" class="d-g"/><text x="90" y="49" class="t" text-anchor="middle">Katze</text><circle cx="50" cy="105" r="6" class="d-g"/><text x="50" y="94" class="t" text-anchor="middle">Hund</text><circle cx="140" cy="100" r="6" class="d-g"/><text x="140" y="89" class="t" text-anchor="middle">Löwe</text><circle cx="90" cy="190" r="6" class="d-a"/><text x="90" y="179" class="t" text-anchor="middle">Paris</text><circle cx="160" cy="215" r="6" class="d-a"/><text x="160" y="204" class="t" text-anchor="middle">Rom</text><circle cx="45" cy="220" r="6" class="d-a"/><text x="45" y="209" class="t" text-anchor="middle">Frankreich</text><text x="100" y="20" class="tg" text-anchor="middle">Tiere</text><text x="100" y="246" class="ta" text-anchor="middle">Geographie</text><text x="375" y="20" class="tp" text-anchor="middle">Königtum</text><text x="375" y="160" class="ts" text-anchor="middle">gleiche „weibliche“ Richtung</text></svg><figcaption>Bedeutungskarte (auf 2 Dimensionen reduziert): Wörter mit ähnlicher Bedeutung sind räumlich nahe beieinander.</figcaption></figure><h3>Wie funktioniert es eigentlich?</h3><p>Eine Einbettung ist einfach eine <strong>Nachschlagetabelle</strong> : für jedes Wort (oder jeden Wortteil, Token genannt) eine Zeile, die einen Zahlenvektor enthält.</p><figure class="edu-figure"><svg viewBox="0 0 520 140" role="img" aria-label="Korrespondenztabelle zwischen Wörtern, Bezeichnern und Vektoren" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="60" y="18" class="tc" text-anchor="middle">Wort</text><text x="190" y="18" class="tc" text-anchor="middle">Kennung</text><text x="380" y="18" class="tc" text-anchor="middle">Vektor (Einbettung)</text><rect x="10" y="30" width="500" height="28" rx="4" class="b-c"/><text x="60" y="50" class="t" text-anchor="middle">Katze</text><text x="190" y="50" class="ts" text-anchor="middle">1342</text><text x="380" y="50" class="tg" text-anchor="middle">[0.8, -0.2, 0.5, ...]</text><rect x="10" y="66" width="500" height="28" rx="4" class="b-c"/><text x="60" y="86" class="t" text-anchor="middle">Hund</text><text x="190" y="86" class="ts" text-anchor="middle">2871</text><text x="380" y="86" class="tg" text-anchor="middle">[0.7, -0.1, 0.6, ...]</text><rect x="10" y="102" width="500" height="28" rx="4" class="b-c"/><text x="60" y="122" class="t" text-anchor="middle">Auto</text><text x="190" y="122" class="ts" text-anchor="middle">905</text><text x="380" y="122" class="tg" text-anchor="middle">[-0.4, 0.9, 0.1, ...]</text></svg><figcaption>Das Wort wird in einen Bezeichner und dann in einen Vektor umgewandelt, indem es einfach aus der Tabelle gelesen wird.</figcaption></figure><p>Diese Vektoren sind nicht von Hand geschrieben: Sie sind es <strong>Netzwerkgewicht</strong>, im Training gelernt. Wörter, die in ähnlichen Kontexten vorkommen („le...eat“), enden mit benachbarten Vektoren. Dies ist die Idee von Word2Vec (2013): <em>Wir erkennen ein Wort an den Wörtern, die es umgeben</em>.</p><h3>Die überraschende Eigenschaft: die Arithmetik der Sinne</h3><p>Die Richtungen dieses Raumes sind bedeutungsvoll. Das berühmte Beispiel:</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}">\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}</div>
+    <span class="formula-note">Semantische Arithmetik im latenten Vektorraum lexikalischer Einbettungen</span>
+</div><p>Der Unterschied „König minus Mensch“ erfasst den Begriff des Königtums; Wird zu „Frau“ hinzugefügt, ergibt sich „Königin“.</p><h3>Ähnlichkeit messen</h3><p>Wir vergleichen zwei Vektoren anhand des Winkels, der sie trennt (<strong>Kosinusähnlichkeit</strong>): 1 = gleiche Richtung (nahe Richtung), 0 = unabhängig, -1 = entgegengesetzt. Dies ist die Grundlage semantischer Suche und RAG-Systeme.</p><h3>Woran Sie sich erinnern sollten</h3><ul><li>Einbetten = ein Wort in einen Vektor umwandeln, der seine Bedeutung kodiert.</li><li>Es ist gelernt, nicht programmiert.</li><li>Es ist das Tor zu allen Sprachmodellen (siehe <a href="transformer.html" class="edu-inline-link"transformer')">Verwandeln</a> Und <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li><li>Einschränkung: Einfache Einbettung ergibt nur einen Vektor pro Wort. „Avocado“ (Frucht) und „advocate“ (Jurist) werden verwechselt. Der Transformer korrigiert dies, indem er den Vektor kontextabhängig anpasst.</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="rnn.html">← Zurück: 3.1 RNN und LSTM</a><a class="seo-pn-link" href="transformer.html">Weiter: 3.3 Transformer-Architektur →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Zurück zum Katalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="color:#6fc3d4;font-weight:700;">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

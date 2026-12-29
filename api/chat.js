@@ -13,6 +13,7 @@ import {
     estimateTokensFromText
 } from './_lib/telemetry-physics.js';
 import { recordTelemetry } from './_lib/telemetry-store.js';
+import { getCachedResponse, setCachedResponse } from './_lib/response-cache.js';
 
 /**
  * Proxy OpenRouter (API compatible OpenAI) avec :
@@ -273,7 +274,7 @@ function sanitizeMessages(rawMessages, languageCode, mode, pageContext) {
     }
 
     const messages = [{ role: 'system', content: systemPrompt }, ...cleanEntries];
-    return { messages, promptChars: totalChars, graph: graphResult, retrievalMs };
+    return { messages, promptChars: totalChars, graph: graphResult, retrievalMs, cleanEntries };
 }
 
 export default async function handler(req, res) {
@@ -370,6 +371,65 @@ export default async function handler(req, res) {
             'HTTP-Referer': process.env.SITE_URL || 'https://www.iaops.fr',
             'X-Title': 'IAOps - Curriculum'
         };
+
+        // Cache intelligent (questions mono-tour : starters canoniques + LRU + Upstash optionnel)
+        const langNorm = normalizeLanguage(body?.language);
+        const isSingleTurn = sanitized.cleanEntries.length === 1;
+        const singleQuery = isSingleTurn ? sanitized.cleanEntries[0].content : '';
+        if (isSingleTurn) {
+            const tCache0 = performance.now();
+            const cached = await getCachedResponse(langNorm, mode, singleQuery);
+            if (cached && cached.answer) {
+                const ttftCache = Math.max(1, Math.round(performance.now() - tCache0));
+                const promptTokens = Math.ceil(sanitized.promptChars / 4);
+                const completionTokens = estimateTokensFromText(cached.answer);
+                const telemetry = {
+                    model: cached.model || selectedModel,
+                    arch: 'cache',
+                    active_params_b: 0,
+                    total_params_b: 0,
+                    ttft_ms: ttftCache,
+                    decode_ms: 1,
+                    total_ms: ttftCache + 1,
+                    prompt_tokens: promptTokens,
+                    completion_tokens: completionTokens,
+                    tokens_per_sec: Math.round((completionTokens / Math.max(10, ttftCache + 10)) * 1000),
+                    usage_exact: false,
+                    cost_usd: 0,
+                    energy_mwh: 0,
+                    cached: true,
+                    cache_source: cached.source,
+                    retrieval_ms: sanitized.retrievalMs,
+                };
+                if (isStreaming) {
+                    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+                    res.setHeader('Cache-Control', 'no-cache, no-transform');
+                    res.setHeader('Connection', 'keep-alive');
+                    res.setHeader('X-Accel-Buffering', 'no');
+                    res.setHeader('X-Model-Used', telemetry.model);
+                    res.setHeader('X-IAOps-Cache', `HIT-${cached.source}`);
+                    res.write(`data: ${JSON.stringify({
+                        type: 'graph',
+                        retrieval_ms: sanitized.retrievalMs,
+                        graph: { nodes: sanitized.graph.nodes, edges: sanitized.graph.edges }
+                    })}\n\n`);
+                    res.write(`data: ${JSON.stringify({
+                        model: telemetry.model,
+                        choices: [{ delta: { content: cached.answer } }]
+                    })}\n\n`);
+                    res.write(`data: ${JSON.stringify({ type: 'telemetry', telemetry })}\n\n`);
+                    res.write('data: [DONE]\n\n');
+                    res.end();
+                    return;
+                }
+                return res.status(200).json({
+                    model: telemetry.model,
+                    choices: [{ message: { role: 'assistant', content: cached.answer } }],
+                    graph: { nodes: sanitized.graph.nodes, edges: sanitized.graph.edges },
+                    telemetry
+                });
+            }
+        }
 
         // En mode SSE, on ouvre le flux immédiatement pour émettre le sous-graphe GraphRAG
         // dès le début (pendant l'attente du TTFT côté LLM).
@@ -529,6 +589,8 @@ export default async function handler(req, res) {
                         type: 'error',
                         error: "Le modèle sélectionné a épuisé son budget dans sa réflexion interne. Changez de modèle dans l'en-tête ou réessayez."
                     })}\n\n`);
+                } else if (isSingleTurn) {
+                    setCachedResponse(langNorm, mode, singleQuery, completionText, activeModel).catch(() => {});
                 }
                 // Persistance asynchrone non bloquante si POSTGRES_URL est configuré
                 recordTelemetry(telemetry).catch(() => {});

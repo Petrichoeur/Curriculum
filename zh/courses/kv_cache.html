@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.2 KV缓存 | IAOps (ZH)</title>
+    <meta name="description" content="正如我们在课程中看到的 法学硕士 ，模型逐字生成其响应（自回归过程）。对于每个新代币，注意力机制 转换 必须查阅所有以前的令牌。如果没有技巧，它很快就会变得非常慢。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/kv_cache.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/kv_cache.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/kv_cache.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/kv_cache.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/kv_cache.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/kv_cache.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/kv_cache.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/kv_cache.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/kv_cache.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/kv_cache.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.2 KV缓存">
+    <meta property="og:description" content="正如我们在课程中看到的 法学硕士 ，模型逐字生成其响应（自回归过程）。对于每个新代币，注意力机制 转换 必须查阅所有以前的令牌。如果没有技巧，它很快就会变得非常慢。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.2%20KV%E7%BC%93%E5%AD%98&tag=ZH%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.2 KV缓存", "description": "正如我们在课程中看到的 法学硕士 ，模型逐字生成其响应（自回归过程）。对于每个新代币，注意力机制 转换 必须查阅所有以前的令牌。如果没有技巧，它很快就会变得非常慢。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/kv_cache.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>4.2 KV缓存</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章：大型语言模型 (LLM) 和推理</span>
+                <span><a href="../../?lang=zh#educational/kv_cache" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>4.2 KV缓存</h1>
+            <h2>KV Cache：永远不会重新计算过去</h2><p>正如我们在课程中看到的 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a>，模型逐字生成其响应（自回归过程）。对于每个新代币，注意力机制 <a href="transformer.html" class="edu-inline-link"transformer')">转换</a> 必须查阅所有以前的令牌。如果没有技巧，它很快就会变得非常慢。</p><h3>问题：不必要的重复工作</h3><p>计算关注度为1000<sup>e</sup> 词、问题 <strong>Q</strong> 将新单词的值与键进行比较 <strong>K</strong> 和价值观 <strong>V</strong> 之前的 999 个单词。然而，由于因果掩码（一个词永远不会展望未来），前 999 个词的向量 K 和 V <strong>完全不改变</strong> 当我们添加 1000 时<sup>e</sup> 单词。</p><div class="edu-callout edu-c"><strong>类比</strong><span>想象一下，要写一本小说的每个新句子，您需要从第 1 页开始重新阅读并总结之前的所有章节。KV 缓存包括将您的阅读表放在手边：您只需为刚刚添加的句子制作一张新表。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 175" role="img" aria-label="有和没有KV Cache的生成比较" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="125" y="20" class="ta" text-anchor="middle">没有 KV 缓存（天真的）</text><text x="395" y="20" class="tg" text-anchor="middle">具有 KV 缓存（在 VRAM 中）</text><rect x="12" y="36" width="52" height="28" rx="4" class="b-a"/><text x="38" y="55" class="t" text-anchor="middle">这</text><line x1="38" y1="66" x2="38" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="12" y="94" width="52" height="26" rx="4" class="b-a"/><text x="38" y="112" class="ts" text-anchor="middle">K1 V1</text><rect x="70" y="36" width="52" height="28" rx="4" class="b-a"/><text x="96" y="55" class="t" text-anchor="middle">猫</text><line x1="96" y1="66" x2="96" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="70" y="94" width="52" height="26" rx="4" class="b-a"/><text x="96" y="112" class="ts" text-anchor="middle">K2 V2</text><rect x="128" y="36" width="52" height="28" rx="4" class="b-a"/><text x="154" y="55" class="t" text-anchor="middle">睡觉</text><line x1="154" y1="66" x2="154" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="128" y="94" width="52" height="26" rx="4" class="b-a"/><text x="154" y="112" class="ts" text-anchor="middle">K3 V3</text><rect x="186" y="36" width="52" height="28" rx="4" class="b-a"/><text x="212" y="55" class="t" text-anchor="middle">好的</text><line x1="212" y1="66" x2="212" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="186" y="94" width="52" height="26" rx="4" class="b-a"/><text x="212" y="112" class="ts" text-anchor="middle">K4 V4</text><text x="125" y="142" class="ta" text-anchor="middle">重新计算所有 K 和 V</text><text x="125" y="160" class="ts" text-anchor="middle">每个新令牌</text><rect x="280" y="36" width="52" height="28" rx="4" class="b-c"/><text x="306" y="55" class="t" text-anchor="middle">这</text><rect x="280" y="94" width="52" height="26" rx="4" class="b-c"/><text x="306" y="112" class="ts" text-anchor="middle">K1 V1</text><rect x="338" y="36" width="52" height="28" rx="4" class="b-c"/><text x="364" y="55" class="t" text-anchor="middle">猫</text><rect x="338" y="94" width="52" height="26" rx="4" class="b-c"/><text x="364" y="112" class="ts" text-anchor="middle">K2 V2</text><rect x="396" y="36" width="52" height="28" rx="4" class="b-c"/><text x="422" y="55" class="t" text-anchor="middle">睡觉</text><rect x="396" y="94" width="52" height="26" rx="4" class="b-c"/><text x="422" y="112" class="ts" text-anchor="middle">K3 V3</text><rect x="454" y="36" width="52" height="28" rx="4" class="b-g"/><text x="480" y="55" class="t" text-anchor="middle">好的</text><line x1="480" y1="66" x2="480" y2="92" class="l-g" marker-end="url(#ah-g)"/><rect x="454" y="94" width="52" height="26" rx="4" class="b-g"/><text x="480" y="112" class="ts" text-anchor="middle">K4 V4</text><text x="395" y="142" class="tc" text-anchor="middle">K1..K3 和 V1..V3 读入 VRAM</text><text x="395" y="160" class="tg" text-anchor="middle">仅计算K4 V4（绿色）</text></svg><figcaption>如果没有缓存，我们会在每一步重新计算所有内容。使用 KV 缓存，我们将 K 和 V 保存在 VRAM 中。</figcaption></figure><h3>推理的两个阶段</h3><p>感谢 KV 缓存，回答问题发生在两个截然不同的阶段 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">图形处理器</a> :</p><figure class="edu-figure"><svg viewBox="0 0 520 130" role="img" aria-label="推理的两个阶段：预填充和解码" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="20" width="236" height="96" rx="8" class="b-p"/><text x="126" y="44" class="tp" text-anchor="middle">1.预填（阅读提示）</text><text x="126" y="66" class="ts" text-anchor="middle">所有代币并行</text><text x="126" y="84" class="ts" text-anchor="middle">填充初始KV缓存</text><text x="126" y="102" class="ta" text-anchor="middle">受 GPU 计算限制</text><line x1="246" y1="68" x2="274" y2="68" class="l-w" marker-end="url(#ah-w)"/><rect x="276" y="20" width="236" height="96" rx="8" class="b-g"/><text x="394" y="44" class="tg" text-anchor="middle">2. 解码（生成）</text><text x="394" y="66" class="ts" text-anchor="middle">一次仅生成一个令牌</text><text x="394" y="84" class="ts" text-anchor="middle">每一步都会重新读取 KV 缓存</text><text x="394" y="102" class="tc" text-anchor="middle">受 VRAM 吞吐量限制</text></svg><figcaption>Prefill 立即计算整个提示；解码然后逐个令牌生成令牌。</figcaption></figure><ul><li><strong>预填充阶段</strong> ：模型会立即读取您的提示。所有矩阵均并行相乘，GPU 核心全速运行并填满 KV 缓存。这决定了第一个单词之前的延迟（<em>第一个令牌的时间</em>).</li><li><strong>解码阶段</strong> ：模型一次生成一个标记的响应。计算量很小（单个 Q 向量），但您必须为每个字读取 VRAM 中的整个 KV 缓存。计算核心等待内存：速度取决于 VRAM 的带宽。</li></ul><h3>硬币的另一面：VRAM 内存的爆炸式增长</h3><p>KV Cache 用计算时间换取内存。其大小按比例增长：</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Mémoire}_{\text{KV}} = 2 \times n_{\text{couches}} \times n_{\text{têtes}} \times d_{\text{tête}} \times L_{\text{contexte}} \times \text{octets_par_élément}">\text{Mémoire}_{\text{KV}} = 2 \times n_{\text{couches}} \times n_{\text{têtes}} \times d_{\text{tête}} \times L_{\text{contexte}} \times \text{octets_par_élément}</div>
+    <span class="formula-note">生成期间键和值缓存（K 和 V）的内存大小</span>
+</div><p>在很长的上下文（100,000 个令牌及更多）或有许多并发用户的情况下，KV 缓存最终会占用 <strong>比模型本身的权重更多的 VRAM</strong> !</p><h3>最新架构如何降低成本</h3><ul><li><strong>GQA（分组查询注意力）</strong> ：几个题头Q共享一个题头K和V（将缓存大小除以4或8）。</li><li><strong>MLA（多头潜在注意力）</strong> ：在存储之前将 K 和 V 向量压缩为一个小的潜在向量。</li><li><strong>缓存量化</strong> ：将 K 和 V 存储为 8 位或 4 位，而不是 16 位。</li><li><strong>提示缓存</strong> ：在两个请求之间保留较长的系统提示的KV Cache，以避免再次为Prefill阶段付费。</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="llm.html">← 上一课: 4.1 法学硕士</a><a class="seo-pn-link" href="inference_servers.html">下一课: 4.3 推理、服务器和连续批处理 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 感知器 | IAOps (ZH)</title>
+    <meta name="description" content="由美国心理学家和数学家弗兰克·罗森布拉特在康奈尔航空实验室发明 感知器 是所有人工神经网络的历史祖先。它最初被设计为机电物理机器（Mark I 感知器），构成了二元线性分类器的基本模型。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/perceptron.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/perceptron.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/perceptron.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/perceptron.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/perceptron.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/perceptron.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/perceptron.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/perceptron.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/perceptron.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/perceptron.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.4 感知器">
+    <meta property="og:description" content="由美国心理学家和数学家弗兰克·罗森布拉特在康奈尔航空实验室发明 感知器 是所有人工神经网络的历史祖先。它最初被设计为机电物理机器（Mark I 感知器），构成了二元线性分类器的基本模型。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.4%20%E6%84%9F%E7%9F%A5%E5%99%A8&tag=ZH%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.4 感知器", "description": "由美国心理学家和数学家弗兰克·罗森布拉特在康奈尔航空实验室发明 感知器 是所有人工神经网络的历史祖先。它最初被设计为机电物理机器（Mark I 感知器），构成了二元线性分类器的基本模型。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/perceptron.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>2.4 感知器</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章：机器学习基础</span>
+                <span><a href="../../?lang=zh#educational/perceptron" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>2.4 感知器</h1>
+            <h2>感知器 (1957)：第一个人工神经元</h2>
+<p>由美国心理学家和数学家弗兰克·罗森布拉特在康奈尔航空实验室发明 <strong>感知器</strong> 是所有人工神经网络的历史祖先。它最初被设计为机电物理机器（Mark I 感知器），构成了二元线性分类器的基本模型。</p>
+
+<div class="edu-callout edu-c">
+    <strong>招生委员会的类比</strong>
+    <span>想象一下一个考试委员会根据几个数字分数来评估考生 <span class="math-tex" data-tex="x_1, x_2, \dots, x_d">x_1, x_2, \dots, x_d</span>。每个陪审员为每个受试者分配不同的重要性系数（突触权重） <span class="math-tex" data-tex="w_i">w_i</span>）。评审团计算总体加权平均值并将其与严格的录取门槛进行比较 <span class="math-tex" data-tex="b">b</span>。如果总数超过阈值，则候选人被录取（<span class="math-tex" data-tex="+1">+1</span>），否则被拒绝（<span class="math-tex" data-tex="0">0</span> 或者 <span class="math-tex" data-tex="-1">-1</span>).</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="感知器的数学架构" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="perc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Entrées x_i -->
+    <circle cx="50" cy="45" r="15" class="b-c"/>
+    <text x="50" y="49" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="90" r="15" class="b-c"/>
+    <text x="50" y="94" class="tc" text-anchor="middle">x2</text>
+    <circle cx="50" cy="135" r="15" class="b-c"/>
+    <text x="50" y="139" class="tc" text-anchor="middle">x_d</text>
+
+    <!-- Connexions pondérées w_i -->
+    <line x1="65" y1="45" x2="190" y2="85" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="55" class="ts" text-anchor="middle">₁</text>
+    <line x1="65" y1="90" x2="190" y2="90" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="80" class="ts" text-anchor="middle">瓦</text>
+    <line x1="65" y1="135" x2="190" y2="95" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="125" class="ts" text-anchor="middle">w_d</text>
+
+    <!-- Nœud Sommateur -->
+    <circle cx="210" cy="90" r="22" class="b-p"/>
+    <text x="210" y="85" class="tp" text-anchor="middle">∑</text>
+    <text x="210" y="103" class="ts" text-anchor="middle">+b</text>
+
+    <!-- Connexion vers Fonction d'activation -->
+    <line x1="232" y1="90" x2="280" y2="90" class="l-p" marker-end="url(#perc-arr)"/>
+    <text x="256" y="80" class="ts" text-anchor="middle">z</text>
+
+    <!-- Boîte Fonction d'activation -->
+    <rect x="290" y="65" width="65" height="50" rx="6" class="b-g"/>
+    <path d="M300,105 L322,105 L322,75 L345,75" stroke="#00ffaa" stroke-width="2" fill="none"/>
+
+    <!-- Sortie y_chapeau -->
+    <line x1="355" y1="90" x2="440" y2="90" class="l-g" marker-end="url(#perc-arr)"/>
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="125" class="ts" text-anchor="middle">班级</text>
+</svg>
+<figcaption>感知器的概要图：输入的加权和、偏差的添加以及通过激活阈值。</figcaption>
+</figure>
+
+<h3>1. 严谨的数学公式</h3>
+<p>人工神经元执行的计算分两个连续的阶段进行：</p>
+<ol>
+    <li>计算由突触权重加权的输入的线性组合，其中添加了标量偏差项 <span class="math-tex" data-tex="b">b</span> :
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b">z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b</div>
+            <span class="formula-note">由权重和输入之间的标量积产生的突触后电位 z</span>
+        </div>
+    </li>
+    <li>阶跃传递函数（Heaviside函数）的应用：
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}">\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}</div>
+            <span class="formula-note">Activation de Heaviside produisant une prédiction catégorielle binaire</span>
+        </div>
+    </li>
+</ol>
+
+<h3>2. 几何解释：分离超平面</h3>
+<p>几何上，方程 <span class="math-tex" data-tex="\mathbf{w}^\top \mathbf{x} + b = 0">\mathbf{w}^\top \mathbf{x} + b = 0</span> 定义线性决策边界（2D 中的直线、3D 中的平面或维度中的超平面 <span class="math-tex" data-tex="d">d</span>）。权重向量 <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> 与该边界正交并直接指向正分类的空间区域。</p>
+
+<h3>3. Rosenblatt的学习算法</h3>
+<p>感知器通过每次观察逐渐调整其权重来学习 <span class="math-tex" data-tex="(\mathbf{x}_k, y_k)">(\mathbf{x}_k, y_k)</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})">\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})</div>
+    <span class="formula-note">感知器更新规则，学习率 η ∈ ]0, 1]</span>
+</div>
+
+<ul>
+    <li>如果预测正确（<span class="math-tex" data-tex="\hat{y} = y">\hat{y} = y</span>），错误 <span class="math-tex" data-tex="y - \hat{y} = 0">y - \hat{y} = 0</span> : 没有修改权重。</li>
+    <li>如果模型预测 <span class="math-tex" data-tex="0">0</span> 而不是 <span class="math-tex" data-tex="1">1</span>，向量 <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> 通过添加到来旋转 <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span> 使超平面更接近省略的点。</li>
+    <li>如果模型预测 <span class="math-tex" data-tex="1">1</span> 而不是 <span class="math-tex" data-tex="0">0</span>，向量 <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> 向相反方向旋转，躲避 <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span>.</li>
+</ul>
+
+<p><strong>诺维科夫收敛定理（1962）：</strong> 如果训练数据是严格线性可分的，则算法保证在有限步数内收敛到边界且没有任何错误。</p>
+
+<h3>4.历史极限：XOR的不可能性（1969）</h3>
+<p>1969 年，马文·明斯基 (Marvin Minsky) 和西摩·帕佩特 (Seymour Papert) 发表了他们的著名著作 <em>让我们感知一下</em>，他们在数学上证明单个神经元在结构上无法学习逻辑功能 <strong>异或 (XOR)</strong>。由于相反类的点是对角排列的，因此没有连续的线可以将它们分开。这次演示导致人工智能研究经费首次大幅冻结（第一个“人工智能冬天”），直到多层网络的出现。</p>
+
+
+<div class="edu-callout edu-g">
+    <strong>关于感知器需要记住什么</strong>
+    <span>基本神经元计算一个简单的加权和，然后计算一个阈值。如果它优雅且快速，那么一旦数据无法用线分隔，其严格的线性就会导致它失败。为了克服这一障碍，必须在具有非线性的多层网络（MLP）中堆叠多个神经元。</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="DataShift.html">← 上一课: 2.3 数据转移</a><a class="seo-pn-link" href="mlp.html">下一课: 2.5 多层感知器（深度学习） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.4 Teoria VC (complessità statistica) | IAOps (IT)</title>
+    <meta name="description" content="La teoria Vapnik-Chervonenkis (fondata nel 1971 da Vladimir Vapnik e Alexey Chervonenkis) fornisce una delle risposte matematiche più profonde alla domanda…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/vc_dimension.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/vc_dimension.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/vc_dimension.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.4 Teoria VC (complessità statistica)">
+    <meta property="og:description" content="La teoria Vapnik-Chervonenkis (fondata nel 1971 da Vladimir Vapnik e Alexey Chervonenkis) fornisce una delle risposte matematiche più profonde alla domanda…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.4%20Teoria%20VC%20%28complessit%C3%A0%20statistica%29&tag=IT%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.4 Teoria VC (complessità statistica)", "description": "La teoria Vapnik-Chervonenkis (fondata nel 1971 da Vladimir Vapnik e Alexey Chervonenkis) fornisce una delle risposte matematiche più profonde alla domanda…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/vc_dimension.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>1.4 Teoria VC (complessità statistica)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · Capitolo 1: Statistiche e probabilità</span>
+                <span><a href="../../?lang=it#educational/vc_dimension" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>1.4 Teoria VC (complessità statistica)</h1>
+            <h2>Teoria di Vapnik-Chervonenkis (dimensione VC)</h2>
+<p>La teoria Vapnik-Chervonenkis (fondata nel 1971 da Vladimir Vapnik e Alexey Chervonenkis) fornisce una delle risposte matematiche più profonde alla domanda: <strong>perché e come un algoritmo è in grado di apprendere senza limitarsi a recitare?</strong> Permette di valutare la capacità espressiva di una famiglia di ipotesi e di prevederne la capacità di generalizzazione su dati sconosciuti.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogia del foglio trasparente</strong>
+    <span>Immagina un foglio di plastica trasparente con dei punti rossi e blu sopra. Dimension VC misura la flessibilità della tua matita: un righello rigido può tracciare solo linee rette, mentre un pennarello ultra morbido può serpeggiare arbitrariamente per isolare ogni punto. Troppo rigido, il modello non è in grado di catturare tendenze complesse; troppo flessibile, collega granelli di polvere casuali credendo di aver scoperto una legge universale.</span>
+</div>
+
+<h3>1. Il concetto di “frantumazione”</h3>
+<p>Lascia che una serie di <span class="math-tex" data-tex="n">n</span> punti in uno spazio geometrico. Ogni punto può ricevere un'etichetta binaria: positivo (<span class="math-tex" data-tex="+1">+1</span>) o negativo (<span class="math-tex" data-tex="-1">-1</span>). C'è esattamente <span class="math-tex" data-tex="2^n">2^n</span> Sono possibili configurazioni di etichettatura separate.</p>
+<p>Si dice che una famiglia di modelli <strong>spray</strong> (o interrompe) una serie di punti se, <em>qualunque sia l'arbitraria attribuzione dei segni</em>, il modello è in grado di trovare un confine che separa i punti positivi da quelli negativi senza alcun errore.</p>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Spruzzo a 3 punti rispetto al fallimento XOR a 4 punti" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="vc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Cadre Gauche : 3 points séparables -->
+    <rect x="20" y="20" width="225" height="140" rx="8" class="b-c"/>
+    <text x="132" y="42" class="tc" text-anchor="middle">3 punti in 2D (d_VC = 3)</text>
+    <circle cx="65" cy="120" r="7" fill="#00f3ff"/>
+    <text x="65" y="105" class="ts" text-anchor="middle">+</text>
+    <circle cx="132" cy="70" r="7" fill="#00f3ff"/>
+    <text x="132" y="58" class="ts" text-anchor="middle">+</text>
+    <circle cx="195" cy="120" r="7" fill="#e879f9"/>
+    <text x="195" y="105" class="ts" text-anchor="middle">-</text>
+    <line x1="100" y1="145" x2="165" y2="55" stroke="#00ffaa" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="132" y="148" class="ts" text-anchor="middle">Le configurazioni 2³ = 8 sono separabili</text>
+
+    <!-- Cadre Droite : 4 points échec XOR -->
+    <rect x="275" y="20" width="225" height="140" rx="8" class="b-p"/>
+    <text x="387" y="42" class="tp" text-anchor="middle">4 punti in 2D (guasto XOR)</text>
+    <circle cx="330" cy="70" r="7" fill="#00f3ff"/>
+    <text x="330" y="58" class="ts" text-anchor="middle">+</text>
+    <circle cx="445" cy="70" r="7" fill="#e879f9"/>
+    <text x="445" y="58" class="ts" text-anchor="middle">-</text>
+    <circle cx="330" cy="120" r="7" fill="#e879f9"/>
+    <text x="330" y="108" class="ts" text-anchor="middle">-</text>
+    <circle cx="445" cy="120" r="7" fill="#00f3ff"/>
+    <text x="445" y="108" class="ts" text-anchor="middle">+</text>
+    <line x1="310" y1="95" x2="465" y2="95" stroke="#ffaa00" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <text x="387" y="148" class="ts" text-anchor="middle">Nessuna linea separa la diagonale</text>
+</svg>
+<figcaption>Nella dimensione 2, una linea separa sempre 3 punti non collineari, ma fallisce su 4 punti disposti a croce (problema XOR).</figcaption>
+</figure>
+
+<p>Là <strong>dimensione VC</strong> di un modello, notato <span class="math-tex" data-tex="d_{\text{VC}}">d_{\text{VC}}</span>, è la dimensione massima di un sottoinsieme di punti che questo modello può spruzzare:</p>
+<ul>
+    <li>Per un classificatore lineare (una linea) in un piano 2D, <span class="math-tex" data-tex="d_{\text{VC}} = 3">d_{\text{VC}} = 3</span>.</li>
+    <li>Per un iperpiano affine in dimensione <span class="math-tex" data-tex="d">d</span>, la dimensione VC è esattamente <span class="math-tex" data-tex="d_{\text{VC}} = d + 1">d_{\text{VC}} = d + 1</span>.</li>
+    <li>Se un modello può polverizzare un numero arbitrariamente grande di punti, si dice che la sua dimensione sia VC <strong>infinito</strong>.</li>
+</ul>
+
+<h3>2. Il limite di generalizzazione di Vapnik-Chervonenkis</h3>
+<p>Il teorema fondamentale della teoria VC stabilisce una disuguaglianza matematica formale che mette in relazione la prestazione misurata sul campione in formazione e la prestazione effettiva sul campo:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="R(h) \le R_{\text{emp}}(h) + \sqrt{\frac{d_{\text{VC}} \left( \ln\left(\frac{2n}{d_{\text{VC}}}\right) + 1 \right) - \ln\left(\frac{\delta}{4}\right)}{n}}">R(h) \le R_{\text{emp}}(h) + \sqrt{\frac{d_{\text{VC}} \left( \ln\left(\frac{2n}{d_{\text{VC}}}\right) + 1 \right) - \ln\left(\frac{\delta}{4}\right)}{n}}</div>
+    <span class="formula-note">Limite superiore del rischio reale R(h) con probabilità almeno 1 - δ per n osservazioni</span>
+</div>
+
+<p>Analizziamo il significato didattico di questa disuguaglianza:</p>
+<ul>
+    <li><strong><span class="math-tex" data-tex="R(h)">R(h)</span> (Rischio reale)</strong> : questo è il tasso di errore futuro in produzione, su dati mai riscontrati.</li>
+    <li><strong><span class="math-tex" data-tex="R_{\text{emp}}(h)">R_{\text{emp}}(h)</span> (Rischio empirico)</strong> : questo è l'errore calcolato sul tuo training set originale.</li>
+    <li><strong>Il termine sotto la radice (Penalità di complessità)</strong> : quantifica il rischio di overfitting. Se la flessibilità del modello <span class="math-tex" data-tex="d_{\text{VC}}">d_{\text{VC}}</span> è grande rispetto al numero di esempi di formazione <span class="math-tex" data-tex="n">n</span>, questa pena diventa immensa e la garanzia della generalizzazione crolla.</li>
+</ul>
+
+<h3>3. La trappola del numero di parametri</h3>
+<p>Un errore comune è confondere il numero di parametri di un modello con la sua capacità di apprendimento. Un modello può avere <strong>un singolo parametro scalare</strong> eppure mostrano una dimensione VC infinita!</p>
+<p>L'esempio classico è la funzione di decisione armonica a parametro singolo libera <span class="math-tex" data-tex="\omega">\omega</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f_\omega(x) = \text{signe}\left( \sin(\omega x) \right)">f_\omega(x) = \text{signe}\left( \sin(\omega x) \right)</div>
+    <span class="formula-note">Classificatore con un unico parametro scalare ω la cui dimensione VC è matematicamente infinita</span>
+</div>
+
+<p>Aumentando arbitrariamente la frequenza <span class="math-tex" data-tex="\omega">\omega</span>, questa onda sinusoidale può oscillare abbastanza velocemente da passare alternativamente sopra e sotto qualsiasi numero finito di punti sulla linea reale. Il modello ha un solo parametro, ma impara il rumore a memoria senza capire nulla.</p>
+
+<h3>4. Il paradosso moderno del Deep Learning: la doppia discesa</h3>
+<p>Nell’apprendimento statistico classico, la regola era rigorosa: se il numero di parametri supera il numero di dati, l’overfitting distrugge il modello. Eppure le moderne reti profonde (come Transformers e LLM) hanno centinaia di miliardi di parametri solo per pochi milioni o miliardi di esempi.</p>
+<p>Questo paradosso è spiegato dal <strong>Doppia discesa</strong> (Belkin et al., 2019):</p>
+<ul>
+    <li><strong>Zona classica</strong> : all'aumentare della capacità l'errore del test diminuisce per poi aumentare (overfitting classico).</li>
+    <li><strong>Soglia di interpolazione</strong> : L'errore raggiunge il picco nel momento esatto in cui il modello è abbastanza grande da memorizzare il 100% del training set.</li>
+    <li><strong>Zona di sovraparametrizzazione</strong> : oltre la soglia, l'ottimizzatore stocastico della discesa del gradiente (SGD) favorisce implicitamente le soluzioni più morbide e regolari. La dimensione effettiva è limitata dalla dinamica di ottimizzazione stessa.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-vc">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // COMPLESSITÀ_01</span>
+            <h3>SIMULATORE DI DIMENSIONI VC E SPRUZZO</h3>
+        </div>
+        <span class="sim-status-pulse">LABORATORIO INTERATTIVO</span>
+    </div>
+    <p class="sim-desc">
+        Fare clic sul piano 2D per invertire la classe di un punto (Ciano = <span class="math-tex" data-tex="+1">+1</span> /Viola = <span class="math-tex" data-tex="-1">-1</span>). Modificare l'architettura del modello per vedere se la sua flessibilità lo consente <strong>spray</strong> tutto di <span class="math-tex" data-tex="2^N">2^N</span> configurazioni o se collassa di fronte al problema XOR.
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>MODELLO DI SEPARAZIONE:</label>
+            <select id="vc-model-select" class="sim-select">
+                <option value="line" selected>Retta lineare 2D (d_VC = 3)</option>
+                <option value="circle">Cerchio/Disco 2D (d_VC = 3)</option>
+                <option value="quad">Ellisse quadratica/2D (d_VC = 6)</option>
+                <option value="knn">1-Vicino più vicino (d_VC = ∞)</option>
+            </select>
+        </div>
+
+        <div class="sim-control-item">
+            <label>NUMERO DI PUNTI N: <span id="vc-n-val" class="sim-val">4</span></label>
+            <input type="range" id="vc-n-slider" class="sim-slider" min="1" max="6" value="4" step="1">
+        </div>
+
+        <div class="sim-control-item sim-btn-cell">
+            <label>CONFIGURAZIONI E CONTROLLO:</label>
+            <div class="sim-btn-group">
+                <button id="vc-random-config-btn" class="sim-action-btn">CONFIGURAZIONE CASUALE</button>
+                <button id="vc-xor-btn" class="sim-action-btn" title="Configurazione XOR">TRAPPOLA XOR</button>
+                <button id="vc-reset-btn" class="sim-action-btn">RESET</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="vc-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">DIMENSIONE VC (d_VC)</span>
+            <span id="vc-dvc-val" class="sim-metric-val">3</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">CONFIGURAZIONI (2^N)</span>
+            <span id="vc-configs-val" class="sim-metric-val">16</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">SEPARAZIONE CORRENTE</span>
+            <span id="vc-status-val" class="sim-metric-val">ERRORE LINEARE (XOR TRAP)</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">PENALITÀ PER COMPLESSITÀ VC</span>
+            <span id="vc-bound-val" class="sim-metric-val">+ 0,42 (R_emp + penalità)</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>Cosa ricordare da Dimension VC</strong>
+    <span>La capacità di un modello non dipende solo dal numero di parametri. Sta nella sua libertà geometrica di separare arbitrariamente i dati. La teoria VC insegna che il segreto della generalizzazione è limitare la flessibilità non necessaria per forzare il modello a scoprire le vere regolarità piuttosto che a memorizzare il rumore.</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="loi_weibull.html">← Prec.: 1.3 Legge di Weibull (affidabilità e AIOps)</a><a class="seo-pn-link" href="intro.html">Succ.: 2.1 Introduzione all&#x27;apprendimento automatico →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

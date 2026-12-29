@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.2 Intelligenza artificiale e strumenti | IAOps (IT)</title>
+    <meta name="description" content="UN LLM classic è chiuso in un barattolo: gli dai un testo, risponde con il testo in un solo lancio. Non può né controllare l&#x27;ora, né interrogare un…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/agentic.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/agentic.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/agentic.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/agentic.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/agentic.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/agentic.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/agentic.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/agentic.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/agentic.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/agentic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.2 Intelligenza artificiale e strumenti">
+    <meta property="og:description" content="UN LLM classic è chiuso in un barattolo: gli dai un testo, risponde con il testo in un solo lancio. Non può né controllare l&#x27;ora, né interrogare un…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.2%20Intelligenza%20artificiale%20e%20strumenti&tag=IT%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.2 Intelligenza artificiale e strumenti", "description": "UN LLM classic è chiuso in un barattolo: gli dai un testo, risponde con il testo in un solo lancio. Non può né controllare l'ora, né interrogare un…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/agentic.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>5.2 Intelligenza artificiale e strumenti</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · Capitolo 5: Sistemi avanzati, agenti e nuove frontiere</span>
+                <span><a href="../../?lang=it#educational/agentic" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>5.2 Intelligenza artificiale e strumenti</h1>
+            <h2>AI agentica: quando il modello utilizza strumenti</h2><p>UN <a href="llm.html" class="edu-inline-link"llm')">LLM</a> classic è chiuso in un barattolo: gli dai un testo, risponde con il testo in un solo lancio. Non può né controllare l'ora, né interrogare un database, né verificare se il codice che ha appena scritto funziona. L'<strong>IA agentica</strong> consiste nel collocare questo LLM in a <strong>ciclo di azione</strong> dotato di strumenti.</p><h3>Demistificazione del "Tool Calling": il LLM non fa nulla da solo</h3><p>Contrariamente alla credenza popolare, un LLM non “clicca” o avvia direttamente alcun programma: rimane un generatore di testo. Ecco cosa succede realmente quando gli fornisci gli strumenti:</p><ol><li>L'elenco delle funzioni disponibili è descritto nel suo prompt (nome, descrizione, parametri previsti).</li><li>Quando il LLM ritiene di aver bisogno di uno strumento, emette un testo strutturato speciale (ad es. <code>{"tool": "calculatrice", "expr": "487 * 913"}</code>) E <strong>smette di generare</strong>.</li><li>IL <strong>programma ospite</strong> (il vero codice attorno al LLM) intercetta questa richiesta, esegue effettivamente la funzione sulla macchina e incolla il risultato (<code>444631</code>) dopo la conversazione.</li><li>Il LLM riprende quindi la sua generazione con il risultato esatto davanti a sé.</li></ol><h3>Il ciclo ReAct: pensa, agisci, osserva</h3><div class="edu-callout edu-c"><strong>Principio ReAct (Ragione + Atto)</strong><span>Invece di rispondere immediatamente e ciecamente, l’agente alterna il ragionamento interno, richiamando lo strumento e leggendo il risultato, tutte le volte necessarie fino al raggiungimento dell’obiettivo.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 210" role="img" aria-label="Ciclo ReAct di un agente AI: riflessione, azione, esecuzione, osservazione" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="76" width="98" height="52" rx="6" class="b-c"/><text x="57" y="98" class="tc" text-anchor="middle">Obiettivo</text><text x="57" y="116" class="ts" text-anchor="middle">Utente</text><line x1="108" y1="102" x2="138" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="140" y="16" width="228" height="56" rx="8" class="b-p"/><text x="254" y="38" class="tp" text-anchor="middle">1. LLM: Pensiero</text><text x="254" y="58" class="ts" text-anchor="middle">“Controlliamo i file”</text><line x1="370" y1="44" x2="410" y2="76" class="l-a" marker-end="url(#ah-a)"/><rect x="304" y="78" width="208" height="52" rx="8" class="b-a"/><text x="408" y="100" class="ta" text-anchor="middle">2. Chiamata utensile (Azione)</text><text x="408" y="118" class="ts" text-anchor="middle">JSON: esegui_test()</text><line x1="408" y1="132" x2="368" y2="168" class="l-g" marker-end="url(#ah-g)"/><rect x="140" y="146" width="228" height="52" rx="8" class="b-g"/><text x="254" y="168" class="tg" text-anchor="middle">3. Esecuzione (Sistema)</text><text x="254" y="186" class="ts" text-anchor="middle">Terminale, API, base SQL</text><path d="M140 172 C112 172 112 44 138 44" class="l-c" fill="none" marker-end="url(#ah-c)"/><text x="74" y="162" class="tc" text-anchor="middle">4. Osservazione</text><text x="74" y="178" class="ts" text-anchor="middle">(risultato)</text></svg><figcaption>Il ciclo agentico: l'osservazione del risultato reale corregge il resto del ragionamento.</figcaption></figure><h3>LLM passivo contro agente autonomo</h3><table class="edu-table"><thead><tr><th></th><th>LLM classico (Gatto)</th><th>Sistema agentico</th></tr></thead><tbody><tr><td>Esecuzione</td><td>Un unico passaggio (domanda → risposta)</td><td>Ciclo multi-passo (da 10 a 50 giri utensile)</td></tr><tr><td>Rapporto con la realtà</td><td>Indovinare la memoria (rischio di allucinazioni)</td><td>Verifica tramite ricerca web, SQL, file o test</td></tr><tr><td>Errore</td><td>Fornisce il codice difettoso e si ferma</td><td>Esegui il test, leggi il messaggio di errore e correggine il codice</td></tr><tr><td>Memoria</td><td>Limitato al prompt corrente</td><td>Può leggere e scrivere su file o database esterni</td></tr></tbody></table><h3>I 4 pilastri dell'architettura ad agenti</h3><ul><li><strong>Pianificazione</strong> : dividere un obiettivo complesso in sottoattività ordinate.</li><li><strong>Utilizzo degli strumenti</strong> : leggere/scrivere file, eseguire codice in una sandbox, interrogare API (vedi corso su <a href="mcp.html" class="edu-inline-link"mcp')">Protocollo MCP</a>).</li><li><strong>Autocorrezione (Riflessione)</strong> : confronta il suo output con un compilatore, uno unit test o un secondo agente critico.</li><li><strong>Subagenti</strong> : delegare una ricerca dettagliata ad un agente secondario per non saturare la propria finestra di contesto.</li></ul><h3>Le tutele essenziali</h3><p>Un agente che può agire può anche causare danni (eliminare file, eseguire loop all'infinito ed esplodere la fattura API). In pratica, supervisioniamo sempre un agente attraverso un numero massimo di passaggi, un ambiente isolato (sandbox) e una validazione umana (<em>umano nel circuito</em>) prima di ogni azione irreversibile (dettagliata nel corso su <a href="llm_harness.html" class="edu-inline-link"llm_harness')">Sfruttamento dei LLM e sicurezza</a>).</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="llm_router.html">← Prec.: Router 5.1 LLM</a><a class="seo-pn-link" href="llm_harness.html">Succ.: 5.3 Il “cablaggio” degli LLM (Execution &amp; Security) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

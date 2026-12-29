@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 Multi-Layer Perceptron (Deep Learning) | IAOps (EN)</title>
+    <meta name="description" content="To overcome the historical impasse of linear separability highlighted by the XOR problem, researchers interconnected several neurons within a cascade…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/mlp.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/mlp.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/mlp.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/mlp.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/mlp.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/mlp.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/mlp.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/mlp.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/mlp.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/mlp.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.5 Multi-Layer Perceptron (Deep Learning)">
+    <meta property="og:description" content="To overcome the historical impasse of linear separability highlighted by the XOR problem, researchers interconnected several neurons within a cascade…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.5%20Multi-Layer%20Perceptron%20%28Deep%20Learning%29&tag=EN%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.5 Multi-Layer Perceptron (Deep Learning)", "description": "To overcome the historical impasse of linear separability highlighted by the XOR problem, researchers interconnected several neurons within a cascade…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/mlp.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>2.5 Multi-Layer Perceptron (Deep Learning)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Chapter 2: Machine Learning Foundations</span>
+                <span><a href="../../?lang=en#educational/mlp" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>2.5 Multi-Layer Perceptron (Deep Learning)</h1>
+            <h2>Multi-Layer Perceptron (MLP): The Birth of Deep Learning</h2>
+<p>To overcome the historical impasse of linear separability highlighted by the XOR problem, researchers interconnected several neurons within a cascade architecture: the <strong>Multilayer Perceptron</strong> (MLP, for <em>Multi-Layer Perceptron</em>). By interposing one or more intermediate layers (the “hidden layers”) equipped with nonlinear activation functions, the network becomes capable of deforming the geometric space and modeling decision boundaries of arbitrary complexity.</p>
+
+<div class="edu-callout edu-c">
+    <strong>The Visual Hierarchy Analogy</strong>
+    <span>An isolated layer can only trace a single rigid line. But when you chain multiple layers together, the first layer breaks the data into elementary segments, the middle layer combines those segments to identify angles and polygons, and the final layer aggregates those shapes to recognize complete objects. Algorithmic depth allows hierarchical abstraction of meaning.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Layered Architecture of a Multi-Layer Perceptron" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="mlp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Couche d'entrée -->
+    <circle cx="50" cy="55" r="14" class="b-c"/>
+    <text x="50" y="59" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="125" r="14" class="b-c"/>
+    <text x="50" y="129" class="tc" text-anchor="middle">x₂</text>
+    <text x="50" y="165" class="ts" text-anchor="middle">Starters</text>
+
+    <!-- Couche Cachée 1 -->
+    <circle cx="180" cy="35" r="14" class="b-p"/>
+    <circle cx="180" cy="90" r="14" class="b-p"/>
+    <circle cx="180" cy="145" r="14" class="b-p"/>
+    <text x="180" y="165" class="ts" text-anchor="middle">Hidden 1 (h¹)</text>
+
+    <!-- Couche Cachée 2 -->
+    <circle cx="320" cy="45" r="14" class="b-p"/>
+    <circle cx="320" cy="90" r="14" class="b-p"/>
+    <circle cx="320" cy="135" r="14" class="b-p"/>
+    <text x="320" y="165" class="ts" text-anchor="middle">Hidden 2 (h²)</text>
+
+    <!-- Sortie -->
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="165" class="ts" text-anchor="middle">Exit</text>
+
+    <!-- Lignes interconnexions -->
+    <line x1="64" y1="55" x2="166" y2="35" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="55" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="145" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+
+    <line x1="194" y1="90" x2="306" y2="90" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="35" x2="306" y2="45" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="145" x2="306" y2="135" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+
+    <line x1="334" y1="90" x2="444" y2="90" stroke="rgba(0,255,170,0.6)" stroke-width="1.5"/>
+</svg>
+<figcaption>Deep neural network (Deep MLP): passing an input vector through successive hidden representations.</figcaption>
+</figure>
+
+<h3>1. The matrix equations of forward propagation (Forward Pass)</h3>
+<p>For each layer <span class="math-tex" data-tex="l \in \{1, \dots, L\}">l \in \{1, \dots, L\}</span>, the signal is propagated in a vectorized matrix manner:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)">\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Matrix linear combination followed by a nonlinear activation function σ</span>
+</div>
+
+<p>With formal notations:</p>
+<ul>
+    <li><span class="math-tex" data-tex="\mathbf{a}^{(0)} = \mathbf{x}">\mathbf{a}^{(0)} = \mathbf{x}</span> : the initial input vector.</li>
+    <li><span class="math-tex" data-tex="\mathbf{W}^{(l)}">\mathbf{W}^{(l)}</span> : the matrix of synaptic weights connecting the layer <span class="math-tex" data-tex="l-1">l-1</span> to the diaper <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\mathbf{b}^{(l)}">\mathbf{b}^{(l)}</span> : the bias vector of the layer <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\sigma">\sigma</span> : the nonlinear activation function element by element.</li>
+    <li><span class="math-tex" data-tex="\hat{\mathbf{y}} = \mathbf{a}^{(L)}">\hat{\mathbf{y}} = \mathbf{a}^{(L)}</span> : the final prediction emitted by the output layer.</li>
+</ul>
+
+<h3>2. Why is nonlinearity essential?</h3>
+<p>If the activation function <span class="math-tex" data-tex="\sigma">\sigma</span> was a simple linear function (for example the identity <span class="math-tex" data-tex="\sigma(z) = z">\sigma(z) = z</span>), then whatever the depth of the network (even if it were composed of a thousand layers), the sequence of matrix multiplications would be mathematically reduced to a single linear transformation:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)">\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)</div>
+    <span class="formula-note">Proof of linear collapse: without nonlinear activation, 100 layers are strictly equivalent to one</span>
+</div>
+
+<p>It is the introduction of non-linearities like <strong>ReLU</strong> (<span class="math-tex" data-tex="\text{ReLU}(z) = \max(0, z)">\text{ReLU}(z) = \max(0, z)</span>), the hyperbolic tangent (<span class="math-tex" data-tex="\tanh">\tanh</span>) Or <strong>GELU</strong> which allows the network to bend and contort space to envelop complex distributions.</p>
+
+<h3>3. The learning engine: Gradient Backpropagation</h3>
+<p>Popularized by Rumelhart, Hinton and Williams in 1986, the algorithm <strong>Backpropagation</strong> recursively applies the chain derivation rule (<em>Chain Rule</em>) to calculate the gradient of the error with respect to each individual weight:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)">\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Backpropagation of the error δ from the output to the input with Hadamard product ⊙</span>
+</div>
+
+<p>Each weight matrix is ​​then adjusted by gradient descent: <span class="math-tex" data-tex="\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}">\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}</span>.</p>
+
+<h3>4. The Universal Approximation Theorem (Cybenko, 1989)</h3>
+<p>George Cybenko's fundamental theorem (extended by Kurt Hornik in 1991) demonstrates that an MLP network equipped with<strong>only one hidden layer</strong> containing a sufficient number of nonlinear neurons is capable of approximating any continuous function on a compact set with arbitrarily fine precision. The depth (several successive layers) makes it possible to achieve this same capacity with exponentially fewer neurons.</p>
+
+<div class="studio-card"><div class="studio-info"><h4>INTERACTIVE SIMULATION AVAILABLE</h4><p>Experiment with real-time function approximation with the deep network from scratch.</p></div><a href="../../#mlp-studio" class="studio-btn">OPEN MLP STUDIO_</a></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="perceptron.html">← Prev: 2.4 The Perceptron</a><a class="seo-pn-link" href="training.html">Next: 2.6 Training an AI model →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

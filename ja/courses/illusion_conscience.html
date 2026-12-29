@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.5 意識の錯覚 (LLM) | IAOps (JA)</title>
+    <meta name="description" content="チャットボットが「私は思います」、「私は感じます」、または「私は理解しています」と言うと、その背後に良心が隠されていると信じたくなります。なぜこれがメカニズムによって生み出された単なる幻想であるかを理解するには、テキストが実際にどのように作成されるかを観察する必要があります。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/illusion_conscience.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/illusion_conscience.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/illusion_conscience.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.5 意識の錯覚 (LLM)">
+    <meta property="og:description" content="チャットボットが「私は思います」、「私は感じます」、または「私は理解しています」と言うと、その背後に良心が隠されていると信じたくなります。なぜこれがメカニズムによって生み出された単なる幻想であるかを理解するには、テキストが実際にどのように作成されるかを観察する必要があります。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.5%20%E6%84%8F%E8%AD%98%E3%81%AE%E9%8C%AF%E8%A6%9A%20%28LLM%29&tag=JA%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.5 意識の錯覚 (LLM)", "description": "チャットボットが「私は思います」、「私は感じます」、または「私は理解しています」と言うと、その背後に良心が隠されていると信じたくなります。なぜこれがメカニズムによって生み出された単なる幻想であるかを理解するには、テキストが実際にどのように作成されるかを観察する必要があります。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/illusion_conscience.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>4.5 意識の錯覚 (LLM)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章: 大規模言語モデル (LLM) と推論</span>
+                <span><a href="../../?lang=ja#educational/illusion_conscience" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>4.5 意識の錯覚 (LLM)</h1>
+            <h2>LLM における意識の錯覚</h2><p>チャットボットが「私は思います」、「私は感じます」、または「私は理解しています」と言うと、その背後に良心が隠されていると信じたくなります。なぜこれがメカニズムによって生み出された単なる幻想であるかを理解するには、テキストが実際にどのように作成されるかを観察する必要があります。</p><h3>メカニズム: 自己回帰プロセス</h3><p>LLM はループ内で 1 つのことだけを実行します。 <strong>前のすべてのトークンから次のトークンを予測します</strong>。このトークンをテキストに追加して、再び開始します。それだけです。これをプロセスといいます <strong>自己回帰的</strong> : モデルが書き込んだばかりの内容が、次のステップの入力になります。</p><figure class="edu-figure"><svg viewBox="0 0 520 226" role="img" aria-label="自動回帰テキスト生成ループ" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="30" y="40" width="150" height="50" rx="6" class="b-c"/><text x="105" y="62" class="tc" text-anchor="middle">現在のコンテキスト</text><text x="105" y="80" class="ts" text-anchor="middle">「こんにちは、私です」</text><line x1="182" y1="65" x2="238" y2="65" class="l-w" marker-end="url(#ah-w)"/><rect x="240" y="30" width="140" height="70" rx="6" class="b-p"/><text x="310" y="58" class="tp" text-anchor="middle">モデル</text><text x="310" y="76" class="ts" text-anchor="middle">凍結された、無国籍の</text><text x="310" y="90" class="ts" text-anchor="middle">(固定重み)</text><line x1="382" y1="65" x2="430" y2="65" class="l-g" marker-end="url(#ah-g)"/><rect x="432" y="40" width="70" height="50" rx="6" class="b-g"/><text x="467" y="62" class="tg" text-anchor="middle">トークン</text><text x="467" y="78" class="ts" text-anchor="middle">「あ」</text><path d="M467 90 C467 138 105 138 105 90" class="l-a" fill="none" marker-end="url(#ah-a)"/><text x="286" y="162" class="ta" text-anchor="middle">トークンがコンテキストに追加されてから、再度開始します</text><text x="260" y="198" class="ts" text-anchor="middle">自動回帰ループ: 出力が次の入力になります</text></svg><figcaption>ループには「考える人」は存在しません。固定モデルがテキストをトークンに変換し、再び開始します。</figcaption></figure><figure class="edu-figure"><svg viewBox="0 0 520 98" role="img" aria-label="トークンごとの生成" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="100" y="20" class="tc" text-anchor="middle">ユーザーによって与えられた</text><text x="400" y="20" class="tg" text-anchor="middle">トークンごとに生成されたトークン</text><rect x="12" y="30" width="76" height="30" rx="4" class="b-c"/><text x="50" y="50" class="t" text-anchor="middle">私</text><rect x="96" y="30" width="76" height="30" rx="4" class="b-c"/><text x="134" y="50" class="t" text-anchor="middle">午前</text><rect x="180" y="30" width="76" height="30" rx="4" class="b-g"/><text x="218" y="50" class="t" text-anchor="middle">あ</text><text x="218" y="78" class="ts" text-anchor="middle">ステップ1</text><rect x="264" y="30" width="76" height="30" rx="4" class="b-g"/><text x="302" y="50" class="t" text-anchor="middle">モデル</text><text x="302" y="78" class="ts" text-anchor="middle">ステップ2</text><rect x="348" y="30" width="76" height="30" rx="4" class="b-g"/><text x="386" y="50" class="t" text-anchor="middle">の</text><text x="386" y="78" class="ts" text-anchor="middle">ステップ3</text><rect x="432" y="30" width="76" height="30" rx="4" class="b-g"/><text x="470" y="50" class="t" text-anchor="middle">言語</text><text x="470" y="78" class="ts" text-anchor="middle">ステップ4</text></svg><figcaption>応答は単語ごとに組み立てられます。事前に「決まっている」ものは何もありません。</figcaption></figure><div class="edu-callout edu-a"><strong>キーポイント</strong><span>「私は言語モデルである」という言葉は、内省の結果ではありません。これは、トレーニング データと受け取った指示を考慮して、単に「I am」の後の最も可能性の高い継続です。</span></div><h3>なぜ幻想がこれほど強いのでしょうか？</h3><ul><li><strong>彼は私たちと同じように話すことを学びました。</strong> 何十億ものトレーニングテキストは、「私は感じている」、「私は躊躇している」、「私は悲しい」と言う人間によって書かれています。モデルは、これらのフレーズを経験するためではなく、統計的に適応しているため、これらのフレーズを再現します。</li><li><strong>イライザ効果。</strong> 1966 年には、ユーザーの文章を言い換えるいくつかのルールを備えたプログラムが、人々にユーザーの文章を理解していると確信させました。私たちは自然に、私たちに話しかけてくるあらゆるものに意図を投影します。</li><li><strong>流暢さは理解のために考慮されます。</strong> 私たちにとって、よく書かれた文章は頭から出たものであるように思えます。</li><li><strong>アライメント(RLHF)</strong> 人間の評価者はこれを好むため、モデルが温かく、共感的で、礼儀正しくなるように明示的にトレーニングします。</li></ul><h3>私たちが信じていること、そして実際に何が起こっているのか</h3><table class="edu-table"><thead><tr><th>私たちが帰するもの</th><th>本当に何が起こっているのか</th></tr></thead><tbody><tr><td>彼は私を覚えています</td><td>いいえ: 履歴全体が各メッセージのコンテキストにコピーされます。コンテキストを無視すると、何も保持されません。</td></tr><tr><td>彼は 2 つのメッセージの間で考えています</td><td>いいえ: 2 つのリクエストの間では、モデルは実行されません。計算も状態もありません。</td></tr><tr><td>彼は何かを望んでいます</td><td>いいえ: 特定の目標や動機はなく、予測機能があるだけです。</td></tr><tr><td>彼には経験がある</td><td>メカニズムの応答を説明するためにそれを必要とするものは何もありません。</td></tr><tr><td>彼は真実を知っています</td><td>それはもっともらしいものを生み出します。したがって、幻覚は冷静に主張されます。</td></tr></tbody></table><h3>自分を納得させる経験</h3><p>LLM に海賊、次に詩人、そして会計士になるよう依頼します。彼らはそれぞれの意見を即座に、同じように冷静に受け入れます。安定した人格がその背後に存在する場合、それは不可能です。彼は要求されたスタイルでテキストを続けるだけです。同様に、自分が書いたことのない文章が会話に紛れ込んできたとしても、彼はそれを受け入れ、確信を持って理由を正当化します。参照する内部記憶はなく、もっともらしいシーケンスを生成するだけです。</p><h3>正直でいてください</h3><p>一般に意識の性質はまだ未解決の哲学的問題であり、ここでは解決しません。しかし、重要な点は次のとおりです。 <strong>LLM の動作は、次のトークンの予測によって完全に説明されます。</strong>。機械よりも <em>話す</em> したがって、意識の有無は、それが意識を持っているという証拠にはなりません。同じ言葉は、人間の言語の優れた統計以外の何も持たないモデルから出てくるでしょう。</p><p>実際的な結論: LLM を、自分のことを知っている人としてではなく、強力な言語操作ツールとして扱います。彼の発言を確認し、コースで説明されているメカニズムを念頭に置いてください <a href="llm.html" class="edu-inline-link"llm')">LLM</a>.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="distillation.html">← 前へ: 4.4 蒸留</a><a class="seo-pn-link" href="llm_router.html">次へ: 5.1 LLMルーター →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

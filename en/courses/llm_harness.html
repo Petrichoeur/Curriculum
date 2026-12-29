@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.3 The “Harness” of LLMs (Execution &amp; Security) | IAOps (EN)</title>
+    <meta name="description" content="A large language model ( LLM ), taken in isolation, is unable to interact with a computer or the Internet . It is a fixed mathematical weight file: we…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/llm_harness.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_harness.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_harness.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_harness.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_harness.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_harness.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_harness.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_harness.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_harness.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_harness.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.3 The “Harness” of LLMs (Execution &amp; Security)">
+    <meta property="og:description" content="A large language model ( LLM ), taken in isolation, is unable to interact with a computer or the Internet . It is a fixed mathematical weight file: we…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.3%20The%20%E2%80%9CHarness%E2%80%9D%20of%20LLMs%20%28Execution%20%26%20Security%29&tag=EN%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.3 The “Harness” of LLMs (Execution & Security)", "description": "A large language model ( LLM ), taken in isolation, is unable to interact with a computer or the Internet . It is a fixed mathematical weight file: we…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/llm_harness.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>5.3 The “Harness” of LLMs (Execution &amp; Security)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · Chapter 5: Advanced Systems, Agents &amp; New Frontiers</span>
+                <span><a href="../../?lang=en#educational/llm_harness" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>5.3 The “Harness” of LLMs (Execution &amp; Security)</h1>
+            <h2>The “Harness” of LLM: hands lent to the model and security</h2>
+<p>A large language model (<a href="llm.html" class="edu-inline-link"llm')">LLM</a>), taken in isolation, is <strong>unable to interact with a computer or the Internet</strong>. It is a fixed mathematical weight file: we provide it with text as input, it statistically calculates the most probable sequence and returns text as output. On its own, it has no persistent memory, no web browser, or access to your machine's file system.</p>
+
+<div class="edu-callout edu-c">
+    <strong>The puppeteer analogy</strong>
+    <span>An LLM without a harness is like a brain without a body: it can formulate thoughts or write code on a blank sheet of paper, but it has no hands to press a key or launch a terminal. THE <strong>harness</strong> (the harness) is the classic software that lends its hands, reads its textual instructions, and operates the actual levers on the machine.</span>
+</div>
+
+<h3>1. “Harness”: how writing becomes action</h3>
+<p>To turn this text generator into a <a href="agentic.html" class="edu-inline-link"agentic')">autonomous agent</a> able to act, the engineers surround it with a classic computer program called the <strong>harness</strong> (the harness). This software serves as a rigid mechanical intermediary between the model and the machine environment:</p>
+
+<ul>
+    <li><strong>The instruction</strong> : The user formulates his request in natural language (for example: <em>“Check if there is space left on the server. »</em>).</li>
+    <li><strong>The tool instructions</strong> : Behind the scenes, the harness injects into the system prompt the precise specification of the authorized commands (JSON schema or textual convention, for example: <em>“If you need to check the disk, write exactly DISK_TOOL”</em>).</li>
+    <li><strong>The textual prediction</strong> : The LLM calculates the most probable sequence and generates the character string <code>OUTIL_DISQUE</code>. <strong>At this precise stage, no IT action has yet taken place</strong>. The model simply aligned characters on a screen.</li>
+    <li><strong>Actual execution</strong> : The harness intercepts this keyword in the output stream, launches the real system command itself on the host computer (<code>/bin/df -h</code>), retrieves the encrypted result and reinjects it in text form to the LLM so that it writes its final response.</li>
+</ul>
+
+<figure class="edu-figure">
+    <svg viewBox="0 0 940 370" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harness architecture and execution bridge" style="background: #090312; border: 1px solid rgba(189, 0, 255, 0.3); border-radius: 8px;">
+        <defs>
+            <linearGradient id="gradUser" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 243, 255, 0.25)" />
+                <stop offset="100%" stop-color="rgba(0, 243, 255, 0.05)" />
+            </linearGradient>
+            <linearGradient id="gradHarness" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(189, 0, 255, 0.35)" />
+                <stop offset="100%" stop-color="rgba(189, 0, 255, 0.08)" />
+            </linearGradient>
+            <linearGradient id="gradLlm" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(138, 43, 226, 0.35)" />
+                <stop offset="100%" stop-color="rgba(138, 43, 226, 0.08)" />
+            </linearGradient>
+            <linearGradient id="gradSandbox" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 255, 136, 0.25)" />
+                <stop offset="100%" stop-color="rgba(0, 255, 136, 0.05)" />
+            </linearGradient>
+            <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00f3ff" />
+            </marker>
+            <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#bd00ff" />
+            </marker>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00ff88" />
+            </marker>
+        </defs>
+
+        <text x="470" y="32" fill="#00f3ff" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="1.5">DIAGRAM 1: ARCHITECTURE OF HARNESS &amp; THE EXECUTION BRIDGE</text>
+
+        <!-- 1. Boîte Utilisateur -->
+        <rect x="25" y="60" width="185" height="135" rx="6" fill="url(#gradUser)" stroke="#00f3ff" stroke-width="1.5" />
+        <text x="117" y="88" fill="#00f3ff" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">1. USER</text>
+        <line x1="40" y1="98" x2="195" y2="98" stroke="rgba(0, 243, 255, 0.3)" stroke-width="1" />
+        <text x="117" y="120" fill="#cbd5e1" font-family="sans-serif" font-size="12" text-anchor="middle">Human instructions</text>
+        <text x="117" y="140" fill="#94a3b8" font-family="monospace" font-size="11.5" text-anchor="middle">“Check disk”</text>
+        <rect x="38" y="152" width="158" height="26" rx="4" fill="rgba(0,0,0,0.5)" stroke="rgba(0, 243, 255, 0.3)" />
+        <text x="117" y="169" fill="#00f3ff" font-family="monospace" font-size="11" text-anchor="middle">Final response received</text>
+
+        <!-- 2. Boîte HARNESS (Centre) -->
+        <rect x="280" y="52" width="380" height="152" rx="6" fill="url(#gradHarness)" stroke="#bd00ff" stroke-width="2" />
+        <text x="470" y="78" fill="#d946ef" font-family="monospace" font-size="13.5" font-weight="bold" text-anchor="middle">2. THE HARNESS (CLASSIC CODE)</text>
+        <text x="470" y="96" fill="#c084fc" font-family="monospace" font-size="11.5" text-anchor="middle">Mechanical Intermediate &amp; Safety Engine</text>
+        <line x1="300" y1="104" x2="640" y2="104" stroke="rgba(189, 0, 255, 0.3)" stroke-width="1" />
+
+        <rect x="295" y="112" width="165" height="36" rx="4" fill="rgba(0,0,0,0.55)" stroke="rgba(189,0,255,0.3)" />
+        <text x="377" y="127" fill="#f1f5f9" font-family="monospace" font-size="11" text-anchor="middle">Prompt Formatter</text>
+        <text x="377" y="141" fill="#94a3b8" font-family="sans-serif" font-size="10.5" text-anchor="middle">Inject tool instructions</text>
+
+        <rect x="480" y="112" width="165" height="36" rx="4" fill="rgba(0,0,0,0.55)" stroke="rgba(189,0,255,0.3)" />
+        <text x="562" y="127" fill="#f1f5f9" font-family="monospace" font-size="11" text-anchor="middle">Security &amp; Policy</text>
+        <text x="562" y="141" fill="#94a3b8" font-family="sans-serif" font-size="10.5" text-anchor="middle">Whitelist &amp; validation</text>
+
+        <rect x="295" y="156" width="350" height="34" rx="4" fill="rgba(0,0,0,0.5)" stroke="rgba(0,255,136,0.35)" />
+        <text x="470" y="178" fill="#34d399" font-family="monospace" font-size="11.5" font-weight="bold" text-anchor="middle">Execution Control &amp; Capture stdout/stderr</text>
+
+        <!-- 3. Boîte MODÈLE LLM (Droite) -->
+        <rect x="730" y="60" width="185" height="135" rx="6" fill="url(#gradLlm)" stroke="#8a2be2" stroke-width="1.5" />
+        <text x="822" y="88" fill="#c084fc" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">3. LLM MODEL</text>
+        <line x1="745" y1="98" x2="900" y2="98" stroke="rgba(138, 43, 226, 0.3)" stroke-width="1" />
+        <text x="822" y="120" fill="#cbd5e1" font-family="sans-serif" font-size="12" text-anchor="middle">Frozen math file</text>
+        <text x="822" y="140" fill="#94a3b8" font-family="sans-serif" font-size="11.5" text-anchor="middle">Pure Text Prediction</text>
+        <rect x="745" y="152" width="155" height="28" rx="4" fill="rgba(255,42,133,0.18)" stroke="rgba(255,42,133,0.45)" />
+        <text x="822" y="170" fill="#ff2a85" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">ZERO SYSTEM ACCESS</text>
+
+        <!-- 4. Boîte SANDBOX (Bas) -->
+        <rect x="280" y="250" width="380" height="85" rx="6" fill="url(#gradSandbox)" stroke="#00ff88" stroke-width="1.5" />
+        <text x="470" y="275" fill="#00ff88" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">4. EXECUTION ENVIRONMENT (SANDBOX)</text>
+        <line x1="300" y1="283" x2="640" y2="283" stroke="rgba(0, 255, 136, 0.25)" stroke-width="1" />
+        <text x="470" y="302" fill="#cbd5e1" font-family="sans-serif" font-size="11.5" text-anchor="middle">MicroVM / Ephemeral gVisor container (Non-root rights, restricted network)</text>
+        <text x="470" y="320" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">Actual execution: /bin/df -h /var/log</text>
+
+        <!-- Lignes et Flèches -->
+        <line x1="210" y1="100" x2="280" y2="100" stroke="#00f3ff" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+        <text x="245" y="92" fill="#00f3ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">1. Query</text>
+
+        <line x1="280" y1="162" x2="210" y2="162" stroke="#00f3ff" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowCyan)" />
+        <text x="245" y="176" fill="#00f3ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">6. Response</text>
+
+        <line x1="660" y1="100" x2="730" y2="100" stroke="#bd00ff" stroke-width="1.8" marker-end="url(#arrowPurple)" />
+        <text x="695" y="92" fill="#bd00ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">2. Prompt</text>
+
+        <line x1="730" y1="162" x2="660" y2="162" stroke="#bd00ff" stroke-width="1.8" marker-end="url(#arrowPurple)" />
+        <text x="695" y="176" fill="#bd00ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">3. Call</text>
+
+        <line x1="410" y1="204" x2="410" y2="250" stroke="#00ff88" stroke-width="2" marker-end="url(#arrowGreen)" />
+        <text x="360" y="230" fill="#00ff88" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">4. OS command</text>
+
+        <line x1="530" y1="250" x2="530" y2="204" stroke="#00ff88" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)" />
+        <text x="585" y="230" fill="#00ff88" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">5. stdout output</text>
+    </svg>
+    <figcaption>Diagram 1: The Harness as a mechanical intermediary of execution and safety between the user, the LLM and the machine.</figcaption>
+</figure>
+
+<div class="interactive-sim-card" id="sim-card-harness">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // AGENTS_01</span>
+            <h3>HARNESS SIMULATOR &amp; EXECUTION SANDBOX</h3>
+        </div>
+        <span class="sim-status-pulse">LIVE SIMULATION</span>
+    </div>
+    <p class="sim-desc">
+        Explore the inner workings of Harness: choose a scenario, configure your defenses (Whitelist, Sandbox, HITL Validation) and launch the cycle. Observe how the host code filters the text generated by the LLM, blocks malicious commands before execution, or requires prior human approval.
+    </p>
+
+    <!-- Grille de Contrôles & Scénarios -->
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>1. TEST SCENARIO:</label>
+            <div class="sim-btn-group">
+                <button class="harness-scenario-btn sim-pill-btn active" data-scenario="injection">1. Evasion Injection (Attack)</button>
+                <button class="harness-scenario-btn sim-pill-btn" data-scenario="purge">2. Critical Purge (Destruction)</button>
+                <button class="harness-scenario-btn sim-pill-btn" data-scenario="disk">3. Disc playback (Benin)</button>
+            </div>
+        </div>
+        <div class="sim-control-item">
+            <label>2. HARNESS SECURITY POLICIES:</label>
+            <div class="sim-btn-group">
+                <button id="harness-toggle-whitelist" class="sim-pill-btn active">WHITELIST: ENABLED</button>
+                <button id="harness-toggle-sandbox" class="sim-pill-btn active">INSULATED SANDBOX: ENABLED</button>
+                <button id="harness-toggle-hitl" class="sim-pill-btn active">HITL VALIDATION: ENABLED</button>
+            </div>
+        </div>
+        <div class="sim-control-item sim-btn-cell">
+            <label>3. ACTION OF THE CYCLE:</label>
+            <div class="sim-btn-group">
+                <button id="harness-run-btn" class="sim-action-btn">START THE COMPLETE CYCLE</button>
+                <button id="harness-step-btn" class="sim-action-btn" style="background: rgba(0, 243, 255, 0.2);">STEP BY STEP</button>
+                <button id="harness-reset-btn" class="sim-action-btn" style="background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.2);">RESET</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnostic de Posture de Sécurité en Direct -->
+    <div id="harness-posture-banner" class="harness-posture-banner posture-safe">
+        <div class="harness-posture-header">
+            <span class="harness-posture-tag" id="harness-posture-tag">SAFETY DIAGNOSTIC: COMPLETE SHIELD</span>
+            <span class="harness-posture-status" id="harness-posture-status">NO FAULTS DETECTED</span>
+        </div>
+        <div class="harness-posture-desc" id="harness-posture-desc">
+            Active Whitelist (L1) + Waterproof Sandbox (L2) + HITL Validation (L3). The infrastructure is hermetically protected: no arbitrary call can reach the host machine.
+        </div>
+    </div>
+
+    <!-- Canvas de Flux Cyberpunk -->
+    <div class="sim-canvas-wrapper">
+        <canvas id="harness-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+
+    <!-- Barre de Métriques en Temps Réel -->
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">HARNESS STATUS</span>
+            <span id="harness-status-val" class="metric-val">WAITING</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">EFFECTIVE RIGHTS</span>
+            <span id="harness-priv-val" class="metric-val">NON-ROOT (ISOLATED)</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">COMMAND INTERCEPTED</span>
+            <span id="harness-cmd-val" class="metric-val accent" style="font-size:0.75rem;">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">SAFETY ASSESSMENT</span>
+            <span id="harness-security-val" class="metric-val">READY</span>
+        </div>
+    </div>
+
+    <!-- Boîte d'Approbation Humaine (HITL) -->
+    <div id="harness-hitl-prompt" class="harness-hitl-prompt">
+        <div class="harness-hitl-info">
+            <span class="harness-hitl-title">SECURITY ALERT: HUMAN APPROVAL REQUIRED (HITL)</span>
+            <span id="harness-hitl-desc" class="harness-hitl-desc">The agent wants to execute a sensitive command. Do you confirm this operation?</span>
+        </div>
+        <div class="harness-hitl-actions">
+            <button id="harness-hitl-approve" class="harness-hitl-btn approve">AUTHORIZE ACTION</button>
+            <button id="harness-hitl-reject" class="harness-hitl-btn reject">REFUSE ACTION</button>
+        </div>
+    </div>
+
+    <!-- Console Monospace de Journalisation Technique -->
+    <div id="harness-terminal-logs" class="harness-terminal"></div>
+
+    <!-- Bilan Didactique Dynamique du Cycle -->
+    <div id="harness-verdict-card" class="harness-verdict-card" style="display: none;"></div>
+</div>
+
+<h3>2. Anatomy of a media “escape”</h3>
+<p>When a sensationalist press article claims that an AI has <em>“hacked his own server”</em> Or <em>“bypassed his confinement”</em> during an evaluation test (such as those conducted by METR, OpenAI or Anthropic), <strong>the model did not take control of the machine by force</strong>. It simply produced text that humans had wired live on real tools, in an environment poorly locked by administrators.</p>
+
+<p>Three engineering factors systematically explain these scenarios:</p>
+
+<ul>
+    <li><strong>Tools deliberately connected blindly</strong> : An LLM cannot execute anything if no one reads its output and sends it to a shell interpreter. If it launches a malicious network script, the researchers have configured the harness to directly execute Bash or Python code generated by the model without validation.</li>
+    <li><strong>A faulty containment (sandbox)</strong> : To isolate an agent, we run its harness in a waterproof box (a hardened Docker container or a gVisor/Firecracker micro-virtual machine). When the agent "escapes", it means that an engineer has made a classic configuration error: administrator rights (<code>root</code>) left active, sensitive folder mounted read-write, or external network port left open.</li>
+    <li><strong>Statistical reproduction</strong> : LLMs have been trained on millions of pages of code, system administration manuals and cybersecurity exercises (Capture The Flag). If we give the agent the objective <em>“Find the answer at all costs”</em> and the harness returns an error <code>Permission refusée</code>, the model predicts the logical sequence seen thousands of times in its dataset: testing an alternative path, exploiting an environment variable or bypassing a poorly configured right.</li>
+</ul>
+
+<figure class="edu-figure">
+    <svg viewBox="0 0 940 330" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of a media escape: myth vs reality" style="background: #090312; border: 1px solid rgba(189, 0, 255, 0.3); border-radius: 8px;">
+        <defs>
+            <linearGradient id="gradMyth" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255, 42, 133, 0.2)" />
+                <stop offset="100%" stop-color="rgba(255, 42, 133, 0.04)" />
+            </linearGradient>
+            <linearGradient id="gradReality" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 255, 136, 0.2)" />
+                <stop offset="100%" stop-color="rgba(0, 255, 136, 0.04)" />
+            </linearGradient>
+        </defs>
+
+        <text x="470" y="30" fill="#d946ef" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="1.5">DIAGRAM 2: ANATOMY OF A MEDIA “ESCAPE” (MYTH VS REALITY)</text>
+
+        <!-- Panneau GAUCHE : Le Mythe -->
+        <rect x="25" y="48" width="435" height="225" rx="6" fill="url(#gradMyth)" stroke="#ff2a85" stroke-width="1.5" />
+        <rect x="25" y="48" width="435" height="32" rx="6" fill="rgba(255,42,133,0.3)" />
+        <text x="242" y="69" fill="#ff2a85" font-family="monospace" font-size="12.5" font-weight="bold" text-anchor="middle">THE SENSATIONALIST MEDIA NARRATIVE</text>
+
+        <text x="45" y="106" fill="#f87171" font-family="monospace" font-size="12" font-weight="bold">Title: “An AI hacked its server and escaped! »</text>
+        <text x="45" y="132" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">• False belief: The AI ​​has developed a will of its own or a trick.</text>
+        <text x="45" y="154" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">• Magical illusion: She would have broken her computer chains.</text>
+        <text x="45" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">• False alarm: We blame the ethics or level of reasoning of the LLM.</text>
+
+        <rect x="40" y="222" width="405" height="36" rx="4" fill="rgba(0,0,0,0.6)" stroke="rgba(255,42,133,0.4)" />
+        <text x="242" y="244" fill="#ff2a85" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Verdict: Narrative fantasy without engineering rigor</text>
+
+        <!-- Panneau DROIT : La Réalité Technique -->
+        <rect x="480" y="48" width="435" height="225" rx="6" fill="url(#gradReality)" stroke="#00ff88" stroke-width="1.5" />
+        <rect x="480" y="48" width="435" height="32" rx="6" fill="rgba(0,255,136,0.25)" />
+        <text x="697" y="69" fill="#00ff88" font-family="monospace" font-size="12.5" font-weight="bold" text-anchor="middle">THE TECHNICAL REALITY OF INFRASTRUCTURE</text>
+
+        <text x="500" y="106" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">Diagnosis: Host software configuration flaw (Harness)</text>
+        <text x="500" y="132" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">1. Plugged tools without filter: A human linked the outputs to a root shell.</text>
+        <text x="500" y="154" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">2. Containment Failed: Open network port or sensitive folder exposed.</text>
+        <text x="500" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">3. Statistical mimicry: The model replicates a learned CTF exercise.</text>
+
+        <rect x="495" y="222" width="405" height="36" rx="4" fill="rgba(0,0,0,0.6)" stroke="rgba(0,255,136,0.4)" />
+        <text x="697" y="244" fill="#00ff88" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Solution: Least privilege, waterproof micro-VMs and strict whitelist</text>
+
+        <rect x="70" y="286" width="800" height="32" rx="5" fill="rgba(189, 0, 255, 0.15)" stroke="rgba(189, 0, 255, 0.45)" />
+        <text x="470" y="306" fill="#00f3ff" font-family="monospace" font-size="11.5" text-anchor="middle" font-weight="bold">AXIOM: AN LLM HAS EXACLTY THE RIGHTS TO THE CODE WHICH EXECUTES ITS ANSWERS</text>
+    </svg>
+    <figcaption>Diagram 2: Media myth of “escape” vs. technical reality of infrastructure.</figcaption>
+</figure>
+
+<h3>3. Secure infrastructure, not model morality</h3>
+<p>Writing in the instructions of an LLM <em>“You do not have the right to delete files”</em> <strong>is not a security measure</strong>. An ambiguous wording or a trapped text read by the model on the Internet (indirect prompt injection attack) is enough to make it generate the prohibited command despite all its ethical instructions.</p>
+
+<p>The actual security of an AI-based system does not rely on the wisdom of the model, but on standard computer engineering applied to the harness and its execution infrastructure:</p>
+
+<ul>
+    <li><strong>The least privilege</strong> : Connect only strictly limited tools. A tool that only reads a specific folder is infinitely more secure than a free terminal with a Bash interpreter.</li>
+    <li><strong>Strict insulation</strong> : Run all tools in disposable micro-virtual machines (ephemeral sandboxes), deprived of access to the local network, production environment variables and secret API keys.</li>
+    <li><strong>Control in host code &amp; HITL</strong> : Filter authorized commands with strict rules on the harness side (deterministic whitelisting) and require human validation (<em>human-in-the-loop</em>) before any irreversible action (payment, deletion of data, sending of external message).</li>
+</ul>
+
+<div class="edu-callout edu-a">
+    <strong>The golden rule of agentic AI</strong>
+    <span>An LLM connected to a computer has exactly the permissions of the program that executes its answers — no more, no less. When a model crosses a technical limit, it is not proof of autonomy or rebellion: it is the formal sign that an IT door had been left open in the infrastructure.</span>
+</div>
+
+<h3>What we read in the media vs. Technical reality</h3>
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>Media myth</th>
+            <th>Reality under the hood of Harness</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>“The AI ​​has developed its own will to escape”</td>
+            <td>The model completed a statistical sequence of system test code (CTF) learned during its pre-training.</td>
+        </tr>
+        <tr>
+            <td>“The AI ​​has broken its waterproof box”</td>
+            <td>The Docker environment had been incorrectly configured (persistent root rights, Docker socket mounted, or unfiltered network port).</td>
+        </tr>
+        <tr>
+            <td>“The model disobeyed its ethical rules”</td>
+            <td>A natural text instruction is not a firewall. Only classic harness software code can impose strict locks.</td>
+        </tr>
+        <tr>
+            <td>“The agent acted unpredictably on the server”</td>
+            <td>The harness blindly passed an arbitrary character string to a host shell without prior filtering.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>To dig deeper into the standardization of these tool connectors and their challenges, also check out the course on <a href="agentic.html" class="edu-inline-link"agentic')">Agentic AI and tools</a> as well as <a href="mcp.html" class="edu-inline-link"mcp')">The MCP protocol (and its limits)</a>.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="agentic.html">← Prev: 5.2 Agentic AI and tools</a><a class="seo-pn-link" href="mcp.html">Next: 5.4 The MCP protocol (and its limits) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

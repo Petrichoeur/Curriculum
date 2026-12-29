@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 Perceptrón multicapa (aprendizaje profundo) | IAOps (ES)</title>
+    <meta name="description" content="Para superar el impasse histórico de la separabilidad lineal resaltado por el problema XOR, los investigadores interconectaron varias neuronas dentro de una…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/es/courses/mlp.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/mlp.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/mlp.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/mlp.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/mlp.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/mlp.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/mlp.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/mlp.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/mlp.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/mlp.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.5 Perceptrón multicapa (aprendizaje profundo)">
+    <meta property="og:description" content="Para superar el impasse histórico de la separabilidad lineal resaltado por el problema XOR, los investigadores interconectaron varias neuronas dentro de una…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.5%20Perceptr%C3%B3n%20multicapa%20%28aprendizaje%20profundo%29&tag=ES%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.5 Perceptrón multicapa (aprendizaje profundo)", "description": "Para superar el impasse histórico de la separabilidad lineal resaltado por el problema XOR, los investigadores interconectaron varias neuronas dentro de una…", "inLanguage": "es", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/es/courses/mlp.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=es" class="seo-brand">IAOPS.FR // ES</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=es">Inicio</a>
+            <a href="index.html">Cursos (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=es#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-es.pdf" target="_blank" rel="noopener noreferrer">Manual PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=es">Inicio</a><span>/</span><a href="index.html">Catálogo de cursos</a><span>/</span><span>2.5 Perceptrón multicapa (aprendizaje profundo)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Capítulo 2: Fundamentos del aprendizaje automático</span>
+                <span><a href="../../?lang=es#educational/mlp" style="color:#6fc3d4;">Abrir versión interactiva →</a></span>
+            </div>
+            <h1>2.5 Perceptrón multicapa (aprendizaje profundo)</h1>
+            <h2>Perceptrón multicapa (MLP): el nacimiento del aprendizaje profundo</h2>
+<p>Para superar el impasse histórico de la separabilidad lineal resaltado por el problema XOR, los investigadores interconectaron varias neuronas dentro de una arquitectura en cascada: la <strong>Perceptrón multicapa</strong> (MLP, por <em>Perceptrón multicapa</em>). Al interponer una o más capas intermedias (las "capas ocultas") equipadas con funciones de activación no lineales, la red se vuelve capaz de deformar el espacio geométrico y modelar límites de decisión de complejidad arbitraria.</p>
+
+<div class="edu-callout edu-c">
+    <strong>La analogía de la jerarquía visual</strong>
+    <span>Una capa aislada sólo puede trazar una única línea rígida. Pero cuando encadenas varias capas, la primera capa divide los datos en segmentos elementales, la capa intermedia combina esos segmentos para identificar ángulos y polígonos, y la capa final agrega esas formas para reconocer objetos completos. La profundidad algorítmica permite la abstracción jerárquica del significado.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Arquitectura en capas de un perceptrón multicapa" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="mlp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Couche d'entrée -->
+    <circle cx="50" cy="55" r="14" class="b-c"/>
+    <text x="50" y="59" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="125" r="14" class="b-c"/>
+    <text x="50" y="129" class="tc" text-anchor="middle">x₂</text>
+    <text x="50" y="165" class="ts" text-anchor="middle">Entrantes</text>
+
+    <!-- Couche Cachée 1 -->
+    <circle cx="180" cy="35" r="14" class="b-p"/>
+    <circle cx="180" cy="90" r="14" class="b-p"/>
+    <circle cx="180" cy="145" r="14" class="b-p"/>
+    <text x="180" y="165" class="ts" text-anchor="middle">Oculto 1 (h¹)</text>
+
+    <!-- Couche Cachée 2 -->
+    <circle cx="320" cy="45" r="14" class="b-p"/>
+    <circle cx="320" cy="90" r="14" class="b-p"/>
+    <circle cx="320" cy="135" r="14" class="b-p"/>
+    <text x="320" y="165" class="ts" text-anchor="middle">Oculto 2 (h²)</text>
+
+    <!-- Sortie -->
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="165" class="ts" text-anchor="middle">Salida</text>
+
+    <!-- Lignes interconnexions -->
+    <line x1="64" y1="55" x2="166" y2="35" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="55" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="145" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+
+    <line x1="194" y1="90" x2="306" y2="90" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="35" x2="306" y2="45" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="145" x2="306" y2="135" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+
+    <line x1="334" y1="90" x2="444" y2="90" stroke="rgba(0,255,170,0.6)" stroke-width="1.5"/>
+</svg>
+<figcaption>Red neuronal profunda (Deep MLP): pasar un vector de entrada a través de sucesivas representaciones ocultas.</figcaption>
+</figure>
+
+<h3>1. Las ecuaciones matriciales de propagación directa (Forward Pass)</h3>
+<p>Para cada capa <span class="math-tex" data-tex="l \in \{1, \dots, L\}">l \in \{1, \dots, L\}</span>, la señal se propaga en forma matricial vectorizada:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)">\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Combinación lineal matricial seguida de una función de activación no lineal σ</span>
+</div>
+
+<p>Con notaciones formales:</p>
+<ul>
+    <li><span class="math-tex" data-tex="\mathbf{a}^{(0)} = \mathbf{x}">\mathbf{a}^{(0)} = \mathbf{x}</span> : el vector de entrada inicial.</li>
+    <li><span class="math-tex" data-tex="\mathbf{W}^{(l)}">\mathbf{W}^{(l)}</span> : la matriz de pesos sinápticos que conectan la capa <span class="math-tex" data-tex="l-1">l-1</span> al pañal <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\mathbf{b}^{(l)}">\mathbf{b}^{(l)}</span> : el vector de polarización de la capa <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\sigma">\sigma</span> : la función de activación no lineal elemento por elemento.</li>
+    <li><span class="math-tex" data-tex="\hat{\mathbf{y}} = \mathbf{a}^{(L)}">\hat{\mathbf{y}} = \mathbf{a}^{(L)}</span> : la predicción final emitida por la capa de salida.</li>
+</ul>
+
+<h3>2. ¿Por qué es esencial la no linealidad?</h3>
+<p>Si la función de activación <span class="math-tex" data-tex="\sigma">\sigma</span> era una función lineal simple (por ejemplo, la identidad <span class="math-tex" data-tex="\sigma(z) = z">\sigma(z) = z</span>), entonces cualquiera que sea la profundidad de la red (incluso si estuviera compuesta por mil capas), la secuencia de multiplicaciones de matrices se reduciría matemáticamente a una única transformación lineal:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)">\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)</div>
+    <span class="formula-note">Prueba de colapso lineal: sin activación no lineal, 100 capas son estrictamente equivalentes a una</span>
+</div>
+
+<p>Es la introducción de no linealidades como <strong>ReLU</strong> (<span class="math-tex" data-tex="\text{ReLU}(z) = \max(0, z)">\text{ReLU}(z) = \max(0, z)</span>), la tangente hiperbólica (<span class="math-tex" data-tex="\tanh">\tanh</span>) O <strong>GELU</strong> lo que permite que la red doble y contorsione el espacio para envolver distribuciones complejas.</p>
+
+<h3>3. El motor de aprendizaje: retropropagación de gradiente</h3>
+<p>Popularizado por Rumelhart, Hinton y Williams en 1986, el algoritmo <strong>Propagación hacia atrás</strong> aplica recursivamente la regla de derivación de la cadena (<em>Regla de la cadena</em>) para calcular el gradiente del error con respecto a cada peso individual:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)">\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">Retropropagación del error δ desde la salida a la entrada con producto de Hadamard ⊙</span>
+</div>
+
+<p>Luego, cada matriz de peso se ajusta mediante el descenso del gradiente: <span class="math-tex" data-tex="\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}">\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}</span>.</p>
+
+<h3>4. El teorema de la aproximación universal (Cybenko, 1989)</h3>
+<p>El teorema fundamental de George Cybenko (ampliado por Kurt Hornik en 1991) demuestra que una red MLP equipada con<strong>solo una capa oculta</strong> que contiene un número suficiente de neuronas no lineales es capaz de aproximar cualquier función continua en un conjunto compacto con una precisión arbitrariamente fina. La profundidad (varias capas sucesivas) permite alcanzar esta misma capacidad con exponencialmente menos neuronas.</p>
+
+<div class="studio-card"><div class="studio-info"><h4>SIMULACIÓN INTERACTIVA DISPONIBLE</h4><p>Experimente con la aproximación de funciones en tiempo real con la red profunda desde cero.</p></div><a href="../../#mlp-studio" class="studio-btn">ABRIR ESTUDIO MLP_</a></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="perceptron.html">← Anterior: 2.4 El perceptrón</a><a class="seo-pn-link" href="training.html">Siguiente: 2.6 Entrenamiento de un modelo de IA →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Volver al catálogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="color:#6fc3d4;font-weight:700;">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

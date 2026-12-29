@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 Datenverschiebung | IAOps (DE)</title>
+    <meta name="description" content="In der Forschungs- und Entwicklungsphase kann ein Modell für maschinelles Lernen auf einem sorgfältig kalibrierten Testsatz eine spektakuläre Genauigkeit…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/de/courses/DataShift.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/DataShift.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/DataShift.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/DataShift.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/DataShift.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/DataShift.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/DataShift.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/DataShift.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/DataShift.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/DataShift.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.3 Datenverschiebung">
+    <meta property="og:description" content="In der Forschungs- und Entwicklungsphase kann ein Modell für maschinelles Lernen auf einem sorgfältig kalibrierten Testsatz eine spektakuläre Genauigkeit…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.3%20Datenverschiebung&tag=DE%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.3 Datenverschiebung", "description": "In der Forschungs- und Entwicklungsphase kann ein Modell für maschinelles Lernen auf einem sorgfältig kalibrierten Testsatz eine spektakuläre Genauigkeit…", "inLanguage": "de", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/de/courses/DataShift.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=de" class="seo-brand">IAOPS.FR // DE</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=de">Start</a>
+            <a href="index.html">Kurse (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=de#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">PDF-Handbuch</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=de">Start</a><span>/</span><a href="index.html">Kurskatalog</a><span>/</span><span>2.3 Datenverschiebung</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Kapitel 2: Grundlagen des maschinellen Lernens</span>
+                <span><a href="../../?lang=de#educational/DataShift" style="color:#6fc3d4;">Interaktive Version öffnen →</a></span>
+            </div>
+            <h1>2.3 Datenverschiebung</h1>
+            <h2>Datenverschiebung und Datendrift</h2>
+<p>In der Forschungs- und Entwicklungsphase kann ein Modell für maschinelles Lernen auf einem sorgfältig kalibrierten Testsatz eine spektakuläre Genauigkeit von 98 % aufweisen. Allerdings bricht die Leistung oft schon wenige Wochen nach der Implementierung in einer realen Infrastruktur ein, ohne dass ein Softwarefehler in den Protokollen auftaucht. Es ist das Phänomen von <strong>Datenverschiebung</strong>.</p>
+
+<div class="edu-callout edu-a">
+    <strong>Die Wetterkarten-Analogie</strong>
+    <span>Ein Vorhersagemodell ist vergleichbar mit einer Wetterkarte, die aus Aufzeichnungen der letzten zehn Jahre berechnet wird. Wenn die globale Erwärmung die Windzirkulation verändert oder eine historische Hitzewelle auftritt, wird die Karte falsch, nicht weil die Berechnung falsch war, sondern weil sich die reale physische Welt verändert hat. Die Mission von AIOps besteht darin, kontinuierlich zu messen, ob die heutigen Daten noch den Daten von gestern ähneln.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Die drei Arten von Datendrift" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Cadre 1: Covariate Shift -->
+    <rect x="15" y="20" width="155" height="140" rx="8" class="b-c"/>
+    <text x="92" y="42" class="tc" text-anchor="middle">1. Kovariatenverschiebung</text>
+    <path d="M30,120 Q60,50 92,120" stroke="#00f3ff" stroke-width="1.8" fill="none"/>
+    <path d="M60,120 Q92,70 145,120" stroke="#e879f9" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+    <text x="92" y="138" class="ts" text-anchor="middle">P(X) variiert</text>
+    <text x="92" y="152" class="ts" text-anchor="middle">P(Y|X) bleibt stabil</text>
+
+    <!-- Cadre 2: Prior Shift -->
+    <rect x="182" y="20" width="155" height="140" rx="8" class="b-p"/>
+    <text x="260" y="42" class="tp" text-anchor="middle">2. Vorherige Schicht</text>
+    <rect x="200" y="70" width="45" height="50" class="b-c"/>
+    <rect x="275" y="95" width="45" height="25" class="b-p"/>
+    <text x="260" y="138" class="ts" text-anchor="middle">P(Y) variiert</text>
+    <text x="260" y="152" class="ts" text-anchor="middle">Anteil der Klassen</text>
+
+    <!-- Cadre 3: Concept Drift -->
+    <rect x="350" y="20" width="155" height="140" rx="8" class="b-a"/>
+    <text x="427" y="42" class="ta" text-anchor="middle">3. Konzeptdrift</text>
+    <line x1="370" y1="120" x2="480" y2="60" stroke="#00ffaa" stroke-width="2"/>
+    <line x1="370" y1="60" x2="480" y2="120" stroke="#ffaa00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="427" y="138" class="ts" text-anchor="middle">P(Y|X) ändert sich!</text>
+    <text x="427" y="152" class="ts" text-anchor="middle">Das zugrunde liegende Gesetz verändert sich</text>
+</svg>
+<figcaption>Schematische Darstellung der drei Seiten der Drift in der Produktion: Eingaben, Ziele oder zugrunde liegende Logik.</figcaption>
+</figure>
+
+<h3>1. Die drei Gesichter der statistischen Drift</h3>
+<p>Aus probabilistischer Sicht modelliert ein Modell die gemeinsame Verteilung <span class="math-tex" data-tex="P(X, Y) = P(X) \cdot P(Y \mid X)">P(X, Y) = P(X) \cdot P(Y \mid X)</span>. Drift gibt es in drei verschiedenen Formen:</p>
+<ul>
+    <li><strong>Kovariatenverschiebung</strong> : die Verteilung der Einträge <span class="math-tex" data-tex="P(X)">P(X)</span> Änderungen, sondern der kausale Zusammenhang mit der Ausgabe <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> bleibt unverändert. <em>Beispiel:</em> Ein Kreditvergabemodell, das auf Mitarbeiter in den Dreißigern ausgerichtet ist, erhält plötzlich einen Großteil der Anfragen von Studenten oder Rentnern.</li>
+    <li><strong>Vorherige Wahrscheinlichkeitsverschiebung</strong> : der apriorische Anteil der Klassen <span class="math-tex" data-tex="P(Y)">P(Y)</span> ändert sich während <span class="math-tex" data-tex="P(X \mid Y)">P(X \mid Y)</span> bleibt stabil. <em>Beispiel:</em> Während einer Cyber-Angriffswelle oder einer Wirtschaftskrise steigt die Rate betrügerischer Ereignisse plötzlich von 0,1 % auf 8 % des Gesamtverkehrs.</li>
+    <li><strong>Konzeptdrift</strong> : Das ist die heimtückischste Form. Die innige Beziehung <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> verändert sich selbst. Verhalten, das einst für einen legitimen Benutzer charakteristisch war, wird nun zu einem Mittel für Betrug.</li>
+</ul>
+
+<h3>2. Statistische Indikatoren für die Echtzeiterkennung</h3>
+<p>Um Abweichungen zu erkennen, bevor bei Benutzern Kettenfehler auftreten, verwenden Infrastrukturingenieure quantitative statistische Distanzmetriken:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)">\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)</div>
+    <span class="formula-note">Bevölkerungsstabilitätsindex (PSI), der die Referenzverteilung P mit der aktuellen Verteilung Q vergleicht</span>
+</div>
+
+<p>Die industrielle Interpretationsschwelle von <strong>Bevölkerungsstabilitätsindex (PSI)</strong> ist allgemein standardisiert:</p>
+<ul>
+    <li><span class="math-tex" data-tex="\text{PSI} < 0{,}1">\text{PSI} < 0{,}1</span> : distribution parfaitement stable, aucune dérive détectable.</li>
+    <li><span class="math-tex" data-tex="0{,}1 \le \text{PSI} \le 0{,}25">0{,}1 \le \text{PSI} \le 0{,}25</span> : dérive modérée, mise sous surveillance renforcée des prédictions.</li>
+    <li><span class="math-tex" data-tex="\text{PSI} > 0{,}25">\text{PSI} > 0{,}25</span> : dérive significative critique, réentraînement immédiat ou bascule sur modèle de secours.</li>
+</ul>
+
+<h3>3. Laufende Engineering- und Sanierungsstrategien</h3>
+<p>Angesichts einer sich ständig verändernden Welt kommen verschiedene technische Lösungen zum Einsatz:</p>
+<ul>
+    <li><strong>Schiebefenster</strong> : Anstatt fünf Jahre lang auf der gesamten Historie zu trainieren, wird das Modell regelmäßig auf dem neu trainiert <span class="math-tex" data-tex="N">N</span> letzte rollende Wochen.</li>
+    <li><strong>Schattenbereitstellung</strong> : Ein frisch umgeschultes Modell empfängt den Produktionsverkehr spiegelbildlich, ohne direkt zu handeln, sodass seine Entscheidungen in Echtzeit mit denen der stabilen Version verglichen werden können.</li>
+    <li><strong>Gewichtung nach Wichtigkeit</strong> : Balancieren Sie die Verlustfunktion neu, indem Sie jedes historische Beispiel mit dem Wahrscheinlichkeitsverhältnis multiplizieren <span class="math-tex" data-tex="P_{\text{prod}}(x) / P_{\text{train}}(x)">P_{\text{prod}}(x) / P_{\text{train}}(x)</span>.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-datashift">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // MLOPS_01</span>
+            <h3>SIMULATOR FÜR DATENVERSCHIEBUNG UND ECHTZEIT-PSI-ERKENNUNG</h3>
+        </div>
+        <span class="sim-status-pulse">PRODUKTIONSÜBERWACHUNG</span>
+    </div>
+    <p class="sim-desc">
+        Fügen Sie unterschiedliche Driftszenarien in Ihre Produktionsdaten ein und beobachten Sie die Divergenz zwischen der Trainingsverteilung (Train) und der tatsächlichen Verteilung (Prod). Achten Sie auf den Hinweis <strong>PSI</strong> (Bevölkerungsstabilitätsindex) und lösen MLOps-Behebungsmaßnahmen aus.
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>ART DER SIMULIERTEN DRIFT:</label>
+            <div class="sim-btn-group" id="ds-drift-type-btns">
+                <button class="sim-pill-btn active" data-drift="covariate">KOVARIATENVERSCHIEBUNG</button>
+                <button class="sim-pill-btn" data-drift="prior">VORHERIGE SCHICHT</button>
+                <button class="sim-pill-btn" data-drift="concept">DRIFT-KONZEPT</button>
+            </div>
+        </div>
+
+        <div class="sim-control-item">
+            <label>DRIFT-INTENSITÄT: <span id="ds-intensity-val" class="sim-val">45 %</span></label>
+            <input type="range" id="ds-intensity-slider" class="sim-slider" min="0" max="100" value="45" step="1">
+        </div>
+
+        <div class="sim-control-item sim-btn-cell">
+            <label>AIOPS-STEUERUNG:</label>
+            <div class="sim-btn-group">
+                <button id="ds-retrain-btn" class="sim-action-btn">Trainieren Sie das Modell neu</button>
+                <button id="ds-noise-btn" class="sim-action-btn">INJECT PROD-GERÄUSCHE</button>
+                <button id="ds-reset-btn" class="sim-action-btn">ZURÜCKSETZEN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="ds-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">PSI-INDEX</span>
+            <span id="ds-psi-val" class="sim-metric-val">0.28</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">DIAGNOSESTATUS</span>
+            <span id="ds-status-val" class="sim-metric-val">KRITISCHE ABWEICHUNG</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">Modellgenauigkeit (Genauigkeit)</span>
+            <span id="ds-acc-val" class="sim-metric-val">68.4 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">EMPFOHLENE AKTION</span>
+            <span id="ds-action-val" class="sim-metric-val">Umschulung erforderlich</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>Was Sie bei der Datenverschiebung beachten sollten</strong>
+    <span>Der Einsatz eines Modells ohne Driftüberwachung ist wie das Fliegen eines Flugzeugs ohne Höhenmesser. Die Produktionsinfrastruktur muss die Verteilungsentfernungen (PSI, Wasserstein) kontinuierlich überprüfen, um Modelle neu zu trainieren, bevor fehlerhafte Entscheidungen Auswirkungen auf die Benutzer haben.</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="ensemble_ga.html">← Zurück: 2.2 Maschinelles Lernen der alten Schule</a><a class="seo-pn-link" href="perceptron.html">Weiter: 2.4 Das Perzeptron →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Zurück zum Katalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="color:#6fc3d4;font-weight:700;">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

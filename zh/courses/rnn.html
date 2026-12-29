@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1 RNN和LSTM | IAOps (ZH)</title>
+    <meta name="description" content="经典网络 (MLP) 孤立地看待每个输入。然而，要理解一个句子，你必须记住前面的单词：在“猫睡觉”中，“睡觉”这个词只有因为我们读到“猫”才具有它的含义。这 循环网络（RNN） 解决这个问题。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/rnn.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/rnn.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/rnn.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/rnn.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/rnn.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/rnn.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/rnn.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/rnn.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/rnn.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/rnn.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.1 RNN和LSTM">
+    <meta property="og:description" content="经典网络 (MLP) 孤立地看待每个输入。然而，要理解一个句子，你必须记住前面的单词：在“猫睡觉”中，“睡觉”这个词只有因为我们读到“猫”才具有它的含义。这 循环网络（RNN） 解决这个问题。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=3.1%20RNN%E5%92%8CLSTM&tag=ZH%20%C2%B7%20CH%2003&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3.1 RNN和LSTM", "description": "经典网络 (MLP) 孤立地看待每个输入。然而，要理解一个句子，你必须记住前面的单词：在“猫睡觉”中，“睡觉”这个词只有因为我们读到“猫”才具有它的含义。这 循环网络（RNN） 解决这个问题。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/rnn.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>3.1 RNN和LSTM</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 03 · 第 3 章：顺序架构和表示</span>
+                <span><a href="../../?lang=zh#educational/rnn" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>3.1 RNN和LSTM</h1>
+            <h2>RNN：具有记忆的网络</h2><p>经典网络 (MLP) 孤立地看待每个输入。然而，要理解一个句子，你必须记住前面的单词：在“猫睡觉”中，“睡觉”这个词只有因为我们读到“猫”才具有它的含义。这 <strong>循环网络（RNN）</strong> 解决这个问题。</p><h3>想法：重读笔记本</h3><div class="edu-callout edu-c"><strong>类比</strong><span>你一边记着笔记本，一边逐字逐句地阅读句子。对于每个新单词，您都会阅读笔记本，思考它，然后更新它。这款笔记本名为<strong>隐藏状态</strong> h.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 228" role="img" aria-label="随着时间的推移，循环网络展开" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="30" y="70" width="60" height="40" rx="6" class="b-c"/><text x="60" y="95" class="tc" text-anchor="middle">h1</text><line x1="60" y1="160" x2="60" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="60" y="178" class="t" text-anchor="middle">这</text><line x1="60" y1="68" x2="60" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="60" y="20" class="tg" text-anchor="middle">y1</text><line x1="92" y1="90" x2="158" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="160" y="70" width="60" height="40" rx="6" class="b-c"/><text x="190" y="95" class="tc" text-anchor="middle">小时2</text><line x1="190" y1="160" x2="190" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="190" y="178" class="t" text-anchor="middle">猫</text><line x1="190" y1="68" x2="190" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="190" y="20" class="tg" text-anchor="middle">y2</text><line x1="222" y1="90" x2="288" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="290" y="70" width="60" height="40" rx="6" class="b-c"/><text x="320" y="95" class="tc" text-anchor="middle">小时3</text><line x1="320" y1="160" x2="320" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="320" y="178" class="t" text-anchor="middle">睡觉</text><line x1="320" y1="68" x2="320" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="320" y="20" class="tg" text-anchor="middle">y3</text><line x1="352" y1="90" x2="418" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="420" y="70" width="60" height="40" rx="6" class="b-c"/><text x="450" y="95" class="tc" text-anchor="middle">小时4</text><line x1="450" y1="160" x2="450" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="450" y="178" class="t" text-anchor="middle">.</text><line x1="450" y1="68" x2="450" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="450" y="20" class="tg" text-anchor="middle">y4</text><text x="255" y="210" class="ta" text-anchor="middle">h 记忆从一个单词传递到另一个单词（橙色箭头）</text></svg><figcaption>展开的 RNN：每个单词重复使用相同的块，状态 h 从左向右流动。</figcaption></figure><p>简化公式： <code>h<sub>t</sub> = tanh(W · [h<sub>t-1</sub>, x<sub>t</sub>] + b)</code>。当前状态取决于当前单词和先前状态。每个阶段的权重W相同。</p><h3>缺点：忘记</h3><p>为了学习，网络会及时追踪错误（反向传播）。在每一步，信号都会乘以一个通常小于 1 的数字：50 个字之后，它几乎为零。这是 <strong>渐逝梯度</strong> ：基本的 RNN 会忘记长句子的开头。</p><h3>解决方案：LSTM (1997)</h3><p>这 <strong>长短期记忆</strong> 增加了第二个记忆，细胞C，它像一条几乎无障碍的高速公路一样穿越时间。三个门（输出 0 到 1 之间的数字的小型网络）控制通过的内容：</p><ul><li><strong>遗忘之门</strong> : 我应该从记忆中删除什么？</li><li><strong>入口门</strong> ：我应该写哪些新信息？</li><li><strong>出口门</strong> : 我现在应该使用多少内存？</li></ul><figure class="edu-figure"><svg viewBox="0 0 520 226" role="img" aria-label="具有三扇门的 LSTM 单元图" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="26" class="tc" text-anchor="middle">LSTM 单元</text><rect x="60" y="38" width="400" height="156" rx="10" class="b-c"/><text x="260" y="56" class="ta" text-anchor="middle">C：长记忆（高速公路）</text><line x1="20" y1="74" x2="500" y2="74" class="l-a" marker-end="url(#ah-a)"/><rect x="88" y="112" width="84" height="44" rx="6" class="b-p"/><text x="130" y="132" class="tp" text-anchor="middle">监督</text><text x="130" y="148" class="ts" text-anchor="middle">擦除</text><line x1="130" y1="110" x2="130" y2="78" class="l-p" marker-end="url(#ah-p)"/><rect x="218" y="112" width="84" height="44" rx="6" class="b-p"/><text x="260" y="132" class="tp" text-anchor="middle">入口</text><text x="260" y="148" class="ts" text-anchor="middle">写作</text><line x1="260" y1="110" x2="260" y2="78" class="l-p" marker-end="url(#ah-p)"/><rect x="348" y="112" width="84" height="44" rx="6" class="b-p"/><text x="390" y="132" class="tp" text-anchor="middle">出口</text><text x="390" y="148" class="ts" text-anchor="middle">床</text><line x1="390" y1="110" x2="390" y2="78" class="l-p" marker-end="url(#ah-p)"/><line x1="20" y1="180" x2="56" y2="180" class="l-w" marker-end="url(#ah-w)"/><text x="20" y="206" class="ts" text-anchor="start">小时，x</text><line x1="464" y1="180" x2="500" y2="180" class="l-g" marker-end="url(#ah-g)"/><text x="500" y="206" class="ts" text-anchor="end">小时</text></svg><figcaption>LSTM：由三扇门保护的长记忆（顶部）。</figcaption></figure><p>打火机版本： <strong>格鲁乌</strong>，只使用两扇门。</p><h3>为什么我们继续前进</h3><ul><li><strong>顺序</strong> ：不可能在单词 9 之前计算单词 10，这会导致 GPU 的利用率很低（请参阅 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">CPU与GPU</a>).</li><li><strong>内存有限</strong> ：所有过去的事情都被压缩到一个向量 h 中。</li></ul><p>建筑学 <a href="transformer.html" class="edu-inline-link"transformer')">转换</a> 通过注意力解决这两个问题。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="training.html">← 上一课: 2.6 训练AI模型</a><a class="seo-pn-link" href="embedding.html">下一课: 3.2 嵌入（向量空间） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

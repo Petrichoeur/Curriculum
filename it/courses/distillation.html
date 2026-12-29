@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.4 Distillazione | IAOps (IT)</title>
+    <meta name="description" content="I modelli più grandi (vedi LLM ) sono molto efficienti ma lenti, costosi e consumano energia. Là distillazione consiste nell&#x27;addestrare un piccolo modello…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/distillation.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/distillation.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/distillation.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/distillation.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/distillation.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/distillation.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/distillation.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/distillation.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/distillation.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/distillation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.4 Distillazione">
+    <meta property="og:description" content="I modelli più grandi (vedi LLM ) sono molto efficienti ma lenti, costosi e consumano energia. Là distillazione consiste nell&#x27;addestrare un piccolo modello…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.4%20Distillazione&tag=IT%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.4 Distillazione", "description": "I modelli più grandi (vedi LLM ) sono molto efficienti ma lenti, costosi e consumano energia. Là distillazione consiste nell'addestrare un piccolo modello…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/distillation.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>4.4 Distillazione</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · Capitolo 4: Modelli linguistici di grandi dimensioni (LLM) e inferenza</span>
+                <span><a href="../../?lang=it#educational/distillation" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>4.4 Distillazione</h1>
+            <h2>Distillazione: trasmettere la conoscenza da un modello grande a uno piccolo</h2><p>I modelli più grandi (vedi <a href="llm.html" class="edu-inline-link"llm')">LLM</a>) sono molto efficienti ma lenti, costosi e consumano energia. Là <strong>distillazione</strong> consiste nell'addestrare un piccolo modello, il<em>pupilla</em>, per imitare un modello di grandi dimensioni, il <em>insegnante</em>, per ottenere quasi la stessa qualità ad una frazione del costo.</p><h3>L'analogia del professore</h3><div class="edu-callout edu-c"><strong>Analogia</strong><span>Un esperto impiega anni per padroneggiare il suo campo. Invece di far leggere allo studente l’intera biblioteca, l’esperto spiega direttamente gli elementi essenziali e il suo modo di ragionare. Lo studente impara molto più velocemente.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 185" role="img" aria-label="Schema della distillazione insegnante-studente" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="20" y="30" width="150" height="110" rx="10" class="b-p"/><text x="95" y="56" class="tp" text-anchor="middle">Insegnante</text><text x="95" y="76" class="ts" text-anchor="middle">Modello grande</text><text x="95" y="92" class="ts" text-anchor="middle">175 miliardi</text><text x="95" y="108" class="ts" text-anchor="middle">di parametri</text><text x="95" y="128" class="ts" text-anchor="middle">Lento e costoso</text><rect x="350" y="55" width="150" height="60" rx="10" class="b-g"/><text x="425" y="80" class="tg" text-anchor="middle">Pupilla</text><text x="425" y="98" class="ts" text-anchor="middle">Modello piccolo, 7 Md</text><line x1="172" y1="85" x2="346" y2="85" class="l-a" marker-end="url(#ah-a)"/><text x="260" y="72" class="ta" text-anchor="middle">risposte + probabilità</text><text x="260" y="108" class="ts" text-anchor="middle">("etichette morbide")</text><text x="260" y="170" class="ts" text-anchor="middle">Lo studente impara a imitare l'insegnante</text></svg><figcaption>L'insegnante genera risposte; lo studente si esercita a riprodurre i suoi risultati.</figcaption></figure><h3>Perché le probabilità sono più ricche delle risposte</h3><p>Con l’allenamento tradizionale la risposta corretta è “difficile”: 100% gatto, 0% il resto. Ma il professore dà una distribuzione: 70% gatto, 25% cane, 4% volpe. Questa informazione aggiuntiva è preziosa: indica che il gatto somiglia a un cane, più che a una volpe e anche più a un'auto. Geoffrey Hinton chiama questa “conoscenza oscura” (<em>conoscenza oscura</em>).</p><figure class="edu-figure"><svg viewBox="0 0 520 165" role="img" aria-label="Confronto tra etichette dure e morbide" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="130" y="18" class="tc" text-anchor="middle">Etichetta dura</text><text x="390" y="18" class="tp" text-anchor="middle">Etichetta morbida (Insegnante)</text><text x="10" y="51" class="t" text-anchor="start">gatto</text><rect x="70" y="36" width="150.0" height="20" rx="3" class="b-c"/><text x="226.0" y="51" class="ts" text-anchor="start">100 %</text><text x="270" y="51" class="t" text-anchor="start">gatto</text><rect x="330" y="36" width="126.0" height="20" rx="3" class="b-p"/><text x="462.0" y="51" class="ts" text-anchor="start">70 %</text><text x="10" y="85" class="t" text-anchor="start">cane</text><rect x="70" y="70" width="2" height="20" rx="3" class="b-c"/><text x="78" y="85" class="ts" text-anchor="start">0 %</text><text x="270" y="85" class="t" text-anchor="start">cane</text><rect x="330" y="70" width="45.0" height="20" rx="3" class="b-p"/><text x="381.0" y="85" class="ts" text-anchor="start">25 %</text><text x="10" y="119" class="t" text-anchor="start">volpe</text><rect x="70" y="104" width="2" height="20" rx="3" class="b-c"/><text x="78" y="119" class="ts" text-anchor="start">0 %</text><text x="270" y="119" class="t" text-anchor="start">volpe</text><rect x="330" y="104" width="7.2" height="20" rx="3" class="b-p"/><text x="343.2" y="119" class="ts" text-anchor="start">4 %</text><text x="130" y="150" class="ts" text-anchor="middle">"È un gatto. Punto. »</text><text x="390" y="150" class="ts" text-anchor="middle">“Per lo più gatto, un cagnolino”</text></svg><figcaption>Le etichette morbide trasmettono somiglianze tra le classi.</figcaption></figure><h3>Il ruolo della temperatura</h3><p>“Ammolliamo” le probabilità dell’insegnante con una temperatura elevata, in modo che i piccoli valori (25%, 4%) diventino sufficientemente visibili affinché lo studente possa apprenderli. La sua perdita unisce quindi due obiettivi: imitare il professore e restare fedele alle risposte vere.</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})">\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})</div>
+    <span class="formula-note">Funzione di perdita combinata: distillazione di soft knowledge (KD) ed etichette reali (CE)</span>
+</div><h3>Varianti per LLM</h3><ul><li><strong>Distillazione dei logit</strong> : lo studente copia le probabilità dall'insegnante (caso precedente).</li><li><strong>Distillazione dei dati</strong> : l'insegnante scrive migliaia di risposte e spiegazioni e lo studente viene formato su di esse come su un set di dati. Questo è il metodo più comune oggi.</li><li><strong>Distillato di ragionamento</strong> : lo studente impara a riprodurre i passi di pensiero dell’insegnante.</li></ul><h3>Perché è importante</h3><ul><li><strong>Costo</strong> : un modello da 10 a 50 volte più piccolo costa molto meno da gestire.</li><li><strong>Velocità</strong> : risposta più rapida, a volte direttamente al telefono o al laptop.</li><li><strong>Energia</strong> : meno calcoli, quindi meno CO2 (vedi <a href="GreenAI.html" class="edu-inline-link"GreenAI')">Intelligenza artificiale ed ecodesign</a>).</li><li><strong>Riservatezza</strong> : un modello di piccole dimensioni può essere eseguito localmente, senza inviare i propri dati.</li></ul><h3>I limiti</h3><ul><li>Lo studente generalmente non supera l'insegnante: ne eredita anche gli errori e i pregiudizi.</li><li>Perde capacità in compiti rari o molto complessi.</li><li>Bisogna prima avere un modello di grandi dimensioni, la cui formazione ha già avuto il suo costo.</li></ul><p>La distillazione è uno degli elementi costitutivi dell'intelligenza artificiale frugale, insieme alla quantificazione e alla potatura.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="inference_servers.html">← Prec.: 4.3 Inferenza, server e batching continuo</a><a class="seo-pn-link" href="illusion_conscience.html">Succ.: 4.5 Illusione della coscienza (LLM) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

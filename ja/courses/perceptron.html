@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 パーセプトロン | IAOps (JA)</title>
+    <meta name="description" content="コーネル航空研究所のアメリカの心理学者で数学者のフランク・ローゼンブラットによって発明されました。 パーセプトロン すべての人工ニューラル ネットワークの歴史的な祖先です。元々は電気機械物理マシン (Mark I パーセプトロン) として設計されたもので、バイナリ線形分類器の基本モデルを構成します。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/perceptron.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/perceptron.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/perceptron.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/perceptron.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/perceptron.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/perceptron.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/perceptron.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/perceptron.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/perceptron.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/perceptron.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.4 パーセプトロン">
+    <meta property="og:description" content="コーネル航空研究所のアメリカの心理学者で数学者のフランク・ローゼンブラットによって発明されました。 パーセプトロン すべての人工ニューラル ネットワークの歴史的な祖先です。元々は電気機械物理マシン (Mark I パーセプトロン) として設計されたもので、バイナリ線形分類器の基本モデルを構成します。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.4%20%E3%83%91%E3%83%BC%E3%82%BB%E3%83%97%E3%83%88%E3%83%AD%E3%83%B3&tag=JA%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.4 パーセプトロン", "description": "コーネル航空研究所のアメリカの心理学者で数学者のフランク・ローゼンブラットによって発明されました。 パーセプトロン すべての人工ニューラル ネットワークの歴史的な祖先です。元々は電気機械物理マシン (Mark I パーセプトロン) として設計されたもので、バイナリ線形分類器の基本モデルを構成します。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/perceptron.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>2.4 パーセプトロン</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章: 機械学習の基礎</span>
+                <span><a href="../../?lang=ja#educational/perceptron" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>2.4 パーセプトロン</h1>
+            <h2>パーセプトロン (1957): 最初の人工ニューロン</h2>
+<p>コーネル航空研究所のアメリカの心理学者で数学者のフランク・ローゼンブラットによって発明されました。 <strong>パーセプトロン</strong> すべての人工ニューラル ネットワークの歴史的な祖先です。元々は電気機械物理マシン (Mark I パーセプトロン) として設計されたもので、バイナリ線形分類器の基本モデルを構成します。</p>
+
+<div class="edu-callout edu-c">
+    <strong>入学審査委員会の例え</strong>
+    <span>いくつかの数値スコアに基づいて受験者を評価する試験委員会を想像してください。 <span class="math-tex" data-tex="x_1, x_2, \dots, x_d">x_1, x_2, \dots, x_d</span>。各陪審員は、各被験者に異なる重要度係数 (シナプスの重み) を割り当てます。 <span class="math-tex" data-tex="w_i">w_i</span>）。陪審は全体の加重平均を計算し、それを厳格な入場閾値と比較します。 <span class="math-tex" data-tex="b">b</span>。合計がしきい値を超えた場合、候補者は許可されます (<span class="math-tex" data-tex="+1">+1</span>)、そうでない場合は拒否されます(<span class="math-tex" data-tex="0">0</span> または <span class="math-tex" data-tex="-1">-1</span>).</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="パーセプトロンの数学的アーキテクチャ" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="perc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Entrées x_i -->
+    <circle cx="50" cy="45" r="15" class="b-c"/>
+    <text x="50" y="49" class="tc" text-anchor="middle">×₁</text>
+    <circle cx="50" cy="90" r="15" class="b-c"/>
+    <text x="50" y="94" class="tc" text-anchor="middle">×₂</text>
+    <circle cx="50" cy="135" r="15" class="b-c"/>
+    <text x="50" y="139" class="tc" text-anchor="middle">x_d</text>
+
+    <!-- Connexions pondérées w_i -->
+    <line x1="65" y1="45" x2="190" y2="85" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="55" class="ts" text-anchor="middle">w₁</text>
+    <line x1="65" y1="90" x2="190" y2="90" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="80" class="ts" text-anchor="middle">w₂</text>
+    <line x1="65" y1="135" x2="190" y2="95" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="125" class="ts" text-anchor="middle">w_d</text>
+
+    <!-- Nœud Sommateur -->
+    <circle cx="210" cy="90" r="22" class="b-p"/>
+    <text x="210" y="85" class="tp" text-anchor="middle">∑</text>
+    <text x="210" y="103" class="ts" text-anchor="middle">+b</text>
+
+    <!-- Connexion vers Fonction d'activation -->
+    <line x1="232" y1="90" x2="280" y2="90" class="l-p" marker-end="url(#perc-arr)"/>
+    <text x="256" y="80" class="ts" text-anchor="middle">z</text>
+
+    <!-- Boîte Fonction d'activation -->
+    <rect x="290" y="65" width="65" height="50" rx="6" class="b-g"/>
+    <path d="M300,105 L322,105 L322,75 L345,75" stroke="#00ffaa" stroke-width="2" fill="none"/>
+
+    <!-- Sortie y_chapeau -->
+    <line x1="355" y1="90" x2="440" y2="90" class="l-g" marker-end="url(#perc-arr)"/>
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="125" class="ts" text-anchor="middle">クラス</text>
+</svg>
+<figcaption>パーセプトロンの概要図: 入力の加重和、バイアスの追加、および活性化しきい値の通過。</figcaption>
+</figure>
+
+<h3>1. 厳密な数学的定式化</h3>
+<p>人工ニューロンによって実行される計算は、次の 2 つの連続した段階で実行されます。</p>
+<ol>
+    <li>シナプス重みで重み付けされた入力の線形結合の計算。これにスカラー バイアス項が追加されます。 <span class="math-tex" data-tex="b">b</span> :
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b">z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b</div>
+            <span class="formula-note">重みと入力の間のスカラー積から得られるシナプス後電位 z</span>
+        </div>
+    </li>
+    <li>ステップ伝達関数 (ヘビサイド関数) の適用:
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}">\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}</div>
+            <span class="formula-note">Activation de Heaviside produisant une prédiction catégorielle binaire</span>
+        </div>
+    </li>
+</ol>
+
+<h3>2. 幾何学的解釈: 分離超平面</h3>
+<p>幾何学的には、方程式は <span class="math-tex" data-tex="\mathbf{w}^\top \mathbf{x} + b = 0">\mathbf{w}^\top \mathbf{x} + b = 0</span> 線形の決定境界 (2D の直線、3D の平面、または次元の超平面) を定義します。 <span class="math-tex" data-tex="d">d</span>）。重みベクトル <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> はこの境界に直交し、明確に分類された空間領域を直接指します。</p>
+
+<h3>3. ローゼンブラットの学習アルゴリズム</h3>
+<p>パーセプトロンは、観測ごとに重みを段階的に調整することで学習します。 <span class="math-tex" data-tex="(\mathbf{x}_k, y_k)">(\mathbf{x}_k, y_k)</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})">\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})</div>
+    <span class="formula-note">学習率 η ∈ ]0, 1] によるパーセプトロン更新ルール</span>
+</div>
+
+<ul>
+    <li>予測が正しければ(<span class="math-tex" data-tex="\hat{y} = y">\hat{y} = y</span>)、エラー <span class="math-tex" data-tex="y - \hat{y} = 0">y - \hat{y} = 0</span> : 重みは変更されません。</li>
+    <li>モデルが予測する場合 <span class="math-tex" data-tex="0">0</span> の代わりに <span class="math-tex" data-tex="1">1</span>、ベクトル <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> を加えて回転します <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span> 超平面を省略された点に近づけます。</li>
+    <li>モデルが予測する場合 <span class="math-tex" data-tex="1">1</span> の代わりに <span class="math-tex" data-tex="0">0</span>、ベクトル <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> 反対方向に旋回して回避する <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span>.</li>
+</ul>
+
+<p><strong>ノビコフの収束定理 (1962):</strong> トレーニング データが厳密に線形分離可能である場合、アルゴリズムは有限のステップ数でエラーなく境界に収束することが保証されます。</p>
+
+<h3>4. 歴史的限界: XOR の不可能性 (1969 年)</h3>
+<p>1969 年、マービン ミンスキーとシーモア パパートは有名な著作を出版しました。 <em>認識しましょう</em>この研究では、単一のニューロンが構造的に論理関数を学習することができないことを数学的に証明しています。 <strong>排他的論理和 (XOR)</strong>。反対のクラスの点は斜めに配置されているため、連続した線でそれらを分離することはできません。このデモンストレーションは、多層ネットワークの出現まで、AI 研究資金の最初の大幅な凍結 (最初の「AI 冬」) につながりました。</p>
+
+
+<div class="edu-callout edu-g">
+    <strong>パーセプトロンについて覚えておくべきこと</strong>
+    <span>基本ニューロンは、単純な重み付き合計を計算し、その後にしきい値を計算します。エレガントで高速であるとしても、その厳密な直線性により、データが線で分離できなくなるとすぐに失敗します。この障壁を克服するには、非線形性を備えた多層ネットワーク (MLP) 内に複数のニューロンをスタックすることが不可欠です。</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="DataShift.html">← 前へ: 2.3 データシフト</a><a class="seo-pn-link" href="mlp.html">次へ: 2.5 多層パーセプトロン (深層学習) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

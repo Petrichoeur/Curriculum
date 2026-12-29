@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.1 法学硕士 | IAOps (ZH)</title>
+    <meta name="description" content="一个 大语言模型 （法学硕士）是 转换 巨人，受过大量文本训练。他唯一的任务： 预测下一段文本 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/llm.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.1 法学硕士">
+    <meta property="og:description" content="一个 大语言模型 （法学硕士）是 转换 巨人，受过大量文本训练。他唯一的任务： 预测下一段文本 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.1%20%E6%B3%95%E5%AD%A6%E7%A1%95%E5%A3%AB&tag=ZH%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.1 法学硕士", "description": "一个 大语言模型 （法学硕士）是 转换 巨人，受过大量文本训练。他唯一的任务： 预测下一段文本 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/llm.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>4.1 法学硕士</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章：大型语言模型 (LLM) 和推理</span>
+                <span><a href="../../?lang=zh#educational/llm" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>4.1 法学硕士</h1>
+            <h2>法学硕士：预测下一个单词的大型模型</h2><p>一个 <strong>大语言模型</strong> （法学硕士）是 <a href="transformer.html" class="edu-inline-link"transformer')">转换</a> 巨人，受过大量文本训练。他唯一的任务： <strong>预测下一段文本</strong>.</p><h3>一句话的旅程</h3><ol><li><strong>代币化</strong> ：文本被切成碎片（标记），通常是音节或单词片段。</li><li><strong>嵌入</strong> ：每个标记变成一个向量（参见 <a href="embedding.html" class="edu-inline-link"embedding')">嵌入</a>).</li><li><strong>转换</strong> ：向量跨越数十个注意力块。</li><li><strong>出口</strong> ：模型给出了词汇表中每个可能标记的概率（50,000 到 200,000 个选项）。</li></ol><figure class="edu-figure"><svg viewBox="0 0 520 120" role="img" aria-label="法学硕士的流程，从文本到概率" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="6" y="40" width="92" height="40" rx="6" class="b-c"/><text x="52" y="65" class="tc" text-anchor="middle">文本</text><line x1="99" y1="60" x2="110" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="110" y="40" width="92" height="40" rx="6" class="b-c"/><text x="156" y="65" class="tc" text-anchor="middle">代币</text><line x1="203" y1="60" x2="214" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="214" y="40" width="92" height="40" rx="6" class="b-c"/><text x="260" y="65" class="tc" text-anchor="middle">嵌入</text><line x1="307" y1="60" x2="318" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="318" y="40" width="92" height="40" rx="6" class="b-p"/><text x="364" y="65" class="tp" text-anchor="middle">转换</text><line x1="411" y1="60" x2="422" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="422" y="40" width="92" height="40" rx="6" class="b-g"/><text x="468" y="65" class="tg" text-anchor="middle">探头</text><text x="52" y="100" class="ts" text-anchor="middle">“猫”</text><text x="156" y="100" class="ts" text-anchor="middle">[那个][猫]</text><text x="260" y="100" class="ts" text-anchor="middle">向量</text><text x="364" y="100" class="ts" text-anchor="middle">N 块</text><text x="468" y="100" class="ts" text-anchor="middle">下一个词？</text></svg><figcaption>从纯文本到预测下一个标记。</figcaption></figure><h3>模型实际产生什么</h3><p>该模型不会“选择”答案：它计算 <strong>概率分布</strong>。我们绘制一个标记（很可能是加权绘制），将其添加到文本中，然后重新开始。</p><figure class="edu-figure"><svg viewBox="0 0 520 190" role="img" aria-label="下一个单词的概率分布" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">那只猫...</text><text x="20" y="49" class="t" text-anchor="start">睡觉</text><rect x="110" y="34" width="322" height="20" rx="3" class="b-g"/><text x="440" y="49" class="ts" text-anchor="start">46 %</text><text x="20" y="79" class="t" text-anchor="start">吃过</text><rect x="110" y="64" width="154" height="20" rx="3" class="b-g"/><text x="272" y="79" class="ts" text-anchor="start">22 %</text><text x="20" y="109" class="t" text-anchor="start">咕噜声</text><rect x="110" y="94" width="98" height="20" rx="3" class="b-g"/><text x="216" y="109" class="ts" text-anchor="start">14 %</text><text x="20" y="139" class="t" text-anchor="start">短的</text><rect x="110" y="124" width="56" height="20" rx="3" class="b-g"/><text x="174" y="139" class="ts" text-anchor="start">8 %</text><text x="20" y="169" class="t" text-anchor="start">被盗</text><rect x="110" y="154" width="7" height="20" rx="3" class="b-g"/><text x="125" y="169" class="ts" text-anchor="start">1 %</text></svg><figcaption>在“猫”之后，模型为每个可能的序列分配一个概率。</figcaption></figure><p>参数 <strong>温度</strong> 规范风险承担：低 = 始终是最可能的词（可预测），高 = 更多样化的抽签（有创意，但错误更多）。</p><h3>LLM 的培训方式</h3><figure class="edu-figure"><svg viewBox="0 0 520 140" role="img" aria-label="LLM的三个培训阶段" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="6" y="20" width="160" height="100" rx="6" class="b-c"/><text x="86" y="44" class="tc" text-anchor="middle">1. 锻炼前</text><text x="86" y="66" class="ts" text-anchor="middle">读了很大一部分</text><text x="86" y="82" class="ts" text-anchor="middle">网络的预测</text><text x="86" y="98" class="ts" text-anchor="middle">下一个词</text><line x1="168" y1="70" x2="180" y2="70" class="l-w" marker-end="url(#ah-w)"/><rect x="180" y="20" width="160" height="100" rx="6" class="b-p"/><text x="260" y="44" class="tp" text-anchor="middle">2. 微调</text><text x="260" y="66" class="ts" text-anchor="middle">学会跟随</text><text x="260" y="82" class="ts" text-anchor="middle">说明与</text><text x="260" y="98" class="ts" text-anchor="middle">人类的例子</text><line x1="342" y1="70" x2="354" y2="70" class="l-w" marker-end="url(#ah-w)"/><rect x="354" y="20" width="160" height="100" rx="6" class="b-g"/><text x="434" y="44" class="tg" text-anchor="middle">3. 对齐</text><text x="434" y="66" class="ts" text-anchor="middle">更喜欢答案</text><text x="434" y="82" class="ts" text-anchor="middle">被认为有用且安全</text><text x="434" y="98" class="ts" text-anchor="middle">由人类</text></svg><figcaption>三步：学习语言、学习服从、学习取悦。</figcaption></figure><p>学习阶段 1 很简单：我们隐藏句子的最后一个单词，模型猜测它，我们测量误差，我们通过反向传播调整权重。这在数千个 GPU 上重复了数万亿次（参见 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">CPU与GPU</a> 和 <a href="GreenAI.html" class="edu-inline-link"GreenAI')">人工智能和生态设计</a> 用于能源成本）。</p><h3>为什么它看起来很聪明</h3><p>要正确预测任何文本中的下一个单词，您必须隐式建模语法、事实、逻辑、风格。翻译、总结或编码等能力是从这项单一任务中大规模产生的。</p><h3>需要了解的限制</h3><ul><li><strong>幻觉</strong> ：模型产生的是看似合理的东西，而不是经过验证的东西。</li><li><strong>上下文窗口</strong> ：它一次只能“看到”有限数量的文本。</li><li><strong>没有自己的记忆</strong> ：每次对话都从头开始（参见 <a href="illusion_conscience.html" class="edu-inline-link"illusion_conscience')">意识幻觉</a>).</li><li><strong>固定知识</strong> 在培训结束日期。</li></ul><p>为了获得更轻的模型，我们使用 <a href="distillation.html" class="edu-inline-link"distillation')">蒸馏</a>.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="transformer.html">← 上一课: 3.3 架构改造</a><a class="seo-pn-link" href="kv_cache.html">下一课: 4.2 KV缓存 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

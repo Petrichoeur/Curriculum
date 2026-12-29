@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1 LLM routers | IAOps (EN)</title>
+    <meta name="description" content="Calling a giant model of several hundred billion parameters to respond “Hello” or extracting a date from an email is like taking a dump truck to fetch…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/llm_router.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_router.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_router.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_router.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_router.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_router.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_router.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_router.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_router.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_router.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.1 LLM routers">
+    <meta property="og:description" content="Calling a giant model of several hundred billion parameters to respond “Hello” or extracting a date from an email is like taking a dump truck to fetch…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.1%20LLM%20routers&tag=EN%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.1 LLM routers", "description": "Calling a giant model of several hundred billion parameters to respond “Hello” or extracting a date from an email is like taking a dump truck to fetch…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/llm_router.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>5.1 LLM routers</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · Chapter 5: Advanced Systems, Agents &amp; New Frontiers</span>
+                <span><a href="../../?lang=en#educational/llm_router" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>5.1 LLM routers</h1>
+            <h2>LLM routers: the right model for the right task</h2><p>Calling a giant model of several hundred billion parameters to respond “Hello” or extracting a date from an email is like taking a dump truck to fetch bread: it’s slow, expensive and energy-intensive. Conversely, a very small model will fail on a complex reasoning problem. This is where the <strong>LLM router</strong>.</p><h3>The principle: a switcher upstream</h3><div class="edu-callout edu-c"><strong>Analogy</strong><span>Like the emergency doctor: he assesses the request in one second to direct the mild case towards rapid care, and the critical case towards the equipped specialist.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 200" role="img" aria-label="Diagram of an LLM router directing the request to the appropriate model" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="74" width="96" height="52" rx="6" class="b-c"/><text x="56" y="96" class="tc" text-anchor="middle">Prompt</text><text x="56" y="114" class="ts" text-anchor="middle">user</text><line x1="106" y1="100" x2="134" y2="100" class="l-w" marker-end="url(#ah-w)"/><rect x="136" y="58" width="128" height="84" rx="8" class="b-a"/><text x="200" y="82" class="ta" text-anchor="middle">LLM Router</text><text x="200" y="102" class="ts" text-anchor="middle">Intention, cost,</text><text x="200" y="118" class="ts" text-anchor="middle">difficulty</text><line x1="266" y1="100" x2="300" y2="38" class="l-g" marker-end="url(#ah-g)"/><rect x="302" y="14" width="210" height="48" rx="6" class="b-g"/><text x="407" y="34" class="tg" text-anchor="middle">Small, quick model</text><text x="407" y="52" class="ts" text-anchor="middle">Greetings, sorting, summary</text><line x1="266" y1="100" x2="300" y2="100" class="l-c" marker-end="url(#ah-c)"/><rect x="302" y="76" width="210" height="48" rx="6" class="b-c"/><text x="407" y="96" class="tc" text-anchor="middle">Specialized model</text><text x="407" y="114" class="ts" text-anchor="middle">Code, SQL, JSON extraction</text><line x1="266" y1="100" x2="300" y2="162" class="l-p" marker-end="url(#ah-p)"/><rect x="302" y="138" width="210" height="48" rx="6" class="b-p"/><text x="407" y="158" class="tp" text-anchor="middle">Reasoning Model</text><text x="407" y="176" class="ts" text-anchor="middle">Math, complex architecture</text></svg><figcaption>The router examines the request and dynamically chooses which model to call.</figcaption></figure><h3>How does the router make its decision?</h3><p>The router should be almost instantaneous and very inexpensive. Several approaches exist:</p><ul><li><strong>Classifier on embeddings</strong> : the prompt is transformed into a vector (see <a href="embedding.html" class="edu-inline-link"embedding')">Embeddings</a>), then a tiny network predicts a difficulty score or detects the category (code, discussion, math).</li><li><strong>Small judge model</strong> : a compact model (for example 1 billion parameters) evaluates in a few milliseconds whether the question requires a heavy model.</li><li><strong>System rules and metrics</strong> : routing according to prompt length, server availability, remaining budget or target latency (gateways like OpenRouter).</li><li><strong>Waterfall (fallback)</strong> : we first question the small model; if its confidence is too low or if its code does not compile, we escalate to the big model.</li></ul><h3>Why use a router?</h3><table class="edu-table"><thead><tr><th>Criteria</th><th>Large model alone</th><th>With LLM Router</th></tr></thead><tbody><tr><td>Financial cost</td><td>High on all queries</td><td>Reduced by 50% to 85% (the majority of queries are simple)</td></tr><tr><td>Response time</td><td>Slow even for “Hello”</td><td>Ultra-fast on common tasks</td></tr><tr><td>Reliability (SLA)</td><td>Breakdown if supplier falls</td><td>Automatic switch to a backup model</td></tr><tr><td>Carbon footprint</td><td>Maximum</td><td>Energy sobriety (see <a href="GreenAI.html" class="edu-inline-link"GreenAI')">AI and eco-design</a>)</td></tr></tbody></table><h3>Be careful not to confuse: External router vs MoE</h3><p>We encounter the word “router” on two different scales:</p><ul><li><strong>The LLM router (system)</strong> : chooses <em>what complete model</em> receives the entire request.</li><li><strong>The internal router of a MoE (Mixture-of-Experts) model</strong> : located <em>inside</em> from a single model, it directs each token, layer by layer, towards 2 or 4 “expert” sub-networks among dozens (which allows us to have a model of 30 billion parameters which only activates 3 billion per token).</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="illusion_conscience.html">← Prev: 4.5 Illusion of consciousness (LLM)</a><a class="seo-pn-link" href="agentic.html">Next: 5.2 Agentic AI and tools →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

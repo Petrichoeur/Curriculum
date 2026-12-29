@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.3 架构改造 | IAOps (ZH)</title>
+    <meta name="description" content="Transformer 由 Google 于 2017 年发布（“Attention Is All You Need”），它是 ChatGPT、Gemini、Claude 和几乎所有当前 AI 的基本构建块。其中心思想：取代RNN的顺序记忆（参见 RNN 和 LSTM ）由 注意力 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/transformer.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/transformer.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/transformer.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/transformer.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/transformer.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/transformer.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/transformer.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/transformer.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/transformer.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/transformer.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.3 架构改造">
+    <meta property="og:description" content="Transformer 由 Google 于 2017 年发布（“Attention Is All You Need”），它是 ChatGPT、Gemini、Claude 和几乎所有当前 AI 的基本构建块。其中心思想：取代RNN的顺序记忆（参见 RNN 和 LSTM ）由 注意力 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=3.3%20%E6%9E%B6%E6%9E%84%E6%94%B9%E9%80%A0&tag=ZH%20%C2%B7%20CH%2003&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3.3 架构改造", "description": "Transformer 由 Google 于 2017 年发布（“Attention Is All You Need”），它是 ChatGPT、Gemini、Claude 和几乎所有当前 AI 的基本构建块。其中心思想：取代RNN的顺序记忆（参见 RNN 和 LSTM ）由 注意力 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/transformer.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>3.3 架构改造</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 03 · 第 3 章：顺序架构和表示</span>
+                <span><a href="../../?lang=zh#educational/transformer" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>3.3 架构改造</h1>
+            <h2>改造架构</h2><p>Transformer 由 Google 于 2017 年发布（“Attention Is All You Need”），它是 ChatGPT、Gemini、Claude 和几乎所有当前 AI 的基本构建块。其中心思想：取代RNN的顺序记忆（参见 <a href="rnn.html" class="edu-inline-link"rnn')">RNN 和 LSTM</a>）由<strong>注意力</strong>.</p><h3>原则：同时观看所有内容</h3><div class="edu-callout edu-c"><strong>类比</strong><span>RNN 逐字逐句地阅读一本书，并且永远不会回头。 Transformer 前面有所有文本，并且对于每个单词，都会突出显示有助于其理解的其他单词。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 190" role="img" aria-label="注意力机制：“她”这个词看着“老鼠”" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="120" width="52" height="28" rx="4" class="b-c"/><text x="34" y="139" class="t" text-anchor="middle">这</text><rect x="72" y="120" width="52" height="28" rx="4" class="b-c"/><text x="98" y="139" class="t" text-anchor="middle">猫</text><rect x="136" y="120" width="52" height="28" rx="4" class="b-c"/><text x="162" y="139" class="t" text-anchor="middle">有</text><rect x="200" y="120" width="52" height="28" rx="4" class="b-c"/><text x="226" y="139" class="t" text-anchor="middle">吃过</text><rect x="264" y="120" width="52" height="28" rx="4" class="b-c"/><text x="290" y="139" class="t" text-anchor="middle">那里</text><rect x="328" y="120" width="52" height="28" rx="4" class="b-c"/><text x="354" y="139" class="t" text-anchor="middle">老鼠</text><rect x="392" y="120" width="52" height="28" rx="4" class="b-c"/><text x="418" y="139" class="t" text-anchor="middle">因为</text><rect x="456" y="120" width="52" height="28" rx="4" class="b-c"/><text x="482" y="139" class="t" text-anchor="middle">她</text><path d="M482 118 C482 40 354 40 354 116" class="l-g" fill="none" marker-end="url(#ah-g)" stroke-width="3.5"/><path d="M482 118 C482 12 98 12 98 116" class="l-a" fill="none" marker-end="url(#ah-a)" stroke-dasharray="4 4"/><text x="382" y="70" class="tg" text-anchor="middle">强的</text><text x="226" y="24" class="ta" text-anchor="middle">虚弱的</text><text x="260" y="176" class="ts" text-anchor="middle">“她”看着所有的单词，专注于“老鼠”</text></svg><figcaption>注意：每个单词都会权衡句子中所有其他单词的重要性。</figcaption></figure><h3>工作原理：问题、关键、价值</h3><p>每个词（声音 <a href="embedding.html" class="edu-inline-link"embedding')">嵌入</a>) 产生三个向量：</p><ul><li><strong>问（查询）</strong> ：“我在寻找什么？”</li><li><strong>K（键）</strong> ：“我的标签是什么？”</li><li><strong>V（值）</strong> ：“这是我的内容”</li></ul><p>我们将单字问题与所有其他问题的关键进行比较：高分意味着“你与我相关”。通过 softmax 标准化的分数用于计算值的加权平均值。</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V">\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V</div>
+    <span class="formula-note">缩放点积注意力</span>
+</div><p>Transformer 通过几个方法来做到这一点 <strong>头</strong> 并行：一个人可以遵循语法，另一个人可以遵循引用（“她”=老鼠），另一个人可以遵循动词的主语。</p><h3>其他成分</h3><ul><li><strong>位置编码</strong> ：当所有内容都是并行阅读时，每个单词都会添加有关其在句子中位置的信息。如果没有这个，“狗咬人”和“人咬狗”就会是一样的。</li><li><strong>前馈</strong> ：在注意力之后将一个小的 MLP 应用于每个单词（请参阅 MLP 课程）。</li><li><strong>剩余连接和标准化</strong> ：稳定数十个堆叠层训练的快捷方式。</li></ul><figure class="edu-figure"><svg viewBox="0 0 440 430" role="img" aria-label="Transformer 块的架构" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="100" y="20" width="240" height="30" rx="6" class="b-g"/><text x="220" y="40" class="tg" text-anchor="middle">下一个单词的概率</text><line x1="220" y1="76" x2="220" y2="52" class="l-g" marker-end="url(#ah-g)"/><rect x="130" y="76" width="180" height="28" rx="6" class="b-w"/><text x="220" y="95" class="t" text-anchor="middle">线性+Softmax</text><line x1="220" y1="124" x2="220" y2="106" class="l-w" marker-end="url(#ah-w)"/><rect x="100" y="124" width="240" height="190" rx="10" class="b-c" stroke-dasharray="5 4"/><text x="220" y="142" class="tc" text-anchor="middle">块变换 (× N)</text><rect x="120" y="152" width="200" height="40" rx="6" class="b-p"/><text x="220" y="177" class="tp" text-anchor="middle">多头自注意力</text><rect x="120" y="202" width="200" height="22" rx="6" class="b-w"/><text x="220" y="218" class="ts" text-anchor="middle">添加和规范</text><rect x="120" y="234" width="200" height="34" rx="6" class="b-a"/><text x="220" y="256" class="ta" text-anchor="middle">前馈网络</text><rect x="120" y="278" width="200" height="22" rx="6" class="b-w"/><text x="220" y="294" class="ts" text-anchor="middle">添加和规范</text><line x1="220" y1="334" x2="220" y2="316" class="l-c" marker-end="url(#ah-c)"/><rect x="120" y="336" width="200" height="26" rx="6" class="b-c"/><text x="220" y="354" class="tc" text-anchor="middle">嵌入+位置</text><line x1="220" y1="392" x2="220" y2="364" class="l-c" marker-end="url(#ah-c)"/><text x="220" y="408" class="t" text-anchor="middle">猫正在睡觉</text><path d="M110 150 L90 150 L90 212 L110 212" class="l-w" fill="none" stroke-dasharray="3 3"/><text x="46" y="176" class="ts" text-anchor="middle">捷径</text><text x="46" y="190" class="ts" text-anchor="middle">残差</text></svg><figcaption>一个 Transformer 块，堆叠 N 次（从 12 到超过 100 个，具体取决于型号）。</figcaption></figure><h3>因果面具：不要作弊</h3><p>生成文本，每个单词只有看单词的权限 <em>以前的</em> ：我们隐藏未来。这就是使自回归生成成为可能的原因（参见 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a>).</p><h3>为什么他改变了一切</h3><table class="edu-table"><thead><tr><th></th><th>循环神经网络/LSTM</th><th>转换</th></tr></thead><tbody><tr><td>治疗</td><td>顺序</td><td>平行线</td></tr><tr><td>记忆</td><td>单个压缩向量</td><td>直接访问所有单词</td></tr><tr><td>在 GPU 上</td><td>开发不当</td><td>理想（参见 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">CPU与GPU</a>)</td></tr><tr><td>成本</td><td>与长度成线性关系</td><td>与长度的二次方</td></tr></tbody></table><p>缺点：将每个单词与所有其他单词进行比较的成本为 N×N。文本长度加倍会使计算量增加四倍，因此存在“上下文窗口”限制。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="embedding.html">← 上一课: 3.2 嵌入（向量空间）</a><a class="seo-pn-link" href="llm.html">下一课: 4.1 法学硕士 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

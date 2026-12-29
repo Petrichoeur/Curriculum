@@ -1,0 +1,200 @@
+# IAOps.fr — Florian Bobo (Tech Lead IA & MLOps)
+
+> Technical portal focused on first-principles AI, MLOps, LLM inference optimization, CPU/GPU architecture, and local agentic systems. Available in 8 languages (FR, EN, ES, DE, ZH, JA, IT, PT).
+
+## Core Tools & Benchmarks
+- [Digital Twin + GraphRAG Chat](https://www.iaops.fr/#digital-twin): Real-time GraphRAG (69 nodes, 88 edges) + live IAOps telemetry (TTFT, decode tok/s, mWh estimate).
+- [LLM Sizing, Roofline & FinOps Calculator](https://www.iaops.fr/#llm-calculator): Shareable VRAM (weights + GQA KV-cache), log-log Roofline chart, and Cloud vs On-Prem break-even.
+- [MoE On Premise Benchmark](https://www.iaops.fr/moe-on-premise.html): Mistral 5 Nano (95.2B MoE, 6.7B active) running at 31.7 tok/s on 8 GB VRAM + 64 GB RAM.
+- [MLP Studio](https://www.iaops.fr/#mlp-studio): From-scratch neural network simulator (Swish, Adam, L1 pruning, weight heatmap).
+- [CPU vs GPU Hardware Lab](https://www.iaops.fr/#hardware-lab): Visual comparison of SIMT parallelism, GEMM, shaders, and warp divergence.
+- [Field Notes & Benchmarks](https://www.iaops.fr/notes/index.html): Measured engineering write-ups.
+- [Knowledge Graph JSON](https://www.iaops.fr/data/knowledge-graph.json): Static GraphRAG schema (72 nodes, 100 edges).
+- [PDF Reference Manual (8 languages)](https://www.iaops.fr/books/iaops-manuel-en.pdf): 80-page typeset manual with vector diagrams & KaTeX math.
+
+## Field Notes
+- [Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift](https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html): Retours d'ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d'observabilité DCGM/Prometheus.
+- [Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local](https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html): Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.
+- [Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)](https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html): Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l'accélérateur MTP est contre-productif sur 8 Go.
+
+## 26 Courses (FR & EN)
+- [1.1 Probabilités & Théorème Central Limite](https://www.iaops.fr/cours/proba_fondamentales.html) · [EN](https://www.iaops.fr/en/courses/proba_fondamentales.html)
+- [1.2 La Loi Normale (Gaussienne & IA)](https://www.iaops.fr/cours/loi_normale.html) · [EN](https://www.iaops.fr/en/courses/loi_normale.html)
+- [1.3 La Loi de Weibull (Fiabilité & AIOps)](https://www.iaops.fr/cours/loi_weibull.html) · [EN](https://www.iaops.fr/en/courses/loi_weibull.html)
+- [1.4 Théorie VC (Complexité Statistique)](https://www.iaops.fr/cours/vc_dimension.html) · [EN](https://www.iaops.fr/en/courses/vc_dimension.html)
+- [2.1 Introduction au Machine Learning](https://www.iaops.fr/cours/intro.html) · [EN](https://www.iaops.fr/en/courses/intro.html)
+- [2.2 Machine Learning Old School](https://www.iaops.fr/cours/ensemble_ga.html) · [EN](https://www.iaops.fr/en/courses/ensemble_ga.html)
+- [2.3 Data Shift (Dérives de données)](https://www.iaops.fr/cours/DataShift.html) · [EN](https://www.iaops.fr/en/courses/DataShift.html)
+- [2.4 Le Perceptron](https://www.iaops.fr/cours/perceptron.html) · [EN](https://www.iaops.fr/en/courses/perceptron.html)
+- [2.5 Multi-Layer Perceptron (Deep Learning)](https://www.iaops.fr/cours/mlp.html) · [EN](https://www.iaops.fr/en/courses/mlp.html)
+- [2.6 L’entraînement d’un modèle IA](https://www.iaops.fr/cours/training.html) · [EN](https://www.iaops.fr/en/courses/training.html)
+- [3.1 RNN et LSTM](https://www.iaops.fr/cours/rnn.html) · [EN](https://www.iaops.fr/en/courses/rnn.html)
+- [3.2 Embeddings (Espaces vectoriels)](https://www.iaops.fr/cours/embedding.html) · [EN](https://www.iaops.fr/en/courses/embedding.html)
+- [3.3 Architecture Transformer](https://www.iaops.fr/cours/transformer.html) · [EN](https://www.iaops.fr/en/courses/transformer.html)
+- [4.1 Les LLM](https://www.iaops.fr/cours/llm.html) · [EN](https://www.iaops.fr/en/courses/llm.html)
+- [4.2 Le KV Cache](https://www.iaops.fr/cours/kv_cache.html) · [EN](https://www.iaops.fr/en/courses/kv_cache.html)
+- [4.3 Inférence, Serveurs et Continuous Batching](https://www.iaops.fr/cours/inference_servers.html) · [EN](https://www.iaops.fr/en/courses/inference_servers.html)
+- [4.4 Distillation](https://www.iaops.fr/cours/distillation.html) · [EN](https://www.iaops.fr/en/courses/distillation.html)
+- [4.5 Illusion de conscience (LLM)](https://www.iaops.fr/cours/illusion_conscience.html) · [EN](https://www.iaops.fr/en/courses/illusion_conscience.html)
+- [5.1 Les routeurs de LLM](https://www.iaops.fr/cours/llm_router.html) · [EN](https://www.iaops.fr/en/courses/llm_router.html)
+- [5.2 L’IA agentique et les outils](https://www.iaops.fr/cours/agentic.html) · [EN](https://www.iaops.fr/en/courses/agentic.html)
+- [5.3 Le « Harness » des LLM (Exécution & Sécurité)](https://www.iaops.fr/cours/llm_harness.html) · [EN](https://www.iaops.fr/en/courses/llm_harness.html)
+- [5.4 Le protocole MCP (et ses limites)](https://www.iaops.fr/cours/mcp.html) · [EN](https://www.iaops.fr/en/courses/mcp.html)
+- [5.5 Modèles JEPA et espace latent](https://www.iaops.fr/cours/jepa_latent.html) · [EN](https://www.iaops.fr/en/courses/jepa_latent.html)
+- [5.6 Modèles System One (type Jev) vs LLM](https://www.iaops.fr/cours/system_one_jev.html) · [EN](https://www.iaops.fr/en/courses/system_one_jev.html)
+- [6.1 CPU vs GPU](https://www.iaops.fr/cours/cpu_gpu.html) · [EN](https://www.iaops.fr/en/courses/cpu_gpu.html)
+- [6.2 IA & éco-conception](https://www.iaops.fr/cours/GreenAI.html) · [EN](https://www.iaops.fr/en/courses/GreenAI.html)
+
+## GraphRAG Node Summaries
+- [Module] 1.1 Probabilities & CLT (`mod_proba_fondamentales`): Random variables, expectation, variance, and empirical convergence of the Central Limit Theorem.
+- [Module] 1.2 Normal Distribution (`mod_loi_normale`): Gaussian distribution, 68-95-99.7 rule, and Z-score anomaly detection.
+- [Module] 1.3 Weibull Distribution (`mod_loi_weibull`): Hardware failure reliability modeling via shape parameter β and the bathtub hazard curve.
+- [Module] 1.4 VC Theory (`mod_vc_dimension`): Shattering capacity, Vapnik-Chervonenkis generalization bound, and double descent.
+- [Module] 2.1 Intro to ML (`mod_intro_ml`): Shift from imperative rules to learning functions from empirical data.
+- [Module] 2.2 Classical ML & GA (`mod_ensemble_ga`): Random Forest, gradient boosting, and genetic algorithms for tabular data.
+- [Module] 2.3 Data Shift (`mod_data_shift`): Covariate, prior, and concept drift monitored in production with the PSI metric.
+- [Module] 2.4 The Perceptron (`mod_perceptron`): Rosenblatt's foundational linear classifier and the topological XOR limitation.
+- [Module] 2.5 Multi-Layer Perceptron (`mod_mlp`): Nonlinear hidden layers and the universal approximation theorem.
+- [Module] 2.6 Model Training (`mod_training`): Forward-Loss-Backpropagation loop, Adam optimizer, regularization, and LoRA fine-tuning.
+- [Module] 3.1 RNN & LSTM (`mod_rnn`): Recurrent networks, vanishing gradients, and LSTM/GRU memory gates.
+- [Module] 3.2 Embeddings (`mod_embedding`): Continuous vector embeddings where cosine similarity encodes semantic proximity.
+- [Module] 3.3 Transformer (`mod_transformer`): Multi-head self-attention, positional encoding, and full sequence parallelization.
+- [Module] 4.1 LLMs (`mod_llm`): Autoregressive token-by-token generation, pretraining, SFT, and alignment.
+- [Module] 4.2 KV Cache (`mod_kv_cache`): Caching Key and Value tensors to avoid quadratic recomputation during decoding.
+- [Module] 4.3 Inference Servers (`mod_inference_servers`): vLLM/TGI scheduling, Continuous Batching, and PagedAttention for concurrent throughput.
+- [Module] 4.4 Distillation (`mod_distillation`): Transferring soft probability distributions from a teacher model to a compact student.
+- [Module] 4.5 Illusion of Consciousness (`mod_illusion_conscience`): Technical analysis of LLM cognitive limits: no intentionality or grounded internal world model.
+- [Module] 5.1 LLM Routers (`mod_llm_router`): Dynamic routing of prompts to compact or frontier models based on task complexity.
+- [Module] 5.2 Agentic AI (`mod_agentic`): ReAct loop, structured tool calling, and orchestration between LLM and host code.
+- [Module] 5.3 Safety Harness (`mod_llm_harness`): Deterministic defense-in-depth boundary: schema validation, sandbox, and HITL.
+- [Module] 5.4 MCP Protocol (`mod_mcp`): JSON-RPC standard for tool/context interoperability and its security boundaries.
+- [Module] 5.5 JEPA & Latent Space (`mod_jepa_latent`): Prediction in an abstract latent space avoiding costly token or pixel generation.
+- [Module] 5.6 System One vs LLM (`mod_system_one_jev`): Comparison between fast decision models (System One) and slow autoregressive generation.
+- [Module] 6.1 CPU vs GPU (`mod_cpu_gpu`): Sequential CPU latency vs massive GPU SIMT parallelism and HBM bandwidth.
+- [Module] 6.2 Green AI (`mod_green_ai`): Energy equation E = P × t × PUE × CI and efficiency levers (INT8/INT4, right-sizing).
+- [Simulator] MLP Studio (`sim_mlp_studio`): Interactive from-scratch simulator: 3 hidden layers, Swish, Adam, L1, and weight heatmap.
+- [Simulator] CPU/GPU Hardware Lab (`sim_hardware_lab`): Visual CPU vs GPU race across GEMM, 2D shaders, and divergent if/else branches.
+- [Simulator] MoE On Premise (`sim_moe_on_premise`): Real Mistral 5 Nano benchmark (95B on 8 GB VRAM) with interactive tok/s machine estimator.
+- [Simulator] Sizing & TCO Calculator (`sim_llm_calculator`): VRAM sizer (weights + GQA KV-cache), log-log Roofline chart, and Cloud vs On-Prem break-even.
+- [Simulator] CLT Simulator (`sim_clt`): Empirical convergence to a Gaussian by varying sample size N.
+- [Simulator] Normal Distribution Sim (`sim_normal`): Interactive Z-score calculator and tail probability visualizer on the Gaussian curve.
+- [Simulator] Weibull Simulator (`sim_weibull`): Interactive hazard rate λ(t) and MTTF explorer across β and η.
+- [Simulator] VC Simulator (`sim_vc`): Interactive 2D point shattering test demonstrating the XOR failure.
+- [Simulator] Data Shift Simulator (`sim_datashift`): Live distribution drift simulation with real-time PSI calculation and retraining.
+- [Simulator] Harness Simulator (`sim_harness`): Agentic attack sandbox demonstrating allowlists, injection filters, and HITL.
+- [Simulator] Green AI Simulator (`sim_greenai`): Estimate energy and CO₂ savings from FP16 → INT8 → INT4 quantization.
+- [Concept] KV-cache (`kv_cache`): VRAM cache of per-layer K and V projections turning decoding from O(N²) to O(1) per token.
+- [Concept] MoE Routing (`moe_routing`): Sparse routing activating only a small subset of experts (e.g. 10/512) per generated token.
+- [Concept] Self-Attention (`attention_mechanism`): Matrix weighting Softmax(QKᵀ/√dₖ)V connecting all tokens in parallel.
+- [Concept] Backpropagation (`backpropagation`): Exact gradient computation via chain rule to update weights with SGD/Adam.
+- [Concept] VC Dimension (`vc_theory`): Geometric capacity measure of a hypothesis class bounding train/test gap.
+- [Concept] Covariate Shift (`covariate_shift`): Shift in input distribution P(X) in production while P(Y|X) stays unchanged.
+- [Concept] Central Limit Theorem (`central_limit_theorem`): The mean of independent samples converges toward a normal distribution as N grows.
+- [Concept] Bathtub Hazard Curve (`weibull_hazard`): Separates infant mortality (β < 1), random shocks (β = 1), and wear-out (β > 1).
+- [Concept] Vector Embeddings (`vector_embeddings`): Continuous representation of tokens in ℝᴰ enabling semantic search and RAG.
+- [Concept] ReAct Loop (`react_loop`): Alternating reasoning, structured tool call, and real environment observation.
+- [Concept] Sandbox & HITL (`safety_sandbox`): System isolation (gVisor/Firecracker) and human approval before irreversible actions.
+- [Concept] Mirza (Local Voice Agent) (`mirza_voice_agent`): 100% local agentic voice assistant (Apple Silicon/MLX): < 200 ms ASR, quantized 9B LLM, TTS, and RAG.
+- [Concept] Roofline Model (`roofline_model`): Analytical model linking arithmetic intensity (FLOP/Byte), memory bandwidth, and peak TFLOP/s.
+- [Hardware] GPU & HBM Memory (`gpu_hbm`): Massively parallel SIMT accelerator fed by ultra-wide HBM memory.
+- [Hardware] CPU & AVX-512 (`cpu_architecture`): Low-latency processor built for complex branching and RAM-resident MoE expert execution.
+- [Hardware] PCIe Bus (`pcie_bus`): CPU ↔ GPU interconnect (~32–64 GB/s), far slower than local VRAM (> 380–3000 GB/s).
+- [Hardware] GPU On-Chip SRAM (`gpu_sram`): Ultra-fast on-chip memory near compute units (~20 TB/s), enabling FlashAttention tiling.
+- [Bottleneck] Memory-bound (`memory_bandwidth`): Regime where LLM decoding speed is capped by VRAM/RAM bandwidth rather than FLOP/s.
+- [Bottleneck] Compute-bound (`compute_bound`): Regime saturating matrix compute units (long prefill, large-batch GEMM, training).
+- [Bottleneck] VRAM Fragmentation (`vram_fragmentation`): Wasted GPU memory caused by contiguous KV-cache allocation for variable sequence lengths.
+- [Bottleneck] Warp Divergence (`warp_divergence`): Serialization of a 32-thread GPU warp when threads take divergent if/else branches.
+- [Bottleneck] Vanishing Gradient (`vanishing_gradient`): Exponential decay of error signals across long sequences in vanilla RNNs.
+- [Bottleneck] Prompt Injection (`prompt_injection`): Hijacking of an LLM agent's instructions via untrusted external content.
+- [Metric] TTFT (ms) (`ttft_metric`): Time To First Token: prefill latency before emitting the very first token.
+- [Metric] Throughput (tok/s) (`tokens_per_sec`): Autoregressive decoding speed measured in generated tokens per second.
+- [Metric] PSI (`psi_metric`): Population Stability Index quantifying drift between training and production data.
+- [Metric] MTTF (`mttf_metric`): Mean Time To Failure derived from the Weibull distribution and Gamma function.
+- [Metric] Energy (mWh) & PUE (`energy_mwh`): Physical energy per request weighted by active parameters and datacenter PUE.
+- [Metric] TCO & Break-even (`tco_finops`): Payback horizon in months comparing On-Prem CAPEX + kWh against Cloud API spend.
+- [Optimization] INT8/INT4 Quantization (`quantization`): Weight precision reduction (FP16 → INT4) cutting VRAM and memory bandwidth by ~3–4×.
+- [Optimization] PagedAttention (`paged_attention`): Non-contiguous KV-cache allocation in fixed pages eliminating VRAM fragmentation.
+- [Optimization] FlashAttention (`flash_attention`): Exact tiled attention computation in SRAM avoiding N×N HBM materialization.
+- [Optimization] Continuous Batching (`continuous_batching`): Iteration-level scheduling eliminating head-of-line blocking for short requests.
+- [Optimization] LoRA (`lora_opt`): Low-rank matrix adaptation (r ≪ d) to fine-tune LLMs without duplicating base weights.
+- [Optimization] L1 Regularization & Pruning (`l1_pruning`): L1 norm penalty driving weak weights to zero for network pruning.
+
+## Course Excerpts
+### 1.1 Probabilités & Théorème Central Limite (proba_fondamentales)
+Probabilités fondamentales & Théorème Central Limite (TCL) L’Intelligence Artificielle et l'apprentissage automatique ne reposent sur aucune magie : ils constituent une branche appliquée des statistiques et de l’optimisation mathématique. Dès lors que l’on cherche à prédire, classer ou générer des données, on navigue dans un univers d’incertitude. Les probabilités sont simplement la langue qui permet de mesurer et maîtriser cette incertitude. L'analogie du brouillard Imaginez que vous conduisez dans un brouillard épais. Vous ne voyez pas le tracé exact à 100 %, mais vous estimez des chances : 
+
+### 1.2 La Loi Normale (Gaussienne & IA) (loi_normale)
+La Loi Normale : La reine des distributions Formalisée par Carl Friedrich Gauss et Pierre-Simon de Laplace, la loi normale (la fameuse courbe en cloche) est la distribution la plus célèbre des mathématiques appliquées. Elle décrit avec une précision remarquable la répartition des tailles dans une population, les erreurs de mesure en physique, et sert de socle aux algorithmes d'apprentissage automatique. Pourquoi une cloche ? La courbe en cloche exprime une réalité universelle : dans tout phénomène soumis à de multiples influences indépendantes, la grande majorité des observations se regroupe a
+
+### 1.3 La Loi de Weibull (Fiabilité & AIOps) (loi_weibull)
+La Loi de Weibull : Modéliser l'usure, le vieillissement et la fiabilité Dans un monde idéal, les équipements informatiques et mécaniques fonctionneraient éternellement sans jamais défaillir. Dans la réalité, les circuits chauffent, les composants mécaniques s'usent, les disques de stockage s'épuisent et les pannes surviennent. Pour comprendre, prévoir et anticiper ces défaillances, les ingénieurs utilisent un outil mathématique incontournable : la loi de Weibull . Pourquoi les modèles simples ne suffisent pas ? Le modèle le plus basique de temps d'attente est la loi exponentielle. Mais elle a
+
+### 1.4 Théorie VC (Complexité Statistique) (vc_dimension)
+Théorie de Vapnik-Chervonenkis (Dimension VC) La théorie de Vapnik-Chervonenkis (fondée en 1971 par Vladimir Vapnik et Alexey Chervonenkis) apporte l'une des réponses mathématiques les plus profondes à la question : pourquoi et comment un algorithme est-il capable d'apprendre sans simplement réciter ? Elle permet d'évaluer la capacité d'expressivité d'une famille d'hypothèses et de prédire son aptitude à généraliser sur des données inconnues. L'analogie de la feuille transparente Imaginez une feuille plastique transparente sur laquelle sont disposés des points rouges et bleus. La Dimension VC 
+
+### 2.1 Introduction au Machine Learning (intro)
+Introduction au Machine Learning L'Intelligence Artificielle n'a rien d'une boîte magique : ce sont des mathématiques appliquées, de l'optimisation numérique et du calcul matriciel . À la racine, l'objectif fondamental consiste à concevoir des algorithmes capables de découvrir par eux-mêmes des régularités statistiques dans les données, sans qu'un humain ait besoin d'écrire à la main chaque condition logique. Programmer vs Apprendre : L'inversion de paradigme En informatique traditionnelle, le développeur conçoit des règles explicites (des instructions conditionnelles si ... alors ). En appren
+
+### 2.2 Machine Learning Old School (ensemble_ga)
+Machine Learning Old School (pas à la mode mais toujours aussi puissant) Avant de sortir l’artillerie lourde du Deep Learning et des LLM , l’immense majorité des problèmes industriels sur données tabulaires (fraude bancaire, risque de crédit, prévision des ventes, maintenance prédictive) ainsi que les problèmes d’optimisation combinatoire sont dominés par deux grandes familles d’algorithmes : les forêts d’arbres de décision et les algorithmes évolutionnaires . 1. La brique de base : l’arbre de décision (et sa limite) Un arbre de décision fonctionne comme le jeu du « Qui est-ce ? » : il pose un
+
+### 2.3 Data Shift (Dérives de données) (DataShift)
+Data Shift & Dérives de Données En phase de recherche et développement, un modèle de Machine Learning peut afficher une précision spectaculaire de 98 % sur un jeu de test soigneusement calibré. Pourtant, quelques semaines après sa mise en service dans une infrastructure réelle, ses performances s'effondrent souvent sans qu'aucun bug logiciel n'apparaisse dans les logs. C'est le phénomène de Data Shift . L'analogie de la carte météo Un modèle prédictif est comparable à une carte météo calculée à partir des relevés des dix dernières années. Si le réchauffement climatique altère la circulation de
+
+### 2.4 Le Perceptron (perceptron)
+Le Perceptron (1957) : Le Premier Neurone Artificiel Inventé par le psychologue et mathématicien américain Frank Rosenblatt au Cornell Aeronautical Laboratory, le Perceptron est l'ancêtre historique de tous les réseaux de neurones artificiels. Conçu à l'origine comme une machine physique électromécanique (le Mark I Perceptron), il constitue le modèle élémentaire d'un classifieur linéaire binaire. L'analogie du jury d'admission Imaginez un jury d'examen qui évalue un candidat à partir de plusieurs notes numériques x_1, x_2, \dots, x_d . Chaque juré attribue un coefficient d'importance différent
+
+### 2.5 Multi-Layer Perceptron (Deep Learning) (mlp)
+Multi-Layer Perceptron (MLP) : La Naissance du Deep Learning Pour surmonter l'impasse historique de la séparabilité linéaire mise en lumière par le problème du XOR, les chercheurs ont interconnecté plusieurs neurones au sein d'une architecture en cascade : le Perceptron Multicouche (MLP, pour Multi-Layer Perceptron ). En intercalant une ou plusieurs couches intermédiaires (les « couches cachées ») dotées de fonctions d'activation non linéaires, le réseau devient capable de déformer l'espace géométrique et de modéliser des frontières de décision d'une complexité arbitraire. L'analogie de la hié
+
+### 2.6 L’entraînement d’un modèle IA (training)
+L’entraînement : comment un modèle apprend (et pourquoi ça coûte une fortune) Utiliser un LLM déjà entraîné s’appelle l’ inférence (voir le cours suivant sur l’inférence et les serveurs d’inférence ). Mais avant de pouvoir répondre à la moindre question, le modèle naît avec des milliards de poids totalement aléatoires : il ne sait sortir que du charabia. L’ entraînement est le processus industriel qui sculpte ces milliards de paramètres. 1. Le moteur mathématique : Forward, Loss, Backprop, Optimiseur Que l’on entraîne un petit réseau ou un LLM géant, la mécanique repose toujours sur une boucle
+
+### 3.1 RNN et LSTM (rnn)
+Les RNN : des réseaux dotés d’une mémoire Un réseau classique (MLP) regarde chaque entrée isolément. Or, pour comprendre une phrase, il faut se souvenir des mots précédents : dans « Le chat dort », le mot « dort » ne prend son sens que parce qu’on a lu « chat ». Les réseaux récurrents (RNN) répondent à ce problème. L’idée : relire un carnet de notes Analogie Vous lisez une phrase mot à mot en gardant un carnet. À chaque nouveau mot, vous lisez le carnet, vous réfléchissez, puis vous le mettez à jour. Ce carnet s’appelle l’ état caché h. Un RNN déplié : le même bloc est réutilisé à chaque mot, 
+
+### 3.2 Embeddings (Espaces vectoriels) (embedding)
+L’embedding : donner du sens aux nombres Un réseau de neurones ne sait manipuler que des nombres. Comment lui faire lire du texte ? Première idée naïve : numéroter les mots (chat = 1342, chien = 2871). Problème : ces numéros n’ont aucun sens. Rien n’indique que « chat » et « chien » se ressemblent plus que « chat » et « voiture ». L’idée : une adresse dans l’espace du sens Analogie Chaque mot reçoit des coordonnées, comme une ville sur une carte. Les mots de sens proche sont voisins, les mots sans rapport sont éloignés. Sauf que cette carte a des centaines de dimensions au lieu de deux. Carte 
+
+### 3.3 Architecture Transformer (transformer)
+L’architecture Transformer Publié en 2017 par Google (« Attention Is All You Need »), le Transformer est la brique de base de ChatGPT, Gemini, Claude et de presque toutes les IA actuelles. Son idée centrale : remplacer la mémoire séquentielle des RNN (voir RNN et LSTM ) par l’ attention . Le principe : tout regarder en même temps Analogie Un RNN lit un livre mot à mot sans jamais revenir en arrière. Un Transformer a tout le texte sous les yeux et, pour chaque mot, surligne les autres mots qui l’aident à le comprendre. L’attention : chaque mot pondère l’importance de tous les autres mots de la 
+
+### 4.1 Les LLM (llm)
+Les LLM : de gros modèles qui prédisent le mot suivant Un Large Language Model (LLM) est un Transformer géant, entraîné sur une quantité colossale de texte. Sa seule tâche : prédire le prochain morceau de texte . Le trajet d’une phrase Tokenisation : le texte est découpé en morceaux (tokens), souvent des syllabes ou fragments de mots. Embedding : chaque token devient un vecteur (voir Embeddings ). Transformer : les vecteurs traversent des dizaines de blocs d’attention. Sortie : le modèle donne une probabilité pour chaque token possible du vocabulaire (50 000 à 200 000 options). Du texte brut à
+
+### 4.2 Le KV Cache (kv_cache)
+Le KV Cache : ne jamais recalculer le passé Comme on l’a vu dans le cours sur les LLM , un modèle génère sa réponse mot après mot (procédé auto-régressif). À chaque nouveau token, le mécanisme d’attention du Transformer doit consulter tous les tokens précédents. Sans astuce, cela deviendrait vite horriblement lent. Le problème : un travail répétitif inutile Pour calculer l’attention au 1 000 e mot, la question Q du nouveau mot est comparée aux clés K et valeurs V des 999 mots précédents. Or, grâce au masque causal (un mot ne regarde jamais vers le futur), les vecteurs K et V des 999 premiers m
+
+### 4.3 Inférence, Serveurs et Continuous Batching (inference_servers)
+Inférence, Serveurs d’inférence et Continuous Batching Une fois l’entraînement terminé, les poids du modèle sont figés. Faire tourner ce modèle en production pour répondre aux utilisateurs s’appelle l’ inférence . Or, si vous servez un LLM avec une simple boucle Python ( model.generate() dans un serveur Flask ou FastAPI), votre GPU sera sous-utilisé à 90 % et s’écroulera dès que 5 utilisateurs poseront une question en même temps. Voici pourquoi — et comment les serveurs d’inférence (vLLM, TensorRT-LLM, SGLang, TGI, llama.cpp) résolvent ce défi. 1. Les deux phases de l’inférence : Prefill contr
+
+### 4.4 Distillation (distillation)
+La distillation : transmettre le savoir d’un gros modèle à un petit Les plus gros modèles (voir LLM ) sont très performants mais lents, chers et énergivores. La distillation consiste à entraîner un petit modèle, l’ élève , à imiter un gros modèle, le professeur , pour obtenir presque la même qualité à une fraction du coût. L’analogie du professeur Analogie Un expert a mis des années à maîtriser son domaine. Plutôt que de faire lire à l’élève toute la bibliothèque, l’expert lui explique directement l’essentiel et sa façon de raisonner. L’élève apprend beaucoup plus vite. Le professeur génère de
+
+### 4.5 Illusion de conscience (LLM) (illusion_conscience)
+L’illusion de la conscience dans les LLM Quand un chatbot dit « je pense », « je ressens » ou « j’ai compris », il est tentant de croire qu’une conscience se cache derrière. Pour comprendre pourquoi ce n’est qu’une illusion produite par le mécanisme, il suffit de regarder comment le texte est réellement fabriqué. Le mécanisme : un procédé auto-régressif Un LLM ne fait qu’une chose, en boucle : prédire le token suivant à partir de tous les tokens précédents . Il ajoute ce token au texte, puis recommence. C’est tout. On appelle cela un procédé auto-régressif : ce que le modèle vient d’écrire dev
+
+### 5.1 Les routeurs de LLM (llm_router)
+Les routeurs de LLM : le bon modèle pour la bonne tâche Appeler un modèle géant de plusieurs centaines de milliards de paramètres pour répondre « Bonjour » ou extraire une date d’un courriel revient à prendre un camion-benne pour aller chercher le pain : c’est lent, coûteux et énergivore. À l’inverse, un très petit modèle échouera sur un problème de raisonnement complexe. C’est là qu’intervient le routeur de LLM . Le principe : un aiguilleur en amont Analogie Comme le médecin régulateur aux urgences : il évalue la demande en une seconde pour orienter le cas bénin vers un soin rapide, et le cas
+
+### 5.2 L’IA agentique et les outils (agentic)
+L’IA agentique : quand le modèle utilise des outils Un LLM classique est enfermé dans un bocal : vous lui donnez du texte, il répond par du texte en un seul jet. Il ne peut ni consulter l’heure, ni interroger une base de données, ni vérifier si le code qu’il vient d’écrire fonctionne. L’ IA agentique consiste à placer ce LLM dans une boucle d’action équipée d’outils. Démystifier le « Tool Calling » : le LLM n’exécute rien lui-même Contrairement à une idée reçue, un LLM ne « clique » pas et ne lance aucun programme directement : il reste un générateur de texte. Voici ce qui se passe réellement 
+
+### 5.3 Le « Harness » des LLM (Exécution & Sécurité) (llm_harness)
+Le « Harness » des LLM : les mains prêtées au modèle et la sécurité Un grand modèle de langage ( LLM ), pris isolément, est incapable d'interagir avec un ordinateur ou avec Internet . C'est un fichier de poids mathématiques figé : on lui fournit du texte en entrée, il calcule statistiquement la suite la plus probable et renvoie du texte en sortie. Tout seul, il n'a ni mémoire persistante, ni navigateur web, ni accès au système de fichiers de votre machine. L'analogie du marionnettiste Un LLM sans harness est comme un cerveau privé de corps : il peut formuler des pensées ou rédiger du code sur 
+
+### 5.4 Le protocole MCP (et ses limites) (mcp)
+Le protocole MCP (et ses limites en pratique) Pour qu’un agent IA soit utile, il doit se connecter à vos outils : GitHub, bases de données, Google Drive, Slack, Jira… Jusqu’en 2024, chaque application IA devait coder ses propres connecteurs pour chaque service. Le Model Context Protocol (MCP) , introduit par Anthropic, standardise cet échange. L’idée : une prise USB-C pour les outils d’IA Analogie Avant l’USB, chaque téléphone et chaque imprimante avait son propre câble incompatible. MCP définit une prise unique : un développeur écrit un « serveur MCP » une seule fois pour son outil, et tous l
+
+### 5.5 Modèles JEPA et espace latent (jepa_latent)
+Les modèles JEPA et l’espace latent Les LLM et les générateurs d’images ou de vidéos sont des modèles génératifs : ils cherchent à prédire chaque mot ou chaque pixel exact. Pourtant, ce n’est pas ainsi que fonctionne notre cerveau. Pour comprendre le monde physique et anticiper les conséquences d’une action, une autre famille d’architectures émerge : les modèles JEPA ( Joint Embedding Predictive Architecture , proposés par Yann LeCun). D’abord : qu’est-ce que l’espace latent ? Le mot latent signifie « caché ». Lorsqu’un réseau de neurones observe une donnée brute très lourde (une photo de plus
+
+### 5.6 Modèles System One (type Jev) vs LLM (system_one_jev)
+Les modèles « System One » (type Jev) face aux LLM classiques Aujourd’hui, les développeurs utilisent souvent des LLM géants au cœur de leurs logiciels pour prendre de simples décisions logiques : trier un ticket client, router une requête (voir les routeurs de LLM ), détecter une anomalie ou filtrer un contenu. Pour cela, on écrit un long prompt qui supplie le modèle : « Réponds uniquement par un JSON valide avec une clé booléenne » . C’est lent, cher, et architecturalement absurde : on utilise un poète génératif pour appuyer sur un interrupteur. C’est pour sortir de cette impasse qu’une nouv
+
+### 6.1 CPU vs GPU (cpu_gpu)
+CPU vs GPU Un ordinateur possède deux types de processeurs, conçus pour deux philosophies opposées. Comprendre cette différence explique pourquoi l’IA moderne tourne sur des GPU. L’image à retenir CPU = sprinter, GPU = armée Le CPU est un petit groupe d’experts très rapides qui savent tout faire. Le GPU est une armée de milliers d’ouvriers qui font tous la même tâche simple, en même temps. Peu de cœurs puissants (CPU) contre beaucoup de cœurs simples (GPU). Qui gagne selon la tâche ? Tâche Gagnant Pourquoi Multiplication de matrices (cœur de l’IA) GPU Chaque case du résultat se calcule indépen
+
+### 6.2 IA & éco-conception (GreenAI)
+Green AI : Vers une Intelligence Artificielle Éco-Conçue Le paradigme du Green AI , formalisé par Roy Schwartz et al. (Allen Institute for AI, 2019), propose une transformation radicale des critères d'évaluation en intelligence artificielle : l'efficience énergétique et la sobriété computationnelle doivent être hissées au rang de priorités absolues, au même titre que la précision brute des modèles. Red AI vs Green AI : Deux visions de la technologie Le « Red AI » brûle des millions d'heures de processeurs graphiques pour glaner un gain marginal de 0,1 % sur un banc d'essai, au prix d'une empre
+

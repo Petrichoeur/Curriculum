@@ -1,0 +1,42 @@
+{
+  "slug": "mirza-voice-agent-latency-budget",
+  "title": "Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local",
+  "eyebrow": "FIELD NOTE · VOICE AI & EDGE",
+  "date": "2026-12-28",
+  "readTime": "5 min",
+  "metric": "< 200 ms ASR · 28–34 tok/s · ~9 Go VRAM",
+  "summary": "Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.",
+  "tags": ["Voice Agent", "MLX", "Apple Silicon", "RAG", "ASR"],
+  "ctaLink": "../#projects",
+  "ctaLabel": "Voir Mirza dans Projets →",
+  "sections": [
+    {
+      "heading": "1. Pourquoi le protocole bi-canal change tout",
+      "paragraphs": [
+        "Un assistant vocal naïf lit à voix haute des blocs JSON, des chemins de fichiers ou 40 lignes de Python. L'utilisateur coupe immédiatement la parole et la session devient inutilisable.",
+        "Mirza sépare strictement deux canaux de sortie : un canal vocal synthétique (2 phrases max, naturel, optimisé pour TTS) et un canal écran (code complet, diffs, tableaux structurés). Le résultat est un vrai copilote technique mains-libres."
+      ]
+    },
+    {
+      "heading": "2. Budget VRAM & latence bout-en-bout (~9 Go unifiés)",
+      "paragraphs": [
+        "Tout le pipeline tourne localement sur Apple Silicon sans cloud ni clé API obligatoire. L'objectif est de rester sous le seuil conversationnel où le silence devient gênant."
+      ],
+      "table": {
+        "headers": ["Étage du pipeline", "Composant", "Empreinte mémoire", "Latence / Débit cible"],
+        "rows": [
+          ["ASR (Speech-to-Text)", "Nemotron 3.5 local", "~1,4 Go", "< 200 ms après fin de phrase"],
+          ["LLM + Raisonnement", "Qwen 3.8 9B quantifié (MTPLX Turbo)", "~6,2 Go", "28–34 tok/s"],
+          ["RAG & Agent", "smolagents + index vectoriel local", "~0,6 Go", "< 35 ms retrieval"],
+          ["TTS (Text-to-Speech)", "Edge / Kokoro local", "~0,8 Go", "Streaming dès la 1re phrase"]
+        ]
+      }
+    },
+    {
+      "heading": "3. Fiabilité logicielle : 14 800 lignes Python & 446 tests",
+      "paragraphs": [
+        "Contrairement aux démos de week-end, la boucle audio + WebSocket + outils doit survivre aux coupures micro, interruptions (barge-in) et timeouts outils. Chaque contrat de message est typé, isolé et couvert par une suite de 446 tests automatisés."
+      ]
+    }
+  ]
+}

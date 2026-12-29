@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 Introduction to Machine Learning | IAOps (EN)</title>
+    <meta name="description" content="Artificial Intelligence is not a magic box: these are applied mathematics, numerical optimization and matrix calculation . At its root, the fundamental goal…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/intro.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/intro.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/intro.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/intro.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/intro.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/intro.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/intro.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/intro.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/intro.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/intro.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.1 Introduction to Machine Learning">
+    <meta property="og:description" content="Artificial Intelligence is not a magic box: these are applied mathematics, numerical optimization and matrix calculation . At its root, the fundamental goal…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.1%20Introduction%20to%20Machine%20Learning&tag=EN%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.1 Introduction to Machine Learning", "description": "Artificial Intelligence is not a magic box: these are applied mathematics, numerical optimization and matrix calculation . At its root, the fundamental goal…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/intro.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>2.1 Introduction to Machine Learning</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Chapter 2: Machine Learning Foundations</span>
+                <span><a href="../../?lang=en#educational/intro" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>2.1 Introduction to Machine Learning</h1>
+            <h2>Introduction to Machine Learning</h2>
+<p>Artificial Intelligence is not a magic box: <strong>these are applied mathematics, numerical optimization and matrix calculation</strong>. At its root, the fundamental goal is to design algorithms that can discover statistical regularities in data on their own, without the need for a human to handwrite each logical condition.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Programming vs Learning: The paradigm inversion</strong>
+    <span>In traditional computing, the developer designs explicit rules (conditional instructions <code>si ... alors</code>). In machine learning, the flow is reversed: raw data and observed responses are injected into the system, and the mathematical optimizer adjusts its digital cursors to deduce the transformation rules.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Classical Programming vs Machine Learning" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="in-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+        <marker id="in-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/>
+        </marker>
+    </defs>
+    <!-- Approche classique -->
+    <rect x="20" y="20" width="225" height="140" rx="8" class="b-c"/>
+    <text x="132" y="42" class="tc" text-anchor="middle">Classic Programming</text>
+    <rect x="35" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="77" class="ts" text-anchor="middle">Rules (Code)</text>
+    <rect x="35" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="113" class="ts" text-anchor="middle">Data</text>
+    <line x1="120" y1="91" x2="155" y2="91" class="l-c" marker-end="url(#in-c)"/>
+    <rect x="160" y="75" width="70" height="34" rx="4" class="b-c"/>
+    <text x="195" y="96" class="t" text-anchor="middle">Results</text>
+
+    <!-- Approche Machine Learning -->
+    <rect x="275" y="20" width="225" height="140" rx="8" class="b-p"/>
+    <text x="387" y="42" class="tp" text-anchor="middle">Machine Learning</text>
+    <rect x="290" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="77" class="ts" text-anchor="middle">Data</text>
+    <rect x="290" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="113" class="ts" text-anchor="middle">Results (Labels)</text>
+    <line x1="375" y1="91" x2="410" y2="91" class="l-p" marker-end="url(#in-p)"/>
+    <rect x="415" y="75" width="70" height="34" rx="4" class="b-p"/>
+    <text x="450" y="96" class="t" text-anchor="middle">Model (Rules)</text>
+</svg>
+<figcaption>Comparison between deterministic software development and data-supervised learning.</figcaption>
+</figure>
+
+<h3>1. The three main pillars of learning</h3>
+<p>All artificial intelligence models fall into one of the following three paradigms:</p>
+<ul>
+    <li><strong>Supervised Learning</strong> : the algorithm learns from examples labeled by humans (input/output pairs <span class="math-tex" data-tex="(X, y)">(X, y)</span>). It solves either problems of <em>classification</em> (discriminate against spam or recognize a pathology), or <em>regression</em> (estimate a travel time or a price).</li>
+    <li><strong>Unsupervised Learning</strong> : no label is provided. The model explores the raw internal structure of the data to discover natural groups (<em>clustering</em>), detect anomalies or compress dimensions (PCA, autoencoders).</li>
+    <li><strong>Reinforcement Learning</strong> : an autonomous agent explores an environment, executes actions and adjusts its strategy based on a signal. <em>reward</em> or <em>penalty</em> (chess game, robotics or RLHF alignment of LLMs).</li>
+</ul>
+
+<h3>2. The mathematical formulation of the adjustment</h3>
+<p>Learning consists mathematically of searching for the set of parameters <span class="math-tex" data-tex="\theta^*">\theta^*</span> which minimizes the average deviation between the model prediction <span class="math-tex" data-tex="f_\theta(x_i)">f_\theta(x_i)</span> and the observed reality <span class="math-tex" data-tex="y_i">y_i</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]">\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]</div>
+    <span class="formula-note">Fundamental optimization problem: minimization of the loss function ℒ with regularization Ω</span>
+</div>
+
+<p>The term <span class="math-tex" data-tex="\Omega(\theta)">\Omega(\theta)</span> penalizes excessive parameter complexity in order to protect the model against overfitting.</p>
+
+<h3>3. The life cycle of a model in production</h3>
+<p>A successful AI project is about more than training an algorithm in a research notebook. It is part of a rigorous industrial chain (MLOps / AIOps):</p>
+<ul>
+    <li><strong>Collection and sanitation</strong> : elimination of duplicates, treatment of missing values ​​and statistical normalization.</li>
+    <li><strong>Watertight separation</strong> : partitioning of data into training set (Train), validation (hyperparameter tuning) and test (final evaluation without bias).</li>
+    <li><strong>Optimization and convergence</strong> : gradient descent, observation of loss curves and adjustment of the learning rate.</li>
+    <li><strong>Deployment and continuous monitoring</strong> : early detection of statistical drifts (Data Shift) on the host infrastructure.</li>
+</ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="vc_dimension.html">← Prev: 1.4 VC Theory (Statistical Complexity)</a><a class="seo-pn-link" href="ensemble_ga.html">Next: 2.2 Old School Machine Learning →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

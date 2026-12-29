@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 Il Percettrone | IAOps (IT)</title>
+    <meta name="description" content="Inventato dallo psicologo e matematico americano Frank Rosenblatt al Cornell Aeronautical Laboratory, il Percettrone è l&#x27;antenato storico di tutte le reti…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/perceptron.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/perceptron.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/perceptron.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/perceptron.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/perceptron.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/perceptron.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/perceptron.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/perceptron.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/perceptron.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/perceptron.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.4 Il Percettrone">
+    <meta property="og:description" content="Inventato dallo psicologo e matematico americano Frank Rosenblatt al Cornell Aeronautical Laboratory, il Percettrone è l&#x27;antenato storico di tutte le reti…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.4%20Il%20Percettrone&tag=IT%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.4 Il Percettrone", "description": "Inventato dallo psicologo e matematico americano Frank Rosenblatt al Cornell Aeronautical Laboratory, il Percettrone è l'antenato storico di tutte le reti…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/perceptron.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>2.4 Il Percettrone</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Capitolo 2: Fondamenti dell&#x27;apprendimento automatico</span>
+                <span><a href="../../?lang=it#educational/perceptron" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>2.4 Il Percettrone</h1>
+            <h2>Il Perceptron (1957): il primo neurone artificiale</h2>
+<p>Inventato dallo psicologo e matematico americano Frank Rosenblatt al Cornell Aeronautical Laboratory, il <strong>Percettrone</strong> è l'antenato storico di tutte le reti neurali artificiali. Progettato originariamente come macchina fisica elettromeccanica (il Perceptron Mark I), costituisce il modello elementare di un classificatore lineare binario.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogia del comitato di ammissione</strong>
+    <span>Immagina una commissione d'esame che valuta un candidato sulla base di diversi punteggi numerici <span class="math-tex" data-tex="x_1, x_2, \dots, x_d">x_1, x_2, \dots, x_d</span>. Ogni giurato assegna a ciascun soggetto un coefficiente di importanza diverso (i pesi sinaptici <span class="math-tex" data-tex="w_i">w_i</span>). La giuria calcola la media ponderata complessiva e la confronta con una rigorosa soglia di ammissione <span class="math-tex" data-tex="b">b</span>. Se il totale supera la soglia, il candidato è ammesso (<span class="math-tex" data-tex="+1">+1</span>), altrimenti viene rifiutato (<span class="math-tex" data-tex="0">0</span> O <span class="math-tex" data-tex="-1">-1</span>).</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Architettura matematica di un Perceptron" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="perc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Entrées x_i -->
+    <circle cx="50" cy="45" r="15" class="b-c"/>
+    <text x="50" y="49" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="90" r="15" class="b-c"/>
+    <text x="50" y="94" class="tc" text-anchor="middle">x₂</text>
+    <circle cx="50" cy="135" r="15" class="b-c"/>
+    <text x="50" y="139" class="tc" text-anchor="middle">x_d</text>
+
+    <!-- Connexions pondérées w_i -->
+    <line x1="65" y1="45" x2="190" y2="85" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="55" class="ts" text-anchor="middle">w₁</text>
+    <line x1="65" y1="90" x2="190" y2="90" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="80" class="ts" text-anchor="middle">w₂</text>
+    <line x1="65" y1="135" x2="190" y2="95" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="125" class="ts" text-anchor="middle">w_d</text>
+
+    <!-- Nœud Sommateur -->
+    <circle cx="210" cy="90" r="22" class="b-p"/>
+    <text x="210" y="85" class="tp" text-anchor="middle">∑</text>
+    <text x="210" y="103" class="ts" text-anchor="middle">+b</text>
+
+    <!-- Connexion vers Fonction d'activation -->
+    <line x1="232" y1="90" x2="280" y2="90" class="l-p" marker-end="url(#perc-arr)"/>
+    <text x="256" y="80" class="ts" text-anchor="middle">z</text>
+
+    <!-- Boîte Fonction d'activation -->
+    <rect x="290" y="65" width="65" height="50" rx="6" class="b-g"/>
+    <path d="M300,105 L322,105 L322,75 L345,75" stroke="#00ffaa" stroke-width="2" fill="none"/>
+
+    <!-- Sortie y_chapeau -->
+    <line x1="355" y1="90" x2="440" y2="90" class="l-g" marker-end="url(#perc-arr)"/>
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="125" class="ts" text-anchor="middle">Classe</text>
+</svg>
+<figcaption>Diagramma sinottico del Perceptron: somma pesata degli ingressi, somma dei bias e passaggio attraverso la soglia di attivazione.</figcaption>
+</figure>
+
+<h3>1. Formulazione matematica rigorosa</h3>
+<p>Il calcolo effettuato dal neurone artificiale si effettua in due fasi successive:</p>
+<ol>
+    <li>Calcolo della combinazione lineare degli input pesati dai pesi sinaptici, a cui viene aggiunto un termine di bias scalare <span class="math-tex" data-tex="b">b</span> :
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b">z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b</div>
+            <span class="formula-note">Potenziale post-sinaptico z risultante dal prodotto scalare tra pesi e input</span>
+        </div>
+    </li>
+    <li>Applicazione della funzione di trasferimento a gradini (funzione Heaviside):
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}">\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}</div>
+            <span class="formula-note">Activation de Heaviside produisant une prédiction catégorielle binaire</span>
+        </div>
+    </li>
+</ol>
+
+<h3>2. Interpretazione geometrica: L'iperpiano separatore</h3>
+<p>Dal punto di vista geometrico, l'equazione <span class="math-tex" data-tex="\mathbf{w}^\top \mathbf{x} + b = 0">\mathbf{w}^\top \mathbf{x} + b = 0</span> definisce un confine decisionale lineare (una linea retta in 2D, un piano in 3D o un iperpiano in dimensione <span class="math-tex" data-tex="d">d</span>). Il vettore dei pesi <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> è ortogonale a questo confine e punta direttamente alla regione dello spazio classificata positivamente.</p>
+
+<h3>3. Algoritmo di apprendimento di Rosenblatt</h3>
+<p>Il Perceptron apprende regolando i suoi pesi in modo incrementale con ogni osservazione <span class="math-tex" data-tex="(\mathbf{x}_k, y_k)">(\mathbf{x}_k, y_k)</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})">\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})</div>
+    <span class="formula-note">Regola di aggiornamento del percettrone con tasso di apprendimento η ∈ ]0, 1]</span>
+</div>
+
+<ul>
+    <li>Se la previsione è corretta (<span class="math-tex" data-tex="\hat{y} = y">\hat{y} = y</span>), l'errore <span class="math-tex" data-tex="y - \hat{y} = 0">y - \hat{y} = 0</span> : nessun peso viene modificato.</li>
+    <li>Se il modello prevede <span class="math-tex" data-tex="0">0</span> invece di <span class="math-tex" data-tex="1">1</span>, il vettore <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> ruota aggiungendo a <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span> per avvicinare l'iperpiano al punto omesso.</li>
+    <li>Se il modello prevede <span class="math-tex" data-tex="1">1</span> invece di <span class="math-tex" data-tex="0">0</span>, il vettore <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> gira nella direzione opposta, schivando <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span>.</li>
+</ul>
+
+<p><strong>Teorema della convergenza di Novikoff (1962):</strong> se i dati di addestramento sono strettamente separabili linearmente, è garantito che l'algoritmo converga in un numero finito di passaggi verso un confine senza errori.</p>
+
+<h3>4. Il limite storico: l'impossibilità dello XOR (1969)</h3>
+<p>Nel 1969, Marvin Minsky e Seymour Papert pubblicarono la loro famosa opera <em>Percepiamo</em>, in cui dimostrano matematicamente che un singolo neurone è strutturalmente incapace di apprendere la funzione logica <strong>OR esclusivo (XOR)</strong>. Poiché i punti di classi opposte sono disposti diagonalmente, nessuna linea continua può separarli. Questa dimostrazione ha portato al primo grande congelamento dei finanziamenti per la ricerca sull’IA (il primo “inverno dell’IA”), fino all’avvento delle reti multistrato.</p>
+
+
+<div class="edu-callout edu-g">
+    <strong>Cosa ricordare del Perceptron</strong>
+    <span>Il neurone elementare calcola una semplice somma ponderata seguita da una soglia. Se è elegante e veloce, la sua rigorosa linearità lo condanna a fallire non appena i dati non sono separabili da una linea. Per superare questa barriera, è essenziale impilare diversi neuroni in una rete multistrato (MLP) con non linearità.</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="DataShift.html">← Prec.: 2.3 Spostamento dei dati</a><a class="seo-pn-link" href="mlp.html">Succ.: 2.5 Perceptron multistrato (apprendimento profondo) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

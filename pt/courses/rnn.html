@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1 RNN e LSTM | IAOps (PT)</title>
+    <meta name="description" content="Uma rede clássica (MLP) analisa cada entrada isoladamente. Porém, para entender uma frase, é preciso lembrar as palavras anteriores: em “O gato dorme”, a…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/pt/courses/rnn.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/rnn.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/rnn.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/rnn.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/rnn.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/rnn.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/rnn.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/rnn.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/rnn.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/rnn.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.1 RNN e LSTM">
+    <meta property="og:description" content="Uma rede clássica (MLP) analisa cada entrada isoladamente. Porém, para entender uma frase, é preciso lembrar as palavras anteriores: em “O gato dorme”, a…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=3.1%20RNN%20e%20LSTM&tag=PT%20%C2%B7%20CH%2003&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3.1 RNN e LSTM", "description": "Uma rede clássica (MLP) analisa cada entrada isoladamente. Porém, para entender uma frase, é preciso lembrar as palavras anteriores: em “O gato dorme”, a…", "inLanguage": "pt", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/pt/courses/rnn.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=pt" class="seo-brand">IAOPS.FR // PT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=pt">Início</a>
+            <a href="index.html">Cursos (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=pt#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-pt.pdf" target="_blank" rel="noopener noreferrer">Manual PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=pt">Início</a><span>/</span><a href="index.html">Catálogo de cursos</a><span>/</span><span>3.1 RNN e LSTM</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 03 · Capítulo 3: Arquiteturas e Representações Sequenciais</span>
+                <span><a href="../../?lang=pt#educational/rnn" style="color:#6fc3d4;">Abrir versão interativa →</a></span>
+            </div>
+            <h1>3.1 RNN e LSTM</h1>
+            <h2>RNNs: redes com memória</h2><p>Uma rede clássica (MLP) analisa cada entrada isoladamente. Porém, para entender uma frase, é preciso lembrar as palavras anteriores: em “O gato dorme”, a palavra “dorme” só ganha significado porque lemos “gato”. O <strong>redes recorrentes (RNN)</strong> resolver este problema.</p><h3>A ideia: reler um caderno</h3><div class="edu-callout edu-c"><strong>Analogia</strong><span>Você lê uma frase palavra por palavra enquanto mantém um caderno. A cada nova palavra, você lê o caderno, pensa e depois atualiza. Este caderno é chamado de<strong>estado oculto</strong> h.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 228" role="img" aria-label="Rede recorrente se desdobrou ao longo do tempo" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="30" y="70" width="60" height="40" rx="6" class="b-c"/><text x="60" y="95" class="tc" text-anchor="middle">h1</text><line x1="60" y1="160" x2="60" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="60" y="178" class="t" text-anchor="middle">O</text><line x1="60" y1="68" x2="60" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="60" y="20" class="tg" text-anchor="middle">y1</text><line x1="92" y1="90" x2="158" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="160" y="70" width="60" height="40" rx="6" class="b-c"/><text x="190" y="95" class="tc" text-anchor="middle">h2</text><line x1="190" y1="160" x2="190" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="190" y="178" class="t" text-anchor="middle">gato</text><line x1="190" y1="68" x2="190" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="190" y="20" class="tg" text-anchor="middle">y2</text><line x1="222" y1="90" x2="288" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="290" y="70" width="60" height="40" rx="6" class="b-c"/><text x="320" y="95" class="tc" text-anchor="middle">h3</text><line x1="320" y1="160" x2="320" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="320" y="178" class="t" text-anchor="middle">dorme</text><line x1="320" y1="68" x2="320" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="320" y="20" class="tg" text-anchor="middle">y3</text><line x1="352" y1="90" x2="418" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="420" y="70" width="60" height="40" rx="6" class="b-c"/><text x="450" y="95" class="tc" text-anchor="middle">h4</text><line x1="450" y1="160" x2="450" y2="112" class="l-w" marker-end="url(#ah-w)"/><text x="450" y="178" class="t" text-anchor="middle">.</text><line x1="450" y1="68" x2="450" y2="30" class="l-g" marker-end="url(#ah-g)"/><text x="450" y="20" class="tg" text-anchor="middle">y4</text><text x="255" y="210" class="ta" text-anchor="middle">h memória passa de palavra em palavra (setas laranja)</text></svg><figcaption>Um RNN desdobrado: o mesmo bloco é reutilizado para cada palavra e o estado h flui da esquerda para a direita.</figcaption></figure><p>Fórmula simplificada: <code>h<sub>t</sub> = tanh(W · [h<sub>t-1</sub>, x<sub>t</sub>] + b)</code>. O estado atual depende da palavra atual e do estado anterior. Os pesos W são os mesmos em cada estágio.</p><h3>A falha: esquecer</h3><p>Para aprender, a rede rastreia o erro no tempo (retropropagação). A cada passo, o sinal é multiplicado por um número geralmente menor que 1: após 50 palavras, é quase zero. Este é o <strong>gradiente evanescente</strong> : o RNN básico esquece o início de frases longas.</p><h3>A solução: LSTM (1997)</h3><p>O <strong>Memória de longo prazo</strong> adiciona uma segunda memória, a célula C, que viaja no tempo como uma rodovia quase sem obstáculos. Três portas (pequenas redes que geram um número entre 0 e 1) controlam o que passa:</p><ul><li><strong>Porta do esquecimento</strong> : O que devo apagar da memória?</li><li><strong>Porta de entrada</strong> : que novas informações devo escrever?</li><li><strong>Porta de saída</strong> : Quanta memória devo usar agora?</li></ul><figure class="edu-figure"><svg viewBox="0 0 520 226" role="img" aria-label="Diagrama de uma célula LSTM com suas três portas" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="26" class="tc" text-anchor="middle">Célula LSTM</text><rect x="60" y="38" width="400" height="156" rx="10" class="b-c"/><text x="260" y="56" class="ta" text-anchor="middle">C: memória longa (rodovia)</text><line x1="20" y1="74" x2="500" y2="74" class="l-a" marker-end="url(#ah-a)"/><rect x="88" y="112" width="84" height="44" rx="6" class="b-p"/><text x="130" y="132" class="tp" text-anchor="middle">Supervisão</text><text x="130" y="148" class="ts" text-anchor="middle">apagar</text><line x1="130" y1="110" x2="130" y2="78" class="l-p" marker-end="url(#ah-p)"/><rect x="218" y="112" width="84" height="44" rx="6" class="b-p"/><text x="260" y="132" class="tp" text-anchor="middle">Entrada</text><text x="260" y="148" class="ts" text-anchor="middle">escrita</text><line x1="260" y1="110" x2="260" y2="78" class="l-p" marker-end="url(#ah-p)"/><rect x="348" y="112" width="84" height="44" rx="6" class="b-p"/><text x="390" y="132" class="tp" text-anchor="middle">Saída</text><text x="390" y="148" class="ts" text-anchor="middle">cama</text><line x1="390" y1="110" x2="390" y2="78" class="l-p" marker-end="url(#ah-p)"/><line x1="20" y1="180" x2="56" y2="180" class="l-w" marker-end="url(#ah-w)"/><text x="20" y="206" class="ts" text-anchor="start">h, x</text><line x1="464" y1="180" x2="500" y2="180" class="l-g" marker-end="url(#ah-g)"/><text x="500" y="206" class="ts" text-anchor="end">h</text></svg><figcaption>O LSTM: uma memória longa (topo) protegida por três portas.</figcaption></figure><p>Variante mais leve: o <strong>GRU</strong>, que usa apenas duas portas.</p><h3>Por que seguimos em frente</h3><ul><li><strong>Sequencial</strong> : impossível calcular a palavra 10 antes da palavra 9, o que faz mau uso das GPUs (veja <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">CPU vs GPU</a>).</li><li><strong>Memória limitada</strong> : todo o passado é compactado em um único vetor h.</li></ul><p>Arquitetura <a href="transformer.html" class="edu-inline-link"transformer')">Transformar</a> resolve ambos os problemas através da atenção.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="training.html">← Anterior: 2.6 Treinando um modelo de IA</a><a class="seo-pn-link" href="embedding.html">Próximo: 3.2 Embeddings (espaços vetoriais) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Voltar ao catálogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="color:#6fc3d4;font-weight:700;">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 確率と中心極限定理 | IAOps (JA)</title>
+    <meta name="description" content="人工知能と機械学習は魔法に依存しません。それらは応用分野を構成します。 統計 そして数学的最適化。データを予測、分類、生成しようとするときは常に、不確実な世界をナビゲートすることになります。確率は、この不確実性を測定し、制御できるようにするための言語にすぎません。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.1 確率と中心極限定理">
+    <meta property="og:description" content="人工知能と機械学習は魔法に依存しません。それらは応用分野を構成します。 統計 そして数学的最適化。データを予測、分類、生成しようとするときは常に、不確実な世界をナビゲートすることになります。確率は、この不確実性を測定し、制御できるようにするための言語にすぎません。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.1%20%E7%A2%BA%E7%8E%87%E3%81%A8%E4%B8%AD%E5%BF%83%E6%A5%B5%E9%99%90%E5%AE%9A%E7%90%86&tag=JA%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.1 確率と中心極限定理", "description": "人工知能と機械学習は魔法に依存しません。それらは応用分野を構成します。 統計 そして数学的最適化。データを予測、分類、生成しようとするときは常に、不確実な世界をナビゲートすることになります。確率は、この不確実性を測定し、制御できるようにするための言語にすぎません。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/proba_fondamentales.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>1.1 確率と中心極限定理</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · 第 1 章: 統計と確率</span>
+                <span><a href="../../?lang=ja#educational/proba_fondamentales" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>1.1 確率と中心極限定理</h1>
+            <h2>基本確率と中心極限定理 </h2>
+<p>人工知能と機械学習は魔法に依存しません。それらは応用分野を構成します。 <strong>統計</strong> そして数学的最適化。データを予測、分類、生成しようとするときは常に、不確実な世界をナビゲートすることになります。確率は、この不確実性を測定し、制御できるようにするための言語にすぎません。</p>
+
+<div class="edu-callout edu-c">
+    <strong>霧の例え</strong>
+    <span>濃霧の中を運転していると想像してください。正確なルートが 100% わかるわけではありませんが、「95% の確率で道路が右折する」という可能性を推定します。学習モデルはまったく同じように機能します。絶対的な確実性を持って推測することはなく、観察されたデータから最も可能性の高い軌道を計算します。</span>
+</div>
+
+<h3>1. 確率変数: 離散変数と連続変数</h3>
+<p>あ <strong>確率変数 (X と表記されることも多い)</strong> 最終値が偶然または予測不可能な現象に依存する量を指定します。</p>
+<ul>
+    <li><strong>離散変数</strong> : 孤立した可算値を受け取ります (6 面サイコロの結果や、語彙からのトークンの選択など)。 <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li>
+    <li><strong>連続変数</strong> : 実際の間隔で任意の値を取ることができます (ミリ秒単位のクエリの計算時間、プロセッサの温度、ピクセルの強度など)。</li>
+</ul>
+
+<h3>2. 2 つの主要なベンチマーク: 期待値と標準偏差</h3>
+<p>山ほどのデータを 2 つの明確な指標に要約するには、常に平均と分散を使用します。</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)">\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)</div>
+    <span class="formula-note">数学的期待値: 確率で重み付けされた理論上の平均 (重心)</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}">\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}</div>
+    <span class="formula-note">分散と標準偏差: 平均値の周囲の値の分散の測定</span>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>授業ノートの類似点</strong>
+    <span>2 つのクラスの生徒の平均値がまったく同じ 10/20 になる可能性があります。しかし、最初の場合、全員が 9 ～ 11 の間でした (分散が非常に低く、標準偏差が 0 に近かった)。 2 番目では、生徒の半数が 0 点を獲得し、残りの半数が 20 点を獲得しました (最大のばらつき、高い標準偏差)。標準偏差は、この大きな差を測定します。深層学習では、各ステップでこのギャップを制御することで、信号が計算の層全体で消滅したり爆発したりするのを防ぎます。</span>
+</div>
+
+<h3>3. 中心極限定理 : ガウスベルの普遍的な出現</h3>
+<p>ザ <strong>中心極限定理</strong> これは科学史上最も驚くべき成果の 1 つです。これは、自然やコンピューターがベルカーブに満ちている理由を説明します。</p>
+<p>彼は平易な言葉で次のように述べています。</p>
+
+<div class="edu-callout edu-a">
+    <strong>TCLの基本原理</strong>
+    <span>最も非対称、ねじれ、または無秩序な分布であっても、任意の開始分布を取り上げます。サイズ N のサンプルを抽出し、そのサンプルを計算すると、 <strong>平均</strong>、その後、N が増加するにつれて、これらの平均の分布は必然的に 1 つに変化します。 <strong>完全で対称的なベルカーブ (正規法則)</strong>.</span>
+</div>
+
+<p>サイコロの典型的な例:</p>
+<ul>
+    <li>1 つのサイコロを振る場合、分布は平坦になります。1 から 6 までの各面には、6 分の 1 のチャンスがあります (均一法則)。</li>
+    <li>2 つのサイコロを振ってそれらを合計すると、2 や 12 が出るよりも 7 が出る方がはるかに一般的です。</li>
+    <li>30 個のサイコロを振って平均を計算すると、結果は 3.5 の周りに大きく集まり、ほぼ完璧なガウス ベルを描きます。</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)">Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)</div>
+    <span class="formula-note">中心極限定理: 経験的平均は標準正規法則に収束します (分散は √N で減少)</span>
+</div>
+
+<h3>4. この結果がデータ サイエンスにとって重要なのはなぜですか?</h3>
+<ol>
+    <li><strong>測定ノイズ</strong> : どのような物理システムやコンピュータ システムでも、観察されるエラーは何百万もの独立したマイクロハザード (電圧変動、振動、マイクロ レイテンシ) の合計です。 TCL により、これらの小さなノイズの合計は、自然にガウス ホワイト ノイズの形になります。</li>
+    <li><strong>誤差範囲と A/B テスト</strong> : TCL のおかげで、調査の信頼性を計算したり、アルゴリズムの改善が統計的に有意であるか、それとも単純な偶然によるものかどうかを測定したりできます。</li>
+    <li><strong>大規模ネットワークの安定性</strong> : のアーキテクチャでは <a href="transformer.html" class="edu-inline-link"transformer')">トランスフォーマー</a>、注意メカニズムにおける多数のコンポーネントの追加は、学習を安定させるために平方根係数によって正規化されます。</li>
+</ol>
+
+<div class="interactive-sim-card" id="sim-card-clt">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // STATS_01</span>
+            <h3>中心極限定理 (TCL) シミュレーター</h3>
+        </div>
+        <span class="sim-status-pulse">ライブシミュレーション</span>
+    </div>
+    <p class="sim-desc">
+        元の (非ガウス) 分布を選択し、サンプル サイズを徐々に増やします。 <strong>N</strong>。経験的平均のヒストグラム上に、対称的なガウス釣鐘曲線が徐々に現れるのを観察してください。
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="clt-dist-select">初回配布:</label>
+            <select id="clt-dist-select" class="sim-select">
+                <option value="uniform">均一 (フラット [0, 1])</option>
+                <option value="exponential">指数関数的 (非対称減少)</option>
+                <option value="bimodal">二峰性 (2 つの異なるピークの混合)</option>
+            </select>
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-n-slider">サンプルサイズ (N): <span id="clt-n-val" class="sim-val">1</span></label>
+            <input type="range" id="clt-n-slider" min="1" max="35" step="1" value="1" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-trials-slider">経験数 (M): <span id="clt-trials-val" class="sim-val">2500</span></label>
+            <input type="range" id="clt-trials-slider" min="500" max="5000" step="500" value="2500" class="sim-slider">
+        </div>
+        <div class="sim-control-item sim-btn-cell">
+            <button id="clt-run-btn" class="sim-action-btn">シミュレーションを再生成</button>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="clt-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">経験的平均</span>
+            <span id="clt-mean-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">経験的な標準偏差</span>
+            <span id="clt-std-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">期待される標準偏差 (σ / √N)</span>
+            <span id="clt-theory-std" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">検出された動作</span>
+            <span id="clt-shape-stat" class="metric-val accent">総流通量</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><span></span><a class="seo-pn-link" href="loi_normale.html">次へ: 1.2 正規法則 (ガウスと AI) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

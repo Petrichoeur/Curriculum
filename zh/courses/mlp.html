@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 多层感知器（深度学习） | IAOps (ZH)</title>
+    <meta name="description" content="为了克服异或问题突出的线性可分离性的历史僵局，研究人员将级联架构中的多个神经元互连起来： 多层感知器 （MLP，对于 多层感知器 ）。通过插入一个或多个配备非线性激活函数的中间层（“隐藏层”），网络能够使几何空间变形并建模任意复杂度的决策边界。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/mlp.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/mlp.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/mlp.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/mlp.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/mlp.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/mlp.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/mlp.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/mlp.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/mlp.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/mlp.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.5 多层感知器（深度学习）">
+    <meta property="og:description" content="为了克服异或问题突出的线性可分离性的历史僵局，研究人员将级联架构中的多个神经元互连起来： 多层感知器 （MLP，对于 多层感知器 ）。通过插入一个或多个配备非线性激活函数的中间层（“隐藏层”），网络能够使几何空间变形并建模任意复杂度的决策边界。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.5%20%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E5%99%A8%EF%BC%88%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%EF%BC%89&tag=ZH%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.5 多层感知器（深度学习）", "description": "为了克服异或问题突出的线性可分离性的历史僵局，研究人员将级联架构中的多个神经元互连起来： 多层感知器 （MLP，对于 多层感知器 ）。通过插入一个或多个配备非线性激活函数的中间层（“隐藏层”），网络能够使几何空间变形并建模任意复杂度的决策边界。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/mlp.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>2.5 多层感知器（深度学习）</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章：机器学习基础</span>
+                <span><a href="../../?lang=zh#educational/mlp" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>2.5 多层感知器（深度学习）</h1>
+            <h2>多层感知器（MLP）：深度学习的诞生</h2>
+<p>为了克服异或问题突出的线性可分离性的历史僵局，研究人员将级联架构中的多个神经元互连起来： <strong>多层感知器</strong> （MLP，对于 <em>多层感知器</em>）。通过插入一个或多个配备非线性激活函数的中间层（“隐藏层”），网络能够使几何空间变形并建模任意复杂度的决策边界。</p>
+
+<div class="edu-callout edu-c">
+    <strong>视觉层次类比</strong>
+    <span>隔离层只能追踪一条刚性线。但是，当将多个层链接在一起时，第一层将数据分解为基本段，中间层组合这些段以识别角度和多边形，最后一层聚合这些形状以识别完整的对象。算法深度允许对含义进行分层抽象。</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="多层感知器的分层架构" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="mlp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Couche d'entrée -->
+    <circle cx="50" cy="55" r="14" class="b-c"/>
+    <text x="50" y="59" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="125" r="14" class="b-c"/>
+    <text x="50" y="129" class="tc" text-anchor="middle">x2</text>
+    <text x="50" y="165" class="ts" text-anchor="middle">初学者</text>
+
+    <!-- Couche Cachée 1 -->
+    <circle cx="180" cy="35" r="14" class="b-p"/>
+    <circle cx="180" cy="90" r="14" class="b-p"/>
+    <circle cx="180" cy="145" r="14" class="b-p"/>
+    <text x="180" y="165" class="ts" text-anchor="middle">隐藏 1 (h1)</text>
+
+    <!-- Couche Cachée 2 -->
+    <circle cx="320" cy="45" r="14" class="b-p"/>
+    <circle cx="320" cy="90" r="14" class="b-p"/>
+    <circle cx="320" cy="135" r="14" class="b-p"/>
+    <text x="320" y="165" class="ts" text-anchor="middle">隐藏 2 (h²)</text>
+
+    <!-- Sortie -->
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="165" class="ts" text-anchor="middle">出口</text>
+
+    <!-- Lignes interconnexions -->
+    <line x1="64" y1="55" x2="166" y2="35" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="55" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="90" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+    <line x1="64" y1="125" x2="166" y2="145" stroke="rgba(0,243,255,0.4)" stroke-width="1.2"/>
+
+    <line x1="194" y1="90" x2="306" y2="90" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="35" x2="306" y2="45" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+    <line x1="194" y1="145" x2="306" y2="135" stroke="rgba(232,121,249,0.4)" stroke-width="1.2"/>
+
+    <line x1="334" y1="90" x2="444" y2="90" stroke="rgba(0,255,170,0.6)" stroke-width="1.5"/>
+</svg>
+<figcaption>深度神经网络（Deep MLP）：通过连续的隐藏表示传递输入向量。</figcaption>
+</figure>
+
+<h3>1. 前向传播（Forward Pass）的矩阵方程</h3>
+<p>对于每一层 <span class="math-tex" data-tex="l \in \{1, \dots, L\}">l \in \{1, \dots, L\}</span>，信号以向量化矩阵方式传播：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)">\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \quad \text{et} \quad \mathbf{a}^{(l)} = \sigma\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">矩阵线性组合后跟非线性激活函数 σ</span>
+</div>
+
+<p>用正式的符号表示：</p>
+<ul>
+    <li><span class="math-tex" data-tex="\mathbf{a}^{(0)} = \mathbf{x}">\mathbf{a}^{(0)} = \mathbf{x}</span> ：初始输入向量。</li>
+    <li><span class="math-tex" data-tex="\mathbf{W}^{(l)}">\mathbf{W}^{(l)}</span> ：连接层的突触权重矩阵 <span class="math-tex" data-tex="l-1">l-1</span> 到尿布 <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\mathbf{b}^{(l)}">\mathbf{b}^{(l)}</span> ：层的偏置向量 <span class="math-tex" data-tex="l">l</span>.</li>
+    <li><span class="math-tex" data-tex="\sigma">\sigma</span> ：逐个元素的非线性激活函数。</li>
+    <li><span class="math-tex" data-tex="\hat{\mathbf{y}} = \mathbf{a}^{(L)}">\hat{\mathbf{y}} = \mathbf{a}^{(L)}</span> ：输出层发出的最终预测。</li>
+</ul>
+
+<h3>2. 为什么非线性很重要？</h3>
+<p>如果激活函数 <span class="math-tex" data-tex="\sigma">\sigma</span> 是一个简单的线性函数（例如恒等式 <span class="math-tex" data-tex="\sigma(z) = z">\sigma(z) = z</span>），那么无论网络的深度如何（即使它由一千层组成），矩阵乘法的序列都将在数学上简化为单个线性变换：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)">\mathbf{W}^{(2)} \cdot \left( \mathbf{W}^{(1)} \mathbf{x} + \mathbf{b}^{(1)} \right) + \mathbf{b}^{(2)} = \left(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\right) \mathbf{x} + \left(\mathbf{W}^{(2)} \mathbf{b}^{(1)} + \mathbf{b}^{(2)}\right)</div>
+    <span class="formula-note">线性塌陷证明：没有非线性激活，100层严格等价于一层</span>
+</div>
+
+<p>它引入了非线性，例如 <strong>ReLU</strong> (<span class="math-tex" data-tex="\text{ReLU}(z) = \max(0, z)">\text{ReLU}(z) = \max(0, z)</span>)、双曲正切 (<span class="math-tex" data-tex="\tanh">\tanh</span>） 或者 <strong>格鲁</strong> 它允许网络弯曲和扭曲空间以包围复杂的分布。</p>
+
+<h3>3. 学习引擎：梯度反向传播</h3>
+<p>该算法于 1986 年由 Rumelhart、Hinton 和 Williams 推广 <strong>反向传播</strong> 递归地应用链式推导规则（<em>链式法则</em>) 计算相对于每个单独权重的误差梯度：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)">\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \cdot (\mathbf{a}^{(l-1)})^\top \quad \text{avec} \quad \boldsymbol{\delta}^{(l)} = \left( (\mathbf{W}^{(l+1)})^\top \boldsymbol{\delta}^{(l+1)} \right) \odot \sigma'\left(\mathbf{z}^{(l)}\right)</div>
+    <span class="formula-note">使用 Hadamard 乘积将误差 δ 从输出反向传播到输入 ⊙</span>
+</div>
+
+<p>然后通过梯度下降来调整每个权重矩阵： <span class="math-tex" data-tex="\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}">\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}</span>.</p>
+
+<h3>4.万能逼近定理（Cybenko，1989）</h3>
+<p>George Cybenko 的基本定理（由 Kurt Hornik 于 1991 年扩展）表明 MLP 网络配备<strong>只有一个隐藏层</strong> 包含足够数量的非线性神经元能够以任意精细的精度逼近紧集上的任何连续函数。深度（几个连续的层）使得可以用指数级更少的神经元实现相同的容量。</p>
+
+<div class="studio-card"><div class="studio-info"><h4>提供交互式模拟</h4><p>从头开始用深度网络进行实时函数逼近实验。</p></div><a href="../../#mlp-studio" class="studio-btn">打开MLP工作室_</a></div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="perceptron.html">← 上一课: 2.4 感知器</a><a class="seo-pn-link" href="training.html">下一课: 2.6 训练AI模型 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

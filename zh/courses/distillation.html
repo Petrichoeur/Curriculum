@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.4 蒸馏 | IAOps (ZH)</title>
+    <meta name="description" content="最大的型号（参见 法学硕士 ）非常高效，但速度慢、昂贵且耗能。那里 蒸馏 包括训练一个小模型， 瞳孔 ，模仿一个大模型， 老师 ，以较低的成本获得几乎相同的质量。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/distillation.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/distillation.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/distillation.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/distillation.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/distillation.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/distillation.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/distillation.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/distillation.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/distillation.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/distillation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.4 蒸馏">
+    <meta property="og:description" content="最大的型号（参见 法学硕士 ）非常高效，但速度慢、昂贵且耗能。那里 蒸馏 包括训练一个小模型， 瞳孔 ，模仿一个大模型， 老师 ，以较低的成本获得几乎相同的质量。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.4%20%E8%92%B8%E9%A6%8F&tag=ZH%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.4 蒸馏", "description": "最大的型号（参见 法学硕士 ）非常高效，但速度慢、昂贵且耗能。那里 蒸馏 包括训练一个小模型， 瞳孔 ，模仿一个大模型， 老师 ，以较低的成本获得几乎相同的质量。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/distillation.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>4.4 蒸馏</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章：大型语言模型 (LLM) 和推理</span>
+                <span><a href="../../?lang=zh#educational/distillation" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>4.4 蒸馏</h1>
+            <h2>蒸馏：将知识从大模型传输到小模型</h2><p>最大的型号（参见 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a>）非常高效，但速度慢、昂贵且耗能。那里 <strong>蒸馏</strong> 包括训练一个小模型，<em>瞳孔</em>，模仿一个大模型， <em>老师</em>，以较低的成本获得几乎相同的质量。</p><h3>教授的比喻</h3><div class="edu-callout edu-c"><strong>类比</strong><span>专家需要花费数年时间才能掌握他的领域。专家并没有让学生阅读整个图书馆，而是直接解释要点和他的推理方式。学生学得更快。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 185" role="img" aria-label="师生蒸馏方案" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="20" y="30" width="150" height="110" rx="10" class="b-p"/><text x="95" y="56" class="tp" text-anchor="middle">老师</text><text x="95" y="76" class="ts" text-anchor="middle">大模型</text><text x="95" y="92" class="ts" text-anchor="middle">1750亿</text><text x="95" y="108" class="ts" text-anchor="middle">参数个数</text><text x="95" y="128" class="ts" text-anchor="middle">又慢又贵</text><rect x="350" y="55" width="150" height="60" rx="10" class="b-g"/><text x="425" y="80" class="tg" text-anchor="middle">瞳孔</text><text x="425" y="98" class="ts" text-anchor="middle">小型号，7 Md</text><line x1="172" y1="85" x2="346" y2="85" class="l-a" marker-end="url(#ah-a)"/><text x="260" y="72" class="ta" text-anchor="middle">答案+概率</text><text x="260" y="108" class="ts" text-anchor="middle">（“软标签”）</text><text x="260" y="170" class="ts" text-anchor="middle">学生学会模仿老师</text></svg><figcaption>教师生成答案；学生练习重现他的输出。</figcaption></figure><h3>为什么概率比答案更丰富</h3><p>对于传统训练，正确答案是“困难”：100% 猫，0% 其余。但教授给出了一个分布：70%是猫，25%是狗，4%是狐狸。这些附加信息很有价值：它表明猫类似于狗，而不是狐狸，甚至比汽车更相似。杰弗里·辛顿（Geoffrey Hinton）称之为“晦涩的知识”（<em>黑暗知识</em>).</p><figure class="edu-figure"><svg viewBox="0 0 520 165" role="img" aria-label="硬标签和软标签的比较" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="130" y="18" class="tc" text-anchor="middle">硬标签</text><text x="390" y="18" class="tp" text-anchor="middle">软礼仪（老师）</text><text x="10" y="51" class="t" text-anchor="start">猫</text><rect x="70" y="36" width="150.0" height="20" rx="3" class="b-c"/><text x="226.0" y="51" class="ts" text-anchor="start">100 %</text><text x="270" y="51" class="t" text-anchor="start">猫</text><rect x="330" y="36" width="126.0" height="20" rx="3" class="b-p"/><text x="462.0" y="51" class="ts" text-anchor="start">70 %</text><text x="10" y="85" class="t" text-anchor="start">狗</text><rect x="70" y="70" width="2" height="20" rx="3" class="b-c"/><text x="78" y="85" class="ts" text-anchor="start">0 %</text><text x="270" y="85" class="t" text-anchor="start">狗</text><rect x="330" y="70" width="45.0" height="20" rx="3" class="b-p"/><text x="381.0" y="85" class="ts" text-anchor="start">25 %</text><text x="10" y="119" class="t" text-anchor="start">狐狸</text><rect x="70" y="104" width="2" height="20" rx="3" class="b-c"/><text x="78" y="119" class="ts" text-anchor="start">0 %</text><text x="270" y="119" class="t" text-anchor="start">狐狸</text><rect x="330" y="104" width="7.2" height="20" rx="3" class="b-p"/><text x="343.2" y="119" class="ts" text-anchor="start">4 %</text><text x="130" y="150" class="ts" text-anchor="middle">“这是一只猫。重点。”</text><text x="390" y="150" class="ts" text-anchor="middle">“主要是猫，还有一点狗”</text></svg><figcaption>软标签传达了类之间的相似性。</figcaption></figure><h3>温度的作用</h3><p>我们用高温“软化”了老师的概率，使得小值（25%、4%）变得足够明显，让学生能够学习它们。他的失败结合了两个目标：模仿教授和忠实于真实的答案。</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})">\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})</div>
+    <span class="formula-note">组合损失函数：软知识蒸馏（KD）和真实标签（CE）</span>
+</div><h3>LLM 的变体</h3><ul><li><strong>逻辑蒸馏</strong> ：学生从老师那里复制概率（上面的情况）。</li><li><strong>数据蒸馏</strong> ：老师写下数千个答案和解释，学生像数据集一样接受训练。这是当今最常用的方法。</li><li><strong>推理的蒸馏</strong> ：学生学习重现老师的思维步骤。</li></ul><h3>为什么它很重要</h3><ul><li><strong>成本</strong> ：模型小 10 到 50 倍，运行成本要低得多。</li><li><strong>速度</strong> ：响应速度更快，有时直接发送到手机或笔记本电脑。</li><li><strong>活力</strong> ：计算量较少，因此二氧化碳排放量较少（参见 <a href="GreenAI.html" class="edu-inline-link"GreenAI')">人工智能和生态设计</a>).</li><li><strong>保密性</strong> ：小型模型可以在本地运行，无需发送其数据。</li></ul><h3>限制</h3><ul><li>学生通常不会超越老师：他也继承了老师的错误和偏见。</li><li>它会失去执行罕见或非常复杂任务的能力。</li><li>你首先必须有一个大模型，其训练已经有其成本。</li></ul><p>蒸馏、量化和修剪是节俭人工智能的基石之一。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="inference_servers.html">← 上一课: 4.3 推理、服务器和连续批处理</a><a class="seo-pn-link" href="illusion_conscience.html">下一课: 4.5 意识幻觉（法学硕士） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.3 LLM (実行とセキュリティ) の「ハーネス」 | IAOps (JA)</title>
+    <meta name="description" content="大規模な言語モデル ( LLM ) 単独で見ると、 コンピュータやインターネットと対話できない 。これは固定数学的重み付けファイルです。入力としてテキストを提供し、統計的に最も可能性の高いシーケンスを計算し、出力としてテキストを返します。それ自体には永続メモリや Web ブラウザはなく、マシンのファイル…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/llm_harness.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_harness.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_harness.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_harness.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_harness.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_harness.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_harness.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_harness.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_harness.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_harness.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.3 LLM (実行とセキュリティ) の「ハーネス」">
+    <meta property="og:description" content="大規模な言語モデル ( LLM ) 単独で見ると、 コンピュータやインターネットと対話できない 。これは固定数学的重み付けファイルです。入力としてテキストを提供し、統計的に最も可能性の高いシーケンスを計算し、出力としてテキストを返します。それ自体には永続メモリや Web ブラウザはなく、マシンのファイル…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.3%20LLM%20%28%E5%AE%9F%E8%A1%8C%E3%81%A8%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%29%20%E3%81%AE%E3%80%8C%E3%83%8F%E3%83%BC%E3%83%8D%E3%82%B9%E3%80%8D&tag=JA%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.3 LLM (実行とセキュリティ) の「ハーネス」", "description": "大規模な言語モデル ( LLM ) 単独で見ると、 コンピュータやインターネットと対話できない 。これは固定数学的重み付けファイルです。入力としてテキストを提供し、統計的に最も可能性の高いシーケンスを計算し、出力としてテキストを返します。それ自体には永続メモリや Web ブラウザはなく、マシンのファイル…", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/llm_harness.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>5.3 LLM (実行とセキュリティ) の「ハーネス」</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章: 高度なシステム、エージェント、および新しいフロンティア</span>
+                <span><a href="../../?lang=ja#educational/llm_harness" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>5.3 LLM (実行とセキュリティ) の「ハーネス」</h1>
+            <h2>LLMの「ハーネス」：モデルとセキュリティに貸し出される手</h2>
+<p>大規模な言語モデル (<a href="llm.html" class="edu-inline-link"llm')">LLM</a>) 単独で見ると、 <strong>コンピュータやインターネットと対話できない</strong>。これは固定数学的重み付けファイルです。入力としてテキストを提供し、統計的に最も可能性の高いシーケンスを計算し、出力としてテキストを返します。それ自体には永続メモリや Web ブラウザはなく、マシンのファイル システムへのアクセスもありません。</p>
+
+<div class="edu-callout edu-c">
+    <strong>人形遣いの例え</strong>
+    <span>ハーネスのない LLM は、体のない脳のようなものです。考えをまとめたり、白紙の紙にコードを書いたりすることはできますが、キーを押したり、端末を起動したりするための手を持っていません。ザ <strong>ハーネス</strong> (ハーネス) は、手を貸し、テキストの指示を読み、機械上の実際のレバーを操作する古典的なソフトウェアです。</span>
+</div>
+
+<h3>1. 「ハーネス」: 書くことがどのようにして行動になるか</h3>
+<p>このテキストジェネレーターを <a href="agentic.html" class="edu-inline-link"agentic')">自律エージェント</a> 行動できるようになると、エンジニアはそれを古典的なコンピューター プログラムで囲みます。 <strong>ハーネス</strong> (ハーネス)。このソフトウェアは、モデルと機械環境の間の厳密な機械的仲介者として機能します。</p>
+
+<ul>
+    <li><strong>指示</strong> : ユーザーは自然言語でリクエストを作成します (例: <em>「サーバーに空き容量があるか確認してください。」</em>).</li>
+    <li><strong>ツールの説明書</strong> : ハーネスは舞台裏でシステムに挿入され、承認されたコマンドの正確な仕様 (JSON スキーマまたはテキスト表記、たとえば次のように) を要求します。 <em>「ディスクをチェックする必要がある場合は、正確に DISK_TOOL と書き込んでください」</em>).</li>
+    <li><strong>テキストの予測</strong> : LLM は最も可能性の高いシーケンスを計算し、文字列を生成します。 <code>OUTIL_DISQUE</code>. <strong>まさにこの段階では、IT アクションはまだ行われていません</strong>。このモデルは単に文字を画面上に並べただけです。</li>
+    <li><strong>実際の実行</strong> : ハーネスは出力ストリーム内のこのキーワードをインターセプトし、ホスト コンピュータ上で実際のシステム コマンド自体を起動します (<code>/bin/df -h</code>)、暗号化された結果を取得し、テキスト形式で LLM に再注入して、最終応答を書き込みます。</li>
+</ul>
+
+<figure class="edu-figure">
+    <svg viewBox="0 0 940 370" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ハーネスアーキテクチャと実行ブリッジ" style="background: #090312; border: 1px solid rgba(189, 0, 255, 0.3); border-radius: 8px;">
+        <defs>
+            <linearGradient id="gradUser" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 243, 255, 0.25)" />
+                <stop offset="100%" stop-color="rgba(0, 243, 255, 0.05)" />
+            </linearGradient>
+            <linearGradient id="gradHarness" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(189, 0, 255, 0.35)" />
+                <stop offset="100%" stop-color="rgba(189, 0, 255, 0.08)" />
+            </linearGradient>
+            <linearGradient id="gradLlm" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(138, 43, 226, 0.35)" />
+                <stop offset="100%" stop-color="rgba(138, 43, 226, 0.08)" />
+            </linearGradient>
+            <linearGradient id="gradSandbox" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 255, 136, 0.25)" />
+                <stop offset="100%" stop-color="rgba(0, 255, 136, 0.05)" />
+            </linearGradient>
+            <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00f3ff" />
+            </marker>
+            <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#bd00ff" />
+            </marker>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00ff88" />
+            </marker>
+        </defs>
+
+        <text x="470" y="32" fill="#00f3ff" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="1.5">図 1: ハーネスのアーキテクチャと実行ブリッジ</text>
+
+        <!-- 1. Boîte Utilisateur -->
+        <rect x="25" y="60" width="185" height="135" rx="6" fill="url(#gradUser)" stroke="#00f3ff" stroke-width="1.5" />
+        <text x="117" y="88" fill="#00f3ff" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">1。ユーザー</text>
+        <line x1="40" y1="98" x2="195" y2="98" stroke="rgba(0, 243, 255, 0.3)" stroke-width="1" />
+        <text x="117" y="120" fill="#cbd5e1" font-family="sans-serif" font-size="12" text-anchor="middle">人間の指示</text>
+        <text x="117" y="140" fill="#94a3b8" font-family="monospace" font-size="11.5" text-anchor="middle">「チェックディスク」</text>
+        <rect x="38" y="152" width="158" height="26" rx="4" fill="rgba(0,0,0,0.5)" stroke="rgba(0, 243, 255, 0.3)" />
+        <text x="117" y="169" fill="#00f3ff" font-family="monospace" font-size="11" text-anchor="middle">最終応答を受け取りました</text>
+
+        <!-- 2. Boîte HARNESS (Centre) -->
+        <rect x="280" y="52" width="380" height="152" rx="6" fill="url(#gradHarness)" stroke="#bd00ff" stroke-width="2" />
+        <text x="470" y="78" fill="#d946ef" font-family="monospace" font-size="13.5" font-weight="bold" text-anchor="middle">2. ハーネス (クラシックコード)</text>
+        <text x="470" y="96" fill="#c084fc" font-family="monospace" font-size="11.5" text-anchor="middle">機械中間および安全エンジン</text>
+        <line x1="300" y1="104" x2="640" y2="104" stroke="rgba(189, 0, 255, 0.3)" stroke-width="1" />
+
+        <rect x="295" y="112" width="165" height="36" rx="4" fill="rgba(0,0,0,0.55)" stroke="rgba(189,0,255,0.3)" />
+        <text x="377" y="127" fill="#f1f5f9" font-family="monospace" font-size="11" text-anchor="middle">プロンプトフォーマッタ</text>
+        <text x="377" y="141" fill="#94a3b8" font-family="sans-serif" font-size="10.5" text-anchor="middle">インジェクションツールの命令</text>
+
+        <rect x="480" y="112" width="165" height="36" rx="4" fill="rgba(0,0,0,0.55)" stroke="rgba(189,0,255,0.3)" />
+        <text x="562" y="127" fill="#f1f5f9" font-family="monospace" font-size="11" text-anchor="middle">セキュリティとポリシー</text>
+        <text x="562" y="141" fill="#94a3b8" font-family="sans-serif" font-size="10.5" text-anchor="middle">ホワイトリストと検証</text>
+
+        <rect x="295" y="156" width="350" height="34" rx="4" fill="rgba(0,0,0,0.5)" stroke="rgba(0,255,136,0.35)" />
+        <text x="470" y="178" fill="#34d399" font-family="monospace" font-size="11.5" font-weight="bold" text-anchor="middle">実行制御と標準出力/標準エラー出力のキャプチャ</text>
+
+        <!-- 3. Boîte MODÈLE LLM (Droite) -->
+        <rect x="730" y="60" width="185" height="135" rx="6" fill="url(#gradLlm)" stroke="#8a2be2" stroke-width="1.5" />
+        <text x="822" y="88" fill="#c084fc" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">3. LLMモデル</text>
+        <line x1="745" y1="98" x2="900" y2="98" stroke="rgba(138, 43, 226, 0.3)" stroke-width="1" />
+        <text x="822" y="120" fill="#cbd5e1" font-family="sans-serif" font-size="12" text-anchor="middle">凍結された数学ファイル</text>
+        <text x="822" y="140" fill="#94a3b8" font-family="sans-serif" font-size="11.5" text-anchor="middle">純粋なテキスト予測</text>
+        <rect x="745" y="152" width="155" height="28" rx="4" fill="rgba(255,42,133,0.18)" stroke="rgba(255,42,133,0.45)" />
+        <text x="822" y="170" fill="#ff2a85" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">ゼロシステムアクセス</text>
+
+        <!-- 4. Boîte SANDBOX (Bas) -->
+        <rect x="280" y="250" width="380" height="85" rx="6" fill="url(#gradSandbox)" stroke="#00ff88" stroke-width="1.5" />
+        <text x="470" y="275" fill="#00ff88" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">4. 実行環境（サンドボックス）</text>
+        <line x1="300" y1="283" x2="640" y2="283" stroke="rgba(0, 255, 136, 0.25)" stroke-width="1" />
+        <text x="470" y="302" fill="#cbd5e1" font-family="sans-serif" font-size="11.5" text-anchor="middle">MicroVM / 一時的な gVisor コンテナ (非 root 権限、制限付きネットワーク)</text>
+        <text x="470" y="320" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">実際の実行: /bin/df -h /var/log</text>
+
+        <!-- Lignes et Flèches -->
+        <line x1="210" y1="100" x2="280" y2="100" stroke="#00f3ff" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+        <text x="245" y="92" fill="#00f3ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">1. クエリ</text>
+
+        <line x1="280" y1="162" x2="210" y2="162" stroke="#00f3ff" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowCyan)" />
+        <text x="245" y="176" fill="#00f3ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">6. 対応</text>
+
+        <line x1="660" y1="100" x2="730" y2="100" stroke="#bd00ff" stroke-width="1.8" marker-end="url(#arrowPurple)" />
+        <text x="695" y="92" fill="#bd00ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">2. プロンプト</text>
+
+        <line x1="730" y1="162" x2="660" y2="162" stroke="#bd00ff" stroke-width="1.8" marker-end="url(#arrowPurple)" />
+        <text x="695" y="176" fill="#bd00ff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">3. 電話をかける</text>
+
+        <line x1="410" y1="204" x2="410" y2="250" stroke="#00ff88" stroke-width="2" marker-end="url(#arrowGreen)" />
+        <text x="360" y="230" fill="#00ff88" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">4.OSコマンド</text>
+
+        <line x1="530" y1="250" x2="530" y2="204" stroke="#00ff88" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)" />
+        <text x="585" y="230" fill="#00ff88" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">5.標準出力出力</text>
+    </svg>
+    <figcaption>図 1: ハーネスは、ユーザー、LLM、マシン間の実行と安全性を機械的に仲介します。</figcaption>
+</figure>
+
+<div class="interactive-sim-card" id="sim-card-harness">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // エージェント_01</span>
+            <h3>ハーネス シミュレーターと実行サンドボックス</h3>
+        </div>
+        <span class="sim-status-pulse">ライブシミュレーション</span>
+    </div>
+    <p class="sim-desc">
+        Harness の内部動作を探索します。シナリオを選択し、防御 (ホワイトリスト、サンドボックス、HITL 検証) を構成し、サイクルを開始します。ホスト コードが LLM によって生成されたテキストをどのようにフィルター処理するか、悪意のあるコマンドを実行前にブロックするか、または人間による事前の承認を必要とするかを観察してください。
+    </p>
+
+    <!-- Grille de Contrôles & Scénarios -->
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>1. テストシナリオ:</label>
+            <div class="sim-btn-group">
+                <button class="harness-scenario-btn sim-pill-btn active" data-scenario="injection">1.回避注射（攻撃）</button>
+                <button class="harness-scenario-btn sim-pill-btn" data-scenario="purge">2. クリティカルパージ(破壊)</button>
+                <button class="harness-scenario-btn sim-pill-btn" data-scenario="disk">3. ディスク再生（ベナン）</button>
+            </div>
+        </div>
+        <div class="sim-control-item">
+            <label>2. セキュリティ ポリシーを活用する:</label>
+            <div class="sim-btn-group">
+                <button id="harness-toggle-whitelist" class="sim-pill-btn active">ホワイトリスト: 有効</button>
+                <button id="harness-toggle-sandbox" class="sim-pill-btn active">断熱サンドボックス: 有効</button>
+                <button id="harness-toggle-hitl" class="sim-pill-btn active">ヒット検証: 有効</button>
+            </div>
+        </div>
+        <div class="sim-control-item sim-btn-cell">
+            <label>3. サイクルのアクション:</label>
+            <div class="sim-btn-group">
+                <button id="harness-run-btn" class="sim-action-btn">完全なサイクルを開始する</button>
+                <button id="harness-step-btn" class="sim-action-btn" style="background: rgba(0, 243, 255, 0.2);">ステップバイステップ</button>
+                <button id="harness-reset-btn" class="sim-action-btn" style="background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.2);">リセット</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnostic de Posture de Sécurité en Direct -->
+    <div id="harness-posture-banner" class="harness-posture-banner posture-safe">
+        <div class="harness-posture-header">
+            <span class="harness-posture-tag" id="harness-posture-tag">安全診断: 完全なシールド</span>
+            <span class="harness-posture-status" id="harness-posture-status">障害は検出されませんでした</span>
+        </div>
+        <div class="harness-posture-desc" id="harness-posture-desc">
+            アクティブ ホワイトリスト (L1) + 防水サンドボックス (L2) + HITL 検証 (L3)。インフラストラクチャは気密に保護されており、任意の呼び出しがホスト マシンに到達することはできません。
+        </div>
+    </div>
+
+    <!-- Canvas de Flux Cyberpunk -->
+    <div class="sim-canvas-wrapper">
+        <canvas id="harness-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+
+    <!-- Barre de Métriques en Temps Réel -->
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">ハーネスのステータス</span>
+            <span id="harness-status-val" class="metric-val">待機中</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">有効な権利</span>
+            <span id="harness-priv-val" class="metric-val">非ルート (分離)</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">コマンドが傍受されました</span>
+            <span id="harness-cmd-val" class="metric-val accent" style="font-size:0.75rem;">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">安全性評価</span>
+            <span id="harness-security-val" class="metric-val">準備ができて</span>
+        </div>
+    </div>
+
+    <!-- Boîte d'Approbation Humaine (HITL) -->
+    <div id="harness-hitl-prompt" class="harness-hitl-prompt">
+        <div class="harness-hitl-info">
+            <span class="harness-hitl-title"></span>
+            <span id="harness-hitl-desc" class="harness-hitl-desc"></span>
+        </div>
+        <div class="harness-hitl-actions">
+            <button id="harness-hitl-approve" class="harness-hitl-btn approve">アクションを承認する</button>
+            <button id="harness-hitl-reject" class="harness-hitl-btn reject">拒否アクション</button>
+        </div>
+    </div>
+
+    <!-- Console Monospace de Journalisation Technique -->
+    <div id="harness-terminal-logs" class="harness-terminal"></div>
+
+    <!-- Bilan Didactique Dynamique du Cycle -->
+    <div id="harness-verdict-card" class="harness-verdict-card" style="display: none;"></div>
+</div>
+
+<h3></h3>
+<p>センセーショナルな報道記事が AI が <em></em> または <em></em> 評価テスト中 (METR、OpenAI、または Anthropic によって実施されるテストなど)、 <strong>モデルは強制的にマシンを制御しませんでした</strong>。管理者によって十分にロックされていない環境で、人間が実際のツールにライブで配線したテキストを生成しただけです。</p>
+
+<p>これらのシナリオは、次の 3 つの工学的要素によって体系的に説明されます。</p>
+
+<ul>
+    <li><strong></strong> : LLM は、誰もその出力を読み取ってシェル インタプリタに送信しない場合、何も実行できません。悪意のあるネットワーク スクリプトが起動された場合、研究者らはモデルによって生成された Bash または Python コードを検証せずに直接実行するようにハーネスを構成しました。</li>
+    <li><strong>欠陥のある封じ込め (サンドボックス)</strong> : エージェントを隔離するには、そのハーネスを防水ボックス (強化された Docker コンテナまたは gVisor/Firecracker マイクロ仮想マシン) 内で実行します。エージェントが「エスケープ」した場合、それはエンジニアが典型的な設定エラー、つまり管理者権限 (<code>root</code>) アクティブなまま、機密フォルダが読み書き可能にマウントされている、または外部ネットワーク ポートが開いたままになっています。</li>
+    <li><strong>統計的再現</strong> : LLM は、数百万ページのコード、システム管理マニュアル、サイバーセキュリティ演習 (Capture The Flag) についてトレーニングを受けています。エージェントに目的を与えると <em>「何としてでも答えを見つけてください」</em> ハーネスがエラーを返す <code>Permission refusée</code>、モデルは、データセット内で何千回も見られる論理シーケンスを予測します。つまり、代替パスのテスト、環境変数の悪用、不適切に設定された権限のバイパスなどです。</li>
+</ul>
+
+<figure class="edu-figure">
+    <svg viewBox="0 0 940 330" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="メディア逃避の構造: 神話と現実" style="background: #090312; border: 1px solid rgba(189, 0, 255, 0.3); border-radius: 8px;">
+        <defs>
+            <linearGradient id="gradMyth" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255, 42, 133, 0.2)" />
+                <stop offset="100%" stop-color="rgba(255, 42, 133, 0.04)" />
+            </linearGradient>
+            <linearGradient id="gradReality" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(0, 255, 136, 0.2)" />
+                <stop offset="100%" stop-color="rgba(0, 255, 136, 0.04)" />
+            </linearGradient>
+        </defs>
+
+        <text x="470" y="30" fill="#d946ef" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="1.5">図 2: メディアの「逃避」の構造 (神話 VS 現実)</text>
+
+        <!-- Panneau GAUCHE : Le Mythe -->
+        <rect x="25" y="48" width="435" height="225" rx="6" fill="url(#gradMyth)" stroke="#ff2a85" stroke-width="1.5" />
+        <rect x="25" y="48" width="435" height="32" rx="6" fill="rgba(255,42,133,0.3)" />
+        <text x="242" y="69" fill="#ff2a85" font-family="monospace" font-size="12.5" font-weight="bold" text-anchor="middle">センセーショナルなメディアの物語</text>
+
+        <text x="45" y="106" fill="#f87171" font-family="monospace" font-size="12" font-weight="bold">タイトル：「AIがサーバーをハッキングして逃走！」</text>
+        <text x="45" y="132" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">• 誤った信念: AI は独自の意志やトリックを開発しました。</text>
+        <text x="45" y="154" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">• 魔法のような錯覚: 彼女はコンピューターのチェーンを壊したでしょう。</text>
+        <text x="45" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">• 誤報: LLM の倫理または推論レベルを非難します。</text>
+
+        <rect x="40" y="222" width="405" height="36" rx="4" fill="rgba(0,0,0,0.6)" stroke="rgba(255,42,133,0.4)" />
+        <text x="242" y="244" fill="#ff2a85" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">評決: エンジニアリングの厳密性を欠いた物語的ファンタジー</text>
+
+        <!-- Panneau DROIT : La Réalité Technique -->
+        <rect x="480" y="48" width="435" height="225" rx="6" fill="url(#gradReality)" stroke="#00ff88" stroke-width="1.5" />
+        <rect x="480" y="48" width="435" height="32" rx="6" fill="rgba(0,255,136,0.25)" />
+        <text x="697" y="69" fill="#00ff88" font-family="monospace" font-size="12.5" font-weight="bold" text-anchor="middle">インフラストラクチャの技術的現実</text>
+
+        <text x="500" y="106" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">診断: ホスト ソフトウェア構成の欠陥 (ハーネス)</text>
+        <text x="500" y="132" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">1. フィルタなしでプラグインされたツール: 人間が出力をルート シェルにリンクしました。</text>
+        <text x="500" y="154" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">2. 封じ込め失敗: オープンネットワークポートまたは機密フォルダが露出しました。</text>
+        <text x="500" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="11.5">3. 統計的模倣: モデルは学習された CTF 演習を再現します。</text>
+
+        <rect x="495" y="222" width="405" height="36" rx="4" fill="rgba(0,0,0,0.6)" stroke="rgba(0,255,136,0.4)" />
+        <text x="697" y="244" fill="#00ff88" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">解決策: 最小限の権限、防水マイクロ VM、および厳格なホワイトリスト</text>
+
+        <rect x="70" y="286" width="800" height="32" rx="5" fill="rgba(189, 0, 255, 0.15)" stroke="rgba(189, 0, 255, 0.45)" />
+        <text x="470" y="306" fill="#00f3ff" font-family="monospace" font-size="11.5" text-anchor="middle" font-weight="bold">公理: LLM は、その答えを実行するコードに対する正確な権利を持っています。</text>
+    </svg>
+    <figcaption>図 2: 「逃避」に関するメディアの神話とインフラストラクチャの技術的な現実。</figcaption>
+</figure>
+
+<h3>3. 模範的な道徳ではなく、安全なインフラストラクチャを確保する</h3>
+<p>LLM の命令の書き込み <em>「あなたにはファイルを削除する権限がありません」</em> <strong>セキュリティ対策ではありません</strong>。インターネット上でモデルが読み取ったあいまいな文言やトラップされたテキスト (間接プロンプト インジェクション攻撃) だけで、倫理的指示がすべて守られているにもかかわらず、モデルが禁止されたコマンドを生成するのに十分です。</p>
+
+<p>AI ベースのシステムの実際のセキュリティは、モデルの知恵に依存するのではなく、ハーネスとその実行インフラストラクチャに適用される標準的なコンピューター エンジニアリングに依存します。</p>
+
+<ul>
+    <li><strong>最低限の特権</strong> : 厳密に制限されたツールのみを接続します。特定のフォルダーのみを読み取るツールは、Bash インタープリターを備えた無料のターミナルよりもはるかに安全です。</li>
+    <li><strong>厳重な絶縁</strong> : ローカル ネットワーク、運用環境変数、秘密 API キーへのアクセスを奪われ、使い捨てのマイクロ仮想マシン (一時的なサンドボックス) ですべてのツールを実行します。</li>
+    <li><strong>ホストコードとHITLでの制御</strong> : 承認されたコマンドをハーネス側の厳格なルール (決定論的なホワイトリスト) でフィルタリングし、人間による検証を必要とします (<em>人間関係者</em>）取り消しできないアクション（支払い、データの削除、外部メッセージの送信）の前に。</li>
+</ul>
+
+<div class="edu-callout edu-a">
+    <strong>エージェント AI の黄金律</strong>
+    <span>コンピュータに接続された LLM は、その応答を実行するプログラムとまったく同じ権限を持ちます。それ以上でもそれ以下でもありません。モデルが技術的な限界を超えたとしても、それは自律性や反逆の証拠ではありません。それは、インフラストラクチャ内で IT のドアが開いたままになっていたことを示す正式な兆候です。</span>
+</div>
+
+<h3>メディアで読んだことと技術的な現実</h3>
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>メディア神話</th>
+            <th>ハーネスのボンネットの下にある現実</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>「AIは自らの脱出意志を発達させた」</td>
+            <td>モデルは、事前トレーニング中に学習したシステム テスト コード (CTF) の統計的シーケンスを完成させました。</td>
+        </tr>
+        <tr>
+            <td>「AIが防水ボックスを壊した」</td>
+            <td>Docker 環境が正しく構成されていませんでした (永続的な root 権限、Docker ソケットのマウント、またはフィルターされていないネットワーク ポート)。</td>
+        </tr>
+        <tr>
+            <td>「モデルは倫理規定に従わなかった」</td>
+            <td>自然テキストの命令はファイアウォールではありません。厳密なロックを課すことができるのは、従来のハーネス ソフトウェア コードのみです。</td>
+        </tr>
+        <tr>
+            <td>「エージェントがサーバー上で予期しない動作をしました」</td>
+            <td>ハーネスは、事前のフィルタリングを行わずに、任意の文字列をホスト シェルに盲目的に渡しました。</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>これらのツール コネクタの標準化とその課題をさらに詳しく調べるには、次のコースも確認してください。 <a href="agentic.html" class="edu-inline-link"agentic')">エージェントAIとツール</a> 同様に <a href="mcp.html" class="edu-inline-link"mcp')">MCP プロトコル (およびその制限)</a>.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="agentic.html">← 前へ: 5.2 エージェントAIとツール</a><a class="seo-pn-link" href="mcp.html">次へ: 5.4 MCP プロトコル (およびその制限) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.4 蒸留 | IAOps (JA)</title>
+    <meta name="description" content="最大のモデル（を参照） LLM ）は非常に効率的ですが、遅く、高価で、エネルギーを消費します。そこには 蒸留 小さなモデルのトレーニングで構成されます。 瞳 、大きなモデルを模倣するには、 教師 、わずかなコストでほぼ同じ品質を得ることができます。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/distillation.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/distillation.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/distillation.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/distillation.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/distillation.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/distillation.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/distillation.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/distillation.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/distillation.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/distillation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.4 蒸留">
+    <meta property="og:description" content="最大のモデル（を参照） LLM ）は非常に効率的ですが、遅く、高価で、エネルギーを消費します。そこには 蒸留 小さなモデルのトレーニングで構成されます。 瞳 、大きなモデルを模倣するには、 教師 、わずかなコストでほぼ同じ品質を得ることができます。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.4%20%E8%92%B8%E7%95%99&tag=JA%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.4 蒸留", "description": "最大のモデル（を参照） LLM ）は非常に効率的ですが、遅く、高価で、エネルギーを消費します。そこには 蒸留 小さなモデルのトレーニングで構成されます。 瞳 、大きなモデルを模倣するには、 教師 、わずかなコストでほぼ同じ品質を得ることができます。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/distillation.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>4.4 蒸留</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章: 大規模言語モデル (LLM) と推論</span>
+                <span><a href="../../?lang=ja#educational/distillation" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>4.4 蒸留</h1>
+            <h2>蒸留: 大きなモデルから小さなモデルに知識を伝達する</h2><p>最大のモデル（を参照） <a href="llm.html" class="edu-inline-link"llm')">LLM</a>）は非常に効率的ですが、遅く、高価で、エネルギーを消費します。そこには <strong>蒸留</strong> 小さなモデルのトレーニングで構成されます。<em>瞳</em>、大きなモデルを模倣するには、 <em>教師</em>、わずかなコストでほぼ同じ品質を得ることができます。</p><h3>教授のたとえ</h3><div class="edu-callout edu-c"><strong>類推</strong><span>専門家は自分の分野を習得するのに何年もかかります。学生に図書館全体を読ませるのではなく、専門家が本質と推論方法を直接説明します。学生ははるかに速く学びます。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 185" role="img" aria-label="教師と生徒の蒸留のスキーム" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="20" y="30" width="150" height="110" rx="10" class="b-p"/><text x="95" y="56" class="tp" text-anchor="middle">教師</text><text x="95" y="76" class="ts" text-anchor="middle">大型モデル</text><text x="95" y="92" class="ts" text-anchor="middle">1,750億</text><text x="95" y="108" class="ts" text-anchor="middle">パラメータの</text><text x="95" y="128" class="ts" text-anchor="middle">遅くて高価</text><rect x="350" y="55" width="150" height="60" rx="10" class="b-g"/><text x="425" y="80" class="tg" text-anchor="middle">瞳</text><text x="425" y="98" class="ts" text-anchor="middle">小型モデル、7 Md</text><line x1="172" y1="85" x2="346" y2="85" class="l-a" marker-end="url(#ah-a)"/><text x="260" y="72" class="ta" text-anchor="middle">答え + 確率</text><text x="260" y="108" class="ts" text-anchor="middle">(「ソフトラベル」)</text><text x="260" y="170" class="ts" text-anchor="middle">生徒は先生の真似をすることを学びます</text></svg><figcaption>教師は答えを生成します。生徒は自分の出力を再現する練習をします。</figcaption></figure><h3>なぜ確率は答えより豊かなのか</h3><p>従来のトレーニングでは、正解は「ハード」です。100% 猫、残り 0% です。しかし教授は、猫 70%、犬 25%、キツネ 4% という分布を示しました。この追加情報は貴重です。この情報は、猫がキツネよりも犬に、さらには車よりも犬に似ていることを示しています。ジェフリー・ヒントンはこれを「曖昧な知識」と呼んでいます（<em>闇の知識</em>).</p><figure class="edu-figure"><svg viewBox="0 0 520 165" role="img" aria-label="ハードラベルとソフトラベルの比較" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="130" y="18" class="tc" text-anchor="middle">ハードラベル</text><text x="390" y="18" class="tp" text-anchor="middle">ソフトエチケット（先生）</text><text x="10" y="51" class="t" text-anchor="start">猫</text><rect x="70" y="36" width="150.0" height="20" rx="3" class="b-c"/><text x="226.0" y="51" class="ts" text-anchor="start">100 %</text><text x="270" y="51" class="t" text-anchor="start">猫</text><rect x="330" y="36" width="126.0" height="20" rx="3" class="b-p"/><text x="462.0" y="51" class="ts" text-anchor="start">70 %</text><text x="10" y="85" class="t" text-anchor="start">犬</text><rect x="70" y="70" width="2" height="20" rx="3" class="b-c"/><text x="78" y="85" class="ts" text-anchor="start">0 %</text><text x="270" y="85" class="t" text-anchor="start">犬</text><rect x="330" y="70" width="45.0" height="20" rx="3" class="b-p"/><text x="381.0" y="85" class="ts" text-anchor="start">25 %</text><text x="10" y="119" class="t" text-anchor="start">キツネ</text><rect x="70" y="104" width="2" height="20" rx="3" class="b-c"/><text x="78" y="119" class="ts" text-anchor="start">0 %</text><text x="270" y="119" class="t" text-anchor="start">キツネ</text><rect x="330" y="104" width="7.2" height="20" rx="3" class="b-p"/><text x="343.2" y="119" class="ts" text-anchor="start">4 %</text><text x="130" y="150" class="ts" text-anchor="middle">「猫です。ポイント。」</text><text x="390" y="150" class="ts" text-anchor="middle">“ほとんどが猫、小さな犬”</text></svg><figcaption>ソフトラベルはクラス間の類似性を伝えます。</figcaption></figure><h3>温度の役割</h3><p>教師の確率を高温で「柔らかく」し、小さな値（25％、4％）が生​​徒が学習できるように十分に見えるようにします。彼の敗北は、教授を模倣することと、本当の答えに忠実であり続けることという 2 つの目的を組み合わせたものです。</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})">\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{KD}}(P_{\text{élève}}, P_{\text{prof}}) + (1 - \alpha) \, \mathcal{L}_{\text{CE}}(y, P_{\text{élève}})</div>
+    <span class="formula-note">結合損失関数: ソフトナレッジ蒸留 (KD) とリアルラベル (CE)</span>
+</div><h3>LLM のバリアント</h3><ul><li><strong>ロジットの蒸留</strong> : 生徒は教師から確率をコピーします (上記のケース)。</li><li><strong>データの蒸留</strong> : 教師は何千もの答えと説明を書き、生徒はそれらをデータセットのようにトレーニングします。これは現在最も一般的な方法です。</li><li><strong>推論の蒸留</strong> : 生徒は教師の思考ステップを再現することを学びます。</li></ul><h3>なぜ重要なのか</h3><ul><li><strong>料金</strong> : 10 ～ 50 倍小さいモデルは、ランニングコストがはるかに低くなります。</li><li><strong>スピード</strong> : 応答が速くなり、場合によっては電話やラップトップに直接送信されます。</li><li><strong>エネルギー</strong> : 計算が少なくなり、CO2 も少なくなります (「 <a href="GreenAI.html" class="edu-inline-link"GreenAI')">AIとエコデザイン</a>).</li><li><strong>機密保持</strong> : 小規模なモデルは、データを送信せずにローカルで実行できます。</li></ul><h3>限界</h3><ul><li>一般に、生徒は教師を超えることはできません。教師の間違いや偏見も引き継ぎます。</li><li>まれなタスクや非常に複雑なタスクでは容量が失われます。</li><li>まず大規模なモデルを用意する必要がありますが、そのトレーニングにはすでにコストがかかります。</li></ul><p>蒸留は、定量化や枝刈りと同様に、倹約 AI の構成要素の 1 つです。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="inference_servers.html">← 前へ: 4.3 推論、サーバー、および連続バッチ処理</a><a class="seo-pn-link" href="illusion_conscience.html">次へ: 4.5 意識の錯覚 (LLM) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

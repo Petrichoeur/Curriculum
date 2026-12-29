@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 数据转移 | IAOps (ZH)</title>
+    <meta name="description" content="在研发阶段，机器学习模型可以在经过仔细校准的测试集上显示出高达 98% 的准确率。然而，在实际基础设施中实施几周后，其性能经常崩溃，而日志中却没有出现任何软件错误。这是一种现象 数据转移 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/DataShift.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/DataShift.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/DataShift.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/DataShift.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/DataShift.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/DataShift.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/DataShift.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/DataShift.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/DataShift.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/DataShift.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.3 数据转移">
+    <meta property="og:description" content="在研发阶段，机器学习模型可以在经过仔细校准的测试集上显示出高达 98% 的准确率。然而，在实际基础设施中实施几周后，其性能经常崩溃，而日志中却没有出现任何软件错误。这是一种现象 数据转移 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.3%20%E6%95%B0%E6%8D%AE%E8%BD%AC%E7%A7%BB&tag=ZH%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.3 数据转移", "description": "在研发阶段，机器学习模型可以在经过仔细校准的测试集上显示出高达 98% 的准确率。然而，在实际基础设施中实施几周后，其性能经常崩溃，而日志中却没有出现任何软件错误。这是一种现象 数据转移 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/DataShift.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>2.3 数据转移</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章：机器学习基础</span>
+                <span><a href="../../?lang=zh#educational/DataShift" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>2.3 数据转移</h1>
+            <h2>数据转移和数据漂移</h2>
+<p>在研发阶段，机器学习模型可以在经过仔细校准的测试集上显示出高达 98% 的准确率。然而，在实际基础设施中实施几周后，其性能经常崩溃，而日志中却没有出现任何软件错误。这是一种现象 <strong>数据转移</strong>.</p>
+
+<div class="edu-callout edu-a">
+    <strong>天气图类比</strong>
+    <span>预测模型类似于根据过去十年的记录计算出的天气图。如果全球变暖改变了风的环流，或者发生了历史性的热浪，那么地图就会变得错误，不是因为计算错误，而是因为真实的物理世界发生了变化。 AIOps 的使命是持续衡量今天的数据是否仍然与昨天的数据相似。</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="数据漂移的三种类型" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Cadre 1: Covariate Shift -->
+    <rect x="15" y="20" width="155" height="140" rx="8" class="b-c"/>
+    <text x="92" y="42" class="tc" text-anchor="middle">1. 协变量转变</text>
+    <path d="M30,120 Q60,50 92,120" stroke="#00f3ff" stroke-width="1.8" fill="none"/>
+    <path d="M60,120 Q92,70 145,120" stroke="#e879f9" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+    <text x="92" y="138" class="ts" text-anchor="middle">P(X) 变化</text>
+    <text x="92" y="152" class="ts" text-anchor="middle">P(Y|X) 保持稳定</text>
+
+    <!-- Cadre 2: Prior Shift -->
+    <rect x="182" y="20" width="155" height="140" rx="8" class="b-p"/>
+    <text x="260" y="42" class="tp" text-anchor="middle">2. 先前班次</text>
+    <rect x="200" y="70" width="45" height="50" class="b-c"/>
+    <rect x="275" y="95" width="45" height="25" class="b-p"/>
+    <text x="260" y="138" class="ts" text-anchor="middle">P(Y) 变化</text>
+    <text x="260" y="152" class="ts" text-anchor="middle">班级比例</text>
+
+    <!-- Cadre 3: Concept Drift -->
+    <rect x="350" y="20" width="155" height="140" rx="8" class="b-a"/>
+    <text x="427" y="42" class="ta" text-anchor="middle">3.概念漂移</text>
+    <line x1="370" y1="120" x2="480" y2="60" stroke="#00ffaa" stroke-width="2"/>
+    <line x1="370" y1="60" x2="480" y2="120" stroke="#ffaa00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="427" y="138" class="ts" text-anchor="middle">P(Y|X) 改变！</text>
+    <text x="427" y="152" class="ts" text-anchor="middle">基本法律发生变化</text>
+</svg>
+<figcaption>生产中漂移的三个方面的示意图：输入、目标或底层逻辑。</figcaption>
+</figure>
+
+<h3>1. 统计漂移的三个方面</h3>
+<p>从概率的角度来看，模型对联合分布进行建模 <span class="math-tex" data-tex="P(X, Y) = P(X) \cdot P(Y \mid X)">P(X, Y) = P(X) \cdot P(Y \mid X)</span>。漂移有三种不同的形式：</p>
+<ul>
+    <li><strong>协变量平移</strong> ：条目分布 <span class="math-tex" data-tex="P(X)">P(X)</span> 变化，但与输出的因果关系 <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> 保持不变。 <em>例子 ：</em> 一个针对三十多岁员工的信用授予模式突然收到了大部分来自学生或退休人员的请求。</li>
+    <li><strong>先验概率转移</strong> ：类的先验比例 <span class="math-tex" data-tex="P(Y)">P(Y)</span> 改变的同时 <span class="math-tex" data-tex="P(X \mid Y)">P(X \mid Y)</span> 保持稳定。 <em>例子 ：</em> 在网络攻击浪潮或经济危机期间，欺诈事件的发生率突然从总流量的 0.1% 增加到 8%。</li>
+    <li><strong>概念漂移</strong> : 这是最阴险的形式。亲密关系 <span class="math-tex" data-tex="P(Y \mid X)">P(Y \mid X)</span> 修改自身。曾经是合法用户特征的行为现在变成了欺诈的工具。</li>
+</ul>
+
+<h3>2、实时检测统计指标</h3>
+<p>为了在用户遇到链错误之前检测漂移，基础设施工程师使用定量统计距离指标：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)">\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \cdot \ln\left( \frac{P_i}{Q_i} \right)</div>
+    <span class="formula-note">比较参考分布 P 与当前分布 Q 的人口稳定性指数 (PSI)</span>
+</div>
+
+<p>行业解读门槛 <strong>人口稳定指数（PSI）</strong> 是普遍标准化的：</p>
+<ul>
+    <li><span class="math-tex" data-tex="\text{PSI} < 0{,}1">\text{PSI} < 0{,}1</span> : distribution parfaitement stable, aucune dérive détectable.</li>
+    <li><span class="math-tex" data-tex="0{,}1 \le \text{PSI} \le 0{,}25">0{,}1 \le \text{PSI} \le 0{,}25</span> : dérive modérée, mise sous surveillance renforcée des prédictions.</li>
+    <li><span class="math-tex" data-tex="\text{PSI} > 0{,}25">\text{PSI} > 0{,}25</span> : dérive significative critique, réentraînement immédiat ou bascule sur modèle de secours.</li>
+</ul>
+
+<h3>3. 持续的工程和修复策略</h3>
+<p>面对不断变化的世界，部署了多种技术解决方案：</p>
+<ul>
+    <li><strong>推拉窗</strong> ：该模型不是在完整的历史记录上进行五年的训练，而是定期在 <span class="math-tex" data-tex="N">N</span> 最后滚动的几周。</li>
+    <li><strong>影子部署</strong> ：新训练的模型以镜像形式接收生产流量，而不直接采取行动，从而可以将其决策与稳定版本的决策进行实时比较。</li>
+    <li><strong>按重要性加权</strong> ：通过将每个历史示例乘以似然比来重新平衡损失函数 <span class="math-tex" data-tex="P_{\text{prod}}(x) / P_{\text{train}}(x)">P_{\text{prod}}(x) / P_{\text{train}}(x)</span>.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-datashift">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // MLOPS_01</span>
+            <h3>数据移位模拟器和实时 PSI 检测</h3>
+        </div>
+        <span class="sim-status-pulse">生产监控</span>
+    </div>
+    <p class="sim-desc">
+        在生产数据中注入不同的漂移场景，并观察训练分布 (Train) 和真实分布 (Prod) 之间的差异。留意线索 <strong>PSI</strong> （人口稳定性指数）并触发 MLOps 补救措施。
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>模拟漂移类型：</label>
+            <div class="sim-btn-group" id="ds-drift-type-btns">
+                <button class="sim-pill-btn active" data-drift="covariate">协变量偏移</button>
+                <button class="sim-pill-btn" data-drift="prior">之前的班次</button>
+                <button class="sim-pill-btn" data-drift="concept">漂移概念</button>
+            </div>
+        </div>
+
+        <div class="sim-control-item">
+            <label>漂移强度： <span id="ds-intensity-val" class="sim-val">45 %</span></label>
+            <input type="range" id="ds-intensity-slider" class="sim-slider" min="0" max="100" value="45" step="1">
+        </div>
+
+        <div class="sim-control-item sim-btn-cell">
+            <label>AIOPS 控制：</label>
+            <div class="sim-btn-group">
+                <button id="ds-retrain-btn" class="sim-action-btn">重新训练模型</button>
+                <button id="ds-noise-btn" class="sim-action-btn">注入产品噪音</button>
+                <button id="ds-reset-btn" class="sim-action-btn">重置</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="ds-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">PSI指数</span>
+            <span id="ds-psi-val" class="sim-metric-val">0.28</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">诊断状态</span>
+            <span id="ds-status-val" class="sim-metric-val">临界偏差</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">模型准确度（准确度）</span>
+            <span id="ds-acc-val" class="sim-metric-val">68.4 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">建议采取的行动</span>
+            <span id="ds-action-val" class="sim-metric-val">需要重新培训</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>关于数据转移要记住什么</strong>
+    <span>部署没有漂移监控的模型就像驾驶没有高度计的飞机一样。生产基础设施必须持续审核分发距离（PSI、Wasserstein），以便在错误决策影响用户之前重新训练模型。</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="ensemble_ga.html">← 上一课: 2.2 老派机器学习</a><a class="seo-pn-link" href="perceptron.html">下一课: 2.4 感知器 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

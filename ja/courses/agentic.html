@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.2 エージェントAIとツール | IAOps (JA)</title>
+    <meta name="description" content="あ LLM classic は jar にロックされています。テキストを与えると、1 回のスローでテキストで応答します。彼は時間を確認することも、データベースにクエリを実行することも、作成したコードが機能するかどうかを確認することもできません。 L&#x27; エージェントAI この LLM を アクションループ…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/agentic.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/agentic.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/agentic.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/agentic.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/agentic.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/agentic.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/agentic.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/agentic.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/agentic.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/agentic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.2 エージェントAIとツール">
+    <meta property="og:description" content="あ LLM classic は jar にロックされています。テキストを与えると、1 回のスローでテキストで応答します。彼は時間を確認することも、データベースにクエリを実行することも、作成したコードが機能するかどうかを確認することもできません。 L&#x27; エージェントAI この LLM を アクションループ…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.2%20%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88AI%E3%81%A8%E3%83%84%E3%83%BC%E3%83%AB&tag=JA%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.2 エージェントAIとツール", "description": "あ LLM classic は jar にロックされています。テキストを与えると、1 回のスローでテキストで応答します。彼は時間を確認することも、データベースにクエリを実行することも、作成したコードが機能するかどうかを確認することもできません。 L' エージェントAI この LLM を アクションループ…", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/agentic.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>5.2 エージェントAIとツール</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章: 高度なシステム、エージェント、および新しいフロンティア</span>
+                <span><a href="../../?lang=ja#educational/agentic" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>5.2 エージェントAIとツール</h1>
+            <h2>Agentic AI: モデルがツールを使用する場合</h2><p>あ <a href="llm.html" class="edu-inline-link"llm')">LLM</a> classic は jar にロックされています。テキストを与えると、1 回のスローでテキストで応答します。彼は時間を確認することも、データベースにクエリを実行することも、作成したコードが機能するかどうかを確認することもできません。 L'<strong>エージェントAI</strong> この LLM を <strong>アクションループ</strong> ツールが装備されています。</p><h3>「ツール呼び出し」の謎を解く: LLM 自体は何も行いません</h3><p>一般に信じられていることに反して、LLM はプログラムを直接「クリック」したり起動したりしません。LLM はテキスト ジェネレーターのままです。ツールを与えると実際に何が起こるかは次のとおりです。</p><ol><li>使用可能な関数のリストは、そのプロンプトに説明されています (名前、説明、予期されるパラメーター)。</li><li>LLM は、ツールが必要であると判断すると、特別な構造化テキスト (例: <code>{"tool": "calculatrice", "expr": "487 * 913"}</code>） そして <strong>生成を停止します</strong>.</li><li>ザ <strong>ホストプログラム</strong> (LLM 周りの実際のコード) はこのリクエストをインターセプトし、実際にマシン上で関数を実行し、結果を貼り付けます (<code>444631</code>）会話の後に。</li><li>その後、LLM はその前の正確な結果を使用して生成を再開します。</li></ol><h3>ReAct ループ: 考え、行動し、観察する</h3><div class="edu-callout edu-c"><strong>ReAct原則（理由＋行為）</strong><span>エージェントは盲目的に即座に応答するのではなく、目的が達成されるまで必要なだけ、内部推論、ツールの呼び出し、結果の読み取りを交互に繰り返します。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 210" role="img" aria-label="AI エージェントの ReAct ループ: 反映、アクション、実行、観察" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="76" width="98" height="52" rx="6" class="b-c"/><text x="57" y="98" class="tc" text-anchor="middle">客観的</text><text x="57" y="116" class="ts" text-anchor="middle">ユーザー</text><line x1="108" y1="102" x2="138" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="140" y="16" width="228" height="56" rx="8" class="b-p"/><text x="254" y="38" class="tp" text-anchor="middle">1. LLM: 思考</text><text x="254" y="58" class="ts" text-anchor="middle">「ファイルを確認しましょう」</text><line x1="370" y1="44" x2="410" y2="76" class="l-a" marker-end="url(#ah-a)"/><rect x="304" y="78" width="208" height="52" rx="8" class="b-a"/><text x="408" y="100" class="ta" text-anchor="middle">2. ツール呼び出し（アクション）</text><text x="408" y="118" class="ts" text-anchor="middle">JSON: run_tests()</text><line x1="408" y1="132" x2="368" y2="168" class="l-g" marker-end="url(#ah-g)"/><rect x="140" y="146" width="228" height="52" rx="8" class="b-g"/><text x="254" y="168" class="tg" text-anchor="middle">3. 実行（システム）</text><text x="254" y="186" class="ts" text-anchor="middle">ターミナル、API、SQLベース</text><path d="M140 172 C112 172 112 44 138 44" class="l-c" fill="none" marker-end="url(#ah-c)"/><text x="74" y="162" class="tc" text-anchor="middle">4. 観察</text><text x="74" y="178" class="ts" text-anchor="middle">（結果）</text></svg><figcaption>エージェント ループ: 実際の結果を観察することで、残りの推論が修正されます。</figcaption></figure><h3>パッシブ LLM と自律エージェント</h3><table class="edu-table"><thead><tr><th></th><th>クラシック LLM (猫)</th><th>エージェントシステム</th></tr></thead><tbody><tr><td>実行</td><td>単一のパッセージ（質問→回答）</td><td>マルチステップループ (ツール回転数 10 ～ 50)</td></tr><tr><td>現実との関係</td><td>記憶の推測（幻覚の危険性）</td><td>Web 検索、SQL、ファイル、またはテストによって検証します</td></tr><tr><td>エラー</td><td>バグのあるコードを与えて停止する</td><td>テストを実行し、エラー メッセージを読んでコードを修正します。</td></tr><tr><td>メモリ</td><td>現在のプロンプトに限定される</td><td>外部ファイルまたはデータベースの読み取りと書き込みが可能</td></tr></tbody></table><h3>エージェント アーキテクチャの 4 つの柱</h3><ul><li><strong>企画</strong> : 複雑な目標を順序付けられたサブタスクに分割します。</li><li><strong>ツールの使用</strong> : ファイルの読み取り/書き込み、サンドボックスでのコードの実行、API のクエリ (コースを参照) <a href="mcp.html" class="edu-inline-link"mcp')">MCPプロトコル</a>).</li><li><strong>自己修正（反省）</strong> : 出力をコンパイラ、単体テスト、または 2 番目の重要なエージェントと対峙させます。</li><li><strong>サブエージェント</strong> : 独自のコンテキスト ウィンドウが飽和しないように、詳細な検索をセカンダリ エージェントに委任します。</li></ul><h3>重要な安全対策</h3><p>エージェントが行動できる場合、損害を与えることもあります (ファイルの削除、無限ループ、API 請求の爆発的な増加)。実際には、最大数のステップ、隔離された環境 (サンドボックス)、および人間による検証 (<em>人間関係者</em>) 取り消し不能なアクションの前に (詳細については、コースで説明します) <a href="llm_harness.html" class="edu-inline-link"llm_harness')">LLM とセキュリティのハーネス</a>).</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="llm_router.html">← 前へ: 5.1 LLMルーター</a><a class="seo-pn-link" href="llm_harness.html">次へ: 5.3 LLM (実行とセキュリティ) の「ハーネス」 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -117,14 +117,16 @@ const DigitalTwin = {
         const sessionEl = document.getElementById('tel-session-stats');
 
         if (ttftEl) {
-            ttftEl.textContent = `${tel.ttft_ms} ms`;
-            ttftEl.style.color = tel.ttft_ms < 1200 ? '#6ee7b7' : (tel.ttft_ms < 3000 ? '#fcd34d' : '#fca5a5');
+            ttftEl.textContent = tel.cached ? `⚡ ${tel.ttft_ms} ms` : `${tel.ttft_ms} ms`;
+            ttftEl.style.color = tel.cached ? '#34d399' : (tel.ttft_ms < 1200 ? '#6ee7b7' : (tel.ttft_ms < 3000 ? '#fcd34d' : '#fca5a5'));
         }
-        if (tpsEl) tpsEl.textContent = `${tel.tokens_per_sec} tok/s`;
+        if (tpsEl) tpsEl.textContent = tel.cached ? 'CACHE' : `${tel.tokens_per_sec} tok/s`;
         if (tokEl) tokEl.textContent = `${tel.prompt_tokens} / ${tel.completion_tokens}${tel.usage_exact ? '' : ' ~'}`;
-        if (energyEl) energyEl.textContent = `${tel.energy_mwh} mWh`;
+        if (energyEl) energyEl.textContent = tel.cached ? '0 mWh' : `${tel.energy_mwh} mWh`;
         if (costEl) costEl.textContent = `$${Number(tel.cost_usd || 0).toFixed(4)}`;
-        if (archEl) archEl.textContent = `${String(tel.arch || 'moe').toUpperCase()} · ${tel.active_params_b || '?'}B actifs`;
+        if (archEl) archEl.textContent = tel.cached
+            ? `Cache HIT (${tel.cache_source || 'mem'})`
+            : `${String(tel.arch || 'moe').toUpperCase()} · ${tel.active_params_b || '?'}B actifs`;
 
         if (sessionEl && this._telemetrySession.length > 0) {
             const n = this._telemetrySession.length;

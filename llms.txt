@@ -1,0 +1,46 @@
+# IAOps.fr — Florian Bobo (Tech Lead IA & MLOps)
+
+> Technical portal focused on first-principles AI, MLOps, LLM inference optimization, CPU/GPU architecture, and local agentic systems. Available in 8 languages (FR, EN, ES, DE, ZH, JA, IT, PT).
+
+## Core Tools & Benchmarks
+- [Digital Twin + GraphRAG Chat](https://www.iaops.fr/#digital-twin): Real-time GraphRAG (69 nodes, 88 edges) + live IAOps telemetry (TTFT, decode tok/s, mWh estimate).
+- [LLM Sizing, Roofline & FinOps Calculator](https://www.iaops.fr/#llm-calculator): Shareable VRAM (weights + GQA KV-cache), log-log Roofline chart, and Cloud vs On-Prem break-even.
+- [MoE On Premise Benchmark](https://www.iaops.fr/moe-on-premise.html): Mistral 5 Nano (95.2B MoE, 6.7B active) running at 31.7 tok/s on 8 GB VRAM + 64 GB RAM.
+- [MLP Studio](https://www.iaops.fr/#mlp-studio): From-scratch neural network simulator (Swish, Adam, L1 pruning, weight heatmap).
+- [CPU vs GPU Hardware Lab](https://www.iaops.fr/#hardware-lab): Visual comparison of SIMT parallelism, GEMM, shaders, and warp divergence.
+- [Field Notes & Benchmarks](https://www.iaops.fr/notes/index.html): Measured engineering write-ups.
+- [Knowledge Graph JSON](https://www.iaops.fr/data/knowledge-graph.json): Static GraphRAG schema (72 nodes, 100 edges).
+- [PDF Reference Manual (8 languages)](https://www.iaops.fr/books/iaops-manuel-en.pdf): 80-page typeset manual with vector diagrams & KaTeX math.
+
+## Field Notes
+- [Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift](https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html): Retours d'ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d'observabilité DCGM/Prometheus.
+- [Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local](https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html): Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.
+- [Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)](https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html): Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l'accélérateur MTP est contre-productif sur 8 Go.
+
+## 26 Courses (FR & EN)
+- [1.1 Probabilités & Théorème Central Limite](https://www.iaops.fr/cours/proba_fondamentales.html) · [EN](https://www.iaops.fr/en/courses/proba_fondamentales.html)
+- [1.2 La Loi Normale (Gaussienne & IA)](https://www.iaops.fr/cours/loi_normale.html) · [EN](https://www.iaops.fr/en/courses/loi_normale.html)
+- [1.3 La Loi de Weibull (Fiabilité & AIOps)](https://www.iaops.fr/cours/loi_weibull.html) · [EN](https://www.iaops.fr/en/courses/loi_weibull.html)
+- [1.4 Théorie VC (Complexité Statistique)](https://www.iaops.fr/cours/vc_dimension.html) · [EN](https://www.iaops.fr/en/courses/vc_dimension.html)
+- [2.1 Introduction au Machine Learning](https://www.iaops.fr/cours/intro.html) · [EN](https://www.iaops.fr/en/courses/intro.html)
+- [2.2 Machine Learning Old School](https://www.iaops.fr/cours/ensemble_ga.html) · [EN](https://www.iaops.fr/en/courses/ensemble_ga.html)
+- [2.3 Data Shift (Dérives de données)](https://www.iaops.fr/cours/DataShift.html) · [EN](https://www.iaops.fr/en/courses/DataShift.html)
+- [2.4 Le Perceptron](https://www.iaops.fr/cours/perceptron.html) · [EN](https://www.iaops.fr/en/courses/perceptron.html)
+- [2.5 Multi-Layer Perceptron (Deep Learning)](https://www.iaops.fr/cours/mlp.html) · [EN](https://www.iaops.fr/en/courses/mlp.html)
+- [2.6 L’entraînement d’un modèle IA](https://www.iaops.fr/cours/training.html) · [EN](https://www.iaops.fr/en/courses/training.html)
+- [3.1 RNN et LSTM](https://www.iaops.fr/cours/rnn.html) · [EN](https://www.iaops.fr/en/courses/rnn.html)
+- [3.2 Embeddings (Espaces vectoriels)](https://www.iaops.fr/cours/embedding.html) · [EN](https://www.iaops.fr/en/courses/embedding.html)
+- [3.3 Architecture Transformer](https://www.iaops.fr/cours/transformer.html) · [EN](https://www.iaops.fr/en/courses/transformer.html)
+- [4.1 Les LLM](https://www.iaops.fr/cours/llm.html) · [EN](https://www.iaops.fr/en/courses/llm.html)
+- [4.2 Le KV Cache](https://www.iaops.fr/cours/kv_cache.html) · [EN](https://www.iaops.fr/en/courses/kv_cache.html)
+- [4.3 Inférence, Serveurs et Continuous Batching](https://www.iaops.fr/cours/inference_servers.html) · [EN](https://www.iaops.fr/en/courses/inference_servers.html)
+- [4.4 Distillation](https://www.iaops.fr/cours/distillation.html) · [EN](https://www.iaops.fr/en/courses/distillation.html)
+- [4.5 Illusion de conscience (LLM)](https://www.iaops.fr/cours/illusion_conscience.html) · [EN](https://www.iaops.fr/en/courses/illusion_conscience.html)
+- [5.1 Les routeurs de LLM](https://www.iaops.fr/cours/llm_router.html) · [EN](https://www.iaops.fr/en/courses/llm_router.html)
+- [5.2 L’IA agentique et les outils](https://www.iaops.fr/cours/agentic.html) · [EN](https://www.iaops.fr/en/courses/agentic.html)
+- [5.3 Le « Harness » des LLM (Exécution & Sécurité)](https://www.iaops.fr/cours/llm_harness.html) · [EN](https://www.iaops.fr/en/courses/llm_harness.html)
+- [5.4 Le protocole MCP (et ses limites)](https://www.iaops.fr/cours/mcp.html) · [EN](https://www.iaops.fr/en/courses/mcp.html)
+- [5.5 Modèles JEPA et espace latent](https://www.iaops.fr/cours/jepa_latent.html) · [EN](https://www.iaops.fr/en/courses/jepa_latent.html)
+- [5.6 Modèles System One (type Jev) vs LLM](https://www.iaops.fr/cours/system_one_jev.html) · [EN](https://www.iaops.fr/en/courses/system_one_jev.html)
+- [6.1 CPU vs GPU](https://www.iaops.fr/cours/cpu_gpu.html) · [EN](https://www.iaops.fr/en/courses/cpu_gpu.html)
+- [6.2 IA & éco-conception](https://www.iaops.fr/cours/GreenAI.html) · [EN](https://www.iaops.fr/en/courses/GreenAI.html)

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2 人工智能与生态设计 | IAOps (ZH)</title>
+    <meta name="description" content="范式为 绿色人工智能 ，由 Roy Schwartz 等人正式化。 （艾伦人工智能研究所，2019）提出了人工智能评估标准的彻底转变：能源效率和计算清醒必须提升到绝对优先级，就像模型的原始精度一样。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/GreenAI.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/GreenAI.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/GreenAI.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/GreenAI.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/GreenAI.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/GreenAI.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/GreenAI.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/GreenAI.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/GreenAI.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/GreenAI.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="6.2 人工智能与生态设计">
+    <meta property="og:description" content="范式为 绿色人工智能 ，由 Roy Schwartz 等人正式化。 （艾伦人工智能研究所，2019）提出了人工智能评估标准的彻底转变：能源效率和计算清醒必须提升到绝对优先级，就像模型的原始精度一样。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=6.2%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E7%94%9F%E6%80%81%E8%AE%BE%E8%AE%A1&tag=ZH%20%C2%B7%20CH%2006&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "6.2 人工智能与生态设计", "description": "范式为 绿色人工智能 ，由 Roy Schwartz 等人正式化。 （艾伦人工智能研究所，2019）提出了人工智能评估标准的彻底转变：能源效率和计算清醒必须提升到绝对优先级，就像模型的原始精度一样。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/GreenAI.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>6.2 人工智能与生态设计</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 06 · 第 6 章：材料与生态设计</span>
+                <span><a href="../../?lang=zh#educational/GreenAI" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>6.2 人工智能与生态设计</h1>
+            <h2>绿色人工智能：迈向生态设计的人工智能</h2>
+<p>范式为 <strong>绿色人工智能</strong>，由 Roy Schwartz 等人正式化。 （艾伦人工智能研究所，2019）提出了人工智能评估标准的彻底转变：能源效率和计算清醒必须提升到绝对优先级，就像模型的原始精度一样。</p>
+
+<div class="edu-callout edu-g">
+    <strong>红色人工智能 vs 绿色人工智能：技术的两种愿景</strong>
+    <span>“Red AI”在测试台上消耗了数百万个 GPU 小时才能实现 0.1% 的边际增益，但代价是巨大的碳足迹。 “绿色人工智能”使生态效率成为第一成功标准：获得相同或更好的运行结果，同时消耗多达十倍的瓦特和计算周期。</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="AI碳足迹生命周期" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="grn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/>
+        </marker>
+    </defs>
+    <!-- 1. Énergie Grise (Fabrication) -->
+    <rect x="20" y="25" width="145" height="130" rx="8" class="b-w"/>
+    <text x="92" y="48" class="ts" text-anchor="middle">1.灰色能源</text>
+    <text x="92" y="68" class="ts" text-anchor="middle">硅制造</text>
+    <rect x="45" y="85" width="94" height="40" rx="4" class="b-w"/>
+    <text x="92" y="108" class="ts" text-anchor="middle">~15% 占地面积</text>
+    <text x="92" y="145" class="ts" text-anchor="middle">萃取与冶炼</text>
+
+    <!-- 2. Entraînement Initial -->
+    <rect x="187" y="25" width="145" height="130" rx="8" class="b-a"/>
+    <text x="260" y="48" class="ta" text-anchor="middle">2. 培训</text>
+    <text x="260" y="68" class="ts" text-anchor="middle">繁重的学习</text>
+    <rect x="213" y="85" width="94" height="40" rx="4" class="b-a"/>
+    <text x="260" y="108" class="ta" text-anchor="middle">〜10 至 15%</text>
+    <text x="260" y="145" class="ts" text-anchor="middle">短热峰</text>
+
+    <!-- 3. Inférence en Production -->
+    <rect x="355" y="25" width="145" height="130" rx="8" class="b-g"/>
+    <text x="427" y="48" class="tg" text-anchor="middle">3. 推理（Prod）</text>
+    <text x="427" y="68" class="ts" text-anchor="middle">查询 24/7</text>
+    <rect x="380" y="85" width="94" height="40" rx="4" class="b-g"/>
+    <text x="427" y="108" class="tg" text-anchor="middle">〜70 至 80%</text>
+    <text x="427" y="145" class="ts" text-anchor="middle">巨大的累积影响</text>
+</svg>
+<figcaption>整个生命周期的碳足迹分布：生产中的推理在很大程度上主导着训练。</figcaption>
+</figure>
+
+<h3>1. 人工智能的碳生命周期分析（LCA）</h3>
+<p>人工智能对环境的影响不仅限于初始学习时的电费。符合数字问责标准的分析包括三个阶段：</p>
+<ul>
+    <li><strong>隐含碳/范围 3 上游</strong> ：稀土的提取、半导体铸造厂超纯水的消耗以及高密度 GPU/ASIC 芯片的制造。</li>
+    <li><strong>初始培训（范围 2）</strong> ：训练非常大的模型需要数千个加速器满负荷运行数周。</li>
+    <li><strong>运算推理（范围 2 下游）</strong> : 这是最被低估的位置。当一个模型每天被全球用户查询数亿次时，推理的累积能量在几个月内就超过了最初创建时消耗的能量。</li>
+</ul>
+
+<h3>2. 软件优化技术（绿色AI应用）</h3>
+<p>几种算法杠杆可以在不降低质量性能的情况下大幅划分计算支出：</p>
+<ul>
+    <li><strong>数字量化</strong> ：将权重和激活从 16 位或 32 位浮点精度 (FP16/FP32) 转换为 8 位或 4 位整数（INT8、INT4、AWQ/GPTQ 格式）。这种压缩将内存占用和内存总线上的流量除以 2 到 4，从而按比例降低每个生成令牌的功耗（以瓦特为单位）。</li>
+    <li><strong>知识蒸馏</strong> ：将巨型模型（教师）的认知能力转移到轻十倍的紧凑模型（学生），能够在标准硬件上本地运行。</li>
+    <li><strong>剪枝和结构化稀疏性</strong> ：识别并消除冗余突触连接，其对最终预测的影响可以忽略不计。</li>
+    <li><strong>智能路由（MoE/模型路由）</strong> ：为每个令牌仅激活一小部分专用子网络，或者将简单请求定向到小型、节俭的模型，同时为高度复杂的请求保留大型模型。</li>
+</ul>
+
+<h3>3.基础设施和数据中心的效率</h3>
+<p>在托管和系统编排（AIOps）方面：</p>
+<ul>
+    <li><strong>PUE（电力使用效率）优化</strong> ：通过处理器核心的直接液体冷却减少数据中心的能源损失（<em>直接芯片液体冷却</em>）而不是能源密集型空调。</li>
+    <li><strong>生态责任计算（碳感知计算）</strong> ：当当地电网以无碳能源（风能、太阳能、水力）为主时，在非高峰时段对大规模驱动器进行智能编程和批处理。</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-greenai">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // ECO_CONCEPTION_01</span>
+            <h3>能源足迹模拟器和绿色人工智能优化</h3>
+        </div>
+        <span class="sim-status-pulse">实时计算器</span>
+    </div>
+    <p class="sim-desc">
+        调整生产中的人工智能服务规模（请求量、模型大小）并激活生态设计杠杆（INT4 量化、蒸馏、节俭路由、低碳数据中心），以实时测量兆瓦时能源、二氧化碳和基础设施成本的减少量。
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>起始型号（参数）：</label>
+            <select id="grn-model-select" class="sim-select">
+                <option value="7">紧凑型 7B 型号（轻型）</option>
+                <option value="14">中型14B</option>
+                <option value="32">高级型号32B</option>
+                <option value="70" selected>大型型号 70B（美食型）</option>
+            </select>
+        </div>
+
+        <div class="sim-control-item">
+            <label>每天查询次数： <span id="grn-traffic-val" class="sim-val">1 000 000</span></label>
+            <input type="range" id="grn-traffic-slider" class="sim-slider" min="10000" max="10000000" value="1000000" step="10000">
+        </div>
+
+        <div class="sim-control-item">
+            <label>平均长度（令牌）： <span id="grn-tokens-val" class="sim-val">500</span></label>
+            <input type="range" id="grn-tokens-slider" class="sim-slider" min="50" max="2000" value="500" step="50">
+        </div>
+
+        <div class="sim-control-item">
+            <label>激活的生态设计杠杆：</label>
+            <div class="sim-btn-group">
+                <button id="grn-toggle-quant" class="sim-pill-btn active">1. INT4 量化</button>
+                <button id="grn-toggle-distill" class="sim-pill-btn active">2. 学生蒸馏</button>
+                <button id="grn-toggle-routing" class="sim-pill-btn active">3. 节俭路线 (MoE)</button>
+                <button id="grn-toggle-datacenter" class="sim-pill-btn active">4. 数据中心绿色（PUE 1.15）</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="grn-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">整体节能</span>
+            <span id="grn-energy-saved-val" class="sim-metric-val">− 84.5 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">每年避免二氧化碳排放</span>
+            <span id="grn-co2-val" class="sim-metric-val">142 吨二氧化碳当量</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">巴黎-纽约旅行同等金额</span>
+            <span id="grn-equiv-val" class="sim-metric-val">~ 156 趟回程航班</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">预计运营成本节省</span>
+            <span id="grn-cost-val" class="sim-metric-val">− $185,000 / 年</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>关于绿色人工智能需要记住什么</strong>
+    <span>计算的严谨性不会降低人工智能服务的能力：它使它更快、更便宜并且尊重地球边界。通过结合量化、蒸馏和智能路由，基础设施可将其碳足迹减少 5 至 10 倍。</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="cpu_gpu.html">← 上一课: 6.1 CPU 与 GPU</a><span></span></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

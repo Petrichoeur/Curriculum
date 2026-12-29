@@ -1,0 +1,194 @@
+{
+  "ch1_stats": [
+    {
+      "id": "q1_tcl",
+      "q_fr": "On moyenne des paquets de N = 100 latences serveur très asymétriques. Que décrit la distribution des moyennes ?",
+      "q_en": "You average batches of N = 100 heavily skewed server latencies. What does the distribution of sample means approach?",
+      "choices_fr": ["Une loi uniforme plate", "Une quasi-gaussienne (TCL)", "Une loi de Weibull β < 1"],
+      "choices_en": ["A flat uniform law", "An approximate Gaussian (CLT)", "A Weibull β < 1 law"],
+      "answer": 1,
+      "explain_fr": "Par le Théorème Central Limite, dès N ≥ 30 la moyenne de tirages indépendants converge vers une loi normale d'écart-type σ / √N.",
+      "explain_en": "By the Central Limit Theorem, once N ≥ 30 the sample mean of independent draws converges to a normal distribution with std σ / √N."
+    },
+    {
+      "id": "q1_weibull",
+      "q_fr": "Sur un cluster GPU, le taux de panne λ(t) augmente fortement après 3 ans. Quelle est la valeur de β (Weibull) ?",
+      "q_en": "On a GPU cluster, failure rate λ(t) rises sharply after 3 years. What is the Weibull shape parameter β?",
+      "choices_fr": ["β < 1 (mortalité infantile)", "β = 1 (chocs aléatoires)", "β > 1 (usure)"],
+      "choices_en": ["β < 1 (infant mortality)", "β = 1 (random shocks)", "β > 1 (wear-out)"],
+      "answer": 2,
+      "explain_fr": "β > 1 traduit le vieillissement thermique ou mécanique : la maintenance prédictive planifiée devient rentable.",
+      "explain_en": "β > 1 indicates thermal or mechanical wear-out, where scheduled predictive replacement makes sense."
+    },
+    {
+      "id": "q1_vc",
+      "q_fr": "Quelle est la dimension VC d'une droite séparatrice dans le plan 2D ?",
+      "q_en": "What is the VC dimension of a linear separator (line) in 2D?",
+      "choices_fr": ["2", "3", "4"],
+      "choices_en": ["2", "3", "4"],
+      "answer": 1,
+      "explain_fr": "Une droite pulvérise 3 points non colinéaires mais échoue sur la configuration XOR à 4 points : d_VC = d + 1 = 3.",
+      "explain_en": "A line shatters 3 non-collinear points but fails on 4-point XOR: d_VC = d + 1 = 3."
+    }
+  ],
+  "ch2_ml": [
+    {
+      "id": "q2_psi",
+      "q_fr": "Votre monitoring affiche PSI = 0.27 sur une variable d'entrée clé en production. Quel est le diagnostic ?",
+      "q_en": "Production monitoring reports PSI = 0.27 on a key input feature. What is the diagnosis?",
+      "choices_fr": ["Distribution stable", "Dérive critique majeure", "Surapprentissage confirmé"],
+      "choices_en": ["Stable distribution", "Critical distribution drift", "Confirmed overfitting"],
+      "answer": 1,
+      "explain_fr": "Au-delà de PSI ≥ 0.20, la dérive entre entraînement et production est critique : audit et réentraînement ou fallback requis.",
+      "explain_en": "Above PSI ≥ 0.20, drift between train and production is critical and triggers audit/retraining or fallback."
+    },
+    {
+      "id": "q2_xor",
+      "q_fr": "Pourquoi un Perceptron simple ne peut-il pas résoudre XOR ?",
+      "q_en": "Why can't a single Perceptron solve XOR?",
+      "choices_fr": ["Il manque de taux d'apprentissage", "XOR n'est pas linéairement séparable", "Son gradient explose"],
+      "choices_en": ["Its learning rate is too small", "XOR is not linearly separable", "Its gradient explodes"],
+      "answer": 1,
+      "explain_fr": "Un Perceptron trace un unique hyperplan. Il faut au moins une couche cachée non linéaire (MLP) pour séparer XOR.",
+      "explain_en": "A Perceptron draws a single hyperplane; solving XOR requires a hidden layer with a non-linear activation (MLP)."
+    },
+    {
+      "id": "q2_lora",
+      "q_fr": "Quel est l'avantage physique principal de LoRA lors du fine-tuning ?",
+      "q_en": "What is the primary physical benefit of LoRA during fine-tuning?",
+      "choices_fr": ["Supprimer la phase forward", "Réduire drastiquement la VRAM des gradients et états optimiseur", "Éliminer le besoin de données"],
+      "choices_en": ["Remove the forward pass", "Drastically cut VRAM for gradients and optimizer states", "Eliminate training data"],
+      "answer": 1,
+      "explain_fr": "En gelant W₀ et en n'entraînant que deux matrices de rang faible r ≪ d, LoRA divise massivement la mémoire requise.",
+      "explain_en": "Freezing W₀ and training low-rank adapters (r ≪ d) drastically reduces trainable weights and optimizer VRAM."
+    }
+  ],
+  "ch3_archi": [
+    {
+      "id": "q3_rnn",
+      "q_fr": "Quel défaut majeur freine les RNN simples sur de très longues séquences ?",
+      "q_en": "Which major issue limits vanilla RNNs on very long sequences?",
+      "choices_fr": ["La parallélisation excessive", "L'évanouissement du gradient et le calcul séquentiel", "L'absence de poids matriciels"],
+      "choices_en": ["Excessive parallelism", "Vanishing gradients and sequential dependency", "Lack of matrix weights"],
+      "answer": 1,
+      "explain_fr": "Multiplier de nombreux jacobiens dans le temps dilue le signal d'erreur et empêche de paralléliser la séquence.",
+      "explain_en": "Repeated Jacobian multiplications over time decay the error signal and prevent sequence-level parallelism."
+    },
+    {
+      "id": "q3_emb",
+      "q_fr": "Dans un espace d'embeddings normalisés, quelle métrique mesure la similarité sémantique ?",
+      "q_en": "In a normalized embedding space, which metric captures semantic similarity?",
+      "choices_fr": ["Le produit scalaire / similarité cosinus", "L'entropie de Shannon", "Le nombre de tokens"],
+      "choices_en": ["Dot product / cosine similarity", "Shannon entropy", "Token count"],
+      "answer": 0,
+      "explain_fr": "Deux concepts proches sémantiquement forment un petit angle : cos(θ) tend vers 1.",
+      "explain_en": "Semantically close vectors form a small angle, so cosine similarity approaches 1."
+    },
+    {
+      "id": "q3_attn",
+      "q_fr": "Pourquoi divise-t-on QKᵀ par √d_k dans la Scaled Dot-Product Attention ?",
+      "q_en": "Why do we divide QKᵀ by √d_k in Scaled Dot-Product Attention?",
+      "choices_fr": ["Pour compresser la VRAM", "Pour éviter la saturation du Softmax en grande dimension", "Pour supprimer le masque causal"],
+      "choices_en": ["To compress VRAM", "To keep Softmax out of saturated gradient zones", "To remove the causal mask"],
+      "answer": 1,
+      "explain_fr": "Sans mise à l'échelle par √d_k, la variance des produits scalaires croît avec d_k, écrasant les gradients du Softmax.",
+      "explain_en": "Without √d_k scaling, dot-product variance grows with d_k and pushes Softmax into flat, vanishing-gradient regions."
+    }
+  ],
+  "ch4_llm": [
+    {
+      "id": "q4_kv",
+      "q_fr": "En phase decode d'un LLM, que fait principalement le KV-cache ?",
+      "q_en": "During LLM decoding, what does the KV-cache primarily accomplish?",
+      "choices_fr": ["Il évite de recalculer K et V du préfixe à chaque nouveau token", "Il quantifie automatiquement les poids en INT4", "Il réduit le nombre de couches du modèle"],
+      "choices_en": ["It avoids recomputing prefix K and V at every new token", "It automatically quantizes weights to INT4", "It removes transformer layers"],
+      "answer": 0,
+      "explain_fr": "Le KV-cache échange de la VRAM contre du calcul : on passe de O(N²) à O(1) projections par token généré.",
+      "explain_en": "KV-caching trades VRAM for compute, cutting per-token prefix work dramatically during autoregressive decode."
+    },
+    {
+      "id": "q4_paged",
+      "q_fr": "Quel goulot précis PagedAttention (vLLM) résout-il ?",
+      "q_en": "Which specific bottleneck does PagedAttention (vLLM) solve?",
+      "choices_fr": ["La latence réseau DNS", "La fragmentation interne/externe de la VRAM du KV-cache", "La taille du vocabulaire BPE"],
+      "choices_en": ["DNS network latency", "Internal/external VRAM fragmentation of the KV-cache", "BPE vocabulary size"],
+      "answer": 1,
+      "explain_fr": "Inspiré de la mémoire virtuelle OS, il alloue le KV-cache par blocs non contigus de taille fixe.",
+      "explain_en": "Inspired by OS virtual memory, it allocates KV-cache in non-contiguous fixed-size blocks."
+    },
+    {
+      "id": "q4_flash",
+      "q_fr": "Comment FlashAttention réduit-il fortement la mémoire sans approximation ?",
+      "q_en": "How does FlashAttention sharply reduce memory usage without approximation?",
+      "choices_fr": ["En utilisant le tiling dans la SRAM GPU rapide pour éviter N×N en HBM", "En supprimant la moitié des têtes", "En déportant l'attention sur disque SSD"],
+      "choices_en": ["By tiling attention in fast on-chip SRAM to avoid N×N HBM writes", "By dropping half the heads", "By offloading attention to SSD"],
+      "answer": 0,
+      "explain_fr": "La SRAM (~20 To/s) permet de calculer l'attention exacte par blocs sans jamais matérialiser la grande matrice en HBM.",
+      "explain_en": "On-chip SRAM (~20 TB/s) lets FlashAttention compute exact tiled attention without writing N×N to HBM."
+    }
+  ],
+  "ch5_agents": [
+    {
+      "id": "q5_tool",
+      "q_fr": "Qui exécute réellement la fonction lors d'un « Tool Calling » LLM ?",
+      "q_en": "Who actually executes the function during LLM Tool Calling?",
+      "choices_fr": ["Les Tensor Cores du GPU", "Le programme hôte autour du LLM", "Le tokenizer"],
+      "choices_en": ["The GPU Tensor Cores", "The host program wrapping the LLM", "The tokenizer"],
+      "answer": 1,
+      "explain_fr": "Le LLM n'émet qu'une sortie texte structurée (JSON). C'est le code hôte (sandboxé et validé) qui exécute l'action.",
+      "explain_en": "The LLM only emits structured text (JSON); the validated, sandboxed host runtime executes the tool."
+    },
+    {
+      "id": "q5_harness",
+      "q_fr": "Pourquoi le « prompt engineering » seul ne sécurise-t-il pas un agent autonome ?",
+      "q_en": "Why can't prompt engineering alone secure an autonomous agent?",
+      "choices_fr": ["Parce qu'un LLM est probabiliste et sensible à la prompt injection", "Parce que JSON est lent", "Parce que le système n'a pas de CPU"],
+      "choices_en": ["Because LLMs are probabilistic and vulnerable to prompt injection", "Because JSON is slow", "Because the host lacks a CPU"],
+      "answer": 0,
+      "explain_fr": "La sécurité repose sur des barrières déterministes : validation de schéma, sandbox (gVisor/Firecracker), egress firewall et HITL.",
+      "explain_en": "Real safety requires deterministic boundaries: schema validation, sandboxing, egress allowlists, and HITL."
+    },
+    {
+      "id": "q5_jepa",
+      "q_fr": "En quoi l'approche JEPA se distingue-t-elle d'un LLM génératif classique ?",
+      "q_en": "How does JEPA differ from a classic generative LLM?",
+      "choices_fr": ["Elle prédit dans un espace latent abstrait au lieu de générer chaque pixel/token", "Elle interdit les vecteurs", "Elle ne tourne que sur CPU"],
+      "choices_en": ["It predicts in an abstract latent space instead of reconstructing every pixel/token", "It forbids vectors", "It only runs on CPUs"],
+      "answer": 0,
+      "explain_fr": "JEPA évite de gaspiller de la capacité sur les détails stochastiques de surface pour modéliser des représentations stables.",
+      "explain_en": "JEPA skips unpredictable surface details and focuses capacity on abstract, predictable representations."
+    }
+  ],
+  "ch6_hardware": [
+    {
+      "id": "q6_decode",
+      "q_fr": "Pour un utilisateur unique (batch = 1), quel est généralement le goulot de la phase decode d'un LLM ?",
+      "q_en": "For a single user (batch = 1), what typically bottlenecks LLM decoding?",
+      "choices_fr": ["La bande passante mémoire (memory-bound)", "La fréquence d'un seul cœur CPU", "Le DNS"],
+      "choices_en": ["Memory bandwidth (memory-bound)", "Single-core CPU clock", "DNS lookup"],
+      "answer": 0,
+      "explain_fr": "À batch = 1, on lit l'ensemble des poids actifs en mémoire pour très peu d'opérations arithmétiques par octet (faible intensité arithmétique).",
+      "explain_en": "At batch = 1, active weights must be streamed from memory for very few FLOPs per byte (low arithmetic intensity)."
+    },
+    {
+      "id": "q6_warp",
+      "q_fr": "Que provoquent des branchements if/else divergents au sein d'un warp GPU de 32 threads ?",
+      "q_en": "What happens when threads inside a 32-thread GPU warp take divergent if/else branches?",
+      "choices_fr": ["Un gain ×32 immédiat", "Une sérialisation des branches (divergence de warp)", "Une compression INT4 automatique"],
+      "choices_en": ["An instant 32× speedup", "Branch serialization (warp divergence)", "Automatic INT4 compression"],
+      "answer": 1,
+      "explain_fr": "En modèle SIMT, le GPU doit exécuter séquentiellement chaque chemin pris en masquant les threads inactifs.",
+      "explain_en": "Under SIMT execution, the GPU executes each taken path sequentially with inactive threads masked off."
+    },
+    {
+      "id": "q6_quant",
+      "q_fr": "Quel est l'ordre de grandeur de réduction VRAM en passant un modèle 70B de FP16 à INT4 ?",
+      "q_en": "Roughly how much VRAM do you save moving a 70B model from FP16 to INT4?",
+      "choices_fr": ["De ~140 Go à ~35 Go (÷4)", "De ~140 Go à ~135 Go", "Aucune économie"],
+      "choices_en": ["From ~140 GB to ~35 GB (÷4)", "From ~140 GB to ~135 GB", "No savings"],
+      "answer": 0,
+      "explain_fr": "4 bits au lieu de 16 bits divise par ~4 la taille des poids et réduit fortement la bande passante mémoire et l'énergie par token.",
+      "explain_en": "4 bits instead of 16 cuts weight size by ~4×, sharply lowering memory bandwidth and energy per token."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.1 LLM | IAOps (JA)</title>
+    <meta name="description" content="あ 大規模言語モデル (LLM) は、 変身 膨大な量のテキストで訓練された巨人。彼の唯一の仕事は、 次のテキストを予測する .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/llm.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.1 LLM">
+    <meta property="og:description" content="あ 大規模言語モデル (LLM) は、 変身 膨大な量のテキストで訓練された巨人。彼の唯一の仕事は、 次のテキストを予測する .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.1%20LLM&tag=JA%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.1 LLM", "description": "あ 大規模言語モデル (LLM) は、 変身 膨大な量のテキストで訓練された巨人。彼の唯一の仕事は、 次のテキストを予測する .", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/llm.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>4.1 LLM</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章: 大規模言語モデル (LLM) と推論</span>
+                <span><a href="../../?lang=ja#educational/llm" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>4.1 LLM</h1>
+            <h2>LLM: 次の単語を予測する大きなモデル</h2><p>あ <strong>大規模言語モデル</strong> (LLM) は、 <a href="transformer.html" class="edu-inline-link"transformer')">変身</a> 膨大な量のテキストで訓練された巨人。彼の唯一の仕事は、 <strong>次のテキストを予測する</strong>.</p><h3>文章の旅</h3><ol><li><strong>トークン化</strong> : テキストは断片 (トークン) に切り分けられ、多くの場合、音節や単語の断片になります。</li><li><strong>埋め込み</strong> : 各トークンはベクトルになります (「 <a href="embedding.html" class="edu-inline-link"embedding')">埋め込み</a>).</li><li><strong>変身</strong> : ベクトルは数十の注目ブロックを横断します。</li><li><strong>出口</strong> : モデルは、語彙の考えられる各トークンの確率を与えます (50,000 ～ 200,000 のオプション)。</li></ol><figure class="edu-figure"><svg viewBox="0 0 520 120" role="img" aria-label="テキストから確率までの LLM のパイプライン" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="6" y="40" width="92" height="40" rx="6" class="b-c"/><text x="52" y="65" class="tc" text-anchor="middle">文章</text><line x1="99" y1="60" x2="110" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="110" y="40" width="92" height="40" rx="6" class="b-c"/><text x="156" y="65" class="tc" text-anchor="middle">トークン</text><line x1="203" y1="60" x2="214" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="214" y="40" width="92" height="40" rx="6" class="b-c"/><text x="260" y="65" class="tc" text-anchor="middle">埋め込み</text><line x1="307" y1="60" x2="318" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="318" y="40" width="92" height="40" rx="6" class="b-p"/><text x="364" y="65" class="tp" text-anchor="middle">変身</text><line x1="411" y1="60" x2="422" y2="60" class="l-w" marker-end="url(#ah-w)"/><rect x="422" y="40" width="92" height="40" rx="6" class="b-g"/><text x="468" y="65" class="tg" text-anchor="middle">プローブ</text><text x="52" y="100" class="ts" text-anchor="middle">「猫」</text><text x="156" y="100" class="ts" text-anchor="middle">[猫]</text><text x="260" y="100" class="ts" text-anchor="middle">ベクトル</text><text x="364" y="100" class="ts" text-anchor="middle">Nブロック</text><text x="468" y="100" class="ts" text-anchor="middle">次の言葉は？</text></svg><figcaption>プレーンテキストから次のトークンの予測まで。</figcaption></figure><h3>モデルが実際に生成するもの</h3><p>モデルは答えを「選択」しません。モデルは答えを計算します。 <strong>確率分布</strong>。トークンを描画し (おそらく、重み付けされた描画)、それをテキストに追加して、再度開始します。</p><figure class="edu-figure"><svg viewBox="0 0 520 190" role="img" aria-label="次の単語の確率分布" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">猫が…</text><text x="20" y="49" class="t" text-anchor="start">眠る</text><rect x="110" y="34" width="322" height="20" rx="3" class="b-g"/><text x="440" y="49" class="ts" text-anchor="start">46 %</text><text x="20" y="79" class="t" text-anchor="start">食べた</text><rect x="110" y="64" width="154" height="20" rx="3" class="b-g"/><text x="272" y="79" class="ts" text-anchor="start">22 %</text><text x="20" y="109" class="t" text-anchor="start">喉を鳴らす</text><rect x="110" y="94" width="98" height="20" rx="3" class="b-g"/><text x="216" y="109" class="ts" text-anchor="start">14 %</text><text x="20" y="139" class="t" text-anchor="start">短い</text><rect x="110" y="124" width="56" height="20" rx="3" class="b-g"/><text x="174" y="139" class="ts" text-anchor="start">8 %</text><text x="20" y="169" class="t" text-anchor="start">盗まれた</text><rect x="110" y="154" width="7" height="20" rx="3" class="b-g"/><text x="125" y="169" class="ts" text-anchor="start">1 %</text></svg><figcaption>「The Cat」の後、モデルは考えられる各シーケンスに確率を割り当てます。</figcaption></figure><p>パラメータ <strong>温度</strong> リスクを取ることを規制します。低い = 常に最も可能性の高い単語 (予測可能)、高い = より多様なドロー (創造的ですが、エラーが多い)。</p><h3>LLM のトレーニング方法</h3><figure class="edu-figure"><svg viewBox="0 0 520 140" role="img" aria-label="LLM の 3 つのトレーニング フェーズ" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="6" y="20" width="160" height="100" rx="6" class="b-c"/><text x="86" y="44" class="tc" text-anchor="middle">1. トレーニング前</text><text x="86" y="66" class="ts" text-anchor="middle">膨大な部分を読む</text><text x="86" y="82" class="ts" text-anchor="middle">ウェブの予測</text><text x="86" y="98" class="ts" text-anchor="middle">次の言葉</text><line x1="168" y1="70" x2="180" y2="70" class="l-w" marker-end="url(#ah-w)"/><rect x="180" y="20" width="160" height="100" rx="6" class="b-p"/><text x="260" y="44" class="tp" text-anchor="middle">2. 微調整</text><text x="260" y="66" class="ts" text-anchor="middle">従うことを学ぶ</text><text x="260" y="82" class="ts" text-anchor="middle">指示付き</text><text x="260" y="98" class="ts" text-anchor="middle">人間の例</text><line x1="342" y1="70" x2="354" y2="70" class="l-w" marker-end="url(#ah-w)"/><rect x="354" y="20" width="160" height="100" rx="6" class="b-g"/><text x="434" y="44" class="tg" text-anchor="middle">3. 位置合わせ</text><text x="434" y="66" class="ts" text-anchor="middle">回答を優先する</text><text x="434" y="82" class="ts" text-anchor="middle">有用かつ安全であると考えられる</text><text x="434" y="98" class="ts" text-anchor="middle">人間によって</text></svg><figcaption>3 つのステップ: 言語を学び、従うことを学び、喜ばせることを学びます。</figcaption></figure><p>学習フェーズ 1 は単純です。文の最後の単語を隠し、モデルがそれを推測し、誤差を測定し、バックプロパゲーションによって重みを調整します。これは何千もの GPU で何兆回も繰り返されます (「 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">CPU と GPU</a> そして <a href="GreenAI.html" class="edu-inline-link"GreenAI')">AIとエコデザイン</a> エネルギーコストのため）。</p><h3>なぜ賢く見えるのか</h3><p>テキスト内の次の単語を正確に予測するには、文法、事実、ロジック、スタイルを暗黙的にモデル化する必要があります。翻訳、要約、コーディングなどの能力は、この 1 つのタスクから大規模に発揮されます。</p><h3>知っておくべき限界</h3><ul><li><strong>幻覚</strong> : モデルは、検証されたものではなく、もっともらしいものを生成します。</li><li><strong>コンテキストウィンドウ</strong> : 一度に限られた量のテキストのみを「表示」します。</li><li><strong>自分自身の記憶がない</strong> : 各会話は最初から始まります (「 <a href="illusion_conscience.html" class="edu-inline-link"illusion_conscience')">意識の錯覚</a>).</li><li><strong>固定知識</strong> トレーニング終了日。</li></ul><p>より軽量なモデルを取得するには、 <a href="distillation.html" class="edu-inline-link"distillation')">蒸留</a>.</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="transformer.html">← 前へ: 3.3 アーキテクチャの変革</a><a class="seo-pn-link" href="kv_cache.html">次へ: 4.2 KV キャッシュ →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

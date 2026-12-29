@@ -1,0 +1,41 @@
+{
+  "slug": "gpu-as-a-service-multitenant-k8s",
+  "title": "Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift",
+  "eyebrow": "FIELD NOTE · MLOPS & INFRA",
+  "date": "2026-12-29",
+  "readTime": "6 min",
+  "metric": "Multi-tenant · MIG vs Time-Slicing · FinOps",
+  "summary": "Retours d'ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d'observabilité DCGM/Prometheus.",
+  "tags": ["Kubernetes", "Run:AI", "MIG", "FinOps", "MLOps"],
+  "ctaLink": "../#llm-calculator",
+  "ctaLabel": "Simuler votre sizing VRAM & TCO →",
+  "sections": [
+    {
+      "heading": "1. Le vrai gaspillage : réserver 100 % d'un GPU pour 8 % d'usage",
+      "paragraphs": [
+        "Dans la majorité des clusters IA d'entreprise, les GPU ne sont pas saturés : ils sont bloqués par des réservations statiques (notebooks inactifs, petits modèles 7B sur une carte de 80 Go, équipes silotées). Le coût par token explose avant même le premier pic de trafic.",
+        "Une plateforme GPU-as-a-Service réussie transforme une flotte figée en pool partagé gouverné par des quotas dynamiques, de la préemption propre et une métrologie transparente."
+      ]
+    },
+    {
+      "heading": "2. Arbitrage technique : MIG vs Time-Slicing vs Ordonnanceur",
+      "paragraphs": [
+        "Aucun mode de partage GPU n'est universel. Le choix dépend directement du profil d'isolation mémoire et de la tolérance au voisin bruyant (noisy neighbor)."
+      ],
+      "table": {
+        "headers": ["Stratégie", "Isolation mémoire", "Usage recommandé", "Limite principale"],
+        "rows": [
+          ["MIG (Multi-Instance GPU)", "Matérielle stricte", "Prod multi-équipes, inférence SLA", "Découpes rigides (A100/H100 uniquement)"],
+          ["Time-Slicing CUDA", "Logique (risque OOM)", "Dev, expérimentation, notebooks", "Pas d'isolation VRAM contre un OOM voisin"],
+          ["Fractional GPU + Scheduler", "Quotas + files prioritaires", "Mutualisation globale train/infer", "Exige une bonne discipline des requests/limits"]
+        ]
+      }
+    },
+    {
+      "heading": "3. Les 3 métriques à suivre avant tout achat matériel",
+      "paragraphs": [
+        "Avant de commander de nouvelles cartes GPU, trois métriques DCGM/Prometheus suffisent à objectiver le besoin réel : le taux d'occupation des Tensor Cores (SM_ACTIVE), l'allocation VRAM réellement consommée vs réservée, et la latence de queue par file de priorité."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2 IA ed ecoprogettazione | IAOps (IT)</title>
+    <meta name="description" content="Il paradigma di IA verde , formalizzato da Roy Schwartz et al. (Allen Institute for AI, 2019), propone una trasformazione radicale dei criteri di…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/GreenAI.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/GreenAI.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/GreenAI.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/GreenAI.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/GreenAI.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/GreenAI.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/GreenAI.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/GreenAI.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/GreenAI.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/GreenAI.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="6.2 IA ed ecoprogettazione">
+    <meta property="og:description" content="Il paradigma di IA verde , formalizzato da Roy Schwartz et al. (Allen Institute for AI, 2019), propone una trasformazione radicale dei criteri di…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=6.2%20IA%20ed%20ecoprogettazione&tag=IT%20%C2%B7%20CH%2006&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "6.2 IA ed ecoprogettazione", "description": "Il paradigma di IA verde , formalizzato da Roy Schwartz et al. (Allen Institute for AI, 2019), propone una trasformazione radicale dei criteri di…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/GreenAI.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>6.2 IA ed ecoprogettazione</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 06 · Capitolo 6: Materiali ed eco-design</span>
+                <span><a href="../../?lang=it#educational/GreenAI" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>6.2 IA ed ecoprogettazione</h1>
+            <h2>IA verde: verso un’intelligenza artificiale eco-progettata</h2>
+<p>Il paradigma di <strong>IA verde</strong>, formalizzato da Roy Schwartz et al. (Allen Institute for AI, 2019), propone una trasformazione radicale dei criteri di valutazione dell’intelligenza artificiale: efficienza energetica e sobrietà computazionale devono essere elevate al rango di priorità assolute, così come la cruda precisione dei modelli.</p>
+
+<div class="edu-callout edu-g">
+    <strong>IA rossa vs IA verde: due visioni della tecnologia</strong>
+    <span>La “Red AI” brucia milioni di ore GPU per ottenere un guadagno marginale dello 0,1% su un banco di prova, al costo di un’impronta di carbonio colossale. La “Green AI” fa dell’efficienza ecologica il criterio di successo numero uno: ottenere gli stessi o migliori risultati operativi consumando fino a dieci volte meno watt e cicli di calcolo.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Ciclo di vita dell’impronta di carbonio dell’intelligenza artificiale" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="grn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/>
+        </marker>
+    </defs>
+    <!-- 1. Énergie Grise (Fabrication) -->
+    <rect x="20" y="25" width="145" height="130" rx="8" class="b-w"/>
+    <text x="92" y="48" class="ts" text-anchor="middle">1. Energia Grigia</text>
+    <text x="92" y="68" class="ts" text-anchor="middle">Produzione di silicio</text>
+    <rect x="45" y="85" width="94" height="40" rx="4" class="b-w"/>
+    <text x="92" y="108" class="ts" text-anchor="middle">~15% di impronta</text>
+    <text x="92" y="145" class="ts" text-anchor="middle">Estrazione e fusione</text>
+
+    <!-- 2. Entraînement Initial -->
+    <rect x="187" y="25" width="145" height="130" rx="8" class="b-a"/>
+    <text x="260" y="48" class="ta" text-anchor="middle">2. Formazione</text>
+    <text x="260" y="68" class="ts" text-anchor="middle">Apprendimento pesante</text>
+    <rect x="213" y="85" width="94" height="40" rx="4" class="b-a"/>
+    <text x="260" y="108" class="ta" text-anchor="middle">~ dal 10 al 15%</text>
+    <text x="260" y="145" class="ts" text-anchor="middle">Brevi picchi termici</text>
+
+    <!-- 3. Inférence en Production -->
+    <rect x="355" y="25" width="145" height="130" rx="8" class="b-g"/>
+    <text x="427" y="48" class="tg" text-anchor="middle">3. Inferenza (Produzione)</text>
+    <text x="427" y="68" class="ts" text-anchor="middle">Domande 24 ore su 24, 7 giorni su 7</text>
+    <rect x="380" y="85" width="94" height="40" rx="4" class="b-g"/>
+    <text x="427" y="108" class="tg" text-anchor="middle">~70-80%</text>
+    <text x="427" y="145" class="ts" text-anchor="middle">Impatto cumulativo enorme</text>
+</svg>
+<figcaption>Distribuzione dell'impronta di carbonio sull'intero ciclo di vita: l'inferenza nella produzione domina ampiamente la formazione.</figcaption>
+</figure>
+
+<h3>1. Analisi del ciclo di vita del carbonio (LCA) di un'intelligenza artificiale</h3>
+<p>L’impatto ambientale dell’IA non si limita alla bolletta elettrica durante l’apprendimento iniziale. Un’analisi conforme agli standard di responsabilità digitale comprende tre fasi:</p>
+<ul>
+    <li><strong>Carbonio incorporato / Scope 3 a monte</strong> : estrazione di terre rare, consumo di acqua ultrapura nelle fonderie di semiconduttori e produzione di chip GPU/ASIC ad alta densità.</li>
+    <li><strong>Formazione iniziale (Scopo 2)</strong> : l’addestramento di modelli molto grandi richiede migliaia di acceleratori che operano a pieno regime per diverse settimane.</li>
+    <li><strong>Inferenza operativa (Scope 2 downstream)</strong> : Questa è la posizione più sottovalutata. Quando un modello viene interrogato centinaia di milioni di volte ogni giorno da utenti globali, l’energia cumulativa di inferenza supera in pochi mesi l’energia consumata al momento della sua creazione iniziale.</li>
+</ul>
+
+<h3>2. Tecniche di ottimizzazione del software (Green AI applicata)</h3>
+<p>Diverse leve algoritmiche consentono di dividere drasticamente la spesa computazionale senza degradare le prestazioni qualitative:</p>
+<ul>
+    <li><strong>Quantificazione digitale</strong> : converte pesi e attivazioni da precisione in virgola mobile a 16 o 32 bit (FP16/FP32) a numeri interi a 8 bit o 4 bit (formati INT8, INT4, AWQ/GPTQ). Questa compressione divide l'impronta della memoria e il traffico sul bus di memoria da 2 a 4, riducendo proporzionalmente il consumo energetico in watt per token generato.</li>
+    <li><strong>Distillazione della conoscenza</strong> : trasferire le capacità cognitive di un modello gigante (Docente) su un modello compatto dieci volte più leggero (Studente), in grado di funzionare localmente su hardware standard.</li>
+    <li><strong>Potatura e scarsità strutturata</strong> : identificare ed eliminare le connessioni sinaptiche ridondanti il ​​cui impatto sulla previsione finale è trascurabile.</li>
+    <li><strong>Routing intelligente (MoE/Model Routing)</strong> : attivare solo una frazione delle sottoreti specializzate per ciascun token, oppure indirizzare richieste semplici a un modello piccolo e frugale riservando modelli di grandi dimensioni per richieste altamente complesse.</li>
+</ul>
+
+<h3>3. L'efficienza delle infrastrutture e dei data center</h3>
+<p>In termini di hosting e orchestrazione del sistema (AIOps):</p>
+<ul>
+    <li><strong>Ottimizzazione del PUE (efficacia dell'utilizzo energetico)</strong> : riduzione delle perdite energetiche nei data center grazie al raffreddamento a liquido diretto nel nucleo del processore (<em>Raffreddamento a liquido diretto su chip</em>) anziché l'aria condizionata ad alto consumo energetico.</li>
+    <li><strong>Informatica eco-responsabile (Carbon-Aware Computing)</strong> : programmazione intelligente di azionamenti massicci ed elaborazione batch durante le ore non di punta, quando la rete elettrica locale è dominata da energie prive di carbonio (eolica, solare, idraulica).</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-greenai">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // ECO_CONCEPTION_01</span>
+            <h3>SIMULATORE DELL'IMPRONTA ENERGETICA E OTTIMIZZAZIONI DELL'AI VERDE</h3>
+        </div>
+        <span class="sim-status-pulse">CALCOLATORE IN TEMPO REALE</span>
+    </div>
+    <p class="sim-desc">
+        Dimensionare un servizio AI in produzione (volume delle richieste, dimensione del modello) e attivare leve di eco-design (quantificazione INT4, distillazione, routing frugale, datacenter low carbon) per misurare in tempo reale la riduzione dell’energia in MWh, CO2 e dei costi infrastrutturali.
+    </p>
+
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label>MODELLO INIZIALE (PARAMETRI):</label>
+            <select id="grn-model-select" class="sim-select">
+                <option value="7">Modello compatto 7B (leggero)</option>
+                <option value="14">Modello medio 14B</option>
+                <option value="32">Modello avanzato 32B</option>
+                <option value="70" selected>Modello grande 70B (Gourmand)</option>
+            </select>
+        </div>
+
+        <div class="sim-control-item">
+            <label>RICHIESTE AL GIORNO: <span id="grn-traffic-val" class="sim-val">1 000 000</span></label>
+            <input type="range" id="grn-traffic-slider" class="sim-slider" min="10000" max="10000000" value="1000000" step="10000">
+        </div>
+
+        <div class="sim-control-item">
+            <label>LUNGHEZZA MEDIA (GETTONI): <span id="grn-tokens-val" class="sim-val">500</span></label>
+            <input type="range" id="grn-tokens-slider" class="sim-slider" min="50" max="2000" value="500" step="50">
+        </div>
+
+        <div class="sim-control-item">
+            <label>LEVE ECO-DESIGN ATTIVATE:</label>
+            <div class="sim-btn-group">
+                <button id="grn-toggle-quant" class="sim-pill-btn active">1. QUANTIFICAZIONE INT4</button>
+                <button id="grn-toggle-distill" class="sim-pill-btn active">2. DISTILLAZIONE PER STUDENTI</button>
+                <button id="grn-toggle-routing" class="sim-pill-btn active">3. ROUTING FRUGALE (MoE)</button>
+                <button id="grn-toggle-datacenter" class="sim-pill-btn active">4. DATACENTER VERDE (PUE 1,15)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sim-canvas-wrapper">
+        <canvas id="grn-canvas" class="sim-canvas"></canvas>
+    </div>
+
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">RISPARMIO ENERGETICO COMPLESSIVO</span>
+            <span id="grn-energy-saved-val" class="sim-metric-val">− 84.5 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">CO2 EVITATA ALL'ANNO</span>
+            <span id="grn-co2-val" class="sim-metric-val">142 Tonnellate CO₂eq</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">EQUIVALENTE AL VIAGGIO PARIGI-NY</span>
+            <span id="grn-equiv-val" class="sim-metric-val">~ 156 voli di andata e ritorno</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="sim-metric-label">RISPARMIO OPERATIVO STIMATO</span>
+            <span id="grn-cost-val" class="sim-metric-val">− $ 185.000 / anno</span>
+        </div>
+    </div>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>Cosa ricordare sull'intelligenza artificiale verde</strong>
+    <span>La sobrietà computazionale non degrada le capacità di un servizio di intelligenza artificiale: lo rende più veloce, meno costoso e rispettoso dei confini planetari. Combinando quantificazione, distillazione e routing intelligente, un’infrastruttura divide la propria impronta di carbonio con un fattore da 5 a 10.</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="cpu_gpu.html">← Prec.: CPU 6.1 contro GPU</a><span></span></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

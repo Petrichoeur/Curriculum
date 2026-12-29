@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1 LLM路由器 | IAOps (ZH)</title>
+    <meta name="description" content="调用一个包含数千亿个参数的巨型模型来回复“你好”或从电子邮件中提取日期就像开自卸卡车去取面包：速度慢、成本高且耗能。相反，非常小的模型将无法解决复杂的推理问题。这就是 法学硕士路由器 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/llm_router.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_router.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_router.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_router.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_router.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_router.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_router.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_router.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_router.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_router.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.1 LLM路由器">
+    <meta property="og:description" content="调用一个包含数千亿个参数的巨型模型来回复“你好”或从电子邮件中提取日期就像开自卸卡车去取面包：速度慢、成本高且耗能。相反，非常小的模型将无法解决复杂的推理问题。这就是 法学硕士路由器 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.1%20LLM%E8%B7%AF%E7%94%B1%E5%99%A8&tag=ZH%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.1 LLM路由器", "description": "调用一个包含数千亿个参数的巨型模型来回复“你好”或从电子邮件中提取日期就像开自卸卡车去取面包：速度慢、成本高且耗能。相反，非常小的模型将无法解决复杂的推理问题。这就是 法学硕士路由器 .", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/llm_router.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>5.1 LLM路由器</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章：先进系统、代理和新领域</span>
+                <span><a href="../../?lang=zh#educational/llm_router" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>5.1 LLM路由器</h1>
+            <h2>LLM 路由器：适合正确任务的正确模型</h2><p>调用一个包含数千亿个参数的巨型模型来回复“你好”或从电子邮件中提取日期就像开自卸卡车去取面包：速度慢、成本高且耗能。相反，非常小的模型将无法解决复杂的推理问题。这就是 <strong>法学硕士路由器</strong>.</p><h3>原理：切换器上游</h3><div class="edu-callout edu-c"><strong>类比</strong><span>就像急诊医生一样：他在一秒钟内评估请求，将轻症病例引导至快速护理，将重症病例引导至配备齐全的专家。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 200" role="img" aria-label="将请求定向到适当模型的 LLM 路由器图" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="74" width="96" height="52" rx="6" class="b-c"/><text x="56" y="96" class="tc" text-anchor="middle">迅速的</text><text x="56" y="114" class="ts" text-anchor="middle">用户</text><line x1="106" y1="100" x2="134" y2="100" class="l-w" marker-end="url(#ah-w)"/><rect x="136" y="58" width="128" height="84" rx="8" class="b-a"/><text x="200" y="82" class="ta" text-anchor="middle">法学硕士路由器</text><text x="200" y="102" class="ts" text-anchor="middle">意图、成本、</text><text x="200" y="118" class="ts" text-anchor="middle">困难</text><line x1="266" y1="100" x2="300" y2="38" class="l-g" marker-end="url(#ah-g)"/><rect x="302" y="14" width="210" height="48" rx="6" class="b-g"/><text x="407" y="34" class="tg" text-anchor="middle">小型、快速模型</text><text x="407" y="52" class="ts" text-anchor="middle">问候、排序、总结</text><line x1="266" y1="100" x2="300" y2="100" class="l-c" marker-end="url(#ah-c)"/><rect x="302" y="76" width="210" height="48" rx="6" class="b-c"/><text x="407" y="96" class="tc" text-anchor="middle">专业型号</text><text x="407" y="114" class="ts" text-anchor="middle">代码、SQL、JSON 提取</text><line x1="266" y1="100" x2="300" y2="162" class="l-p" marker-end="url(#ah-p)"/><rect x="302" y="138" width="210" height="48" rx="6" class="b-p"/><text x="407" y="158" class="tp" text-anchor="middle">推理模型</text><text x="407" y="176" class="ts" text-anchor="middle">数学、复杂建筑</text></svg><figcaption>路由器检查请求并动态选择要调用的模型。</figcaption></figure><h3>路由器如何做出决定？</h3><p>路由器应该几乎是即时的并且非常便宜。存在几种方法：</p><ul><li><strong>嵌入分类器</strong> ：提示符被转换为向量（参见 <a href="embedding.html" class="edu-inline-link"embedding')">嵌入</a>），然后一个微型网络预测难度分数或检测类别（代码、讨论、数学）。</li><li><strong>小法官模型</strong> ：紧凑模型（例如 10 亿个参数）可在几毫秒内评估问题是否需要重型模型。</li><li><strong>系统规则和指标</strong> ：根据提示长度、服务器可用性、剩余预算或目标延迟进行路由（像 OpenRouter 这样的网关）。</li><li><strong>瀑布（后备）</strong> ：我们首先质疑小模型；如果它的置信度太低或者它的代码无法编译，我们就会升级到大模型。</li></ul><h3>为什么要使用路由器？</h3><table class="edu-table"><thead><tr><th>标准</th><th>单独大模型</th><th>带 LLM 路由器</th></tr></thead><tbody><tr><td>财务成本</td><td>所有查询均高</td><td>减少 50% 到 85%（大多数查询都很简单）</td></tr><tr><td>响应时间</td><td>即使是“你好”也很慢</td><td>超快地完成常见任务</td></tr><tr><td>可靠性（SLA）</td><td>如果供应商倒下就会崩溃</td><td>自动切换到备份模型</td></tr><tr><td>碳足迹</td><td>最大限度</td><td>能量节制（参见 <a href="GreenAI.html" class="edu-inline-link"GreenAI')">人工智能和生态设计</a>)</td></tr></tbody></table><h3>小心不要混淆：外部路由器与 MoE</h3><p>我们在两种不同的层面上遇到“路由器”这个词：</p><ul><li><strong>LLM路由器（系统）</strong> : 选择 <em>什么完整型号</em> 接收整个请求。</li><li><strong>MoE（专家混合）模型的内部路由器</strong> : 位于 <em>里面</em> 它从单个模型开始，将每个代币逐层引导至数十个中的 2 或 4 个“专家”子网络（这使我们能够拥有一个包含 300 亿个参数的模型，而每个代币仅激活 30 亿个参数）。</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="illusion_conscience.html">← 上一课: 4.5 意识幻觉（法学硕士）</a><a class="seo-pn-link" href="agentic.html">下一课: 5.2 代理人工智能和工具 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

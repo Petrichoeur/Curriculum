@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 機械学習の概要 | IAOps (JA)</title>
+    <meta name="description" content="人工知能は魔法の箱ではありません。 これらは応用数学、数値最適化、行列計算です。 。その根本的な目標は、人間が各論理条件を手書きすることなく、データ内の統計的規則性を独自に発見できるアルゴリズムを設計することです。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/intro.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/intro.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/intro.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/intro.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/intro.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/intro.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/intro.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/intro.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/intro.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/intro.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.1 機械学習の概要">
+    <meta property="og:description" content="人工知能は魔法の箱ではありません。 これらは応用数学、数値最適化、行列計算です。 。その根本的な目標は、人間が各論理条件を手書きすることなく、データ内の統計的規則性を独自に発見できるアルゴリズムを設計することです。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.1%20%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92%E3%81%AE%E6%A6%82%E8%A6%81&tag=JA%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.1 機械学習の概要", "description": "人工知能は魔法の箱ではありません。 これらは応用数学、数値最適化、行列計算です。 。その根本的な目標は、人間が各論理条件を手書きすることなく、データ内の統計的規則性を独自に発見できるアルゴリズムを設計することです。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/intro.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>2.1 機械学習の概要</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章: 機械学習の基礎</span>
+                <span><a href="../../?lang=ja#educational/intro" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>2.1 機械学習の概要</h1>
+            <h2>機械学習の概要</h2>
+<p>人工知能は魔法の箱ではありません。 <strong>これらは応用数学、数値最適化、行列計算です。</strong>。その根本的な目標は、人間が各論理条件を手書きすることなく、データ内の統計的規則性を独自に発見できるアルゴリズムを設計することです。</p>
+
+<div class="edu-callout edu-c">
+    <strong>プログラミング vs 学習: パラダイムの逆転</strong>
+    <span>従来のコンピューティングでは、開発者は明示的なルール (条件付き命令) を設計します。 <code>si ... alors</code>）。機械学習では、フローが逆になります。生データと観察された応答がシステムに注入され、数学的オプティマイザーがデジタル カーソルを調整して変換ルールを推定します。</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="古典的なプログラミングと機械学習" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="in-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+        <marker id="in-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/>
+        </marker>
+    </defs>
+    <!-- Approche classique -->
+    <rect x="20" y="20" width="225" height="140" rx="8" class="b-c"/>
+    <text x="132" y="42" class="tc" text-anchor="middle">クラシックプログラミング</text>
+    <rect x="35" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="77" class="ts" text-anchor="middle">ルール（コード）</text>
+    <rect x="35" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="113" class="ts" text-anchor="middle">データ</text>
+    <line x1="120" y1="91" x2="155" y2="91" class="l-c" marker-end="url(#in-c)"/>
+    <rect x="160" y="75" width="70" height="34" rx="4" class="b-c"/>
+    <text x="195" y="96" class="t" text-anchor="middle">結果</text>
+
+    <!-- Approche Machine Learning -->
+    <rect x="275" y="20" width="225" height="140" rx="8" class="b-p"/>
+    <text x="387" y="42" class="tp" text-anchor="middle">機械学習</text>
+    <rect x="290" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="77" class="ts" text-anchor="middle">データ</text>
+    <rect x="290" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="113" class="ts" text-anchor="middle">結果 (ラベル)</text>
+    <line x1="375" y1="91" x2="410" y2="91" class="l-p" marker-end="url(#in-p)"/>
+    <rect x="415" y="75" width="70" height="34" rx="4" class="b-p"/>
+    <text x="450" y="96" class="t" text-anchor="middle">モデル（ルール）</text>
+</svg>
+<figcaption>決定論的ソフトウェア開発とデータ教師あり学習の比較。</figcaption>
+</figure>
+
+<h3>1. 学びの三本柱</h3>
+<p>すべての人工知能モデルは、次の 3 つのパラダイムのいずれかに当てはまります。</p>
+<ul>
+    <li><strong>教師あり学習</strong> : アルゴリズムは人間によってラベル付けされた例 (入力/出力ペア) から学習します。 <span class="math-tex" data-tex="(X, y)">(X, y)</span>）。どちらの問題も解決します <em>分類</em> (スパムを区別する、または病状を認識する)、または <em>回帰</em> （移動時間または料金を見積もってください）。</li>
+    <li><strong>教師なし学習</strong> : ラベルがありません。モデルは、データの生の内部構造を探索して、自然なグループを発見します (<em>クラスタリング</em>)、異常を検出するか、次元を圧縮します (PCA、オートエンコーダー)。</li>
+    <li><strong>強化学習</strong> : 自律エージェントは環境を探索し、アクションを実行し、信号に基づいて戦略を調整します。 <em>褒美</em> または <em>ペナルティ</em> (チェス ゲーム、ロボット工学、または LLM の RLHF アライメント)。</li>
+</ul>
+
+<h3>2. 調整の数学的定式化</h3>
+<p>学習は数学的にはパラメータのセットを検索することで構成されます <span class="math-tex" data-tex="\theta^*">\theta^*</span> これにより、モデル予測間の平均偏差が最小限に抑えられます。 <span class="math-tex" data-tex="f_\theta(x_i)">f_\theta(x_i)</span> そして観察された現実 <span class="math-tex" data-tex="y_i">y_i</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]">\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]</div>
+    <span class="formula-note">基本的な最適化問題: 正則化Ωによる損失関数ℒの最小化</span>
+</div>
+
+<p>用語 <span class="math-tex" data-tex="\Omega(\theta)">\Omega(\theta)</span> モデルを過学習から保護するために、過度のパラメーターの複雑さにペナルティを与えます。</p>
+
+<h3>3. 本番環境におけるモデルのライフサイクル</h3>
+<p>AI プロジェクトを成功させるには、研究ノートでアルゴリズムをトレーニングするだけでは不十分です。これは、厳密な産業チェーン (MLOps / AIOps) の一部です。</p>
+<ul>
+    <li><strong>収集と衛生管理</strong> ：重複の削除、欠損値の処理、および統計的正規化。</li>
+    <li><strong>防水分離</strong> : データをトレーニング セット (トレーニング)、検証 (ハイパーパラメーター調整)、およびテスト (バイアスのない最終評価) に分割します。</li>
+    <li><strong>最適化と収束</strong> : 勾配降下法、損失曲線の観察、学習率の調整。</li>
+    <li><strong>導入と継続的な監視</strong> : ホスト インフラストラクチャ上の統計的ドリフト (データ シフト) の早期検出。</li>
+</ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="vc_dimension.html">← 前へ: 1.4 VC 理論 (統計的複雑性)</a><a class="seo-pn-link" href="ensemble_ga.html">次へ: 2.2 オールドスクールな機械学習 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

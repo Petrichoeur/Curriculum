@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.3 ワイブルの法則 (信頼性と AIOps) | IAOps (JA)</title>
+    <meta name="description" content="理想的な世界では、コンピューターや機械装置は故障することなく永久に動作します。実際には、回路が加熱し、機械コンポーネントが摩耗し、ストレージドライブが摩耗し、障害が発生します。これらの障害を理解し、予測し、予想するために、エンジニアは重要な数学ツールを使用します。 ワイブルの法則 .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/loi_weibull.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/loi_weibull.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.3 ワイブルの法則 (信頼性と AIOps)">
+    <meta property="og:description" content="理想的な世界では、コンピューターや機械装置は故障することなく永久に動作します。実際には、回路が加熱し、機械コンポーネントが摩耗し、ストレージドライブが摩耗し、障害が発生します。これらの障害を理解し、予測し、予想するために、エンジニアは重要な数学ツールを使用します。 ワイブルの法則 .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.3%20%E3%83%AF%E3%82%A4%E3%83%96%E3%83%AB%E3%81%AE%E6%B3%95%E5%89%87%20%28%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%A8%20AIOps%29&tag=JA%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.3 ワイブルの法則 (信頼性と AIOps)", "description": "理想的な世界では、コンピューターや機械装置は故障することなく永久に動作します。実際には、回路が加熱し、機械コンポーネントが摩耗し、ストレージドライブが摩耗し、障害が発生します。これらの障害を理解し、予測し、予想するために、エンジニアは重要な数学ツールを使用します。 ワイブルの法則 .", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/loi_weibull.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>1.3 ワイブルの法則 (信頼性と AIOps)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · 第 1 章: 統計と確率</span>
+                <span><a href="../../?lang=ja#educational/loi_weibull" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>1.3 ワイブルの法則 (信頼性と AIOps)</h1>
+            <h2>ワイブルの法則: 摩耗、経年劣化、信頼性のモデル化</h2>
+<p>理想的な世界では、コンピューターや機械装置は故障することなく永久に動作します。実際には、回路が加熱し、機械コンポーネントが摩耗し、ストレージドライブが摩耗し、障害が発生します。これらの障害を理解し、予測し、予想するために、エンジニアは重要な数学ツールを使用します。 <strong>ワイブルの法則</strong>.</p>
+
+<div class="edu-callout edu-c">
+    <strong>なぜ単純なモデルでは不十分なのでしょうか?</strong>
+    <span>待ち時間の最も基本的なモデルは指数則です。しかし、これには大きな欠陥があります。それは「記憶がない」ということです。それは、5 年間昼夜を問わず稼働し続けた機器は、10 分前に箱から出した新品の機器とまったく同じ確率で次の 1 時間に故障するということです。しかし、実際の生活では、年齢と摩耗によってすべてが変化します。</span>
+</div>
+
+<h3>1. 直感をマスターする: バスタブ曲線</h3>
+<p>1951 年、スウェーデンのエンジニアで数学者のワロッディ ワイブルは、注目すべき分布を発表しました。その強みは、モデル化できることです。 <strong>3つの年齢</strong> 技術コンポーネントはその存在中に通過します。</p>
+
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>ライフフェーズ</th>
+            <th>パラメータk</th>
+            <th>リスク行動</th>
+            <th>実際の物理的原因</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>1. 青少年（乳児死亡率）</strong></td>
+            <td><strong>k&lt;1</strong></td>
+            <td>リスク <strong>減少する</strong> 時間とともに</td>
+            <td>製造上の欠陥、組み立てミス、または誤った接触。コンポーネントが慣らし運転期間を乗り越えれば、将来の信頼性が向上します。</td>
+        </tr>
+        <tr>
+            <td><strong>2. 成人期（生存期間）</strong></td>
+            <td><strong>k = 1</strong></td>
+            <td>リスクは <strong>絶え間ない</strong></td>
+            <td>システムが壊れています。故障は使用年数ではなく、予期せぬ外部の危険（停電、落雷、衝撃）によって発生します。</td>
+        </tr>
+        <tr>
+            <td><strong>3. 老化（摩耗と疲労）</strong></td>
+            <td><strong>k &gt; 1</strong></td>
+            <td>リスク <strong>増加</strong> 時間とともに</td>
+            <td>材料の劣化、機械的疲労、過熱。コンポーネントが古いほど、差し迫った障害が発生する可能性が高くなります。</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>2. 2 つの魔法のパラメーター: Shape (k) と Scale (λ)</h3>
+<p>ワイブルの法則は、次の 2 つの正のパラメータだけでこの多様性をすべて捉えることができます。</p>
+<ul>
+    <li><strong>形状パラメータ k (Shape)</strong> : 物理的な故障状況を決定します (慣らし運転の場合は k &lt; 1、一定速度の場合は k = 1、摩耗の場合は k &gt; 1)。注目すべき事実: いつ <span class="math-tex" data-tex="k \approx 3{,}5">k \approx 3{,}5</span>、曲線は完全に対称になり、実質的に正規の法則と融合します。</li>
+    <li><strong>スケールパラメータ λ (ラムダ / スケール)</strong> : システムの固有の時間単位を定義します (たとえば、1,000 時間または 5 年)。</li>
+</ul>
+
+<div class="edu-callout edu-g">
+    <strong>63.2% という普遍的なルール</strong>
+    <span>経過時間が目盛値に達した瞬間（<span class="math-tex" data-tex="t = \lambda">t = \lambda</span>)、まだ稼働している機器の割合は正確に <span class="math-tex" data-tex="\exp(-1) \approx 36{,}8\,\%">\exp(-1) \approx 36{,}8\,\%</span>。これはつまり、 <strong>kの値が何であれ</strong>、 その通り <strong>t = λ の時点で、コンポーネントの 63.2% がすでに故障しています。</strong>。これが、λ が特性寿命と呼ばれる理由です。</span>
+</div>
+
+<h3>3. 3 つの生存方程式を解き明かす</h3>
+<p>機器の寿命 (t と表記) を長期にわたって監視するには、次の 3 つの補完機能を使用します。</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} \exp\left( -\left(\frac{t}{\lambda}\right)^k \right) \quad (t \ge 0)">f(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} \exp\left( -\left(\frac{t}{\lambda}\right)^k \right) \quad (t \ge 0)</div>
+    <span class="formula-note">ワイブル確率密度: 故障の時間分布</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="R(t) = \mathbb{P}(T > t) = \exp\left( -\left(\frac{t}{\lambda}\right)^k \right)">R(t) = \mathbb{P}(T > t) = \exp\left( -\left(\frac{t}{\lambda}\right)^k \right)</div>
+    <span class="formula-note">信頼性 / 生存率 R(t): 持続時間 t 後に故障せずに動作する確率</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="h(t) = \frac{f(t)}{R(t)} = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1}">h(t) = \frac{f(t)}{R(t)} = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1}</div>
+    <span class="formula-note">瞬間故障率 (ハザード率): 即時故障の条件付きリスク</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{MTTF} = \mathbb{E}[T] = \lambda \cdot \Gamma\left(1 + \frac{1}{k}\right)">\text{MTTF} = \mathbb{E}[T] = \lambda \cdot \Gamma\left(1 + \frac{1}{k}\right)</div>
+    <span class="formula-note">平均故障時間 (MTTF): 平均寿命 (オイラーのガンマ関数を使用)</span>
+</div>
+
+<h3>4. 工学およびコンピュータサイエンスにおける具体的な応用</h3>
+<ul>
+    <li><strong>予知保全</strong> : 重要な計算の途中でハードドライブやファンが故障するのを待つ代わりに、ワイブルの法則を故障履歴に当てはめることで、加速摩耗段階 (k &gt; 1) に入る直前に交換計画を立てることができます。</li>
+    <li><strong>バックアップポリシー (チェックポイント)</strong> : 分散計算が数百台のサーバーで数週間実行される場合、少なくとも 1 台のマシンが失敗する確率はノードの数に応じて増加します。平均障害間隔 (MTTF) を推定すると、何も失わないようにジョブの状態をディスクに保存する一定の間隔を計算できます。</li>
+    <li><strong>バーンインテスト</strong> : 工場では、新しい電子部品を高いストレス下で 48 時間稼働させることで、乳児死亡率 (k &lt; 1) をなくし、信頼性の高い機器のみを顧客に提供することが可能になります。</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-weibull">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // STATS_03</span>
+            <h3>ワイブルシミュレーター // 信頼性と統計</h3>
+        </div>
+        <span class="sim-status-pulse">ライブシミュレーション</span>
+    </div>
+    <p class="sim-desc">
+        調整してください <strong>形状パラメータk</strong> 3 つの物理的状況 (乳児死亡率 k &lt; 1、一定率 k = 1、磨耗 k &gt; 1) を切り替えるためです。スケールを変更する <strong>λ</strong> そして、密度、瞬間故障率 (危険率)、および生存曲線の同時進行を観察します。
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="weibull-k-slider">形状 (k / 形状): <span id="weibull-k-val" class="sim-val">1.5</span></label>
+            <input type="range" id="weibull-k-slider" min="0.5" max="4.5" step="0.1" value="1.5" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="weibull-lambda-slider">スケール (λ / スケール): <span id="weibull-lambda-val" class="sim-val">5.0</span></label>
+            <input type="range" id="weibull-lambda-slider" min="1.0" max="10.0" step="0.5" value="5.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="weibull-t-slider">目標時間 (t): <span id="weibull-t-val" class="sim-val">3.0</span></label>
+            <input type="range" id="weibull-t-slider" min="0.1" max="15.0" step="0.1" value="3.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label>プロットされた関数:</label>
+            <div class="sim-btn-group">
+                <button id="weibull-view-pdf" class="sim-pill-btn active">密度 f(t)</button>
+                <button id="weibull-view-hazard" class="sim-pill-btn">故障率 h(t)</button>
+                <button id="weibull-view-survival" class="sim-pill-btn">サバイバルR(t)</button>
+            </div>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="weibull-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">現在の食生活</span>
+            <span id="weibull-regime-stat" class="metric-val accent">進行性摩耗 (k &gt; 1)</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">計算されたMTTF (平均持続時間)</span>
+            <span id="weibull-mttf-stat" class="metric-val">4.51単位</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">時刻 t での生存: R(t)</span>
+            <span id="weibull-survival-stat" class="metric-val">74.2 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">インスタントレート h(t)</span>
+            <span id="weibull-hazard-stat" class="metric-val">0.23/個</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="loi_normale.html">← 前へ: 1.2 正規法則 (ガウスと AI)</a><a class="seo-pn-link" href="vc_dimension.html">次へ: 1.4 VC 理論 (統計的複雑性) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

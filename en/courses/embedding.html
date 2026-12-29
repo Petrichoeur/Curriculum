@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Embeddings (Vector spaces) | IAOps (EN)</title>
+    <meta name="description" content="A neural network can only manipulate numbers. How to make him read text? First naive idea: number the words (cat = 1342, dog = 2871). Problem: these numbers…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/embedding.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/embedding.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/embedding.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/embedding.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/embedding.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/embedding.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/embedding.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/embedding.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/embedding.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/embedding.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.2 Embeddings (Vector spaces)">
+    <meta property="og:description" content="A neural network can only manipulate numbers. How to make him read text? First naive idea: number the words (cat = 1342, dog = 2871). Problem: these numbers…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=3.2%20Embeddings%20%28Vector%20spaces%29&tag=EN%20%C2%B7%20CH%2003&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3.2 Embeddings (Vector spaces)", "description": "A neural network can only manipulate numbers. How to make him read text? First naive idea: number the words (cat = 1342, dog = 2871). Problem: these numbers…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/embedding.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>3.2 Embeddings (Vector spaces)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 03 · Chapter 3: Sequential Architectures &amp; Representations</span>
+                <span><a href="../../?lang=en#educational/embedding" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>3.2 Embeddings (Vector spaces)</h1>
+            <h2>Embedding: giving meaning to numbers</h2><p>A neural network can only manipulate numbers. How to make him read text? First naive idea: number the words (cat = 1342, dog = 2871). Problem: these numbers make no sense. Nothing indicates that “cat” and “dog” are more alike than “cat” and “car”.</p><h3>The idea: an address in the space of meaning</h3><div class="edu-callout edu-c"><strong>Analogy</strong><span>Each word is given coordinates, like a city on a map. Words with a similar meaning are neighbors, unrelated words are distant. Except this map has hundreds of dimensions instead of two.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 270" role="img" aria-label="2D map of words close or far apart in meaning" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><line x1="330" y1="114" x2="330" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="420" y1="114" x2="420" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="338" y1="120" x2="412" y2="120" class="l-a" marker-end="url(#ah-a)"/><line x1="338" y1="50" x2="412" y2="50" class="l-a" marker-end="url(#ah-a)"/><circle cx="330" cy="50" r="6" class="d-p"/><text x="330" y="39" class="t" text-anchor="middle">king</text><circle cx="420" cy="50" r="6" class="d-p"/><text x="420" y="39" class="t" text-anchor="middle">queen</text><circle cx="330" cy="120" r="6" class="d-c"/><text x="330" y="142" class="t" text-anchor="middle">man</text><circle cx="420" cy="120" r="6" class="d-c"/><text x="420" y="142" class="t" text-anchor="middle">women</text><circle cx="90" cy="60" r="6" class="d-g"/><text x="90" y="49" class="t" text-anchor="middle">cat</text><circle cx="50" cy="105" r="6" class="d-g"/><text x="50" y="94" class="t" text-anchor="middle">dog</text><circle cx="140" cy="100" r="6" class="d-g"/><text x="140" y="89" class="t" text-anchor="middle">lion</text><circle cx="90" cy="190" r="6" class="d-a"/><text x="90" y="179" class="t" text-anchor="middle">Paris</text><circle cx="160" cy="215" r="6" class="d-a"/><text x="160" y="204" class="t" text-anchor="middle">Rome</text><circle cx="45" cy="220" r="6" class="d-a"/><text x="45" y="209" class="t" text-anchor="middle">France</text><text x="100" y="20" class="tg" text-anchor="middle">animals</text><text x="100" y="246" class="ta" text-anchor="middle">geography</text><text x="375" y="20" class="tp" text-anchor="middle">royalty</text><text x="375" y="160" class="ts" text-anchor="middle">same “feminine” direction</text></svg><figcaption>Map of meaning (reduced to 2 dimensions): words close in meaning are close in space.</figcaption></figure><h3>How does it actually work?</h3><p>An embedding is simply a <strong>lookup table</strong> : for each word (or piece of word, called token), a line containing a vector of numbers.</p><figure class="edu-figure"><svg viewBox="0 0 520 140" role="img" aria-label="Correspondence table between words, identifiers and vectors" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="60" y="18" class="tc" text-anchor="middle">Word</text><text x="190" y="18" class="tc" text-anchor="middle">Identifier</text><text x="380" y="18" class="tc" text-anchor="middle">Vector (embedding)</text><rect x="10" y="30" width="500" height="28" rx="4" class="b-c"/><text x="60" y="50" class="t" text-anchor="middle">cat</text><text x="190" y="50" class="ts" text-anchor="middle">1342</text><text x="380" y="50" class="tg" text-anchor="middle">[0.8, -0.2, 0.5, ...]</text><rect x="10" y="66" width="500" height="28" rx="4" class="b-c"/><text x="60" y="86" class="t" text-anchor="middle">dog</text><text x="190" y="86" class="ts" text-anchor="middle">2871</text><text x="380" y="86" class="tg" text-anchor="middle">[0.7, -0.1, 0.6, ...]</text><rect x="10" y="102" width="500" height="28" rx="4" class="b-c"/><text x="60" y="122" class="t" text-anchor="middle">car</text><text x="190" y="122" class="ts" text-anchor="middle">905</text><text x="380" y="122" class="tg" text-anchor="middle">[-0.4, 0.9, 0.1, ...]</text></svg><figcaption>The word is converted into an identifier, then into a vector by simply reading it from the table.</figcaption></figure><p>These vectors are not written by hand: they are <strong>network weight</strong>, learned during training. Words that appear in similar contexts ("le...eat") end with neighboring vectors. This is the idea of ​​Word2Vec (2013): <em>we recognize a word by the words that surround it</em>.</p><h3>The surprising property: the arithmetic of the senses</h3><p>The directions of this space carry meaning. The famous example:</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}">\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}</div>
+    <span class="formula-note">Semantic arithmetic in the latent vector space of lexical embeddings</span>
+</div><p>The difference “king minus man” captures the notion of kingship; added to “woman”, it gives “queen”.</p><h3>Measuring resemblance</h3><p>We compare two vectors by the angle that separates them (<strong>cosine similarity</strong>): 1 = same direction (near direction), 0 = unrelated, -1 = opposite. This is the basis of semantic search and RAG systems.</p><h3>What to remember</h3><ul><li>Embedding = convert a word into a vector that encodes its meaning.</li><li>It is learned, not programmed.</li><li>It is the gateway to all language models (see <a href="transformer.html" class="edu-inline-link"transformer')">Transform</a> And <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li><li>Limit: simple embedding gives only one vector per word. “Avocado” (fruit) and “advocate” (jurist) are confused. The Transformer corrects this by adjusting the vector depending on the context.</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="rnn.html">← Prev: 3.1 RNN and LSTM</a><a class="seo-pn-link" href="transformer.html">Next: 3.3 Transformer Architecture →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

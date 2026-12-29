@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 概率与中心极限定理 | IAOps (ZH)</title>
+    <meta name="description" content="人工智能和机器学习并不依赖于任何魔法：它们构成了一个应用分支 统计数据 和数学优化。每当我们寻求预测、分类或生成数据时，我们都会面临一个充满不确定性的世界。概率只是让我们能够衡量和控制这种不确定性的语言。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.1 概率与中心极限定理">
+    <meta property="og:description" content="人工智能和机器学习并不依赖于任何魔法：它们构成了一个应用分支 统计数据 和数学优化。每当我们寻求预测、分类或生成数据时，我们都会面临一个充满不确定性的世界。概率只是让我们能够衡量和控制这种不确定性的语言。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.1%20%E6%A6%82%E7%8E%87%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86&tag=ZH%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.1 概率与中心极限定理", "description": "人工智能和机器学习并不依赖于任何魔法：它们构成了一个应用分支 统计数据 和数学优化。每当我们寻求预测、分类或生成数据时，我们都会面临一个充满不确定性的世界。概率只是让我们能够衡量和控制这种不确定性的语言。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/proba_fondamentales.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>1.1 概率与中心极限定理</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · 第一章：统计与概率</span>
+                <span><a href="../../?lang=zh#educational/proba_fondamentales" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>1.1 概率与中心极限定理</h1>
+            <h2>基本概率和中心极限定理 </h2>
+<p>人工智能和机器学习并不依赖于任何魔法：它们构成了一个应用分支 <strong>统计数据</strong> 和数学优化。每当我们寻求预测、分类或生成数据时，我们都会面临一个充满不确定性的世界。概率只是让我们能够衡量和控制这种不确定性的语言。</p>
+
+<div class="edu-callout edu-c">
+    <strong>雾的比喻</strong>
+    <span>想象一下您在大雾中开车。您无法 100% 看到确切的路线，但您会估计可能性：“道路右转的可能性为 95%。”学习模型的工作原理与此完全相同：它们从不绝对确定地猜测，而是根据观察到的数据计算最可能的轨迹。</span>
+</div>
+
+<h3>1. 随机变量：离散变量与连续变量</h3>
+<p>一个 <strong>随机变量（通常表示为 X）</strong> 指定一个量，其最终值取决于机会或不可预测的现象：</p>
+<ul>
+    <li><strong>离散变量</strong> ：它采用孤立且可数的值（例如掷六面骰子的结果，或从词汇表中选择标记） <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a>).</li>
+    <li><strong>连续变量</strong> ：它可以取实际间隔中的任何值（例如查询的计算时间（以毫秒为单位）、处理器的温度或像素的强度）。</li>
+</ul>
+
+<h3>2. 两个关键基准：期望和标准差</h3>
+<p>为了将堆积如山的数据总结为两个明确的指标，我们总是使用平均值和离散度：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)">\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)</div>
+    <span class="formula-note">数学期望：按概率加权的理论平均值（重心）</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}">\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}</div>
+    <span class="formula-note">方差和标准差：衡量平均值周围数值的分散程度</span>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>课堂笔记类比</strong>
+    <span>两个班的学生的平均分可以完全相同，均为 10/20。但在第一个例子中，每个人的得分都在 9 到 11 之间（离差非常低，标准差接近 0）。第二次，一半学生得了 0 分，另一半学生得了 20 分（最大离散度，高标准差）。标准差衡量了这种巨大的差异。在深度学习中，控制每一步的这种差距可以防止信号在计算层之间消失或爆炸。</span>
+</div>
+
+<h3>3. 中心极限定理（）：高斯钟的普遍出现</h3>
+<p>这 <strong>中心极限定理</strong> 这是科学史上最引人注目的成果之一。它解释了为什么自然和计算机充满钟形曲线。</p>
+<p>以下是他用简单语言说的话：</p>
+
+<div class="edu-callout edu-a">
+    <strong>TCL的基本原则</strong>
+    <span>采用任何起始分布，即使是最不对称、最扭曲或最混乱的分布。如果抽取大小为 N 的样本并计算它们 <strong>平均的</strong>，那么随着 N 的增长，这些平均值的分布将不可避免地转变为一个 <strong>完美对称的钟形曲线（正态法则）</strong>.</span>
+</div>
+
+<p>骰子的经典例子：</p>
+<ul>
+    <li>如果掷单个骰子，则分布是平坦的：从 1 到 6 的每个面在 6 中恰好有 1 个机会（统一法则）。</li>
+    <li>如果您掷 2 个骰子并将它们相加，得到 7 比得到 2 或 12 更常见。</li>
+    <li>如果您掷 30 个骰子并计算平均值，结果集中在 3.5 附近，绘制出近乎完美的高斯钟！</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)">Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)</div>
+    <span class="formula-note">中心极限定理：经验均值在规律上收敛于标准正则规律（离散度减少 √N）</span>
+</div>
+
+<h3>4. 为什么这个结果对于数据科学至关重要？</h3>
+<ol>
+    <li><strong>测量噪声</strong> ：在任何物理或计算机系统中，观察到的错误是数百万个独立微危害（电压变化、振动、微延迟）的总和。通过TCL，这些微小噪声的总和自然就形成了高斯白噪声的形式。</li>
+    <li><strong>误差幅度和 A/B 测试</strong> ：感谢 TCL，我们可以计算调查的可靠性或衡量算法改进是否具有统计显着性或纯粹的偶然性。</li>
+    <li><strong>大型网络的稳定性</strong> ：在架构中 <a href="transformer.html" class="edu-inline-link"transformer')">变形金刚</a>，注意力机制中众多组件的添加通过平方根因子进行归一化以稳定学习。</li>
+</ol>
+
+<div class="interactive-sim-card" id="sim-card-clt">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // STATS_01</span>
+            <h3>中心极限定理 (TCL) 模拟器</h3>
+        </div>
+        <span class="sim-status-pulse">现场模拟</span>
+    </div>
+    <p class="sim-desc">
+        选择原始（非高斯）分布并逐渐增加样本量 <strong>N</strong>。观察经验均值直方图上逐渐出现的对称高斯钟形曲线。
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="clt-dist-select">初始分配：</label>
+            <select id="clt-dist-select" class="sim-select">
+                <option value="uniform">统一（平面 [0, 1]）</option>
+                <option value="exponential">指数（不对称递减）</option>
+                <option value="bimodal">双峰（两个不同峰的混合物）</option>
+            </select>
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-n-slider">样品数量（N）： <span id="clt-n-val" class="sim-val">1</span></label>
+            <input type="range" id="clt-n-slider" min="1" max="35" step="1" value="1" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-trials-slider">经验数量（百万）： <span id="clt-trials-val" class="sim-val">2500</span></label>
+            <input type="range" id="clt-trials-slider" min="500" max="5000" step="500" value="2500" class="sim-slider">
+        </div>
+        <div class="sim-control-item sim-btn-cell">
+            <button id="clt-run-btn" class="sim-action-btn">重新生成模拟</button>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="clt-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">经验平均值</span>
+            <span id="clt-mean-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">经验标准差</span>
+            <span id="clt-std-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">预期标准差 (σ / √N)</span>
+            <span id="clt-theory-std" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">检测到的行为</span>
+            <span id="clt-shape-stat" class="metric-val accent">总分配</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><span></span><a class="seo-pn-link" href="loi_normale.html">下一课: 1.2 正常定律（高斯和人工智能） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

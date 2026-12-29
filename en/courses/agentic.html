@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.2 Agentic AI and tools | IAOps (EN)</title>
+    <meta name="description" content="A LLM classic is locked in a jar: you give it text, it responds with text in a single throw. He can neither check the time, nor query a database, nor check…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/en/courses/agentic.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/agentic.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/agentic.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/agentic.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/agentic.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/agentic.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/agentic.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/agentic.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/agentic.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/agentic.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.2 Agentic AI and tools">
+    <meta property="og:description" content="A LLM classic is locked in a jar: you give it text, it responds with text in a single throw. He can neither check the time, nor query a database, nor check…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.2%20Agentic%20AI%20and%20tools&tag=EN%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.2 Agentic AI and tools", "description": "A LLM classic is locked in a jar: you give it text, it responds with text in a single throw. He can neither check the time, nor query a database, nor check…", "inLanguage": "en", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/en/courses/agentic.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=en" class="seo-brand">IAOPS.FR // EN</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=en">Home</a>
+            <a href="index.html">Courses (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=en#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-en.pdf" target="_blank" rel="noopener noreferrer">PDF Manual</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=en">Home</a><span>/</span><a href="index.html">Course catalog</a><span>/</span><span>5.2 Agentic AI and tools</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · Chapter 5: Advanced Systems, Agents &amp; New Frontiers</span>
+                <span><a href="../../?lang=en#educational/agentic" style="color:#6fc3d4;">Open interactive version →</a></span>
+            </div>
+            <h1>5.2 Agentic AI and tools</h1>
+            <h2>Agentic AI: when the model uses tools</h2><p>A <a href="llm.html" class="edu-inline-link"llm')">LLM</a> classic is locked in a jar: you give it text, it responds with text in a single throw. He can neither check the time, nor query a database, nor check if the code he has just written works. L'<strong>Agentic AI</strong> consists of placing this LLM in a <strong>action loop</strong> equipped with tools.</p><h3>Demystifying “Tool Calling”: the LLM does nothing itself</h3><p>Contrary to popular belief, an LLM does not “click” or launch any program directly: it remains a text generator. Here's what actually happens when you give it tools:</p><ol><li>The list of available functions is described in its prompt (name, description, expected parameters).</li><li>When the LLM considers it needs a tool, it issues a special structured text (e.g. <code>{"tool": "calculatrice", "expr": "487 * 913"}</code>) And <strong>stops generating</strong>.</li><li>THE <strong>host program</strong> (the real code around the LLM) intercepts this request, actually executes the function on the machine, and pastes the result (<code>444631</code>) following the conversation.</li><li>The LLM then resumes its generation with the exact result in front of it.</li></ol><h3>The ReAct loop: Think, Act, Observe</h3><div class="edu-callout edu-c"><strong>ReAct principle (Reason + Act)</strong><span>Instead of responding immediately blindly, the agent alternates between internal reasoning, calling the tool and reading the result, as many times as necessary until the objective is achieved.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 210" role="img" aria-label="ReAct loop of an AI agent: Reflection, Action, Execution, Observation" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="76" width="98" height="52" rx="6" class="b-c"/><text x="57" y="98" class="tc" text-anchor="middle">Objective</text><text x="57" y="116" class="ts" text-anchor="middle">User</text><line x1="108" y1="102" x2="138" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="140" y="16" width="228" height="56" rx="8" class="b-p"/><text x="254" y="38" class="tp" text-anchor="middle">1. LLM: Thought</text><text x="254" y="58" class="ts" text-anchor="middle">“Let’s check the files”</text><line x1="370" y1="44" x2="410" y2="76" class="l-a" marker-end="url(#ah-a)"/><rect x="304" y="78" width="208" height="52" rx="8" class="b-a"/><text x="408" y="100" class="ta" text-anchor="middle">2. Tool call (Action)</text><text x="408" y="118" class="ts" text-anchor="middle">JSON: run_tests()</text><line x1="408" y1="132" x2="368" y2="168" class="l-g" marker-end="url(#ah-g)"/><rect x="140" y="146" width="228" height="52" rx="8" class="b-g"/><text x="254" y="168" class="tg" text-anchor="middle">3. Execution (System)</text><text x="254" y="186" class="ts" text-anchor="middle">Terminal, API, SQL Base</text><path d="M140 172 C112 172 112 44 138 44" class="l-c" fill="none" marker-end="url(#ah-c)"/><text x="74" y="162" class="tc" text-anchor="middle">4. Observation</text><text x="74" y="178" class="ts" text-anchor="middle">(result)</text></svg><figcaption>The agentic loop: observation of the real result corrects the rest of the reasoning.</figcaption></figure><h3>Passive LLM versus Autonomous Agent</h3><table class="edu-table"><thead><tr><th></th><th>Classic LLM (Cat)</th><th>Agentic System</th></tr></thead><tbody><tr><td>Execution</td><td>A single passage (question → answer)</td><td>Multi-step loop (10 to 50 tool revolutions)</td></tr><tr><td>Relationship to reality</td><td>Memory guessing (risk of hallucination)</td><td>Verifies via web search, SQL, files or tests</td></tr><tr><td>Error</td><td>Gives buggy code and stops</td><td>Run the test, read the error message and correct its code</td></tr><tr><td>Memory</td><td>Limited to the current prompt</td><td>Can read and write to external files or databases</td></tr></tbody></table><h3>The 4 pillars of agentic architecture</h3><ul><li><strong>Planning</strong> : divide a complex objective into ordered subtasks.</li><li><strong>Use of tools</strong> : read/write files, execute code in a sandbox, query APIs (see the course on <a href="mcp.html" class="edu-inline-link"mcp')">MCP protocol</a>).</li><li><strong>Self-correction (Reflection)</strong> : confront its output with a compiler, a unit test or a second critical agent.</li><li><strong>Subagents</strong> : delegate a detailed search to a secondary agent so as not to saturate its own context window.</li></ul><h3>The essential safeguards</h3><p>An agent that can act can also do damage (delete files, loop infinitely and explode the API bill). In practice, we always supervise an agent by a maximum number of steps, an isolated environment (sandbox) and human validation (<em>human-in-the-loop</em>) before any irreversible action (detailed in the course on <a href="llm_harness.html" class="edu-inline-link"llm_harness')">Harness of LLMs and security</a>).</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="llm_router.html">← Prev: 5.1 LLM routers</a><a class="seo-pn-link" href="llm_harness.html">Next: 5.3 The “Harness” of LLMs (Execution &amp; Security) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Back to catalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="color:#6fc3d4;font-weight:700;">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

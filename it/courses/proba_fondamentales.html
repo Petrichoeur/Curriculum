@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 Probabilità e Teorema del Limite Centrale | IAOps (IT)</title>
+    <meta name="description" content="L’intelligenza artificiale e l’apprendimento automatico non si basano su alcuna magia: ne costituiscono un ramo applicato statistiche e ottimizzazione…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/proba_fondamentales.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/proba_fondamentales.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.1 Probabilità e Teorema del Limite Centrale">
+    <meta property="og:description" content="L’intelligenza artificiale e l’apprendimento automatico non si basano su alcuna magia: ne costituiscono un ramo applicato statistiche e ottimizzazione…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.1%20Probabilit%C3%A0%20e%20Teorema%20del%20Limite%20Centrale&tag=IT%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.1 Probabilità e Teorema del Limite Centrale", "description": "L’intelligenza artificiale e l’apprendimento automatico non si basano su alcuna magia: ne costituiscono un ramo applicato statistiche e ottimizzazione…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/proba_fondamentales.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>1.1 Probabilità e Teorema del Limite Centrale</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · Capitolo 1: Statistiche e probabilità</span>
+                <span><a href="../../?lang=it#educational/proba_fondamentales" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>1.1 Probabilità e Teorema del Limite Centrale</h1>
+            <h2>Probabilità fondamentali e teorema del limite centrale (TLC)</h2>
+<p>L’intelligenza artificiale e l’apprendimento automatico non si basano su alcuna magia: ne costituiscono un ramo applicato <strong>statistiche</strong> e ottimizzazione matematica. Ogni volta che cerchiamo di prevedere, classificare o generare dati, navighiamo in un mondo di incertezza. Le probabilità sono semplicemente il linguaggio che ci permette di misurare e controllare questa incertezza.</p>
+
+<div class="edu-callout edu-c">
+    <strong>L'analogia della nebbia</strong>
+    <span>Immagina di guidare in una fitta nebbia. Non vedi il percorso esatto al 100%, ma stimi le possibilità: "c'è una probabilità del 95% che la strada giri a destra". I modelli di apprendimento funzionano esattamente così: non indovinano mai con assoluta certezza, calcolano la traiettoria più probabile a partire dai dati osservati.</span>
+</div>
+
+<h3>1. Variabili casuali: discrete vs continue</h3>
+<p>UN <strong>variabile casuale (spesso indicata con X)</strong> designa una quantità il cui valore finale dipende dal caso o da un fenomeno imprevedibile:</p>
+<ul>
+    <li><strong>Variabile discreta</strong> : assume valori isolati e numerabili (come il risultato di un lancio di un dado a 6 facce, o la selezione di un gettone da un vocabolario in un <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li>
+    <li><strong>Variabile continua</strong> : può assumere qualsiasi valore in un intervallo reale (come ad esempio il tempo di calcolo di una query in millisecondi, la temperatura di un processore o l'intensità di un pixel).</li>
+</ul>
+
+<h3>2. I due parametri di riferimento chiave: aspettativa e deviazione standard</h3>
+<p>Per riassumere una montagna di dati in due indicatori chiari, utilizziamo sempre la media e la dispersione:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)">\mathbb{E}[X] = \sum_{i=1}^{n} x_i \cdot P(X = x_i)</div>
+    <span class="formula-note">Aspettativa matematica: media teorica ponderata in base alle probabilità (centro di gravità)</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}">\text{Var}(X) = \mathbb{E}\left[(X - \mu)^2\right] = \sigma^2 \qquad \sigma = \sqrt{\text{Var}(X)}</div>
+    <span class="formula-note">Varianza e deviazione standard: misura della dispersione dei valori attorno alla media</span>
+</div>
+
+<div class="edu-callout edu-g">
+    <strong>L'analogia degli appunti di classe</strong>
+    <span>Due classi di studenti possono avere esattamente la stessa media di 10/20. Ma nel primo, tutti avevano tra 9 e 11 (dispersione molto bassa, deviazione standard vicina allo 0). Nel secondo, metà degli studenti hanno ottenuto 0 e l'altra metà 20 (dispersione massima, deviazione standard elevata). La deviazione standard misura questa grande differenza. Nel deep learning, il controllo di questo divario in ogni passaggio impedisce che i segnali si estinguano o esplodano tra gli strati di calcolo.</span>
+</div>
+
+<h3>3. Il Teorema del Limite Centrale (TLC): L'emergenza universale della campana di Gauss</h3>
+<p>IL <strong>Teorema del limite centrale</strong> è uno dei risultati più spettacolari della storia della scienza. Spiega perché la natura e i computer sono pieni di curve a campana.</p>
+<p>Ecco cosa dice in un linguaggio semplice:</p>
+
+<div class="edu-callout edu-a">
+    <strong>Il principio fondamentale del TCL</strong>
+    <span>Prendi qualsiasi distribuzione iniziale, anche quella più asimmetrica, contorta o caotica. Se disegni campioni di taglia N e li calcoli <strong>media</strong>, quindi man mano che N cresce, la distribuzione di queste medie si trasformerà inevitabilmente in una <strong>curva a campana perfetta e simmetrica (legge normale)</strong>.</span>
+</div>
+
+<p>Il classico esempio dei dadi:</p>
+<ul>
+    <li>Se si lancia un solo dado, la distribuzione è piatta: ogni faccia da 1 a 6 ha esattamente 1 possibilità su 6 (legge uniforme).</li>
+    <li>Se lanci 2 dadi e li sommi, ottenere 7 è molto più comune che ottenerne 2 o 12.</li>
+    <li>Se lanci 30 dadi e calcoli la media, il risultato si raggruppa massicciamente intorno a 3,5, disegnando una campana di Gauss quasi perfetta!</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)">Z_N = \frac{\bar{X}_N - \mu}{\frac{\sigma}{\sqrt{N}}} \xrightarrow[N \to \infty]{\mathcal{D}} \mathcal{N}(0, 1)</div>
+    <span class="formula-note">Teorema del limite centrale: la media empirica converge in legge a una legge normale standard (dispersione ridotta di √N)</span>
+</div>
+
+<h3>4. Perché questo risultato è vitale per la scienza dei dati?</h3>
+<ol>
+    <li><strong>Rumore di misura</strong> : In qualsiasi sistema fisico o informatico, un errore osservato è la somma di milioni di micro-pericoli indipendenti (variazioni di tensione, vibrazioni, micro-latenze). Secondo TCL, la somma di questi piccoli rumori assume naturalmente la forma di rumore bianco gaussiano.</li>
+    <li><strong>Margini di errore e test A/B</strong> : È grazie al TCL che possiamo calcolare l'attendibilità di un sondaggio o misurare se un miglioramento dell'algoritmo è statisticamente significativo o dovuto al semplice caso.</li>
+    <li><strong>La stabilità delle grandi reti</strong> : Nelle architetture di <a href="transformer.html" class="edu-inline-link"transformer')">Trasformatori</a>, l'aggiunta di numerose componenti nel meccanismo dell'attenzione è normalizzata da un fattore radice quadrata per stabilizzare l'apprendimento.</li>
+</ol>
+
+<div class="interactive-sim-card" id="sim-card-clt">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // STATS_01</span>
+            <h3>SIMULATORE DEL TEOREMA DEL LIMITE CENTRALE (TCL).</h3>
+        </div>
+        <span class="sim-status-pulse">SIMULAZIONE DAL VIVO</span>
+    </div>
+    <p class="sim-desc">
+        Selezionare una distribuzione originale (non gaussiana) e aumentare gradualmente la dimensione del campione <strong>N</strong>. Osservare l'emergere graduale della curva a campana gaussiana simmetrica sull'istogramma delle medie empiriche.
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="clt-dist-select">DISTRIBUZIONE INIZIALE:</label>
+            <select id="clt-dist-select" class="sim-select">
+                <option value="uniform">Uniforme (Piatto [0, 1])</option>
+                <option value="exponential">Esponenziale (asimmetrico decrescente)</option>
+                <option value="bimodal">Bimodale (miscela di due picchi distinti)</option>
+            </select>
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-n-slider">DIMENSIONE DEL CAMPIONE (N): <span id="clt-n-val" class="sim-val">1</span></label>
+            <input type="range" id="clt-n-slider" min="1" max="35" step="1" value="1" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="clt-trials-slider">NUMERO DI ESPERIENZE (M): <span id="clt-trials-val" class="sim-val">2500</span></label>
+            <input type="range" id="clt-trials-slider" min="500" max="5000" step="500" value="2500" class="sim-slider">
+        </div>
+        <div class="sim-control-item sim-btn-cell">
+            <button id="clt-run-btn" class="sim-action-btn">RIGENERA LA SIMULAZIONE</button>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="clt-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">MEDIA EMPIRICA</span>
+            <span id="clt-mean-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">DEVIAZIONE STANDARD EMPIRICA</span>
+            <span id="clt-std-stat" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">DEVIAZIONE STANDARD PREVISTA (σ / √N)</span>
+            <span id="clt-theory-std" class="metric-val">--</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">COMPORTAMENTO RILEVATO</span>
+            <span id="clt-shape-stat" class="metric-val accent">Distribuzione lorda</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><span></span><a class="seo-pn-link" href="loi_normale.html">Succ.: 1.2 La legge normale (gaussiana e AI) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

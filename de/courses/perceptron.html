@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 Das Perzeptron | IAOps (DE)</title>
+    <meta name="description" content="Erfunden vom amerikanischen Psychologen und Mathematiker Frank Rosenblatt am Cornell Aeronautical Laboratory Perzeptron ist der historische Vorfahre aller…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/de/courses/perceptron.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/perceptron.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/perceptron.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/perceptron.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/perceptron.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/perceptron.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/perceptron.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/perceptron.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/perceptron.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/perceptron.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.4 Das Perzeptron">
+    <meta property="og:description" content="Erfunden vom amerikanischen Psychologen und Mathematiker Frank Rosenblatt am Cornell Aeronautical Laboratory Perzeptron ist der historische Vorfahre aller…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.4%20Das%20Perzeptron&tag=DE%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.4 Das Perzeptron", "description": "Erfunden vom amerikanischen Psychologen und Mathematiker Frank Rosenblatt am Cornell Aeronautical Laboratory Perzeptron ist der historische Vorfahre aller…", "inLanguage": "de", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/de/courses/perceptron.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=de" class="seo-brand">IAOPS.FR // DE</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=de">Start</a>
+            <a href="index.html">Kurse (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=de#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">PDF-Handbuch</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=de">Start</a><span>/</span><a href="index.html">Kurskatalog</a><span>/</span><span>2.4 Das Perzeptron</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Kapitel 2: Grundlagen des maschinellen Lernens</span>
+                <span><a href="../../?lang=de#educational/perceptron" style="color:#6fc3d4;">Interaktive Version öffnen →</a></span>
+            </div>
+            <h1>2.4 Das Perzeptron</h1>
+            <h2>Das Perzeptron (1957): Das erste künstliche Neuron</h2>
+<p>Erfunden vom amerikanischen Psychologen und Mathematiker Frank Rosenblatt am Cornell Aeronautical Laboratory <strong>Perzeptron</strong> ist der historische Vorfahre aller künstlichen neuronalen Netze. Ursprünglich als elektromechanische physikalische Maschine (Mark I Perceptron) konzipiert, stellt es das Grundmodell eines binären linearen Klassifikators dar.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Die Analogie zur Zulassungsstelle</strong>
+    <span>Stellen Sie sich einen Prüfungsausschuss vor, der einen Kandidaten anhand mehrerer numerischer Punkte bewertet <span class="math-tex" data-tex="x_1, x_2, \dots, x_d">x_1, x_2, \dots, x_d</span>. Jeder Juror weist jedem Thema einen anderen Wichtigkeitskoeffizienten zu (die synaptischen Gewichte). <span class="math-tex" data-tex="w_i">w_i</span>). Die Jury ermittelt den gewichteten Gesamtdurchschnitt und vergleicht ihn mit einer strengen Zulassungsschwelle <span class="math-tex" data-tex="b">b</span>. Überschreitet die Gesamtsumme den Schwellenwert, wird der Kandidat zugelassen (<span class="math-tex" data-tex="+1">+1</span>), andernfalls wird es abgelehnt (<span class="math-tex" data-tex="0">0</span> Oder <span class="math-tex" data-tex="-1">-1</span>).</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Mathematische Architektur eines Perzeptrons" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="perc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+    </defs>
+    <!-- Entrées x_i -->
+    <circle cx="50" cy="45" r="15" class="b-c"/>
+    <text x="50" y="49" class="tc" text-anchor="middle">x₁</text>
+    <circle cx="50" cy="90" r="15" class="b-c"/>
+    <text x="50" y="94" class="tc" text-anchor="middle">x₂</text>
+    <circle cx="50" cy="135" r="15" class="b-c"/>
+    <text x="50" y="139" class="tc" text-anchor="middle">x_d</text>
+
+    <!-- Connexions pondérées w_i -->
+    <line x1="65" y1="45" x2="190" y2="85" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="55" class="ts" text-anchor="middle">w₁</text>
+    <line x1="65" y1="90" x2="190" y2="90" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="80" class="ts" text-anchor="middle">w₂</text>
+    <line x1="65" y1="135" x2="190" y2="95" class="l-c" marker-end="url(#perc-arr)"/>
+    <text x="120" y="125" class="ts" text-anchor="middle">w_d</text>
+
+    <!-- Nœud Sommateur -->
+    <circle cx="210" cy="90" r="22" class="b-p"/>
+    <text x="210" y="85" class="tp" text-anchor="middle">∑</text>
+    <text x="210" y="103" class="ts" text-anchor="middle">+b</text>
+
+    <!-- Connexion vers Fonction d'activation -->
+    <line x1="232" y1="90" x2="280" y2="90" class="l-p" marker-end="url(#perc-arr)"/>
+    <text x="256" y="80" class="ts" text-anchor="middle">z</text>
+
+    <!-- Boîte Fonction d'activation -->
+    <rect x="290" y="65" width="65" height="50" rx="6" class="b-g"/>
+    <path d="M300,105 L322,105 L322,75 L345,75" stroke="#00ffaa" stroke-width="2" fill="none"/>
+
+    <!-- Sortie y_chapeau -->
+    <line x1="355" y1="90" x2="440" y2="90" class="l-g" marker-end="url(#perc-arr)"/>
+    <circle cx="460" cy="90" r="16" class="b-g"/>
+    <text x="460" y="95" class="tg" text-anchor="middle">ŷ</text>
+    <text x="460" y="125" class="ts" text-anchor="middle">Klasse</text>
+</svg>
+<figcaption>Synoptisches Diagramm des Perzeptrons: gewichtete Summe der Eingaben, Addition der Vorspannung und Durchgang durch die Aktivierungsschwelle.</figcaption>
+</figure>
+
+<h3>1. Strenge mathematische Formulierung</h3>
+<p>Die vom künstlichen Neuron durchgeführte Berechnung erfolgt in zwei aufeinanderfolgenden Schritten:</p>
+<ol>
+    <li>Berechnung der linearen Kombination von Eingaben, gewichtet durch die synaptischen Gewichte, zu der ein skalarer Bias-Term hinzugefügt wird <span class="math-tex" data-tex="b">b</span> :
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b">z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b</div>
+            <span class="formula-note">Postsynaptisches Potenzial z, das sich aus dem Skalarprodukt zwischen Gewichtungen und Eingaben ergibt</span>
+        </div>
+    </li>
+    <li>Anwendung der Stufenübertragungsfunktion (Heaviside-Funktion):
+        <div class="edu-formula">
+            <div class="math-tex math-display" data-tex="\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}">\hat{y} = \Theta(z) = \begin{cases} 1 & \text{si } z \ge 0 \\ 0 & \text{si } z < 0 \end{cases}</div>
+            <span class="formula-note">Activation de Heaviside produisant une prédiction catégorielle binaire</span>
+        </div>
+    </li>
+</ol>
+
+<h3>2. Geometrische Interpretation: Die trennende Hyperebene</h3>
+<p>Geometrisch ist die Gleichung <span class="math-tex" data-tex="\mathbf{w}^\top \mathbf{x} + b = 0">\mathbf{w}^\top \mathbf{x} + b = 0</span> definiert eine lineare Entscheidungsgrenze (eine gerade Linie in 2D, eine Ebene in 3D oder eine Hyperebene in der Dimension). <span class="math-tex" data-tex="d">d</span>). Der Gewichtsvektor <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> ist orthogonal zu dieser Grenze und zeigt direkt auf den positiv klassifizierten Raumbereich.</p>
+
+<h3>3. Rosenblatts Lernalgorithmus</h3>
+<p>Das Perzeptron lernt, indem es seine Gewichte bei jeder Beobachtung schrittweise anpasst <span class="math-tex" data-tex="(\mathbf{x}_k, y_k)">(\mathbf{x}_k, y_k)</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})">\mathbf{w} \leftarrow \mathbf{w} + \eta \, (y - \hat{y}) \, \mathbf{x} \quad \text{et} \quad b \leftarrow b + \eta \, (y - \hat{y})</div>
+    <span class="formula-note">Perzeptron-Update-Regel mit Lernrate η ∈ ]0, 1]</span>
+</div>
+
+<ul>
+    <li>Wenn die Vorhersage richtig ist (<span class="math-tex" data-tex="\hat{y} = y">\hat{y} = y</span>), der Fehler <span class="math-tex" data-tex="y - \hat{y} = 0">y - \hat{y} = 0</span> : Es wird kein Gewicht geändert.</li>
+    <li>Wenn das Modell vorhersagt <span class="math-tex" data-tex="0">0</span> anstatt <span class="math-tex" data-tex="1">1</span>, der Vektor <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> dreht sich durch Hinzufügen zu <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span> um die Hyperebene näher an den ausgelassenen Punkt zu bringen.</li>
+    <li>Wenn das Modell vorhersagt <span class="math-tex" data-tex="1">1</span> anstatt <span class="math-tex" data-tex="0">0</span>, der Vektor <span class="math-tex" data-tex="\mathbf{w}">\mathbf{w}</span> dreht sich in die entgegengesetzte Richtung und weicht aus <span class="math-tex" data-tex="\mathbf{x}">\mathbf{x}</span>.</li>
+</ul>
+
+<p><strong>Novikoffs Konvergenzsatz (1962):</strong> Wenn die Trainingsdaten streng linear trennbar sind, wird garantiert, dass der Algorithmus in einer endlichen Anzahl von Schritten fehlerfrei zu einer Grenze konvergiert.</p>
+
+<h3>4. Die historische Grenze: Die Unmöglichkeit von XOR (1969)</h3>
+<p>1969 veröffentlichten Marvin Minsky und Seymour Papert ihr berühmtes Werk <em>Lasst uns wahrnehmen</em>, in dem sie mathematisch beweisen, dass ein einzelnes Neuron strukturell nicht in der Lage ist, die logische Funktion zu lernen <strong>Exklusives ODER (XOR)</strong>. Da die Punkte entgegengesetzter Klassen diagonal angeordnet sind, kann keine durchgehende Linie sie trennen. Diese Demonstration führte zum ersten großen Einfrieren der KI-Forschungsfinanzierung (dem ersten „KI-Winter“), bis mehrschichtige Netzwerke aufkamen.</p>
+
+
+<div class="edu-callout edu-g">
+    <strong>Was Sie beim Perzeptron beachten sollten</strong>
+    <span>Das elementare Neuron berechnet eine einfache gewichtete Summe, gefolgt von einem Schwellenwert. Obwohl es elegant und schnell ist, ist es aufgrund seiner strikten Linearität zum Scheitern verurteilt, sobald die Daten nicht durch eine Linie trennbar sind. Um diese Barriere zu überwinden, ist es wichtig, mehrere Neuronen in einem mehrschichtigen Netzwerk (MLP) mit Nichtlinearitäten zu stapeln.</span>
+</div>
+
+            <div class="edu-prev-next"><a class="seo-pn-link" href="DataShift.html">← Zurück: 2.3 Datenverschiebung</a><a class="seo-pn-link" href="mlp.html">Weiter: 2.5 Mehrschichtiges Perzeptron (Deep Learning) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Zurück zum Katalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="color:#6fc3d4;font-weight:700;">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

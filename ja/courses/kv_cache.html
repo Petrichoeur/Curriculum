@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.2 KV キャッシュ | IAOps (JA)</title>
+    <meta name="description" content="コースで見たように、 LLM 、モデルは単語ごとに応答を生成します (自己回帰プロセス)。新しいトークンごとに、 変身 以前のすべてのトークンを参照する必要があります。コツがなければ、すぐに恐ろしく遅くなってしまいます。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/kv_cache.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/kv_cache.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/kv_cache.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/kv_cache.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/kv_cache.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/kv_cache.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/kv_cache.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/kv_cache.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/kv_cache.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/kv_cache.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="4.2 KV キャッシュ">
+    <meta property="og:description" content="コースで見たように、 LLM 、モデルは単語ごとに応答を生成します (自己回帰プロセス)。新しいトークンごとに、 変身 以前のすべてのトークンを参照する必要があります。コツがなければ、すぐに恐ろしく遅くなってしまいます。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=4.2%20KV%20%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5&tag=JA%20%C2%B7%20CH%2004&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "4.2 KV キャッシュ", "description": "コースで見たように、 LLM 、モデルは単語ごとに応答を生成します (自己回帰プロセス)。新しいトークンごとに、 変身 以前のすべてのトークンを参照する必要があります。コツがなければ、すぐに恐ろしく遅くなってしまいます。", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/kv_cache.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>4.2 KV キャッシュ</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 04 · 第 4 章: 大規模言語モデル (LLM) と推論</span>
+                <span><a href="../../?lang=ja#educational/kv_cache" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>4.2 KV キャッシュ</h1>
+            <h2>KV キャッシュ: 過去を再計算しない</h2><p>コースで見たように、 <a href="llm.html" class="edu-inline-link"llm')">LLM</a>、モデルは単語ごとに応答を生成します (自己回帰プロセス)。新しいトークンごとに、 <a href="transformer.html" class="edu-inline-link"transformer')">変身</a> 以前のすべてのトークンを参照する必要があります。コツがなければ、すぐに恐ろしく遅くなってしまいます。</p><h3>問題: 不必要な反復作業</h3><p>注意力を1000まで計算するには<sup>e</sup> 言葉、質問 <strong>Q</strong> 新しい単語のキーと比較されます <strong>K</strong> と価値観 <strong>V</strong> 前の 999 単語の。ただし、因果マスク (単語は決して未来を見据えない) のおかげで、最初の 999 単語のベクトル K と V <strong>全く変わらない</strong> 1000を足すと<sup>e</sup> 言葉。</p><div class="edu-callout edu-c"><strong>類推</strong><span>小説の新しい文を書くたびに、前の章をすべて 1 ページ目から読み直して要約することを想像してください。KV キャッシュは、読書シートを手元に置いておくことで構成されます。追加したばかりの文に対して新しいシートを作成するだけです。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 175" role="img" aria-label="KV キャッシュありとなしの世代の比較" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="125" y="20" class="ta" text-anchor="middle">KV キャッシュなし (ナイーブ)</text><text x="395" y="20" class="tg" text-anchor="middle">KV キャッシュあり (VRAM 内)</text><rect x="12" y="36" width="52" height="28" rx="4" class="b-a"/><text x="38" y="55" class="t" text-anchor="middle">ザ</text><line x1="38" y1="66" x2="38" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="12" y="94" width="52" height="26" rx="4" class="b-a"/><text x="38" y="112" class="ts" text-anchor="middle">K1 V1</text><rect x="70" y="36" width="52" height="28" rx="4" class="b-a"/><text x="96" y="55" class="t" text-anchor="middle">猫</text><line x1="96" y1="66" x2="96" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="70" y="94" width="52" height="26" rx="4" class="b-a"/><text x="96" y="112" class="ts" text-anchor="middle">K2 V2</text><rect x="128" y="36" width="52" height="28" rx="4" class="b-a"/><text x="154" y="55" class="t" text-anchor="middle">眠る</text><line x1="154" y1="66" x2="154" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="128" y="94" width="52" height="26" rx="4" class="b-a"/><text x="154" y="112" class="ts" text-anchor="middle">K3 V3</text><rect x="186" y="36" width="52" height="28" rx="4" class="b-a"/><text x="212" y="55" class="t" text-anchor="middle">良い</text><line x1="212" y1="66" x2="212" y2="92" class="l-a" marker-end="url(#ah-a)"/><rect x="186" y="94" width="52" height="26" rx="4" class="b-a"/><text x="212" y="112" class="ts" text-anchor="middle">K4 V4</text><text x="125" y="142" class="ta" text-anchor="middle">すべての K と V を再計算します</text><text x="125" y="160" class="ts" text-anchor="middle">新しいトークンごとに</text><rect x="280" y="36" width="52" height="28" rx="4" class="b-c"/><text x="306" y="55" class="t" text-anchor="middle">ザ</text><rect x="280" y="94" width="52" height="26" rx="4" class="b-c"/><text x="306" y="112" class="ts" text-anchor="middle">K1 V1</text><rect x="338" y="36" width="52" height="28" rx="4" class="b-c"/><text x="364" y="55" class="t" text-anchor="middle">猫</text><rect x="338" y="94" width="52" height="26" rx="4" class="b-c"/><text x="364" y="112" class="ts" text-anchor="middle">K2 V2</text><rect x="396" y="36" width="52" height="28" rx="4" class="b-c"/><text x="422" y="55" class="t" text-anchor="middle">眠る</text><rect x="396" y="94" width="52" height="26" rx="4" class="b-c"/><text x="422" y="112" class="ts" text-anchor="middle">K3 V3</text><rect x="454" y="36" width="52" height="28" rx="4" class="b-g"/><text x="480" y="55" class="t" text-anchor="middle">良い</text><line x1="480" y1="66" x2="480" y2="92" class="l-g" marker-end="url(#ah-g)"/><rect x="454" y="94" width="52" height="26" rx="4" class="b-g"/><text x="480" y="112" class="ts" text-anchor="middle">K4 V4</text><text x="395" y="142" class="tc" text-anchor="middle">VRAM に読み取られる K1..K3 および V1..V3</text><text x="395" y="160" class="tg" text-anchor="middle">K4 V4 (緑) のみが計算されます</text></svg><figcaption>キャッシュがなければ、各ステップですべてを再計算します。 KV キャッシュを使用すると、渡された K と V が VRAM に保持されます。</figcaption></figure><h3>推論の 2 段階</h3><p>KV キャッシュのおかげで、質問への回答は 2 つのまったく異なるフェーズで行われます。 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">GPU</a> :</p><figure class="edu-figure"><svg viewBox="0 0 520 130" role="img" aria-label="推論の 2 つのフェーズ: プレフィルとデコード" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="20" width="236" height="96" rx="8" class="b-p"/><text x="126" y="44" class="tp" text-anchor="middle">1. 事前入力 (プロンプトの読み取り)</text><text x="126" y="66" class="ts" text-anchor="middle">すべてのトークンを並行して実行</text><text x="126" y="84" class="ts" text-anchor="middle">初期 KV キャッシュを埋める</text><text x="126" y="102" class="ta" text-anchor="middle">GPU コンピューティングによる制限</text><line x1="246" y1="68" x2="274" y2="68" class="l-w" marker-end="url(#ah-w)"/><rect x="276" y="20" width="236" height="96" rx="8" class="b-g"/><text x="394" y="44" class="tg" text-anchor="middle">2. デコード（生成）</text><text x="394" y="66" class="ts" text-anchor="middle">一度に生成されるトークンは 1 つだけです</text><text x="394" y="84" class="ts" text-anchor="middle">各ステップで KV キャッシュを再読み取りします</text><text x="394" y="102" class="tc" text-anchor="middle">VRAM スループットによって制限される</text></svg><figcaption>Prefill はプロンプト全体を一度に計算します。デコードすると、トークンごとにトークンが生成されます。</figcaption></figure><ul><li><strong>プレフィルフェーズ</strong> : モデルはプロンプトを一度に読み取ります。すべての行列は並列で乗算され、GPU コアはフルスピードで実行され、KV キャッシュを埋めます。これは、最初の単語の前の遅延を決定するものです (<em>最初のトークンまでの時間</em>).</li><li><strong>デコードフェーズ</strong> : モデルは一度に 1 トークンずつ応答を生成します。計算は小さい (単一の Q ベクトル) ですが、各ワードごとに VRAM 内の KV キャッシュ全体を読み取る必要があります。コンピューティング コアはメモリを待ちます。速度は VRAM の帯域幅によって決まります。</li></ul><h3>コインの裏側: VRAM メモリの爆発的増加</h3><p>KV キャッシュは計算時間をメモリと交換します。そのサイズは以下に比例して大きくなります。</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{Mémoire}_{\text{KV}} = 2 \times n_{\text{couches}} \times n_{\text{têtes}} \times d_{\text{tête}} \times L_{\text{contexte}} \times \text{octets_par_élément}">\text{Mémoire}_{\text{KV}} = 2 \times n_{\text{couches}} \times n_{\text{têtes}} \times d_{\text{tête}} \times L_{\text{contexte}} \times \text{octets_par_élément}</div>
+    <span class="formula-note">生成時のキーおよび値キャッシュ (K および V) のメモリ サイズ設定</span>
+</div><p>非常に長いコンテキスト (100,000 トークン以上) または多数の同時ユーザーの場合、KV キャッシュが占有してしまうことになります。 <strong>モデル自体の重量よりも多くの VRAM</strong> !</p><h3>最近のアーキテクチャによるコスト削減の仕組み</h3><ul><li><strong>GQA (グループ化されたクエリ アテンション)</strong> : 複数の質問ヘッド Q が 1 つの質問ヘッド K および V を共有します (キャッシュ サイズを 4 または 8 で割ります)。</li><li><strong>MLA (マルチヘッド潜在的注意)</strong> : K ベクトルと V ベクトルを、保存する前に小さな潜在ベクトルに圧縮します。</li><li><strong>キャッシュ量子化</strong> : K と V を 16 ビットではなく 8 ビットまたは 4 ビットで保存します。</li><li><strong>プロンプトキャッシング</strong> : プレフィル フェーズの料金が再度支払われることを避けるために、2 つのリクエストの間に長いシステム プロンプトの KV キャッシュを保持します。</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="llm.html">← 前へ: 4.1 LLM</a><a class="seo-pn-link" href="inference_servers.html">次へ: 4.3 推論、サーバー、および連続バッチ処理 →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

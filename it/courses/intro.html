@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 Introduzione all&#x27;apprendimento automatico | IAOps (IT)</title>
+    <meta name="description" content="L’intelligenza artificiale non è una scatola magica: si tratta di matematica applicata, ottimizzazione numerica e calcolo matriciale . Alla base…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/intro.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/intro.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/intro.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/intro.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/intro.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/intro.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/intro.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/intro.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/intro.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/intro.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.1 Introduzione all&#x27;apprendimento automatico">
+    <meta property="og:description" content="L’intelligenza artificiale non è una scatola magica: si tratta di matematica applicata, ottimizzazione numerica e calcolo matriciale . Alla base…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.1%20Introduzione%20all%27apprendimento%20automatico&tag=IT%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.1 Introduzione all'apprendimento automatico", "description": "L’intelligenza artificiale non è una scatola magica: si tratta di matematica applicata, ottimizzazione numerica e calcolo matriciale . Alla base…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/intro.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>2.1 Introduzione all&#x27;apprendimento automatico</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · Capitolo 2: Fondamenti dell&#x27;apprendimento automatico</span>
+                <span><a href="../../?lang=it#educational/intro" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>2.1 Introduzione all&#x27;apprendimento automatico</h1>
+            <h2>Introduzione all'apprendimento automatico</h2>
+<p>L’intelligenza artificiale non è una scatola magica: <strong>si tratta di matematica applicata, ottimizzazione numerica e calcolo matriciale</strong>. Alla base, l’obiettivo fondamentale è progettare algoritmi in grado di scoprire da soli regolarità statistiche nei dati, senza la necessità che un essere umano scriva a mano ogni condizione logica.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Programmazione vs apprendimento: l'inversione di paradigma</strong>
+    <span>Nell'informatica tradizionale, lo sviluppatore progetta regole esplicite (istruzioni condizionali <code>si ... alors</code>). Nell’apprendimento automatico, il flusso è invertito: i dati grezzi e le risposte osservate vengono immessi nel sistema e l’ottimizzatore matematico regola i suoi cursori digitali per dedurre le regole di trasformazione.</span>
+</div>
+
+<figure class="edu-figure">
+<svg viewBox="0 0 520 180" role="img" aria-label="Programmazione classica vs Machine Learning" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="in-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/>
+        </marker>
+        <marker id="in-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/>
+        </marker>
+    </defs>
+    <!-- Approche classique -->
+    <rect x="20" y="20" width="225" height="140" rx="8" class="b-c"/>
+    <text x="132" y="42" class="tc" text-anchor="middle">Programmazione classica</text>
+    <rect x="35" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="77" class="ts" text-anchor="middle">Regole (Codice)</text>
+    <rect x="35" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="75" y="113" class="ts" text-anchor="middle">Dati</text>
+    <line x1="120" y1="91" x2="155" y2="91" class="l-c" marker-end="url(#in-c)"/>
+    <rect x="160" y="75" width="70" height="34" rx="4" class="b-c"/>
+    <text x="195" y="96" class="t" text-anchor="middle">Risultati</text>
+
+    <!-- Approche Machine Learning -->
+    <rect x="275" y="20" width="225" height="140" rx="8" class="b-p"/>
+    <text x="387" y="42" class="tp" text-anchor="middle">Apprendimento automatico</text>
+    <rect x="290" y="60" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="77" class="ts" text-anchor="middle">Dati</text>
+    <rect x="290" y="96" width="80" height="26" rx="4" class="b-w"/>
+    <text x="330" y="113" class="ts" text-anchor="middle">Risultati (etichette)</text>
+    <line x1="375" y1="91" x2="410" y2="91" class="l-p" marker-end="url(#in-p)"/>
+    <rect x="415" y="75" width="70" height="34" rx="4" class="b-p"/>
+    <text x="450" y="96" class="t" text-anchor="middle">Modello (Regole)</text>
+</svg>
+<figcaption>Confronto tra sviluppo software deterministico e apprendimento supervisionato dai dati.</figcaption>
+</figure>
+
+<h3>1. I tre pilastri principali dell'apprendimento</h3>
+<p>Tutti i modelli di intelligenza artificiale rientrano in uno dei seguenti tre paradigmi:</p>
+<ul>
+    <li><strong>Apprendimento supervisionato</strong> : l'algoritmo apprende da esempi etichettati da esseri umani (coppie input/output <span class="math-tex" data-tex="(X, y)">(X, y)</span>). Risolve entrambi i problemi di <em>classificazione</em> (discriminare lo spam o riconoscere una patologia), oppure <em>regressione</em> (stimare un tempo di viaggio o un prezzo).</li>
+    <li><strong>Apprendimento non supervisionato</strong> : non viene fornita alcuna etichetta. Il modello esplora la struttura interna grezza dei dati per scoprire gruppi naturali (<em>raggruppamento</em>), rilevare anomalie o comprimere dimensioni (PCA, autoencoder).</li>
+    <li><strong>Apprendimento per rinforzo</strong> : un agente autonomo esplora un ambiente, esegue azioni e adatta la sua strategia in base a un segnale. <em>ricompensa</em> O <em>pena</em> (partita a scacchi, robotica o allineamento RLHF di LLM).</li>
+</ul>
+
+<h3>2. La formulazione matematica dell'aggiustamento</h3>
+<p>L'apprendimento consiste matematicamente nella ricerca dell'insieme di parametri <span class="math-tex" data-tex="\theta^*">\theta^*</span> che minimizza la deviazione media tra la previsione del modello <span class="math-tex" data-tex="f_\theta(x_i)">f_\theta(x_i)</span> e la realtà osservata <span class="math-tex" data-tex="y_i">y_i</span> :</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]">\theta^* = \arg\min_{\theta} \left[ \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}\left( f_\theta(x_i), y_i \right) + \lambda \, \Omega(\theta) \right]</div>
+    <span class="formula-note">Problema di ottimizzazione fondamentale: minimizzazione della funzione di perdita ℒ con regolarizzazione Ω</span>
+</div>
+
+<p>Il termine <span class="math-tex" data-tex="\Omega(\theta)">\Omega(\theta)</span> penalizza l'eccessiva complessità dei parametri al fine di proteggere il modello dall'overfitting.</p>
+
+<h3>3. Il ciclo di vita di un modello in produzione</h3>
+<p>Un progetto di intelligenza artificiale di successo non si limita ad addestrare un algoritmo in un quaderno di ricerca. Fa parte di una rigorosa filiera industriale (MLOps/AIOps):</p>
+<ul>
+    <li><strong>Raccolta e sanificazione</strong> : eliminazione dei duplicati, trattamento dei valori mancanti e normalizzazione statistica.</li>
+    <li><strong>Separazione stagna</strong> : partizionamento dei dati in training set (Train), validazione (tuning degli iperparametri) e test (valutazione finale senza bias).</li>
+    <li><strong>Ottimizzazione e convergenza</strong> : discesa del gradiente, osservazione delle curve di perdita e aggiustamento del tasso di apprendimento.</li>
+    <li><strong>Distribuzione e monitoraggio continuo</strong> : rilevazione precoce di derive statistiche (Data Shift) sull'infrastruttura ospitante.</li>
+</ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="vc_dimension.html">← Prec.: 1.4 Teoria VC (complessità statistica)</a><a class="seo-pn-link" href="ensemble_ga.html">Succ.: 2.2 Apprendimento automatico della vecchia scuola →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2 正常定律（高斯和人工智能） | IAOps (ZH)</title>
+    <meta name="description" content="由卡尔·弗里德里希·高斯和皮埃尔·西蒙·德·拉普拉斯形式化， 正常法 （著名的钟形曲线）是应用数学中最著名的分布。它非常精确地描述了总体规模的分布、物理学中的测量误差，并作为机器学习算法的基础。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/loi_normale.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/loi_normale.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/loi_normale.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/loi_normale.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/loi_normale.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/loi_normale.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/loi_normale.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/loi_normale.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/loi_normale.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/loi_normale.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.2 正常定律（高斯和人工智能）">
+    <meta property="og:description" content="由卡尔·弗里德里希·高斯和皮埃尔·西蒙·德·拉普拉斯形式化， 正常法 （著名的钟形曲线）是应用数学中最著名的分布。它非常精确地描述了总体规模的分布、物理学中的测量误差，并作为机器学习算法的基础。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.2%20%E6%AD%A3%E5%B8%B8%E5%AE%9A%E5%BE%8B%EF%BC%88%E9%AB%98%E6%96%AF%E5%92%8C%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%EF%BC%89&tag=ZH%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.2 正常定律（高斯和人工智能）", "description": "由卡尔·弗里德里希·高斯和皮埃尔·西蒙·德·拉普拉斯形式化， 正常法 （著名的钟形曲线）是应用数学中最著名的分布。它非常精确地描述了总体规模的分布、物理学中的测量误差，并作为机器学习算法的基础。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/loi_normale.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>1.2 正常定律（高斯和人工智能）</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · 第一章：统计与概率</span>
+                <span><a href="../../?lang=zh#educational/loi_normale" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>1.2 正常定律（高斯和人工智能）</h1>
+            <h2>正态法则：分布女王</h2>
+<p>由卡尔·弗里德里希·高斯和皮埃尔·西蒙·德·拉普拉斯形式化， <strong>正常法</strong> （著名的钟形曲线）是应用数学中最著名的分布。它非常精确地描述了总体规模的分布、物理学中的测量误差，并作为机器学习算法的基础。</p>
+
+<div class="edu-callout edu-c">
+    <strong>为什么是铃？</strong>
+    <span>钟形曲线表达了一个普遍的现实：在任何受到多重独立影响的现象中，绝大多数观测值都集中在一个中心值（峰值）周围，而非常小或非常大的值以完全对称的方式变得越来越罕见。</span>
+</div>
+
+<h3>1. 两个调整滑块：平均值 (μ) 和标准差 (σ)</h3>
+<p>正常定律的轮廓完全由两个参数驱动：</p>
+<ul>
+    <li><strong>期望μ (Mu)</strong> ：这是钟的重心。改变 μ 只是沿水平轴向左或向右移动钟形件，而不改变其形状。</li>
+    <li><strong>标准差σ（Sigma）</strong> ：这是钟的宽度。较小的 σ 会发出高大、尖锐且非常集中的铃声。大的 σ 会使钟形变平并将观察结果分散到两侧。</li>
+</ul>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)">f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)</div>
+    <span class="formula-note">高斯概率密度：x 点钟形曲线的轮廓</span>
+</div>
+
+<p>让我们不用惊慌地分解这个公式：</p>
+<ul>
+    <li>部分 <span class="math-tex" data-tex="\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)">\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)</span> 是引擎的核心：我们离中心越远 <span class="math-tex" data-tex="\mu">\mu</span>，加上平方值 <span class="math-tex" data-tex="(x - \mu)^2">(x - \mu)^2</span> 增长，负指数越趋于零。这就是在峰两侧形成对称向下斜坡的原因。</li>
+    <li>分数 <span class="math-tex" data-tex="\frac{1}{\sigma \sqrt{2\pi}}">\frac{1}{\sigma \sqrt{2\pi}}</span> 只是一个归一化常数：它保证钟形件下的总表面积恰好为 1（即 100% 的概率）。</li>
+</ul>
+
+<h3>2. 3 Sigma 的经验法则 (68 - 95 - 99.7%)</h3>
+<p>两个极限之间的曲线下面积恰好对应于某个值落在该区间内的概率。世界上所有高斯都遵循相同的通用几何规则：</p>
+
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>平均数附近的区域</th>
+            <th>观察结果分享</th>
+            <th>具体含义</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>[μ − σ , μ + σ]</strong></td>
+            <td><strong>68.3 %</strong> （约三分之二）</td>
+            <td>正常的日常区域，位于配送中心。</td>
+        </tr>
+        <tr>
+            <td><strong>[μ − 2σ , μ + 2σ]</strong></td>
+            <td><strong>95.5 %</strong> （绝大多数）</td>
+            <td>几乎所有当前数据都可以在这里找到。</td>
+        </tr>
+        <tr>
+            <td><strong>[μ − 3σ , μ + 3σ]</strong></td>
+            <td><strong>99.7 %</strong> （几乎全部）</td>
+            <td>任何高于 3 个标准差的事件都是非常罕见的（1000 次机会中不到 3 次）。</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="edu-callout edu-g">
+    <strong>自动异常检测</strong>
+    <span>该规则是可用的最简单且最强大的异常检测器。如果引擎的温度或网站的响应时间超过平均值超过3个标准差（超过3σ），您立即知道这不是简单的临时变化，而是值得警惕的统计异常。</span>
+</div>
+
+<h3>3. 居中并缩小：Z-Score (StandardScaler)</h3>
+<p>想象一下，您正在训练一个具有两个变量的模型：客户的年龄（从 18 岁到 75 岁）和他们的年薪（从 20,000 到 150,000 欧元）。工资数字比年龄数字大数千倍！如果直接比较的话，模型会只关注薪资而忽略年龄。</p>
+<p>为了将所有变量放在平等的基础上，我们应用居中归约：</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)">Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)</div>
+    <span class="formula-note">标准化 Z 分数：与以标准差单位测量的平均值的距离</span>
+</div>
+
+<ul>
+    <li>通过减去平均值 <strong>μ</strong>，我们将所有变量的中心移至零（居中）。</li>
+    <li>除以标准差 <strong>σ</strong>，我们给所有变量相同的离散度（标准差减少到 1）。</li>
+</ul>
+
+<h3>4. 机器学习的常态规律在哪里？</h3>
+<ul>
+    <li><strong>初始化网络的权重</strong> ：最初，a 的连接权重 <a href="mlp.html" class="edu-inline-link"mlp')">多层感知器</a> 根据以 0 为中心的正常法则随机绘制，以打破对称性而不使神经元饱和。</li>
+    <li><strong>生成图像模型（扩散、稳定扩散）</strong> ：这些模型学习将纯高斯噪声转换为详细图像，然后逐步消除该噪声。</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-normal">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIVE // STATS_02</span>
+            <h3>普通定律的模拟器（高斯）</h3>
+        </div>
+        <span class="sim-status-pulse">现场模拟</span>
+    </div>
+    <p class="sim-desc">
+        调整预期 <strong>μ</strong> 和标准差 <strong>σ</strong> 可视化钟形曲线的变形。移动测量点 <strong>x</strong> 立即计算 <strong>Z 分数</strong>， 密度 <strong>f(x)</strong> 和累积概率 <strong>P(X≤x)</strong> 由明亮区域表示。
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="norm-mu-slider">期望（μ）： <span id="norm-mu-val" class="sim-val">0.0</span></label>
+            <input type="range" id="norm-mu-slider" min="-3.0" max="3.0" step="0.1" value="0.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="norm-sigma-slider">标准差 (σ)： <span id="norm-sigma-val" class="sim-val">1.0</span></label>
+            <input type="range" id="norm-sigma-slider" min="0.3" max="2.5" step="0.1" value="1.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="norm-x-slider">测量点 (x)： <span id="norm-x-val" class="sim-val">1.0</span></label>
+            <input type="range" id="norm-x-slider" min="-5.0" max="5.0" step="0.1" value="1.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label>亮点区域：</label>
+            <div class="sim-btn-group">
+                <button id="norm-mode-cdf" class="sim-pill-btn active">累积 P(X ≤ x)</button>
+                <button id="norm-mode-sigma" class="sim-pill-btn">间隔±kσ</button>
+            </div>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="norm-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">Z 得分 (x − μ) / σ</span>
+            <span id="norm-z-stat" class="metric-val">+1.00</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">累积概率</span>
+            <span id="norm-prob-stat" class="metric-val">84.13 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">密度 f(x)</span>
+            <span id="norm-pdf-stat" class="metric-val">0.242</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">信任地位</span>
+            <span id="norm-zone-stat" class="metric-val accent">在 [μ − σ, μ + σ] 中 (68.2%)</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="proba_fondamentales.html">← 上一课: 1.1 概率与中心极限定理</a><a class="seo-pn-link" href="loi_weibull.html">下一课: 1.3 威布尔定律（可靠性和 AIOps） →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

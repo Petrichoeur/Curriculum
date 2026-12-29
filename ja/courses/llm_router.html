@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1 LLMルーター | IAOps (JA)</title>
+    <meta name="description" content="数千億のパラメータを持つ巨大なモデルを呼び出して「こんにちは」と応答したり、電子メールから日付を抽出したりすることは、ダンプ トラックに乗ってパンを取りに行くようなものです。時間がかかり、高価で、エネルギーを大量に消費します。逆に、非常に小さなモデルは複雑な推論問題では失敗します。ここは、 LLMルーター .">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/llm_router.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/llm_router.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/llm_router.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/llm_router.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/llm_router.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/llm_router.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/llm_router.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/llm_router.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/llm_router.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/llm_router.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.1 LLMルーター">
+    <meta property="og:description" content="数千億のパラメータを持つ巨大なモデルを呼び出して「こんにちは」と応答したり、電子メールから日付を抽出したりすることは、ダンプ トラックに乗ってパンを取りに行くようなものです。時間がかかり、高価で、エネルギーを大量に消費します。逆に、非常に小さなモデルは複雑な推論問題では失敗します。ここは、 LLMルーター .">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.1%20LLM%E3%83%AB%E3%83%BC%E3%82%BF%E3%83%BC&tag=JA%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.1 LLMルーター", "description": "数千億のパラメータを持つ巨大なモデルを呼び出して「こんにちは」と応答したり、電子メールから日付を抽出したりすることは、ダンプ トラックに乗ってパンを取りに行くようなものです。時間がかかり、高価で、エネルギーを大量に消費します。逆に、非常に小さなモデルは複雑な推論問題では失敗します。ここは、 LLMルーター .", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/llm_router.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>5.1 LLMルーター</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章: 高度なシステム、エージェント、および新しいフロンティア</span>
+                <span><a href="../../?lang=ja#educational/llm_router" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>5.1 LLMルーター</h1>
+            <h2>LLM ルーター: 適切なタスクに適したモデル</h2><p>数千億のパラメータを持つ巨大なモデルを呼び出して「こんにちは」と応答したり、電子メールから日付を抽出したりすることは、ダンプ トラックに乗ってパンを取りに行くようなものです。時間がかかり、高価で、エネルギーを大量に消費します。逆に、非常に小さなモデルは複雑な推論問題では失敗します。ここは、 <strong>LLMルーター</strong>.</p><h3>原理: スイッチャーの上流</h3><div class="edu-callout edu-c"><strong>類推</strong><span>救急医のように、彼は要求を 1 秒で評価して、軽症の場合は迅速な治療を、重篤な場合は設備の整った専門医に指示します。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 200" role="img" aria-label="リクエストを適切なモデルに送信する LLM ルーターの図" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="74" width="96" height="52" rx="6" class="b-c"/><text x="56" y="96" class="tc" text-anchor="middle">プロンプト</text><text x="56" y="114" class="ts" text-anchor="middle">ユーザー</text><line x1="106" y1="100" x2="134" y2="100" class="l-w" marker-end="url(#ah-w)"/><rect x="136" y="58" width="128" height="84" rx="8" class="b-a"/><text x="200" y="82" class="ta" text-anchor="middle">LLMルーター</text><text x="200" y="102" class="ts" text-anchor="middle">意図、コスト、</text><text x="200" y="118" class="ts" text-anchor="middle">困難</text><line x1="266" y1="100" x2="300" y2="38" class="l-g" marker-end="url(#ah-g)"/><rect x="302" y="14" width="210" height="48" rx="6" class="b-g"/><text x="407" y="34" class="tg" text-anchor="middle">小型、クイックモデル</text><text x="407" y="52" class="ts" text-anchor="middle">挨拶、整理、まとめ</text><line x1="266" y1="100" x2="300" y2="100" class="l-c" marker-end="url(#ah-c)"/><rect x="302" y="76" width="210" height="48" rx="6" class="b-c"/><text x="407" y="96" class="tc" text-anchor="middle">特化型モデル</text><text x="407" y="114" class="ts" text-anchor="middle">コード、SQL、JSON の抽出</text><line x1="266" y1="100" x2="300" y2="162" class="l-p" marker-end="url(#ah-p)"/><rect x="302" y="138" width="210" height="48" rx="6" class="b-p"/><text x="407" y="158" class="tp" text-anchor="middle">推論モデル</text><text x="407" y="176" class="ts" text-anchor="middle">数学、複雑なアーキテクチャ</text></svg><figcaption>ルーターはリクエストを検査し、呼び出すモデルを動的に選択します。</figcaption></figure><h3>ルーターはどのように判断するのでしょうか?</h3><p>ルーターはほぼ瞬時に動作し、非常に安価である必要があります。いくつかのアプローチが存在します。</p><ul><li><strong>埋め込みの分類子</strong> : プロンプトはベクトルに変換されます (「 <a href="embedding.html" class="edu-inline-link"embedding')">埋め込み</a>)、その後、小さなネットワークが難易度スコアを予測するか、カテゴリ (コード、ディスカッション、数学) を検出します。</li><li><strong>小型ジャッジモデル</strong> : コンパクトなモデル (たとえば、10 億のパラメーター) は、質問に重いモデルが必要かどうかを数ミリ秒で評価します。</li><li><strong>システムルールとメトリクス</strong> : プロンプトの長さ、サーバーの可用性、残りの予算、またはターゲットの遅延 (OpenRouter などのゲートウェイ) に応じたルーティング。</li><li><strong>ウォーターフォール (フォールバック)</strong> : まず小さなモデルに疑問を持ちます。信頼度が低すぎる場合、またはコードがコンパイルできない場合は、大きなモデルにエスカレーションします。</li></ul><h3>なぜルーターを使用するのでしょうか?</h3><table class="edu-table"><thead><tr><th>基準</th><th>大型モデル単体</th><th>LLMルーターを使用する場合</th></tr></thead><tbody><tr><td>財務コスト</td><td>すべてのクエリで高い</td><td>50% から 85% 削減 (クエリの大部分は単純です)</td></tr><tr><td>応答時間</td><td>「こんにちは」でも遅い</td><td>一般的なタスクを超高速で実行</td></tr><tr><td>信頼性（SLA）</td><td>サプライヤーが落ちた場合の内訳</td><td>バックアップモデルへの自動切り替え</td></tr><tr><td>二酸化炭素排出量</td><td>最大</td><td>エネルギーを控える（参照） <a href="GreenAI.html" class="edu-inline-link"GreenAI')">AIとエコデザイン</a>)</td></tr></tbody></table><h3>混同しないように注意してください: 外部ルータと MoE</h3><p>「ルーター」という言葉は、次の 2 つの異なるスケールで使用されます。</p><ul><li><strong>LLM ルーター (システム)</strong> ：選択します <em>どのような完成モデルですか</em> リクエスト全体を受け取ります。</li><li><strong>MoE (Mixture-of-Experts) モデルの内部ルータ</strong> ： 位置した <em>内部</em> 単一のモデルから、各トークンをレイヤーごとに、数十のサブネットワークの中の 2 つまたは 4 つの「エキスパート」サブネットワークに向けます (これにより、トークンごとに 30 億個だけをアクティブにする 300 億個のパラメーターのモデルが可能になります)。</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="illusion_conscience.html">← 前へ: 4.5 意識の錯覚 (LLM)</a><a class="seo-pn-link" href="agentic.html">次へ: 5.2 エージェントAIとツール →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

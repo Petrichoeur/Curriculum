@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.6 AI モデルのトレーニング | IAOps (JA)</title>
+    <meta name="description" content="を使用してください LLM すでに訓練されているものは 推論 (次のレッスンを参照してください) 推論と推論サーバー ）。しかし、質問に答える前に、モデルは何十億もの完全にランダムな重みを持って生まれます。モデルは意味不明の言葉を思いつく方法しか知りません。 L&#x27; トレーニング…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/ja/courses/training.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/training.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/training.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/training.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/training.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/training.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/training.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/training.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/training.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/training.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.6 AI モデルのトレーニング">
+    <meta property="og:description" content="を使用してください LLM すでに訓練されているものは 推論 (次のレッスンを参照してください) 推論と推論サーバー ）。しかし、質問に答える前に、モデルは何十億もの完全にランダムな重みを持って生まれます。モデルは意味不明の言葉を思いつく方法しか知りません。 L&#x27; トレーニング…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.6%20AI%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0&tag=JA%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.6 AI モデルのトレーニング", "description": "を使用してください LLM すでに訓練されているものは 推論 (次のレッスンを参照してください) 推論と推論サーバー ）。しかし、質問に答える前に、モデルは何十億もの完全にランダムな重みを持って生まれます。モデルは意味不明の言葉を思いつく方法しか知りません。 L' トレーニング…", "inLanguage": "ja", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/ja/courses/training.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=ja" class="seo-brand">IAOPS.FR // JA</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=ja">ホーム</a>
+            <a href="index.html">コース (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=ja#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-ja.pdf" target="_blank" rel="noopener noreferrer">PDF マニュアル</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=ja">ホーム</a><span>/</span><a href="index.html">コース一覧</a><span>/</span><span>2.6 AI モデルのトレーニング</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章: 機械学習の基礎</span>
+                <span><a href="../../?lang=ja#educational/training" style="color:#6fc3d4;">インタラクティブ版を開く →</a></span>
+            </div>
+            <h1>2.6 AI モデルのトレーニング</h1>
+            <h2>トレーニング: モデルがどのように学習するか (そしてなぜそれに多額の費用がかかるのか)</h2><p>を使用してください <a href="llm.html" class="edu-inline-link"llm')">LLM</a> すでに訓練されているものは<strong>推論</strong> (次のレッスンを参照してください) <a href="inference_servers.html" class="edu-inline-link"inference_servers')">推論と推論サーバー</a>）。しかし、質問に答える前に、モデルは何十億もの完全にランダムな重みを持って生まれます。モデルは意味不明の言葉を思いつく方法しか知りません。 L'<strong>トレーニング</strong> これらの数十億のパラメータを彫刻する工業プロセスです。</p><h3>1. 数学エンジン: フォワード、ロス、バックプロップ、オプティマイザー</h3><p>小規模なネットワークをトレーニングしている場合でも、巨大な LLM をトレーニングしている場合でも、メカニズムは常に 4 ステップのループに基づいています。</p><ol><li><strong>フォワードパス</strong> : モデルに切り詰められたテキストを表示します (<em>「猫が追いかけてくる…」</em>) そして、次の単語の確率を予測します。</li><li><strong>コスト関数 (損失 / クロスエントロピー)</strong> : 原文の実際の単語との関係でその誤差を数学的に測定します (<em>" ねずみ "</em>).</li><li><strong>バックプロパゲーション</strong> : ネットワークを端から層ごとに上っていくことで (連鎖導出ルール)、 <strong>勾配</strong> 各重量の誤差を減らすには、各ノブをどの方向にどれだけ回す必要がありますか?</li><li><strong>オプティマイザー (AdamW)</strong> : わずかなステップですべての重みを効果的に更新します ( <em>学習率</em>) 蓄積された運動量を考慮して (<em>勢い</em>).</li></ol><figure class="edu-figure"><svg viewBox="0 0 520 220" role="img" aria-label="トレーニング ループと、重み、勾配、オプティマイザー、アクティベーション間での VRAM の分配" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">ニューラルネットワークのトレーニングループ</text><rect x="8" y="28" width="116" height="48" rx="6" class="b-c"/><text x="66" y="49" class="tc" text-anchor="middle">1. 進む</text><text x="66" y="67" class="ts" text-anchor="middle">予測y</text><line x1="126" y1="52" x2="136" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="138" y="28" width="116" height="48" rx="6" class="b-a"/><text x="196" y="49" class="ta" text-anchor="middle">2. 損失</text><text x="196" y="67" class="ts" text-anchor="middle">誤差計算</text><line x1="256" y1="52" x2="266" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="268" y="28" width="116" height="48" rx="6" class="b-p"/><text x="326" y="49" class="tp" text-anchor="middle">3. バックプロップ</text><text x="326" y="67" class="ts" text-anchor="middle">グラデーション</text><line x1="386" y1="52" x2="396" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="398" y="28" width="114" height="48" rx="6" class="b-g"/><text x="455" y="49" class="tg" text-anchor="middle">4. オプティマイザー</text><text x="455" y="67" class="ts" text-anchor="middle">シフトウェイトW</text><path d="M455 78 C455 112 66 112 66 78" class="l-g" fill="none" marker-end="url(#ah-g)"/><text x="260" y="132" class="tg" text-anchor="middle">次のバッチ: 重み W が段階的に改良されます</text><text x="260" y="158" class="ta" text-anchor="middle">トレーニング時の VRAM 分布 (推論の 4 倍から 6 倍):</text><rect x="10" y="168" width="92" height="34" rx="4" class="b-c"/><text x="56" y="189" class="tc" text-anchor="middle">重量 14G</text><rect x="106" y="168" width="102" height="34" rx="4" class="b-p"/><text x="157" y="189" class="tp" text-anchor="middle">卒業生。 14G</text><rect x="212" y="168" width="188" height="34" rx="4" class="b-a"/><text x="306" y="189" class="ta" text-anchor="middle">アダム 56G オプティマイザー</text><rect x="404" y="168" width="106" height="34" rx="4" class="b-g"/><text x="457" y="189" class="tg" text-anchor="middle">アクティベーション</text></svg><figcaption>トレーニング ステップの 4 つのステップと VRAM メモリの爆発的な増加が必要です。</figcaption></figure><h3>2. トレーニングでは推論の 4 ～ 6 倍の VRAM を消費するのはなぜですか?</h3><p>推論するには、モデルの重みをメモリにロードするだけです (70 億のパラメータを持つモデルの場合、FP16 では約 14 GB)。しかし、トレーニング中に、 <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">GPU VRAM</a> 同時に保存する必要があります:</p><ul><li><strong>モデルの重み</strong> (14GB)。</li><li><strong>グラデーション</strong> : 変更方法を知るための重量による数値 (14 GB)。</li><li><strong>Adam オプティマイザーの状態</strong> : 高精度 FP32 の各重みの平均と分散の履歴 (最大 56 GB!)。</li><li><strong>中間アクティベーション</strong> : 順方向パスのすべてのレイヤーのすべての結果。逆方向パスを待機している間、メモリに保持する必要があります。</li></ul><p>推論において単一の主流 GPU で実行されるモデルでは、サーバーのクラスター全体 (データ並列処理、Tensor 並列処理、DeepSpeed ZeRO / FSDP) を最初からトレーニングする必要があるのはこのためです。</p><h3>3. LLM の寿命の 3 つの主な段階</h3><table class="edu-table"><thead><tr><th>段階</th><th>使用データ</th><th>費用と期間</th><th>得られた結果</th></tr></thead><tbody><tr><td><strong>1. トレーニング前</strong> (事前トレーニング)</td><td>何兆もの生の単語 (ウェブ、書籍、コード)</td><td>数か月にわたる数千の GPU (数百万ユーロ)</td><td>文章は完成するが対話の仕方が分からない「基本モデル」</td></tr><tr><td><strong>2. 監視付き微調整</strong> (SFT)</td><td>対話例10,000～100,000（質問→理想的な回答）</td><td>数時間または数日間、数個の GPU</td><td>指示を理解し、正しい形式を採用するアシスタント</td></tr><tr><td><strong>3. 位置合わせ</strong> (RLHF、DPO、GRPO)</td><td>応答ペア (優先 vs 拒否) または検証可能な報酬</td><td>中程度（数時間から数日）</td><td>正確で調整され、推論の訓練を受けたモデル</td></tr></tbody></table><h3>4. MLOps のヒント: LoRA と QLoRA を使用した軽量の微調整</h3>
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \left( B \times A \right)">W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \left( B \times A \right)</div>
+    <span class="formula-note">LoRA の低ランク分解: 凍結された基本ウェイト W₀ とライト R ランク アダプター B および A</span>
+</div><div class="edu-callout edu-c"><strong>LoRA (低ランク適応) の原則</strong><span>モデルの 700 億の重みを書き換えて銀行業務や医療用語を教える代わりに、元のモデルを 100% 凍結し、2 つの非常に小さな行列 A と B (重みの 1% 未満) を接続します。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 144" role="img" aria-label="LoRA の原則: 2 つの小さな低ランク行列がトレーニングされている間、モデルの重みは固定されたままになります。" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">LoRA の微調整: モデルをフリーズさせ、小さな迂回を引き起こす</text><rect x="24" y="38" width="188" height="90" rx="8" class="b-c"/><text x="118" y="72" class="tc" text-anchor="middle">元の重み W</text><text x="118" y="92" class="ts" text-anchor="middle">冷凍（重量の99％）</text><text x="118" y="110" class="ts" text-anchor="middle">0 個の勾配が保存されました</text><rect x="236" y="38" width="128" height="36" rx="6" class="b-a"/><text x="300" y="61" class="ta" text-anchor="middle">マトリックス A (r=16)</text><line x1="300" y1="76" x2="300" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="236" y="92" width="128" height="36" rx="6" class="b-a"/><text x="300" y="115" class="ta" text-anchor="middle">マトリックス B (r=16)</text><text x="444" y="72" class="tg" text-anchor="middle">LoRAアダプター</text><text x="444" y="92" class="ts" text-anchor="middle">重量の 1% 未満</text><text x="444" y="110" class="tg" text-anchor="middle">トレーニングしただけです！</text></svg><figcaption>LoRA / QLoRA では、小さなオレンジ色のアダプターのみが変更されます。勾配や巨大なモデル オプティマイザーを保存する必要はありません。</figcaption></figure><p>と <strong>QLoRA</strong>LoRA アダプターを 16 ビットでトレーニングする際に、フリーズしたモデルを 4 ビットに圧縮することもできます。これにより、単一のグラフィックス カード上で大きなモデルを特化したり、同じサーバー上で複数の小さなアダプター (数十メガバイト) をオンザフライで交換したりすることが可能になります。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="mlp.html">← 前へ: 2.5 多層パーセプトロン (深層学習)</a><a class="seo-pn-link" href="rnn.html">次へ: 3.1 RNN と LSTM →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 一覧へ戻る</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="color:#6fc3d4;font-weight:700;">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

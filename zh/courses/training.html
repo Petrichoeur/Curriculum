@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.6 训练AI模型 | IAOps (ZH)</title>
+    <meta name="description" content="使用一个 法学硕士 已经训练好的称为 推理 （请参阅以下课程 推理和推理服务器 ）。但在能够回答任何问题之前，该模型天生就具有数十亿个完全随机的权重：它只知道如何提出胡言乱语。 L&#x27; 训练 是塑造这数十亿个参数的工业过程。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/training.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/training.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/training.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/training.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/training.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/training.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/training.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/training.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/training.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/training.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2.6 训练AI模型">
+    <meta property="og:description" content="使用一个 法学硕士 已经训练好的称为 推理 （请参阅以下课程 推理和推理服务器 ）。但在能够回答任何问题之前，该模型天生就具有数十亿个完全随机的权重：它只知道如何提出胡言乱语。 L&#x27; 训练 是塑造这数十亿个参数的工业过程。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=2.6%20%E8%AE%AD%E7%BB%83AI%E6%A8%A1%E5%9E%8B&tag=ZH%20%C2%B7%20CH%2002&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "2.6 训练AI模型", "description": "使用一个 法学硕士 已经训练好的称为 推理 （请参阅以下课程 推理和推理服务器 ）。但在能够回答任何问题之前，该模型天生就具有数十亿个完全随机的权重：它只知道如何提出胡言乱语。 L' 训练 是塑造这数十亿个参数的工业过程。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/training.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>2.6 训练AI模型</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 02 · 第 2 章：机器学习基础</span>
+                <span><a href="../../?lang=zh#educational/training" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>2.6 训练AI模型</h1>
+            <h2>训练：模型如何学习（以及为什么要花费大量资金）</h2><p>使用一个 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a> 已经训练好的称为<strong>推理</strong> （请参阅以下课程 <a href="inference_servers.html" class="edu-inline-link"inference_servers')">推理和推理服务器</a>）。但在能够回答任何问题之前，该模型天生就具有数十亿个完全随机的权重：它只知道如何提出胡言乱语。 L'<strong>训练</strong> 是塑造这数十亿个参数的工业过程。</p><h3>1. 数学引擎：Forward、Loss、Backprop、Optimizer</h3><p>无论您是训练小型网络还是大型法学硕士，其机制始终基于 4 步循环：</p><ol><li><strong>前向传球</strong> ：我们向模型展示截断的文本（<em>“猫追……”</em>）并预测下一个单词的概率。</li><li><strong>成本函数（损失/交叉熵）</strong> ：我们用数学方法测量其相对于原始文本真实单词的误差（<em>“ 老鼠 ”</em>).</li><li><strong>反向传播</strong> ：通过从末端开始逐层向上网络（链推导规则），我们计算 <strong>坡度</strong> 每个重量的重量：每个旋钮应朝哪个方向转动多少以减少误差？</li><li><strong>优化器 (AdamW)</strong> ：它通过一小步有效地更新所有权重（ <em>学习率</em>）考虑到累积动量（<em>势头</em>).</li></ol><figure class="edu-figure"><svg viewBox="0 0 520 220" role="img" aria-label="训练循环以及 VRAM 在权重、梯度、优化器和激活之间的分配" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">神经网络的训练循环</text><rect x="8" y="28" width="116" height="48" rx="6" class="b-c"/><text x="66" y="49" class="tc" text-anchor="middle">1. 转发</text><text x="66" y="67" class="ts" text-anchor="middle">预测y</text><line x1="126" y1="52" x2="136" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="138" y="28" width="116" height="48" rx="6" class="b-a"/><text x="196" y="49" class="ta" text-anchor="middle">2. 损失</text><text x="196" y="67" class="ts" text-anchor="middle">误差计算</text><line x1="256" y1="52" x2="266" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="268" y="28" width="116" height="48" rx="6" class="b-p"/><text x="326" y="49" class="tp" text-anchor="middle">3.反向传播</text><text x="326" y="67" class="ts" text-anchor="middle">渐变</text><line x1="386" y1="52" x2="396" y2="52" class="l-w" marker-end="url(#ah-w)"/><rect x="398" y="28" width="114" height="48" rx="6" class="b-g"/><text x="455" y="49" class="tg" text-anchor="middle">4.优化器</text><text x="455" y="67" class="ts" text-anchor="middle">换档重量W</text><path d="M455 78 C455 112 66 112 66 78" class="l-g" fill="none" marker-end="url(#ah-g)"/><text x="260" y="132" class="tg" text-anchor="middle">下一批：权重W逐步细化</text><text x="260" y="158" class="ta" text-anchor="middle">训练中的 VRAM 分布（比推理多 4 倍到 6 倍）：</text><rect x="10" y="168" width="92" height="34" rx="4" class="b-c"/><text x="56" y="189" class="tc" text-anchor="middle">重量14G</text><rect x="106" y="168" width="102" height="34" rx="4" class="b-p"/><text x="157" y="189" class="tp" text-anchor="middle">毕业。 14G</text><rect x="212" y="168" width="188" height="34" rx="4" class="b-a"/><text x="306" y="189" class="ta" text-anchor="middle">Adam 56G 优化器</text><rect x="404" y="168" width="106" height="34" rx="4" class="b-g"/><text x="457" y="189" class="tg" text-anchor="middle">激活</text></svg><figcaption>训练步骤的 4 个步骤以及所需 VRAM 内存的爆炸。</figcaption></figure><h3>2. 为什么训练消耗的 VRAM 比推理多 4-6 倍？</h3><p>为了进行推理，只需将模型权重加载到内存中（对于具有 70 亿个参数的模型，FP16 中的内存约为 14 GB）。但在训练过程中， <a href="cpu_gpu.html" class="edu-inline-link"cpu_gpu')">GPU显存</a> 必须同时存储：</p><ul><li><strong>模型重量</strong> （14 GB）。</li><li><strong>渐变</strong> ：按重量计算的数字，了解如何修改它（14 GB）。</li><li><strong>Adam 优化器状态</strong> ：高精度 FP32（高达 56 GB！）中每个权重的均值和方差的历史记录。</li><li><strong>中间激活</strong> ：前向传递所有层的所有结果，在等待反向传递时必须保存在内存中。</li></ul><p>这就是为什么在推理中在单个主流 GPU 上运行的模型需要从头开始训练整个服务器集群（数据并行性、张量并行性、DeepSpeed ZeRO / FSDP）。</p><h3>3. LLM 生命周期的 3 个主要阶段</h3><table class="edu-table"><thead><tr><th>阶段</th><th>使用的数据</th><th>成本和持续时间</th><th>得到的结果</th></tr></thead><tbody><tr><td><strong>1. 锻炼前</strong> （预训练）</td><td>数万亿原始单词（网络、书籍、代码）</td><td>数月的数千个 GPU（数百万欧元）</td><td>完成文本但不知道如何对话的“基础模型”</td></tr><tr><td><strong>2.监督微调</strong> （新加坡金融时报）</td><td>10,000 到 100,000 个对话示例（问题 → 理想答案）</td><td>几个 GPU 运行几个小时或几天</td><td>理解说明并采用正确格式的助手</td></tr><tr><td><strong>3. 对齐</strong> （RLHF、DPO、GRPO）</td><td>响应对（首选与拒绝）或可验证的奖励</td><td>中等（几小时到几天）</td><td>精确、一致且经过推理训练的模型</td></tr></tbody></table><h3>4. MLOps 技巧：使用 LoRA 和 QLoRA 进行轻量级微调</h3>
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \left( B \times A \right)">W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \left( B \times A \right)</div>
+    <span class="formula-note">LoRA 低阶分解：冻结基本重量 W₀ 和轻量 r 阶适配器 B 和 A</span>
+</div><div class="edu-callout edu-c"><strong>LoRA（低秩适应）原理</strong><span>我们没有重写模型的 700 亿个权重来教它银行或医学术语，而是冻结了 100% 的原始模型并插入两个非常小的矩阵 A 和 B（小于权重的 1%）。</span></div><figure class="edu-figure"><svg viewBox="0 0 520 144" role="img" aria-label="LoRA原理：模型权重保持冻结，同时训练两个小的低秩矩阵" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="260" y="18" class="tc" text-anchor="middle">LoRA微调：冻结模型并造成小绕道</text><rect x="24" y="38" width="188" height="90" rx="8" class="b-c"/><text x="118" y="72" class="tc" text-anchor="middle">原始重量W</text><text x="118" y="92" class="ts" text-anchor="middle">冷冻（重量的 99%）</text><text x="118" y="110" class="ts" text-anchor="middle">存储 0 个梯度</text><rect x="236" y="38" width="128" height="36" rx="6" class="b-a"/><text x="300" y="61" class="ta" text-anchor="middle">矩阵A (r=16)</text><line x1="300" y1="76" x2="300" y2="90" class="l-a" marker-end="url(#ah-a)"/><rect x="236" y="92" width="128" height="36" rx="6" class="b-a"/><text x="300" y="115" class="ta" text-anchor="middle">矩阵 B (r=16)</text><text x="444" y="72" class="tg" text-anchor="middle">LoRA适配器</text><text x="444" y="92" class="ts" text-anchor="middle">&lt; 重量的 1%</text><text x="444" y="110" class="tg" text-anchor="middle">才受过训练！</text></svg><figcaption>使用LoRA / QLoRA，只修改小的橙色适配器：不需要存储梯度或巨大的模型优化器。</figcaption></figure><p>和 <strong>QLoRA</strong>，我们甚至将冻结的模型压缩为 4 位，同时以 16 位训练 LoRA 适配器：这使得可以在单个显卡上专门化大型模型，并在同一服务器上动态交换多个小型适配器（几十兆字节）。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="mlp.html">← 上一课: 2.5 多层感知器（深度学习）</a><a class="seo-pn-link" href="rnn.html">下一课: 3.1 RNN和LSTM →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

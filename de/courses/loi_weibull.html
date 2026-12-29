@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.3 Weibulls Gesetz (Zuverlässigkeit und AIOps) | IAOps (DE)</title>
+    <meta name="description" content="In einer idealen Welt würden Computer und mechanische Geräte ewig funktionieren, ohne jemals auszufallen. In der Realität erhitzen sich Schaltkreise…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/de/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/loi_weibull.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/loi_weibull.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/loi_weibull.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="1.3 Weibulls Gesetz (Zuverlässigkeit und AIOps)">
+    <meta property="og:description" content="In einer idealen Welt würden Computer und mechanische Geräte ewig funktionieren, ohne jemals auszufallen. In der Realität erhitzen sich Schaltkreise…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=1.3%20Weibulls%20Gesetz%20%28Zuverl%C3%A4ssigkeit%20und%20AIOps%29&tag=DE%20%C2%B7%20CH%2001&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1.3 Weibulls Gesetz (Zuverlässigkeit und AIOps)", "description": "In einer idealen Welt würden Computer und mechanische Geräte ewig funktionieren, ohne jemals auszufallen. In der Realität erhitzen sich Schaltkreise…", "inLanguage": "de", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/de/courses/loi_weibull.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=de" class="seo-brand">IAOPS.FR // DE</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=de">Start</a>
+            <a href="index.html">Kurse (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=de#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-de.pdf" target="_blank" rel="noopener noreferrer">PDF-Handbuch</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=de">Start</a><span>/</span><a href="index.html">Kurskatalog</a><span>/</span><span>1.3 Weibulls Gesetz (Zuverlässigkeit und AIOps)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 01 · Kapitel 1: Statistik und Wahrscheinlichkeit</span>
+                <span><a href="../../?lang=de#educational/loi_weibull" style="color:#6fc3d4;">Interaktive Version öffnen →</a></span>
+            </div>
+            <h1>1.3 Weibulls Gesetz (Zuverlässigkeit und AIOps)</h1>
+            <h2>Weibulls Gesetz: Modellierung von Verschleiß, Alterung und Zuverlässigkeit</h2>
+<p>In einer idealen Welt würden Computer und mechanische Geräte ewig funktionieren, ohne jemals auszufallen. In der Realität erhitzen sich Schaltkreise, mechanische Komponenten verschleißen, Speicherlaufwerke verschleißen und es kommt zu Ausfällen. Um diese Ausfälle zu verstehen, vorkernusagen und zu antizipieren, verwenden Ingenieure ein wesentliches mathematisches Werkzeug: <strong>Weibull-Gesetz</strong>.</p>
+
+<div class="edu-callout edu-c">
+    <strong>Warum reichen einfache Modelle nicht aus?</strong>
+    <span>Das grundlegendste Modell der Wartezeit ist das Exponentialgesetz. Aber es hat einen großen Fehler: Es ist „ohne Gedächtnis“. Darin heißt es, dass bei Geräten, die 5 Jahre lang Tag und Nacht in Betrieb waren, genau die gleiche Wahrscheinlichkeit besteht, dass sie in der nächsten Stunde ausfallen, wie bei brandneuen Geräten, die vor 10 Minuten ausgepackt wurden! Im wirklichen Leben verändern Alter und Abnutzung jedoch alles.</span>
+</div>
+
+<h3>1. Meistern Sie die Intuition: Die Badewannenkurve</h3>
+<p>Im Jahr 1951 veröffentlichte der schwedische Ingenieur und Mathematiker Waloddi Weibull eine bemerkenswerte Verbreitung. Seine Stärke liegt darin, das modellieren zu können <strong>drei Zeitalter</strong> dass jede technische Komponente während ihrer Existenz durchläuft:</p>
+
+<table class="edu-table">
+    <thead>
+        <tr>
+            <th>Lebensphase</th>
+            <th>Parameter k</th>
+            <th>Risikoverhalten</th>
+            <th>Tatsächliche körperliche Ursachen</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>1. Jugend (Säuglingssterblichkeit)</strong></td>
+            <td><strong>k&lt;1</strong></td>
+            <td>Das Risiko <strong>nimmt ab</strong> mit der Zeit</td>
+            <td>Herstellungsfehler, Montagefehler oder falsche Kontakte. Wenn die Komponente die Einlaufzeit übersteht, verbessert sich ihre zukünftige Zuverlässigkeit.</td>
+        </tr>
+        <tr>
+            <td><strong>2. Erwachsenenalter (Nutzzeitraum)</strong></td>
+            <td><strong>k = 1</strong></td>
+            <td>Das Risiko besteht <strong>Konstante</strong></td>
+            <td>Das System ist kaputt. Pannen hängen nicht vom Alter ab, sondern von unvorhergesehenen äußeren Gefahren (Stromausfall, Blitzschlag, Schock).</td>
+        </tr>
+        <tr>
+            <td><strong>3. Alter (Abnutzung und Ermüdung)</strong></td>
+            <td><strong>k &gt; 1</strong></td>
+            <td>Das Risiko <strong>Zunahme</strong> mit der Zeit</td>
+            <td>Materialabbau, mechanische Ermüdung, Überhitzung. Je älter das Bauteil ist, desto höher ist die Wahrscheinlichkeit eines drohenden Ausfalls.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>2. Die zwei magischen Parameter: Form (k) und Maßstab (λ)</h3>
+<p>Das Gesetz von Weibull schafft es, all diese Vielfalt mit nur zwei positiven Parametern zu erfassen:</p>
+<ul>
+    <li><strong>Der Formparameter k (Shape)</strong> : Es bestimmt das physikalische Versagensregime (k &lt; 1 für das Einlaufen, k = 1 für die konstante Rate, k &gt; 1 für den Verschleiß). Bemerkenswerte Tatsache: wann <span class="math-tex" data-tex="k \approx 3{,}5">k \approx 3{,}5</span>, wird die Kurve vollkommen symmetrisch und geht praktisch in ein Normalverteilung über!</li>
+    <li><strong>Der Skalenparameter λ (Lambda / Skala)</strong> : Es definiert die charakteristische Zeiteinheit des Systems (z. B. 1.000 Stunden oder 5 Jahre).</li>
+</ul>
+
+<div class="edu-callout edu-g">
+    <strong>Die universelle Regel von 63,2 %</strong>
+    <span>Genau in dem Moment, in dem die verstrichene Zeit den Skalenwert erreicht (<span class="math-tex" data-tex="t = \lambda">t = \lambda</span>) beträgt der Anteil der noch funktionstüchtigen Geräte genau <span class="math-tex" data-tex="\exp(-1) \approx 36{,}8\,\%">\exp(-1) \approx 36{,}8\,\%</span>. Das bedeutet das <strong>was auch immer der Wert von k ist</strong>, Genau <strong>Zum Zeitpunkt t = λ sind bereits 63,2 % der Komponenten ausgefallen</strong>. Aus diesem Grund wird λ auch als charakteristische Lebensdauer bezeichnet.</span>
+</div>
+
+<h3>3. Die 3 Überlebensgleichungen entmystifiziert</h3>
+<p>Um die Lebensdauer von Geräten im Laufe der Zeit (mit t bezeichnet) zu überwachen, verwenden wir drei komplementäre Funktionen:</p>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="f(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} \exp\left( -\left(\frac{t}{\lambda}\right)^k \right) \quad (t \ge 0)">f(t) = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1} \exp\left( -\left(\frac{t}{\lambda}\right)^k \right) \quad (t \ge 0)</div>
+    <span class="formula-note">Weibull-Wahrscheinlichkeitsdichte: zeitliche Verteilung von Ausfällen</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="R(t) = \mathbb{P}(T > t) = \exp\left( -\left(\frac{t}{\lambda}\right)^k \right)">R(t) = \mathbb{P}(T > t) = \exp\left( -\left(\frac{t}{\lambda}\right)^k \right)</div>
+    <span class="formula-note">Zuverlässigkeit / Überleben R(t): Wahrscheinlichkeit eines ausfallfreien Betriebs nach einer Dauer t</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="h(t) = \frac{f(t)}{R(t)} = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1}">h(t) = \frac{f(t)}{R(t)} = \frac{k}{\lambda} \left(\frac{t}{\lambda}\right)^{k-1}</div>
+    <span class="formula-note">Momentane Ausfallrate (Hazard Rate): bedingtes Risiko eines sofortigen Ausfalls</span>
+</div>
+
+<div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\text{MTTF} = \mathbb{E}[T] = \lambda \cdot \Gamma\left(1 + \frac{1}{k}\right)">\text{MTTF} = \mathbb{E}[T] = \lambda \cdot \Gamma\left(1 + \frac{1}{k}\right)</div>
+    <span class="formula-note">Mittlere Zeit bis zum Ausfall (MTTF): durchschnittliche Lebenserwartung (mit Eulers Gamma-Funktion)</span>
+</div>
+
+<h3>4. Konkrete Anwendungen in den Ingenieurwissenschaften und der Informatik</h3>
+<ul>
+    <li><strong>Vorausschauende Wartung</strong> : Anstatt darauf zu warten, dass eine Festplatte oder ein Lüfter mitten in einer kritischen Berechnung kaputt geht, können Sie durch die Anpassung eines Weibull-Gesetzes an die Fehlerhistorie den Austausch planen, kurz bevor es in die Phase des beschleunigten Verschleißes eintritt (k &gt; 1).</li>
+    <li><strong>Backup-Richtlinie (Checkpoints)</strong> : Wenn eine verteilte Berechnung wochenlang auf Hunderten von Servern läuft, steigt die Wahrscheinlichkeit, dass mindestens eine Maschine ausfällt, mit der Anzahl der Knoten. Durch die Schätzung der mittleren Zeit zwischen Fehlern (MTTF) können Sie berechnen, in welchem ​​regelmäßigen Intervall der Status des Auftrags auf der Festplatte gespeichert werden muss, damit nichts verloren geht.</li>
+    <li><strong>Einbrenntests</strong> : Durch den 48-stündigen Betrieb neuer elektronischer Komponenten unter hoher Belastung in der Fabrik ist es möglich, die Kindersterblichkeit zu eliminieren (k &lt; 1) und nur zuverlässige Geräte an Kunden auszuliefern.</li>
+</ul>
+
+<div class="interactive-sim-card" id="sim-card-weibull">
+    <div class="sim-header">
+        <div class="sim-title-group">
+            <span class="sim-badge">LAB_INTERACTIF // STATS_03</span>
+            <h3>WEIBULL-SIMULATOR // ZUVERLÄSSIGKEIT &amp; STATISTIK</h3>
+        </div>
+        <span class="sim-status-pulse">LIVE-SIMULATION</span>
+    </div>
+    <p class="sim-desc">
+        Passen Sie es an <strong>Formparameter k</strong> zwischen den drei physikalischen Regimen zu wechseln (Säuglingssterblichkeit k &lt; 1, konstante Rate k = 1, Verschleiß k &gt; 1). Ändern Sie den Maßstab <strong>λ</strong> und beobachten Sie die gemeinsame Entwicklung der Dichte, der momentanen Ausfallrate (Hazard Rate) und der Überlebenskurve.
+    </p>
+    <div class="sim-controls-grid">
+        <div class="sim-control-item">
+            <label for="weibull-k-slider">FORM (k / Form): <span id="weibull-k-val" class="sim-val">1.5</span></label>
+            <input type="range" id="weibull-k-slider" min="0.5" max="4.5" step="0.1" value="1.5" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="weibull-lambda-slider">MAßSTAB (λ / Maßstab): <span id="weibull-lambda-val" class="sim-val">5.0</span></label>
+            <input type="range" id="weibull-lambda-slider" min="1.0" max="10.0" step="0.5" value="5.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label for="weibull-t-slider">ZIELZEIT (t): <span id="weibull-t-val" class="sim-val">3.0</span></label>
+            <input type="range" id="weibull-t-slider" min="0.1" max="15.0" step="0.1" value="3.0" class="sim-slider">
+        </div>
+        <div class="sim-control-item">
+            <label>AUFGEZEICHNETE FUNKTION:</label>
+            <div class="sim-btn-group">
+                <button id="weibull-view-pdf" class="sim-pill-btn active">Dichte f(t)</button>
+                <button id="weibull-view-hazard" class="sim-pill-btn">Ausfallrate h(t)</button>
+                <button id="weibull-view-survival" class="sim-pill-btn">Überleben R(t)</button>
+            </div>
+        </div>
+    </div>
+    <div class="sim-canvas-wrapper">
+        <canvas id="weibull-canvas" class="sim-canvas" width="760" height="340"></canvas>
+    </div>
+    <div class="sim-metrics-bar">
+        <div class="sim-metric-box">
+            <span class="metric-label">AKTUELLE ERNÄHRUNG</span>
+            <span id="weibull-regime-stat" class="metric-val accent">Fortschreitender Verschleiß (k &gt; 1)</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">BERECHNETE MTTF (DURCHSCHNITTLICHE DAUER)</span>
+            <span id="weibull-mttf-stat" class="metric-val">4,51 Einheiten</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">ÜBERLEBEN ZUM ZEITPUNKT t: R(t)</span>
+            <span id="weibull-survival-stat" class="metric-val">74.2 %</span>
+        </div>
+        <div class="sim-metric-box">
+            <span class="metric-label">SOFORTIGE RATE h(t)</span>
+            <span id="weibull-hazard-stat" class="metric-val">0,23 / Einheit</span>
+        </div>
+    </div>
+</div>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="loi_normale.html">← Zurück: 1.2 Das Normalverteilung (Gauß &amp; KI)</a><a class="seo-pn-link" href="vc_dimension.html">Weiter: 1.4 VC-Theorie (Statistische Komplexität) →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Zurück zum Katalog</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="color:#6fc3d4;font-weight:700;">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

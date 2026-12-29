@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift | IAOps</title>
+    <meta name="description" content="Retours d&#x27;ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d&#x27;observabilité DCGM/Prometheus.">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#070a10">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html">
+    <link rel="alternate" type="application/rss+xml" title="IAOps.fr RSS" href="../feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html">
+    <meta property="og:title" content="Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift">
+    <meta property="og:description" content="Retours d&#x27;ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d&#x27;observabilité DCGM/Prometheus.">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=Design%20GPU-as-a-Service%20multi-tenant%20sur%20Kubernetes%20/%20OpenShift&tag=FIELD%20NOTE%20%C2%B7%20MLOPS%20%26%20INFRA&metric=Multi-tenant%20%C2%B7%20MIG%20vs%20Time-Slicing%20%C2%B7%20FinOps">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Design%20GPU-as-a-Service%20multi-tenant%20sur%20Kubernetes%20/%20OpenShift&tag=FIELD%20NOTE%20%C2%B7%20MLOPS%20%26%20INFRA&metric=Multi-tenant%20%C2%B7%20MIG%20vs%20Time-Slicing%20%C2%B7%20FinOps">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift", "description": "Retours d'ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d'observabilité DCGM/Prometheus.", "datePublished": "2026-12-29", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html"}</script>
+    <link rel="stylesheet" href="../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.4">
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../notes/index.html">Field Notes</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+    </nav>
+</header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../">Accueil</a><span>/</span><a href="index.html">Field Notes</a><span>/</span><span>gpu-as-a-service-multitenant-k8s</span></nav>
+        <article class="seo-article glass-panel">
+            <span class="home-eyebrow">FIELD NOTE · MLOPS &amp; INFRA · 2026-12-29 · 6 min</span>
+            <h1>Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift</h1>
+            <p class="home-lead" style="margin-top:10px;">Retours d&#x27;ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d&#x27;observabilité DCGM/Prometheus.</p>
+            <div class="project-metrics" style="margin:12px 0 18px;"><span class="project-metric-pill">Multi-tenant · MIG vs Time-Slicing · FinOps</span><span class="tag">Kubernetes</span><span class="tag">Run:AI</span><span class="tag">MIG</span><span class="tag">FinOps</span><span class="tag">MLOps</span></div>
+            <section style='margin:24px 0;'><h2>1. Le vrai gaspillage : réserver 100 % d&#x27;un GPU pour 8 % d&#x27;usage</h2><p>Dans la majorité des clusters IA d&#x27;entreprise, les GPU ne sont pas saturés : ils sont bloqués par des réservations statiques (notebooks inactifs, petits modèles 7B sur une carte de 80 Go, équipes silotées). Le coût par token explose avant même le premier pic de trafic.</p><p>Une plateforme GPU-as-a-Service réussie transforme une flotte figée en pool partagé gouverné par des quotas dynamiques, de la préemption propre et une métrologie transparente.</p></section><section style='margin:24px 0;'><h2>2. Arbitrage technique : MIG vs Time-Slicing vs Ordonnanceur</h2><p>Aucun mode de partage GPU n&#x27;est universel. Le choix dépend directement du profil d&#x27;isolation mémoire et de la tolérance au voisin bruyant (noisy neighbor).</p><div style="overflow-x:auto;"><table class="edu-table"><thead><tr><th>Stratégie</th><th>Isolation mémoire</th><th>Usage recommandé</th><th>Limite principale</th></tr></thead><tbody><tr><td>MIG (Multi-Instance GPU)</td><td>Matérielle stricte</td><td>Prod multi-équipes, inférence SLA</td><td>Découpes rigides (A100/H100 uniquement)</td></tr><tr><td>Time-Slicing CUDA</td><td>Logique (risque OOM)</td><td>Dev, expérimentation, notebooks</td><td>Pas d&#x27;isolation VRAM contre un OOM voisin</td></tr><tr><td>Fractional GPU + Scheduler</td><td>Quotas + files prioritaires</td><td>Mutualisation globale train/infer</td><td>Exige une bonne discipline des requests/limits</td></tr></tbody></table></div></section><section style='margin:24px 0;'><h2>3. Les 3 métriques à suivre avant tout achat matériel</h2><p>Avant de commander de nouvelles cartes GPU, trois métriques DCGM/Prometheus suffisent à objectiver le besoin réel : le taux d&#x27;occupation des Tensor Cores (SM_ACTIVE), l&#x27;allocation VRAM réellement consommée vs réservée, et la latence de queue par file de priorité.</p></section>
+            <div class="seo-cta-bar"><a class="seo-cta-btn" href="../#llm-calculator">Simuler votre sizing VRAM &amp; TCO →</a></div>
+        </article>
+        <footer class="seo-footer"><p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="index.html">Toutes les Field Notes</a></p></footer>
+    </main>
+</body>
+</html>

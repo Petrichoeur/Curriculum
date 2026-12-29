@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Incorporamenti (spazi vettoriali) | IAOps (IT)</title>
+    <meta name="description" content="Una rete neurale può manipolare solo numeri. Come fargli leggere il testo? Prima idea ingenua: numerare le parole (gatto = 1342, cane = 2871). Problema…">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/it/courses/embedding.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/embedding.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/embedding.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/embedding.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/embedding.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/embedding.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/embedding.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/embedding.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/embedding.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/embedding.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3.2 Incorporamenti (spazi vettoriali)">
+    <meta property="og:description" content="Una rete neurale può manipolare solo numeri. Come fargli leggere il testo? Prima idea ingenua: numerare le parole (gatto = 1342, cane = 2871). Problema…">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=3.2%20Incorporamenti%20%28spazi%20vettoriali%29&tag=IT%20%C2%B7%20CH%2003&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "3.2 Incorporamenti (spazi vettoriali)", "description": "Una rete neurale può manipolare solo numeri. Come fargli leggere il testo? Prima idea ingenua: numerare le parole (gatto = 1342, cane = 2871). Problema…", "inLanguage": "it", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/it/courses/embedding.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=it" class="seo-brand">IAOPS.FR // IT</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=it">Home</a>
+            <a href="index.html">Corsi (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=it#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-it.pdf" target="_blank" rel="noopener noreferrer">Manuale PDF</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=it">Home</a><span>/</span><a href="index.html">Catalogo corsi</a><span>/</span><span>3.2 Incorporamenti (spazi vettoriali)</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 03 · Capitolo 3: Architetture e rappresentazioni sequenziali</span>
+                <span><a href="../../?lang=it#educational/embedding" style="color:#6fc3d4;">Apri versione interattiva →</a></span>
+            </div>
+            <h1>3.2 Incorporamenti (spazi vettoriali)</h1>
+            <h2>Incorporamento: dare significato ai numeri</h2><p>Una rete neurale può manipolare solo numeri. Come fargli leggere il testo? Prima idea ingenua: numerare le parole (gatto = 1342, cane = 2871). Problema: questi numeri non hanno senso. Niente indica che “gatto” e “cane” siano più simili di “gatto” e “macchina”.</p><h3>L'idea: un indirizzo nello spazio del senso</h3><div class="edu-callout edu-c"><strong>Analogia</strong><span>Ad ogni parola vengono assegnate le coordinate, come una città su una mappa. Le parole con un significato simile sono vicine, le parole non correlate sono lontane. Solo che questa mappa ha centinaia di dimensioni invece di due.</span></div><figure class="edu-figure"><svg viewBox="0 0 520 270" role="img" aria-label="Mappa 2D di parole vicine o lontane nel significato" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><line x1="330" y1="114" x2="330" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="420" y1="114" x2="420" y2="58" class="l-w" marker-end="url(#ah-w)"/><line x1="338" y1="120" x2="412" y2="120" class="l-a" marker-end="url(#ah-a)"/><line x1="338" y1="50" x2="412" y2="50" class="l-a" marker-end="url(#ah-a)"/><circle cx="330" cy="50" r="6" class="d-p"/><text x="330" y="39" class="t" text-anchor="middle">re</text><circle cx="420" cy="50" r="6" class="d-p"/><text x="420" y="39" class="t" text-anchor="middle">regina</text><circle cx="330" cy="120" r="6" class="d-c"/><text x="330" y="142" class="t" text-anchor="middle">Uomo</text><circle cx="420" cy="120" r="6" class="d-c"/><text x="420" y="142" class="t" text-anchor="middle">donne</text><circle cx="90" cy="60" r="6" class="d-g"/><text x="90" y="49" class="t" text-anchor="middle">gatto</text><circle cx="50" cy="105" r="6" class="d-g"/><text x="50" y="94" class="t" text-anchor="middle">cane</text><circle cx="140" cy="100" r="6" class="d-g"/><text x="140" y="89" class="t" text-anchor="middle">leone</text><circle cx="90" cy="190" r="6" class="d-a"/><text x="90" y="179" class="t" text-anchor="middle">Parigi</text><circle cx="160" cy="215" r="6" class="d-a"/><text x="160" y="204" class="t" text-anchor="middle">Roma</text><circle cx="45" cy="220" r="6" class="d-a"/><text x="45" y="209" class="t" text-anchor="middle">Francia</text><text x="100" y="20" class="tg" text-anchor="middle">animali</text><text x="100" y="246" class="ta" text-anchor="middle">geografia</text><text x="375" y="20" class="tp" text-anchor="middle">regalità</text><text x="375" y="160" class="ts" text-anchor="middle">stessa direzione “femminile”.</text></svg><figcaption>Mappa del significato (ridotta a 2 dimensioni): le parole vicine nel significato sono vicine nello spazio.</figcaption></figure><h3>Come funziona realmente?</h3><p>Un incorporamento è semplicemente a <strong>tabella di ricerca</strong> : per ogni parola (o pezzo di parola, detto token), una riga contenente un vettore di numeri.</p><figure class="edu-figure"><svg viewBox="0 0 520 140" role="img" aria-label="Tabella di corrispondenza tra parole, identificatori e vettori" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><text x="60" y="18" class="tc" text-anchor="middle">Parola</text><text x="190" y="18" class="tc" text-anchor="middle">Identificatore</text><text x="380" y="18" class="tc" text-anchor="middle">Vettore (incorporamento)</text><rect x="10" y="30" width="500" height="28" rx="4" class="b-c"/><text x="60" y="50" class="t" text-anchor="middle">gatto</text><text x="190" y="50" class="ts" text-anchor="middle">1342</text><text x="380" y="50" class="tg" text-anchor="middle">[0.8, -0.2, 0.5, ...]</text><rect x="10" y="66" width="500" height="28" rx="4" class="b-c"/><text x="60" y="86" class="t" text-anchor="middle">cane</text><text x="190" y="86" class="ts" text-anchor="middle">2871</text><text x="380" y="86" class="tg" text-anchor="middle">[0.7, -0.1, 0.6, ...]</text><rect x="10" y="102" width="500" height="28" rx="4" class="b-c"/><text x="60" y="122" class="t" text-anchor="middle">auto</text><text x="190" y="122" class="ts" text-anchor="middle">905</text><text x="380" y="122" class="tg" text-anchor="middle">[-0.4, 0.9, 0.1, ...]</text></svg><figcaption>La parola viene convertita in identificatore, quindi in un vettore semplicemente leggendola dalla tabella.</figcaption></figure><p>Questi vettori non sono scritti a mano: lo sono <strong>peso della rete</strong>, appreso durante la formazione. Le parole che appaiono in contesti simili ("le...eat") terminano con vettori vicini. Questa è l’idea di Word2Vec (2013): <em>riconosciamo una parola dalle parole che la circondano</em>.</p><h3>La proprietà sorprendente: l'aritmetica dei sensi</h3><p>Le direzioni di questo spazio portano significato. Il famoso esempio:</p><div class="edu-formula">
+    <div class="math-tex math-display" data-tex="\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}">\vec{v}_{\text{roi}} - \vec{v}_{\text{homme}} + \vec{v}_{\text{femme}} \approx \vec{v}_{\text{reine}}</div>
+    <span class="formula-note">Aritmetica semantica nello spazio vettoriale latente degli incorporamenti lessicali</span>
+</div><p>La differenza “re meno uomo” cattura la nozione di regalità; aggiunto a “donna” dà “regina”.</p><h3>Misurare la somiglianza</h3><p>Confrontiamo due vettori in base all'angolo che li separa (<strong>somiglianza del coseno</strong>): 1 = stessa direzione (vicino alla direzione), 0 = non correlato, -1 = opposto. Questa è la base della ricerca semantica e dei sistemi RAG.</p><h3>Cosa ricordare</h3><ul><li>Incorporamento = converte una parola in un vettore che ne codifica il significato.</li><li>Si impara, non si programma.</li><li>È la porta d’accesso a tutti i modelli linguistici (vedi <a href="transformer.html" class="edu-inline-link"transformer')">Trasformare</a> E <a href="llm.html" class="edu-inline-link"llm')">LLM</a>).</li><li>Limite: l'incorporamento semplice fornisce un solo vettore per parola. Si confondono “avocado” (frutto) e “avvocato” (giurista). Il Transformer corregge questo aggiustando il vettore a seconda del contesto.</li></ul>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="rnn.html">← Prec.: 3.1 RNN e LSTM</a><a class="seo-pn-link" href="transformer.html">Succ.: 3.3 Trasformazione dell&#x27;architettura →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← Torna al catalogo</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="color:#6fc3d4;font-weight:700;">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>

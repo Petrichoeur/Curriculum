@@ -1,0 +1,52 @@
+{
+  "slug": "mistral-5-nano-95b-laptop-8gb",
+  "title": "Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)",
+  "eyebrow": "FIELD NOTE · BENCHMARK LOCAL",
+  "date": "2026-12-27",
+  "readTime": "6 min",
+  "metric": "31,7 tok/s · 7 % actifs · 8 Go VRAM",
+  "summary": "Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l'accélérateur MTP est contre-productif sur 8 Go.",
+  "tags": ["MoE", "VRAM", "PCIe", "On-Prem", "PolyStrata"],
+  "ctaLink": "../moe-on-premise.html",
+  "ctaLabel": "Ouvrir le simulateur MoE On Premise →",
+  "sections": [
+    {
+      "heading": "1. Pourquoi un 95B tient dans 8 Go de VRAM",
+      "paragraphs": [
+        "Un modèle dense de 95B paramètres doit relire 100 % de ses ~53 Go de poids à chaque token généré : sur un laptop équipé de 8 Go de VRAM, tout déborde en RAM/disque et la génération s'effondre à 1–2 tok/s.",
+        "Mistral 5 Nano adopte une architecture Mixture of Experts (MoE) : 28 couches comportant chacune 512 experts, dont seulement 10 sont activés par token (6,7 milliards de paramètres actifs, soit 7 % du total). Le tronc commun (attention + KV-cache + expert partagé) tient dans ~5 Go de VRAM."
+      ],
+      "table": {
+        "headers": ["Tier mémoire", "Capacité utilisée", "Bande passante", "Contenu"],
+        "rows": [
+          ["VRAM GPU (RTX A4000)", "7,0 Go", "~384 Go/s", "Tronc commun, KV-cache, 728 experts chauds"],
+          ["RAM système (DDR4)", "32 Go", "~51 Go/s", "Experts actifs calculés sur place en AVX-512"],
+          ["Cache OS / NVMe", "~10 Go", "~3 Go/s", "Experts rares chargés à la demande"]
+        ]
+      }
+    },
+    {
+      "heading": "2. Résultats des 6 tests fonctionnels mesurés",
+      "paragraphs": [
+        "Les mesures ont été réalisées hors ligne sur Linux (i9-11950H, 64 Go DDR4, RTX A4000 8 Go, PolyStrata v0.2.20). Les 6 tests passent avec succès, avec une vitesse moyenne de 31,65 tok/s."
+      ],
+      "table": {
+        "headers": ["Test", "Prompt", "Génération", "Observation"],
+        "rows": [
+          ["Expliquer un MoE en 5 phrases", "55 tok", "35,1 tok/s", "Réponse complète"],
+          ["Énigme des trois boîtes", "100 tok", "34,9 tok/s", "Bonne boîte identifiée"],
+          ["Fonction Python + 4 tests", "87 tok", "32,9 tok/s", "Exécutée, 4/4 OK"],
+          ["Extraction JSON strict", "102 tok", "30,5 tok/s", "Schéma exact"],
+          ["Needle in 4K", "4 018 tok", "31,0 tok/s", "Prefill 438 tok/s"],
+          ["Needle in 15.4K", "15 429 tok", "25,5 tok/s", "TTFT 36 s (prefill 379 tok/s)"]
+        ]
+      }
+    },
+    {
+      "heading": "3. Piège réel : laisser MTP désactivé sur 8 Go",
+      "paragraphs": [
+        "L'accélérateur spéculatif MTP pèse 3,29 Go : sur une carte de 8 Go, il chasse 42 experts chauds hors de la VRAM. Résultat mesuré : -13 % à -16 % de débit sur du texte libre et du raisonnement (moyenne -6,3 %), pour seulement +1,8 % à +8,5 % sur du code ou JSON très prédictible."
+      ]
+    }
+  ]
+}

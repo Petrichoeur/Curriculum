@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Notes &amp; Benchmarks IA / MLOps | IAOps</title>
+    <meta name="description" content="Retours d&#x27;expérience chiffrés : MoE sur 8 Go VRAM, latence Voice Agent local Mirza, GPU-as-a-Service multi-tenant.">
+    <meta name="author" content="Florian Bobo">
+    <meta name="theme-color" content="#070a10">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/notes/index.html">
+    <link rel="alternate" type="application/rss+xml" title="IAOps.fr RSS" href="../feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IAOps - Florian Bobo">
+    <meta property="og:url" content="https://www.iaops.fr/notes/index.html">
+    <meta property="og:title" content="Field Notes &amp; Benchmarks IA / MLOps">
+    <meta property="og:description" content="Retours d&#x27;expérience chiffrés : MoE sur 8 Go VRAM, latence Voice Agent local Mirza, GPU-as-a-Service multi-tenant.">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks%20IA%20/%20MLOps&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.iaops.fr/api/og?title=Field%20Notes%20%26%20Benchmarks%20IA%20/%20MLOps&tag=FIELD%20NOTES&metric=3%20dossiers%20techniques">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Field Notes & Benchmarks — IAOps", "url": "https://www.iaops.fr/notes/index.html"}</script>
+    <link rel="stylesheet" href="../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../style/seo-page.css?v=8.4">
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+    <a href="../" class="seo-brand">IAOPS.FR // FLORIAN BOBO</a>
+    <nav class="seo-topbar-links" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="../notes/index.html">Field Notes</a>
+        <a href="../cours/index.html">Cours (26)</a>
+        <a href="../#llm-calculator">Sizing &amp; TCO</a>
+        <a href="../moe-on-premise.html">MoE On Premise</a>
+    </nav>
+</header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../">Accueil</a><span>/</span><span>Field Notes &amp; Benchmarks</span></nav>
+        <div class="seo-catalog-header">
+            <h1>Field Notes &amp; Benchmarks</h1>
+            <p>Dossiers techniques chiffrés issus de mesures réelles : inférence locale, budgets latence et architectures MLOps de production.</p>
+        </div>
+        <div class="home-bento-grid"><a href="gpu-as-a-service-multitenant-k8s.html" class="bento-card bento-accent-teal" style="text-decoration:none;">
+            <span class="bento-badge">FIELD NOTE · MLOPS &amp; INFRA · 2026-12-29</span>
+            <div class="bento-metric" style="font-size:1.15rem;">Multi-tenant · MIG vs Time-Slicing · FinOps</div>
+            <h3>Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift</h3>
+            <p>Retours d&#x27;ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d&#x27;observabilité DCGM/Prometheus.</p>
+            <span class="bento-link">Lire le dossier (6 min) →</span>
+        </a><a href="mirza-voice-agent-latency-budget.html" class="bento-card bento-accent-teal" style="text-decoration:none;">
+            <span class="bento-badge">FIELD NOTE · VOICE AI &amp; EDGE · 2026-12-28</span>
+            <div class="bento-metric" style="font-size:1.15rem;">&lt; 200 ms ASR · 28–34 tok/s · ~9 Go VRAM</div>
+            <h3>Anatomie de Mirza : budget latence &lt; 200 ms d&#x27;un Voice Agent 100 % local</h3>
+            <p>Découpage d&#x27;architecture d&#x27;un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.</p>
+            <span class="bento-link">Lire le dossier (5 min) →</span>
+        </a><a href="mistral-5-nano-95b-laptop-8gb.html" class="bento-card bento-accent-teal" style="text-decoration:none;">
+            <span class="bento-badge">FIELD NOTE · BENCHMARK LOCAL · 2026-12-27</span>
+            <div class="bento-metric" style="font-size:1.15rem;">31,7 tok/s · 7 % actifs · 8 Go VRAM</div>
+            <h3>Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)</h3>
+            <p>Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l&#x27;accélérateur MTP est contre-productif sur 8 Go.</p>
+            <span class="bento-link">Lire le dossier (6 min) →</span>
+        </a></div>
+        <footer class="seo-footer"><p>Florian Bobo — Tech Lead IA &amp; MLOps · <a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a></p></footer>
+    </main>
+</body>
+</html>

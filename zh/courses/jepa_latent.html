@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.5 JEPA模型和潜在空间 | IAOps (ZH)</title>
+    <meta name="description" content="这 法学硕士 图像或视频生成器是模型 生成的 ：他们试图预测每个精确的单词或像素。然而，我们的大脑并不是这样工作的。为了理解物理世界并预测行为的后果，出现了另一个架构系列：模型 杰帕 ( 联合嵌入预测架构 ，由 Yann LeCun 提出）。">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="canonical" href="https://www.iaops.fr/zh/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="fr" href="https://www.iaops.fr/cours/jepa_latent.html">
+    <link rel="alternate" hreflang="en" href="https://www.iaops.fr/en/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="es" href="https://www.iaops.fr/es/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="de" href="https://www.iaops.fr/de/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="zh" href="https://www.iaops.fr/zh/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="ja" href="https://www.iaops.fr/ja/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="it" href="https://www.iaops.fr/it/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="pt" href="https://www.iaops.fr/pt/courses/jepa_latent.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.iaops.fr/cours/jepa_latent.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5.5 JEPA模型和潜在空间">
+    <meta property="og:description" content="这 法学硕士 图像或视频生成器是模型 生成的 ：他们试图预测每个精确的单词或像素。然而，我们的大脑并不是这样工作的。为了理解物理世界并预测行为的后果，出现了另一个架构系列：模型 杰帕 ( 联合嵌入预测架构 ，由 Yann LeCun 提出）。">
+    <meta property="og:image" content="https://www.iaops.fr/api/og?title=5.5%20JEPA%E6%A8%A1%E5%9E%8B%E5%92%8C%E6%BD%9C%E5%9C%A8%E7%A9%BA%E9%97%B4&tag=ZH%20%C2%B7%20CH%2005&metric=iaops.fr">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5.5 JEPA模型和潜在空间", "description": "这 法学硕士 图像或视频生成器是模型 生成的 ：他们试图预测每个精确的单词或像素。然而，我们的大脑并不是这样工作的。为了理解物理世界并预测行为的后果，出现了另一个架构系列：模型 杰帕 ( 联合嵌入预测架构 ，由 Yann LeCun 提出）。", "inLanguage": "zh", "author": {"@type": "Person", "name": "Florian Bobo", "url": "https://www.iaops.fr"}, "mainEntityOfPage": "https://www.iaops.fr/zh/courses/jepa_latent.html"}</script>
+    <link rel="stylesheet" href="../../style/core.css?v=8.4">
+    <link rel="stylesheet" href="../../style/pedagogy-labs.css?v=8.3">
+    <link rel="stylesheet" href="../../style/theme.css?v=8.5">
+    <link rel="stylesheet" href="../../style/seo-page.css?v=8.4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="seo-page">
+    <header class="seo-topbar">
+        <a href="../../?lang=zh" class="seo-brand">IAOPS.FR // ZH</a>
+        <nav class="seo-topbar-links">
+            <a href="../../?lang=zh">首页</a>
+            <a href="index.html">课程 (26)</a>
+            <a href="../../notes/index.html">Field Notes</a>
+            <a href="../../?lang=zh#llm-calculator">Sizing &amp; TCO</a>
+            <a href="../../books/iaops-manuel-zh.pdf" target="_blank" rel="noopener noreferrer">PDF 手册</a>
+        </nav>
+    </header>
+    <main class="seo-container">
+        <nav class="seo-breadcrumb"><a href="../../?lang=zh">首页</a><span>/</span><a href="index.html">课程目录</a><span>/</span><span>5.5 JEPA模型和潜在空间</span></nav>
+        <article class="seo-article glass-panel">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:0.78rem;color:#94a3b8;">
+                <span>CH 05 · 第 5 章：先进系统、代理和新领域</span>
+                <span><a href="../../?lang=zh#educational/jepa_latent" style="color:#6fc3d4;">打开交互版本 →</a></span>
+            </div>
+            <h1>5.5 JEPA模型和潜在空间</h1>
+            <h2>JEPA 模型和潜在空间</h2><p>这 <a href="llm.html" class="edu-inline-link"llm')">法学硕士</a> 图像或视频生成器是模型 <strong>生成的</strong> ：他们试图预测每个精确的单词或像素。然而，我们的大脑并不是这样工作的。为了理解物理世界并预测行为的后果，出现了另一个架构系列：模型 <strong>杰帕</strong> (<em>联合嵌入预测架构</em>，由 Yann LeCun 提出）。</p><h3>第一：什么是潜在空间？</h3><p>这个词 <em>潜</em> 意思是“隐藏”。当神经网络观察到非常大量的原始数据（几百万像素的照片、音频流）时，其内部层将其汇总为一个更紧凑的数字向量：它是<strong>潜在空间</strong> （概括为 <a href="embedding.html" class="edu-inline-link"embedding')">嵌入</a> 所有形式的数据）。</p><figure class="edu-figure"><svg viewBox="0 0 520 158" role="img" aria-label="从原始数据空间到抽象潜在空间的过渡" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="8" y="20" width="218" height="124" rx="8" class="b-a"/><text x="117" y="42" class="ta" text-anchor="middle">像素/字空间</text><text x="117" y="66" class="ts" text-anchor="middle">• 每片会动的叶子</text><text x="117" y="84" class="ts" text-anchor="middle">• 水面上的精确倒影</text><text x="117" y="102" class="ts" text-anchor="middle">• 谷物和噪音传感器</text><text x="117" y="126" class="ta" text-anchor="middle">不可预测且昂贵</text><line x1="228" y1="84" x2="292" y2="84" class="l-g" marker-end="url(#ah-g)"/><text x="260" y="72" class="tg" text-anchor="middle">编码器</text><rect x="294" y="20" width="218" height="124" rx="8" class="b-g"/><text x="403" y="42" class="tg" text-anchor="middle">潜在（抽象）空间</text><text x="403" y="66" class="ts" text-anchor="middle">• 物体的位置和速度</text><text x="403" y="84" class="ts" text-anchor="middle">• 行人轨迹</text><text x="403" y="102" class="ts" text-anchor="middle">• 有用的身体关系</text><text x="403" y="126" class="tg" text-anchor="middle">紧凑且可预测</text></svg><figcaption>编码器消除了混乱的细节，仅保留潜在空间中的抽象结构。</figcaption></figure><h3>为什么预测所有像素是死胡同</h3><div class="edu-callout edu-c"><strong>风中树叶的例子</strong><span>想象一下您正在拍摄一个绿树成荫的十字路口。为了逐个像素地预测视频接下来的两秒，生成模型浪费了 95% 的计算能力来猜测被风吹过的每片叶子的确切位置——这几乎是随机的细节，对于了解汽车是否会闯红灯毫无用处。</span></div><h3>JEPA 的回应：在抽象空间中进行预测</h3><p>而不是预测未来的数据 <em>y</em> 在像素空间中，JEPA首先压缩当前 <em>x</em> 和未来 <em>y</em> 在潜在空间中，那么 <strong>学习从现在的抽象表示来预测未来的抽象表示</strong>.</p><figure class="edu-figure"><svg viewBox="0 0 520 226" role="img" aria-label="JEPA 架构：潜在空间预测" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00f3ff"/></marker><marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00ffaa"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffaa00"/></marker><marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bbbbbb"/></marker></defs><rect x="14" y="144" width="146" height="42" rx="6" class="b-c"/><text x="87" y="162" class="tc" text-anchor="middle">观察到的上下文 x</text><text x="87" y="178" class="ts" text-anchor="middle">视频开始</text><line x1="87" y1="142" x2="87" y2="118" class="l-c" marker-end="url(#ah-c)"/><rect x="14" y="80" width="146" height="36" rx="6" class="b-c"/><text x="87" y="103" class="tc" text-anchor="middle">上下文编码器</text><line x1="87" y1="78" x2="87" y2="56" class="l-g" marker-end="url(#ah-g)"/><rect x="14" y="18" width="146" height="36" rx="6" class="b-g"/><text x="87" y="41" class="tg" text-anchor="middle">潜在状态 s_x</text><line x1="162" y1="36" x2="188" y2="36" class="l-a" marker-end="url(#ah-a)"/><rect x="190" y="18" width="140" height="36" rx="6" class="b-a"/><text x="260" y="41" class="ta" text-anchor="middle">潜在预测因子</text><rect x="194" y="82" width="132" height="32" rx="6" class="b-w"/><text x="260" y="103" class="ts" text-anchor="middle">变量 z（随机）</text><line x1="260" y1="80" x2="260" y2="56" class="l-w" marker-end="url(#ah-w)"/><line x1="332" y1="36" x2="358" y2="36" class="l-a" marker-end="url(#ah-a)"/><rect x="360" y="18" width="146" height="36" rx="6" class="b-g"/><text x="433" y="41" class="tg" text-anchor="middle">目标状态 s_y</text><line x1="433" y1="78" x2="433" y2="56" class="l-p" marker-end="url(#ah-p)"/><rect x="360" y="80" width="146" height="36" rx="6" class="b-p"/><text x="433" y="103" class="tp" text-anchor="middle">目标编码器</text><line x1="433" y1="142" x2="433" y2="118" class="l-p" marker-end="url(#ah-p)"/><rect x="360" y="144" width="146" height="42" rx="6" class="b-p"/><text x="433" y="162" class="tp" text-anchor="middle">未来目标y</text><text x="433" y="178" class="ts" text-anchor="middle">视频继续</text><text x="260" y="208" class="ts" text-anchor="middle">潜在空间中的预测：不生成 y 像素</text></svg><figcaption>JEPA 架构：编码器提取本质，预测器仅在潜在状态之间运行。</figcaption></figure><p>由于有几个未来仍然是可能的（汽车可以左转或继续直行），一个小的潜在变量 <strong>z</strong> 代表了这种不确定性。</p><h3>生成模型与 JEPA</h3><table class="edu-table"><thead><tr><th></th><th>生成模型（法学硕士，扩散）</th><th>JEPA架构（I-JEPA、V-JEPA）</th></tr></thead><tbody><tr><td>预测什么</td><td>令牌或原始像素</td><td>潜在空间中的抽象表示</td></tr><tr><td>不可预测的细节</td><td>必须重建一切（纹理、噪音）</td><td>被编码器忽略</td></tr><tr><td>主要目标</td><td>生成文本、图像或视频</td><td>了解世界动态并制定计划</td></tr><tr><td>学习效率</td><td>数据和计算非常密集</td><td>更快地学习视觉和物理概念</td></tr></tbody></table><h3>技术挑战：避免崩溃（Collapse）</h3><p>如果我们简单地训练两个编码器来产生接近的向量，网络很快就会发现一个作弊：产生向量 <code>[0, 0, 0...]</code> 对于绝对所有图像！然后预测变得完美（0 = 0），但模型没有学到任何东西。 JEPA 架构通过强制潜在向量在数据集中保持变化并通过移动平均值缓慢缩放目标编码器来防止这种崩溃。</p><h3>迈向“世界模特”</h3><p>通过在潜在空间中预测机器人或代理执行给定动作时会发生什么，JEPA 旨在为 AI 提供 <strong>世界的内部模型</strong> 能够在行动前在心里模拟不同的轨迹——无需逐字逐句地阅读语言。</p>
+            <div class="edu-prev-next"><a class="seo-pn-link" href="mcp.html">← 上一课: 5.4 MCP 协议（​​及其限制）</a><a class="seo-pn-link" href="system_one_jev.html">下一课: 5.6 System One 模型（Jev 型）与 LLM →</a></div>
+        </article>
+        <footer class="seo-footer">
+            <p><a href="index.html">← 返回目录</a> · <a href="https://www.iaops.fr/cours/index.html" style="">FR</a> · <a href="https://www.iaops.fr/en/courses/index.html" style="">EN</a> · <a href="https://www.iaops.fr/es/courses/index.html" style="">ES</a> · <a href="https://www.iaops.fr/de/courses/index.html" style="">DE</a> · <a href="https://www.iaops.fr/zh/courses/index.html" style="color:#6fc3d4;font-weight:700;">ZH</a> · <a href="https://www.iaops.fr/ja/courses/index.html" style="">JA</a> · <a href="https://www.iaops.fr/it/courses/index.html" style="">IT</a> · <a href="https://www.iaops.fr/pt/courses/index.html" style="">PT</a></p>
+        </footer>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!window.katex) return;
+        document.querySelectorAll('.math-tex').forEach(function(el) {
+            try { katex.render(el.getAttribute('data-tex') || el.textContent, el, { displayMode: el.classList.contains('math-display'), throwOnError: false }); } catch (_) {}
+        });
+    });
+    </script>
+</body>
+</html>
