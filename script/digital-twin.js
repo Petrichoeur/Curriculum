@@ -9,11 +9,10 @@ const DigitalTwin = {
     history: [],
     isLoading: false,
     currentModel: 'nvidia/nemotron-3-ultra-550b-a55b:free',
-
-    // Stockage des intervalles pour pouvoir les nettoyer proprement
-    intervals: [],
-    _tickerData: [],
-    _tickerHooksBound: false,
+    availableModels: [],
+    _telemetrySession: [],
+    _globalSummaryFetched: false,
+    _graphReady: false,
 
     // Phrases d'ambiance pour le chargement
     loadingPhrases: [
@@ -54,11 +53,112 @@ const DigitalTwin = {
             // 4. Questions rapides cliquables
             this.renderStarters();
 
-            // 5. Formater le nom du modèle affiché par défaut
-            this.updateModelDisplay(this.currentModel);
+            // 5. Formater le nom du modèle affiché par défaut + charger le catalogue :free
+            this.initModelSelector();
+            this.restoreSessionTelemetry();
+            if (window.ReasoningGraph) window.ReasoningGraph.init();
 
             this.isInitialized = true;
         }
+    },
+
+    initModelSelector: function () {
+        const select = document.getElementById('chat-model-select');
+        if (!select || select._bound) return;
+        select._bound = true;
+        try {
+            const saved = localStorage.getItem('iaops_selected_free_model');
+            if (saved && saved.endsWith(':free')) this.currentModel = saved;
+        } catch (_) {}
+        select.addEventListener('change', () => {
+            const val = select.value;
+            if (val && val.endsWith(':free')) {
+                this.currentModel = val;
+                try { localStorage.setItem('iaops_selected_free_model', val); } catch (_) {}
+                this.updateModelDisplay(val);
+            }
+        });
+    },
+
+    populateModelSelector: function (models, defaultModel) {
+        const select = document.getElementById('chat-model-select');
+        if (!select || !Array.isArray(models) || models.length === 0) return;
+        this.availableModels = models;
+        select.innerHTML = models.map(m =>
+            `<option value="${this.escapeHtml(m.id)}">${this.escapeHtml(m.label || this.formatModelName(m.id))}</option>`
+        ).join('');
+        let saved = null;
+        try { saved = localStorage.getItem('iaops_selected_free_model'); } catch (_) {}
+        const chosen = models.some(m => m.id === saved) ? saved : (models.some(m => m.id === defaultModel) ? defaultModel : models[0].id);
+        this.currentModel = chosen;
+        select.value = chosen;
+        this.updateModelDisplay(chosen);
+    },
+
+    restoreSessionTelemetry: function () {
+        try {
+            const raw = sessionStorage.getItem('iaops_session_telemetry');
+            const arr = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(arr) && arr.length > 0) {
+                this._telemetrySession = arr;
+                this.updateTelemetryHUD(arr[arr.length - 1]);
+            }
+        } catch (_) {}
+    },
+
+    updateTelemetryHUD: function (tel) {
+        if (!tel) return;
+        const ttftEl = document.getElementById('tel-ttft');
+        const tpsEl = document.getElementById('tel-tps');
+        const tokEl = document.getElementById('tel-tokens');
+        const energyEl = document.getElementById('tel-energy');
+        const costEl = document.getElementById('tel-cost');
+        const archEl = document.getElementById('tel-arch-stats');
+        const sessionEl = document.getElementById('tel-session-stats');
+
+        if (ttftEl) {
+            ttftEl.textContent = `${tel.ttft_ms} ms`;
+            ttftEl.style.color = tel.ttft_ms < 1200 ? '#6ee7b7' : (tel.ttft_ms < 3000 ? '#fcd34d' : '#fca5a5');
+        }
+        if (tpsEl) tpsEl.textContent = `${tel.tokens_per_sec} tok/s`;
+        if (tokEl) tokEl.textContent = `${tel.prompt_tokens} / ${tel.completion_tokens}${tel.usage_exact ? '' : ' ~'}`;
+        if (energyEl) energyEl.textContent = `${tel.energy_mwh} mWh`;
+        if (costEl) costEl.textContent = `$${Number(tel.cost_usd || 0).toFixed(4)}`;
+        if (archEl) archEl.textContent = `${String(tel.arch || 'moe').toUpperCase()} · ${tel.active_params_b || '?'}B actifs`;
+
+        if (sessionEl && this._telemetrySession.length > 0) {
+            const n = this._telemetrySession.length;
+            const avgTtft = Math.round(this._telemetrySession.reduce((s, x) => s + (x.ttft_ms || 0), 0) / n);
+            const avgTps = (this._telemetrySession.reduce((s, x) => s + (x.tokens_per_sec || 0), 0) / n).toFixed(1);
+            sessionEl.textContent = `${n} req · ${avgTtft} ms · ${avgTps} tok/s`;
+        }
+    },
+
+    recordSessionTelemetry: function (tel) {
+        if (!tel) return;
+        this._telemetrySession.push(tel);
+        if (this._telemetrySession.length > 50) this._telemetrySession.shift();
+        try {
+            sessionStorage.setItem('iaops_session_telemetry', JSON.stringify(this._telemetrySession));
+        } catch (_) {}
+        this.updateTelemetryHUD(tel);
+    },
+
+    fetchGlobalTelemetrySummary: async function () {
+        if (this._globalSummaryFetched) return;
+        this._globalSummaryFetched = true;
+        const el = document.getElementById('tel-global-stats');
+        if (!el) return;
+        try {
+            const res = await fetch('/api/telemetry-summary');
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && data.available) {
+                el.textContent = `${data.p50_ttft_ms} / ${data.p95_ttft_ms} ms (${data.count} req)`;
+            } else {
+                el.textContent = 'Mode local (sessionStorage)';
+            }
+        } catch (_) {}
     },
 
     formatModelName: function (rawModel) {
@@ -102,10 +202,12 @@ const DigitalTwin = {
     },
 
     onActivate: function () {
+        if (window.ReasoningGraph) window.ReasoningGraph.init();
         if (!this._modelFetched) {
             this._modelFetched = true;
             this.fetchActiveModel();
         }
+        this.fetchGlobalTelemetrySummary();
     },
 
     fetchActiveModel: async function () {
@@ -113,7 +215,11 @@ const DigitalTwin = {
             const res = await fetch('/api/chat');
             if (res.ok) {
                 const info = await res.json();
-                if (info.model) this.updateModelDisplay(info.model);
+                if (Array.isArray(info.models) && info.models.length > 0) {
+                    this.populateModelSelector(info.models, info.model);
+                } else if (info.model) {
+                    this.updateModelDisplay(info.model);
+                }
             }
         } catch (e) {
             // Fallback silencieux sur le modèle par défaut
@@ -151,12 +257,7 @@ const DigitalTwin = {
         setTxt('title-placeholder', id.role);
         setTxt('tagline-placeholder', `"${id.tagline}"`);
 
-        // Liens Sociaux
-        const cvBtn = document.getElementById('cv-btn');
-        if (cvBtn) {
-            cvBtn.href = id.cv_link || "#";
-            cvBtn.style.display = id.cv_link ? 'inline-block' : 'none';
-        }
+        // Lien LinkedIn (CV retiré)
         const liBtn = document.getElementById('linkedin-btn');
         if (liBtn) {
             liBtn.href = id.linkedin.startsWith('http') ? id.linkedin : `https://${id.linkedin}`;
@@ -262,74 +363,6 @@ const DigitalTwin = {
             <div class="career-timeline">${timelineHtml}</div>
             ${badgesHtml ? `<div class="career-badges-block"><h3>Distinctions &amp; Formations</h3><div class="career-badges">${badgesHtml}</div></div>` : ''}
         `;
-    },
-
-    syncTickers: function () {
-        this.intervals.forEach(clearInterval);
-        this.intervals = [];
-
-        const isMobile = window.innerWidth <= 900;
-        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-        this._tickerData.forEach(({ id, items, speed }) => {
-            const el = document.getElementById(id);
-            if (!el || !items || items.length === 0) return;
-            const first = items[0].split('(')[0].trim();
-            if (!el.textContent || el.textContent === 'Chargement...') {
-                el.textContent = first;
-            }
-            if (document.hidden || isMobile || reduced) {
-                el.classList.remove('glitching');
-                el.textContent = first;
-                return;
-            }
-            this.startTicker(id, items, speed);
-        });
-    },
-
-    /* ==========================================
-       LOGIQUE D'ANIMATION (TICKER & GLITCH)
-       ========================================== */
-    startTicker: function (elementId, items, speed) {
-        const el = document.getElementById(elementId);
-        if (!el || !items || items.length === 0) return;
-
-        let index = 0;
-
-        // Fonction de mise à jour
-        const update = () => {
-            // 1. Glitch Effect Start (Affiche du charabia)
-            el.classList.add('glitching');
-            el.textContent = this.randomChars(8); // Moins de charabia pour être plus vif
-
-            // 2. Reveal Real Text (Plus rapide : 200ms au lieu de 300ms)
-            setTimeout(() => {
-                // On nettoie le texte
-                const cleanText = items[index].split('(')[0].trim();
-                el.textContent = cleanText;
-                el.classList.remove('glitching');
-
-                // Préparer le prochain item
-                index = (index + 1) % items.length;
-            }, 200);
-        };
-
-        // Premier appel immédiat
-        update();
-
-        // Lancer la boucle
-        const intervalId = setInterval(update, speed);
-        this.intervals.push(intervalId);
-    },
-
-    // Génère des caractères aléatoires pour l'effet de décryptage
-    randomChars: function (length) {
-        const chars = "010101_[]#%&AFXZ";
-        let result = "";
-        for (let i = 0; i < length; i++) {
-            result += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return result;
     },
 
     /* ==========================================
@@ -557,6 +590,7 @@ const DigitalTwin = {
                     frequencyPenalty: 0.35,
                     presencePenalty: 0.25,
                     stream: true,
+                    model: this.currentModel,
                     language: window.I18n ? window.I18n.lang : 'fr'
                 })
             });
@@ -616,6 +650,19 @@ const DigitalTwin = {
 
                     try {
                         const parsed = JSON.parse(payload);
+                        if (parsed.type === 'graph' && parsed.graph && window.ReasoningGraph) {
+                            window.ReasoningGraph.updateSubgraph(parsed.graph, parsed.retrieval_ms);
+                            continue;
+                        }
+                        if (parsed.type === 'telemetry' && parsed.telemetry) {
+                            this.recordSessionTelemetry(parsed.telemetry);
+                            continue;
+                        }
+                        if (parsed.type === 'error') {
+                            cleanupLoader();
+                            this.addMessage('system', `<strong>ERREUR SYSTEME :</strong> ${this.escapeHtml(parsed.error || 'Erreur')}`, true);
+                            continue;
+                        }
                         if (parsed.model && parsed.model !== this.currentModel) {
                             this.updateModelDisplay(parsed.model);
                         }

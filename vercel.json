@@ -5,7 +5,16 @@
   "functions": {
     "api/chat.js": {
       "maxDuration": 60,
-      "memory": 1024
+      "memory": 1024,
+      "includeFiles": "data/knowledge-graph.json"
+    },
+    "api/telemetry-summary.js": {
+      "maxDuration": 15,
+      "memory": 256
+    },
+    "api/og.js": {
+      "maxDuration": 10,
+      "memory": 256
     }
   },
   "redirects": [

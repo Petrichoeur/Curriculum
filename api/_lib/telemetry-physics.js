@@ -1,0 +1,155 @@
+/**
+ * Catalogue strict des modèles OpenRouter gratuits (:free) autorisés
+ * et estimateur physique transparent de télémétrie IAOps (coût & mWh).
+ *
+ * Aucun modèle payant n'est autorisé.
+ */
+
+export const FREE_MODELS = [
+  {
+    id: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    label: 'Nemotron-3 Ultra 550B (MoE · défaut)',
+    arch: 'moe',
+    totalParamsB: 550,
+    activeParamsB: 55,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'meta-llama/llama-3.3-70b-instruct:free',
+    label: 'Llama 3.3 70B Instruct (Dense)',
+    arch: 'dense',
+    totalParamsB: 70,
+    activeParamsB: 70,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'qwen/qwen3-235b-a22b:free',
+    label: 'Qwen3 235B (MoE)',
+    arch: 'moe',
+    totalParamsB: 235,
+    activeParamsB: 22,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'deepseek/deepseek-r1-0528:free',
+    label: 'DeepSeek R1 0528 (MoE)',
+    arch: 'moe',
+    totalParamsB: 671,
+    activeParamsB: 37,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'mistralai/mistral-small-3.1-24b-instruct:free',
+    label: 'Mistral Small 3.1 24B (Dense)',
+    arch: 'dense',
+    totalParamsB: 24,
+    activeParamsB: 24,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+  {
+    id: 'google/gemma-3-27b-it:free',
+    label: 'Gemma 3 27B IT (Dense)',
+    arch: 'dense',
+    totalParamsB: 27,
+    activeParamsB: 27,
+    inputUsdPer1M: 0,
+    outputUsdPer1M: 0,
+  },
+];
+
+export const DEFAULT_FREE_MODEL = FREE_MODELS[0].id;
+const MODEL_MAP = new Map(FREE_MODELS.map(m => [m.id, m]));
+
+export function isAllowedFreeModel(modelId) {
+  return typeof modelId === 'string' && MODEL_MAP.has(modelId.trim());
+}
+
+export function getModelSpec(modelId) {
+  if (MODEL_MAP.has(modelId)) return MODEL_MAP.get(modelId);
+  const isFree = typeof modelId === 'string' && modelId.endsWith(':free');
+  return {
+    id: modelId || DEFAULT_FREE_MODEL,
+    label: modelId || DEFAULT_FREE_MODEL,
+    arch: 'moe',
+    totalParamsB: 100,
+    activeParamsB: 35,
+    inputUsdPer1M: isFree ? 0 : 0,
+    outputUsdPer1M: isFree ? 0 : 0,
+  };
+}
+
+export function getFallbackModel(failedModelId) {
+  for (const m of FREE_MODELS) {
+    if (m.id !== failedModelId) return m.id;
+  }
+  return DEFAULT_FREE_MODEL;
+}
+
+/**
+ * Estime l'ordre de grandeur énergétique en mWh :
+ * - Approximation FLOPs par token : ~2 * activeParams (en milliards -> 2 * P_act GFLOP/tok).
+ * - Efficacité effective GPU datacenter (H100/B200 en inférence batchée + PUE 1.2) :
+ *   ~3.5e-6 Wh par GFLOP? Non, ordre de grandeur réaliste mesuré sur H100 (700W, ~400 TFLOP/s effectifs) :
+ *   700 W / 4e5 GFLOP/s ≈ 1.75e-3 J/GFLOP ≈ 4.86e-4 mWh/GFLOP.
+ * - Avec PUE datacenter = 1.25 :
+ *   energy_mwh ≈ (total_tokens * 2 * activeParamsB) * 4.86e-4 * 1.25
+ * - Pour un 70B Dense sur 500 tokens : ~500 * 140 * 6.1e-4 ≈ 42.5 mWh (ordre de grandeur ~0.04 Wh).
+ * - Pour un MoE 550B (55B actifs) : calcul proportionnel aux paramètres ACTIFS (55B), pas 550B !
+ */
+export function computeTelemetry({
+  modelId,
+  ttftMs = 0,
+  totalMs = 0,
+  promptTokens = 0,
+  completionTokens = 0,
+  usageExact = false,
+}) {
+  const spec = getModelSpec(modelId);
+  const safeTotalMs = Math.max(1, Math.round(totalMs));
+  const safeTtftMs = Math.max(0, Math.min(safeTotalMs, Math.round(ttftMs)));
+  const decodeMs = Math.max(1, safeTotalMs - safeTtftMs);
+  const safePrompt = Math.max(0, Math.round(promptTokens));
+  const safeCompletion = Math.max(0, Math.round(completionTokens));
+
+  const tokensPerSec = safeCompletion > 0
+    ? Number(((safeCompletion / decodeMs) * 1000).toFixed(1))
+    : 0;
+
+  const costUsd = Number(
+    ((safePrompt / 1_000_000) * spec.inputUsdPer1M + (safeCompletion / 1_000_000) * spec.outputUsdPer1M).toFixed(6)
+  );
+
+  // Formule énergétique explicite en mWh (PUE = 1.25, ~0.000608 mWh / GFLOP effectif)
+  const pue = 1.25;
+  const mwhPerGflop = 0.000486 * pue;
+  const prefillFlopsG = safePrompt * 2 * spec.activeParamsB;
+  const decodeFlopsG = safeCompletion * 2 * spec.activeParamsB;
+  const energyMwh = Number(((prefillFlopsG + decodeFlopsG) * mwhPerGflop).toFixed(2));
+
+  return {
+    model: spec.id,
+    arch: spec.arch,
+    active_params_b: spec.activeParamsB,
+    total_params_b: spec.totalParamsB,
+    ttft_ms: safeTtftMs,
+    decode_ms: decodeMs,
+    total_ms: safeTotalMs,
+    prompt_tokens: safePrompt,
+    completion_tokens: safeCompletion,
+    tokens_per_sec: tokensPerSec,
+    usage_exact: Boolean(usageExact),
+    cost_usd: costUsd,
+    energy_mwh: energyMwh,
+    formula_note: `E ≈ 2 × P_act (${spec.activeParamsB}B ${spec.arch.toUpperCase()}) × (tok_in + tok_out) × 0.000486 × PUE(1.25) mWh`,
+  };
+}
+
+export function estimateTokensFromText(text) {
+  const len = String(text || '').length;
+  return len > 0 ? Math.max(1, Math.ceil(len / 4)) : 0;
+}

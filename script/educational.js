@@ -499,6 +499,7 @@ const Educational = {
             <div class="edu-course-meta-bar">
                 <span class="edu-meta-pill">${course.chapterNum || 'CH'}</span>
                 <span class="edu-meta-pill">~${readMins} min</span>
+                <button type="button" class="edu-meta-share-btn" onclick="Educational.shareCourse('${course.id}')" title="Copier le lien de ce cours">Partager ↗</button>
                 <a href="${pdfHref}" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="edu-meta-pdf-btn">Manuel PDF (82 p.)</a>
             </div>
         ` + course.content;
@@ -541,11 +542,27 @@ const Educational = {
         // Ponts contextuels vers les labos / benchmarks réels
         htmlContent += this.getPracticeBridge(course.id);
 
+        // Navigation Précédent / Suivant
+        const prevCourse = index > 0 ? this.courses[index - 1] : null;
+        const nextCourse = index < this.courses.length - 1 ? this.courses[index + 1] : null;
+        htmlContent += `
+            <nav class="edu-prev-next" aria-label="Navigation entre cours">
+                ${prevCourse ? `<button type="button" class="edu-pn-btn" onclick="Educational.loadCourse(${index - 1})">← ${prevCourse.title}</button>` : '<span></span>'}
+                ${nextCourse ? `<button type="button" class="edu-pn-btn next" onclick="Educational.loadCourse(${index + 1})">${nextCourse.title} →</button>` : '<span></span>'}
+            </nav>
+        `;
+
         // Permalien SEO vers la fiche de lecture statique dédiée
         if (course.id) {
             htmlContent += `
                 <p><a class="edu-permalink" href="cours/${encodeURIComponent(course.id)}.html">Fiche de lecture &amp; lien permanent →</a></p>
             `;
+            // Synchroniser l'URL hash sans recharger la page
+            try {
+                if (window.location.hash.startsWith('#educational')) {
+                    window.history.replaceState(null, '', `#educational/${encodeURIComponent(course.id)}`);
+                }
+            } catch (_) {}
         }
 
         // Enregistrer la progression de lecture
@@ -564,11 +581,60 @@ const Educational = {
             // Rendu des formules mathématiques KaTeX
             this.renderMath(display);
 
+            // Bouton "Copier" sur chaque bloc <pre><code>
+            this.attachCopyButtons(display);
+
             // Montage des simulations interactives Canvas
             if (window.PedagogyInteractive) {
                 window.PedagogyInteractive.initForCourse(course.id);
             }
         }, 150);
+    },
+
+    shareCourse: function(courseId) {
+        const url = `${window.location.origin}${window.location.pathname}#educational/${encodeURIComponent(courseId)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => this.showToast('Lien copié !')).catch(() => {});
+        } else {
+            this.showToast(url);
+        }
+    },
+
+    showToast: function(message) {
+        let el = document.getElementById('iaops-toast');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'iaops-toast';
+            el.className = 'iaops-toast';
+            document.body.appendChild(el);
+        }
+        el.textContent = message;
+        el.classList.add('visible');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.remove('visible'), 2200);
+    },
+
+    attachCopyButtons: function(container) {
+        if (!container) return;
+        container.querySelectorAll('pre').forEach(pre => {
+            if (pre.querySelector('.code-copy-btn')) return;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'code-copy-btn';
+            btn.textContent = 'Copier';
+            btn.addEventListener('click', () => {
+                const code = pre.querySelector('code');
+                const txt = (code ? code.textContent : pre.textContent) || '';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(() => {
+                        btn.textContent = 'Copié !';
+                        setTimeout(() => { btn.textContent = 'Copier'; }, 1600);
+                    }).catch(() => {});
+                }
+            });
+            pre.style.position = 'relative';
+            pre.appendChild(btn);
+        });
     },
 
     /**

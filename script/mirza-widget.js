@@ -263,7 +263,15 @@
                     messages: conversationHistory,
                     maxTokens: CONFIG.maxTokens,
                     temperature: CONFIG.temperature,
-                    language: window.I18n ? window.I18n.lang : 'fr'
+                    language: window.I18n ? window.I18n.lang : 'fr',
+                    context: (function () {
+                        const h = window.location.hash || '#home';
+                        if (h.startsWith('#educational') && window.Educational && window.Educational.courses) {
+                            const c = window.Educational.courses[window.Educational.currentCourseIndex];
+                            if (c) return `Cours actif : ${c.title} (${c.id})`;
+                        }
+                        return `Section active : ${h.replace('#', '') || 'home'}`;
+                    })()
                 })
             });
 

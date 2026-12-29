@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IAOps Knowledge Graph Schema",
+  "description": "Strict static GraphRAG schema for AI, MLOps, and CPU/GPU systems architecture on iaops.fr.",
+  "version": "1.0.0",
+  "nodeTypes": [
+    "Module",
+    "Simulator",
+    "Concept",
+    "Hardware",
+    "Bottleneck",
+    "Metric",
+    "Optimization"
+  ],
+  "edgeTypes": [
+    "explains",
+    "demonstrates",
+    "limited_by",
+    "mitigates",
+    "measured_by",
+    "depends_on",
+    "contrasts_with"
+  ],
+  "nodeRequiredFields": [
+    "id",
+    "label",
+    "type",
+    "summary",
+    "aliases",
+    "navTarget"
+  ],
+  "nodeOptionalFields": [
+    "label_en",
+    "summary_en"
+  ],
+  "constraints": {
+    "idPattern": "^[a-z][a-z0-9_]*$",
+    "summaryMaxLength": 180,
+    "minAliases": 1,
+    "conceptMustConnectTo": [
+      "Module",
+      "Simulator"
+    ],
+    "noOrphanNodes": true,
+    "validTabs": [
+      "home",
+      "digital-twin",
+      "projects",
+      "educational",
+      "mlp-studio",
+      "hardware-lab",
+      "moe-on-premise"
+    ]
+  }
+}

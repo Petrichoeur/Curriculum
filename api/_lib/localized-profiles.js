@@ -8,7 +8,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "Ingénieur passionné. Allergique au bullshit linkedin, obsédé par le Clean Code et la rentabilité des algos.",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -165,7 +164,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "Passionate engineer. Allergic to LinkedIn bullshit, obsessed with Clean Code and the profitability of algorithms.",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -322,7 +320,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "Ingeniero apasionado. Alérgico a las chorradas de LinkedIn, obsesionado con el Clean Code y la rentabilidad de los algoritmos.",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -479,7 +476,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "Leidenschaftlicher Ingenieur. Allergisch gegen LinkedIn-Bullshit, besessen von Clean Code und der Rentabilität von Algorithmen.",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -636,7 +632,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "充满激情的工程师。对 LinkedIn 的废话过敏，痴迷于干净代码和算法的盈利能力。",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -793,7 +788,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "情熱的なエンジニア。 LinkedIn のたわごとにアレルギーがあり、クリーン コードとアルゴリズムの収益性に執着しています。",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -950,7 +944,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "Ingegnere appassionato. Allergico alle stronzate di LinkedIn, ossessionato dal Clean Code e dalla redditività degli algoritmi.",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {
@@ -1107,7 +1100,6 @@ export const PROFILE_BY_LANG = {
       "tagline": "Engenheiro apaixonado. Alérgico às besteiras do LinkedIn, obcecado por Código Limpo e pela lucratividade dos algoritmos.",
       "linkedin": "linkedin.com/in/fb66",
       "website": "iaops.fr",
-      "cv_link": "data/cv.pdf",
       "birth_year": 1992
     },
     "inner_circle": {

@@ -131,7 +131,6 @@ def topbar_html(prefix: str) -> str:
         <a href="{prefix}moe-on-premise.html">MoE On Premise</a>
         <a href="{prefix}#mlp-studio">MLP Studio</a>
         <a href="{prefix}#hardware-lab">CPU vs GPU</a>
-        <a href="{prefix}data/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
     </nav>
 </header>"""
 
@@ -459,7 +458,6 @@ def build_sitemap(catalog_url: str, moe_url: str, course_urls: list[str]) -> Non
     for url, freq, prio in [
         (moe_url, "monthly", "0.9"),
         (catalog_url, "weekly", "0.9"),
-        (f"{BASE_URL}/data/cv.pdf", "monthly", "0.7"),
         *[(f"{BASE_URL}/books/iaops-manuel-{code}.pdf", "monthly", "0.6") for code in ["fr", "en", "es", "de", "zh", "ja", "it", "pt"]],
     ]:
         lines.extend([
