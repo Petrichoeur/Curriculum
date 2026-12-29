@@ -1,29 +1,30 @@
 /* =========================================================================
-   MODULE: REASONING GRAPH (GraphRAG interactif en Vanilla JS + SVG natif)
-   - Sous-graphe activé animé par layout force-directed (~1.5 s puis stop rAF)
-   - Forme/couleur distincte par type de nœud
-   - Tooltip au survol / tap + navigation directe sur Module / Simulator
-   - Modale explorateur "Voir tout le graphe" avec filtre mot-clé / type
+   MODULE: REASONING GRAPH (GraphRAG interactif — style Engineering Lab)
+   - Nœuds en cartes-pilules arrondies avec icône typée et lien ↗
+   - Layout radial anti-croisement + résolution collisions AABB + viewBox auto-fit
+   - Arêtes courbes Bézier, labels affichés uniquement au focus
+   - Carte inspecteur ancrée sous le graphe (zéro masquage sur mobile)
+   - Stoppe requestAnimationFrame après convergence (~1.2 s)
    ========================================================================= */
 
 (function () {
     'use strict';
 
     const TYPE_META = {
-        Module:       { color: '#6fc3d4', bg: 'rgba(111,195,212,0.16)', shape: 'rect',    label: 'Module' },
-        Simulator:    { color: '#34d399', bg: 'rgba(52,211,153,0.16)',  shape: 'rect',    label: 'Simulateur' },
-        Concept:      { color: '#8b7cf6', bg: 'rgba(139,124,246,0.18)', shape: 'circle',  label: 'Concept' },
-        Hardware:     { color: '#fbbf24', bg: 'rgba(251,191,36,0.16)',  shape: 'diamond', label: 'Hardware' },
-        Bottleneck:   { color: '#f87171', bg: 'rgba(248,113,113,0.16)', shape: 'diamond', label: 'Goulot' },
-        Metric:       { color: '#38bdf8', bg: 'rgba(56,189,248,0.16)',  shape: 'circle',  label: 'Métrique' },
-        Optimization: { color: '#c084fc', bg: 'rgba(192,132,252,0.16)', shape: 'circle',  label: 'Optim.' },
+        Module:       { color: '#6fc3d4', bg: 'rgba(111,195,212,0.12)', stroke: 'rgba(111,195,212,0.58)', shape: 'rect',    label: 'Module',      openLabel: 'Ouvrir le module →',      openLabelEn: 'Open module →' },
+        Simulator:    { color: '#34d399', bg: 'rgba(52,211,153,0.12)',  stroke: 'rgba(52,211,153,0.58)',  shape: 'rect',    label: 'Simulateur',  openLabel: 'Ouvrir le simulateur →',  openLabelEn: 'Open simulator →' },
+        Concept:      { color: '#a78bfa', bg: 'rgba(139,124,246,0.14)', stroke: 'rgba(167,139,250,0.65)', shape: 'circle',  label: 'Concept',     openLabel: 'Explorer →',              openLabelEn: 'Explore →' },
+        Hardware:     { color: '#fbbf24', bg: 'rgba(251,191,36,0.12)',  stroke: 'rgba(251,191,36,0.58)',  shape: 'diamond', label: 'Hardware',    openLabel: 'Voir le labo →',          openLabelEn: 'Open lab →' },
+        Bottleneck:   { color: '#f87171', bg: 'rgba(248,113,113,0.12)', stroke: 'rgba(248,113,113,0.62)', shape: 'diamond', label: 'Goulot',      openLabel: 'Voir le détail →',        openLabelEn: 'See details →' },
+        Metric:       { color: '#38bdf8', bg: 'rgba(56,189,248,0.12)',  stroke: 'rgba(56,189,248,0.58)',  shape: 'circle',  label: 'Métrique',    openLabel: 'Voir la métrique →',      openLabelEn: 'See metric →' },
+        Optimization: { color: '#e879f9', bg: 'rgba(232,121,249,0.12)', stroke: 'rgba(232,121,249,0.58)', shape: 'circle',  label: 'Optim.',      openLabel: 'Voir la technique →',     openLabelEn: 'See technique →' },
     };
 
     const ReasoningGraph = {
         _fullGraph: null,
         _rafId: null,
         _lastSubgraph: null,
-        _activeTooltipEl: null,
+        _selectedNodeId: null,
 
         isEnglish: function () {
             return Boolean(window.I18n && window.I18n.lang === 'en');
@@ -33,6 +34,11 @@
             if (!n) return '';
             if (this.isEnglish() && (n.label_en || n.label)) return n.label_en || n.label;
             return n.label_fr || n.label || n.id;
+        },
+
+        shortLabel: function (n, maxLen = 19) {
+            const full = this.nodeLabel(n).replace(/^\d+\.\d+\s+/, '');
+            return full.length > maxLen ? full.slice(0, maxLen - 1).trimEnd() + '…' : full;
         },
 
         nodeSummary: function (n) {
@@ -83,14 +89,14 @@
         },
 
         renderEmptyState: function () {
-            const canvas = document.getElementById('rg-svg-host');
+            const host = document.getElementById('rg-svg-host');
             const count = document.getElementById('rg-meta-count');
             if (count) count.textContent = this.isEnglish() ? 'Idle' : 'En veille';
-            if (!canvas) return;
+            if (!host) return;
             const txt = this.isEnglish()
                 ? 'Ask a question to visualize the activated GraphRAG subgraph in real time.'
                 : 'Posez une question pour visualiser le sous-graphe GraphRAG activé en temps réel.';
-            canvas.innerHTML = `<div class="rg-empty">${this.esc(txt)}</div>`;
+            host.innerHTML = `<div class="rg-empty">${this.esc(txt)}</div>`;
         },
 
         updateSubgraph: function (graph, retrievalMs) {
@@ -108,139 +114,256 @@
                 return;
             }
 
-            const msTxt = Number.isFinite(retrievalMs) ? ` · ${retrievalMs} ms` : '';
+            const msTxt = Number.isFinite(retrievalMs) ? ` · ${retrievalMs}ms` : '';
             if (countEl) {
                 countEl.textContent = `${nodes.length} ${this.isEnglish() ? 'nodes' : 'nœuds'} · ${edges.length} rel.${msTxt}`;
             }
 
-            this.renderForceSvg(host, nodes, edges);
+            this.renderPillGraph(host, nodes, edges);
         },
 
-        renderForceSvg: function (host, rawNodes, rawEdges) {
+        renderPillGraph: function (host, rawNodes, rawEdges) {
             if (this._rafId) {
                 cancelAnimationFrame(this._rafId);
                 this._rafId = null;
             }
 
-            const W = 440;
-            const H = 340;
-            const cx = W / 2;
-            const cy = H / 2;
+            const SVG_NS = 'http://www.w3.org/2000/svg';
+            const el = (tag, attrs = {}) => {
+                const node = document.createElementNS(SVG_NS, tag);
+                for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+                return node;
+            };
 
-            // Cloner les positions initiales en cercle
-            const nodes = rawNodes.map((n, idx) => {
-                const angle = (idx / Math.max(1, rawNodes.length)) * Math.PI * 2;
-                const r = n.isSeed ? 42 : 124;
-                return {
-                    ...n,
-                    x: cx + Math.cos(angle) * r,
-                    y: cy + Math.sin(angle) * r,
-                    vx: 0,
-                    vy: 0,
-                };
+            // 1. Calculer les dimensions exactes de chaque pilule
+            const prepared = rawNodes.map(n => {
+                const disp = this.shortLabel(n, n.isSeed ? 21 : 17);
+                const hasNav = Boolean(n.navTarget && n.navTarget.tab);
+                const w = Math.max(96, Math.min(212, Math.round(disp.length * 6.9 + 38 + (hasNav ? 14 : 0))));
+                const h = n.isSeed ? 32 : 28;
+                return { ...n, disp, hasNav, w, h, x: 0, y: 0, vx: 0, vy: 0 };
             });
-            const byId = new Map(nodes.map(n => [n.id, n]));
+
+            const byId = new Map(prepared.map(n => [n.id, n]));
             const edges = rawEdges.filter(e => byId.has(e.source) && byId.has(e.target));
 
-            host.innerHTML = `
-                <svg class="rg-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reasoning Graph">
-                    <defs>
-                        <marker id="rg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(148,163,184,0.65)"/>
-                        </marker>
-                    </defs>
-                    <g class="rg-edges"></g>
-                    <g class="rg-nodes"></g>
-                </svg>
-                <div class="rg-tooltip" id="rg-tooltip" role="status"></div>
-            `;
+            // Adjacence pour ordonner l'anneau externe et réduire les croisements
+            const adj = new Map(prepared.map(n => [n.id, new Set()]));
+            for (const e of edges) {
+                adj.get(e.source).add(e.target);
+                adj.get(e.target).add(e.source);
+            }
 
-            const edgesLayer = host.querySelector('.rg-edges');
-            const nodesLayer = host.querySelector('.rg-nodes');
-            const tooltip = host.querySelector('#rg-tooltip');
+            // 2. Placement initial radial (graines au centre, voisins groupés autour)
+            const seeds = prepared.filter(n => n.isSeed);
+            const others = prepared.filter(n => !n.isSeed);
+            if (seeds.length === 0 && prepared.length > 0) {
+                seeds.push(prepared[0]);
+                others.splice(0, 1);
+            }
 
-            // Création DOM SVG une seule fois
-            const edgeEls = edges.map(e => {
-                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('class', 'rg-edge-line');
-                line.setAttribute('marker-end', 'url(#rg-arrow)');
-                const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                lbl.setAttribute('class', 'rg-edge-label');
-                lbl.textContent = e.type;
-                g.appendChild(line);
-                g.appendChild(lbl);
-                edgesLayer.appendChild(g);
-                return { e, line, lbl };
+            if (seeds.length === 1) {
+                seeds[0].x = 0;
+                seeds[0].y = 0;
+            } else {
+                const seedR = Math.max(58, seeds.length * 22);
+                seeds.forEach((s, i) => {
+                    const a = (i / seeds.length) * Math.PI * 2 - Math.PI / 2;
+                    s.x = Math.cos(a) * seedR;
+                    s.y = Math.sin(a) * seedR;
+                });
+            }
+
+            // Trier les non-graines selon l'index de leur graine parente
+            others.sort((a, b) => {
+                const sa = seeds.findIndex(s => adj.get(s.id).has(a.id));
+                const sb = seeds.findIndex(s => adj.get(s.id).has(b.id));
+                return (sa < 0 ? 99 : sa) - (sb < 0 ? 99 : sb);
             });
 
-            const nodeEls = nodes.map(n => {
-                const meta = TYPE_META[n.type] || TYPE_META.Concept;
-                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                g.setAttribute('class', `rg-node ${n.navTarget ? 'clickable' : ''} ${n.isSeed ? 'seed' : ''}`);
-                g.setAttribute('tabindex', '0');
-                g.setAttribute('role', n.navTarget ? 'button' : 'img');
-                g.setAttribute('aria-label', `${this.nodeLabel(n)} (${meta.label})`);
+            const outerRx = Math.max(175, others.length * 19);
+            const outerRy = Math.max(122, others.length * 13);
+            others.forEach((n, i) => {
+                const a = (i / Math.max(1, others.length)) * Math.PI * 2 - Math.PI / 2;
+                n.x = Math.cos(a) * outerRx;
+                n.y = Math.sin(a) * outerRy;
+            });
 
-                let shapeEl;
-                if (meta.shape === 'rect') {
-                    shapeEl = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-                    shapeEl.setAttribute('x', -14);
-                    shapeEl.setAttribute('y', -10);
-                    shapeEl.setAttribute('width', 28);
-                    shapeEl.setAttribute('height', 20);
-                    shapeEl.setAttribute('rx', 4);
-                } else if (meta.shape === 'diamond') {
-                    shapeEl = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-                    shapeEl.setAttribute('points', '0,-13 13,0 0,13 -13,0');
-                } else {
-                    shapeEl = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    shapeEl.setAttribute('r', n.isSeed ? 12 : 10);
+            // 3. Structure DOM : zone SVG + carte inspecteur ancrée sous le graphe
+            host.innerHTML = `
+                <div class="rg-canvas-wrap">
+                    <svg class="rg-svg" xmlns="${SVG_NS}" role="img" aria-label="Reasoning Graph"></svg>
+                </div>
+                <div class="rg-inspector" id="rg-inspector" role="region" aria-live="polite"></div>
+            `;
+            const svg = host.querySelector('.rg-svg');
+            const inspector = host.querySelector('#rg-inspector');
+
+            const defs = el('defs');
+            const dotPattern = el('pattern', { id: 'rg-dotgrid', width: 20, height: 20, patternUnits: 'userSpaceOnUse' });
+            dotPattern.appendChild(el('circle', { cx: 1, cy: 1, r: 0.9, fill: 'rgba(148,163,184,0.16)' }));
+            defs.appendChild(dotPattern);
+
+            const glow = el('filter', { id: 'rg-glow', x: '-35%', y: '-35%', width: '170%', height: '170%' });
+            glow.appendChild(el('feGaussianBlur', { stdDeviation: '3.2', result: 'blur' }));
+            const merge = el('feMerge');
+            merge.appendChild(el('feMergeNode', { in: 'blur' }));
+            merge.appendChild(el('feMergeNode', { in: 'SourceGraphic' }));
+            glow.appendChild(merge);
+            defs.appendChild(glow);
+
+            const arrow = el('marker', { id: 'rg-arrow', viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' });
+            arrow.appendChild(el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: 'rgba(148,163,184,0.55)' }));
+            defs.appendChild(arrow);
+
+            const arrowActive = el('marker', { id: 'rg-arrow-active', viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 5.5, markerHeight: 5.5, orient: 'auto' });
+            arrowActive.appendChild(el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: '#6fc3d4' }));
+            defs.appendChild(arrowActive);
+
+            svg.appendChild(defs);
+
+            const bgRect = el('rect', { fill: 'url(#rg-dotgrid)' });
+            svg.appendChild(bgRect);
+
+            const edgesLayer = el('g', { class: 'rg-edges' });
+            const nodesLayer = el('g', { class: 'rg-nodes' });
+            svg.appendChild(edgesLayer);
+            svg.appendChild(nodesLayer);
+
+            // Créer arêtes courbes Bézier (les labels détaillés sont dans l'inspecteur, zéro chevauchement)
+            const edgeEls = edges.map(e => {
+                const path = el('path', { class: 'rg-edge-path', fill: 'none', 'marker-end': 'url(#rg-arrow)' });
+                edgesLayer.appendChild(path);
+                return { e, path };
+            });
+
+            // Rendu de la carte inspecteur ancrée
+            const renderInspector = (node) => {
+                if (!inspector || !node) return;
+                const meta = TYPE_META[node.type] || TYPE_META.Concept;
+                const rels = edges
+                    .filter(e => e.source === node.id || e.target === node.id)
+                    .slice(0, 4)
+                    .map(e => {
+                        const isOut = e.source === node.id;
+                        const other = byId.get(isOut ? e.target : e.source);
+                        if (!other) return '';
+                        return `<span class="rg-rel-tag">${isOut ? '→' : '←'} <em>${this.esc(e.type)}</em> ${this.esc(this.shortLabel(other, 16))}</span>`;
+                    })
+                    .filter(Boolean)
+                    .join('');
+
+                const navBtn = node.hasNav
+                    ? `<button type="button" class="rg-insp-btn" data-open-id="${this.esc(node.id)}">${this.esc(this.isEnglish() ? meta.openLabelEn : meta.openLabel)}</button>`
+                    : '';
+
+                inspector.innerHTML = `
+                    <div class="rg-insp-top">
+                        <span class="rg-insp-badge" style="color:${meta.color}; border-color:${meta.stroke}; background:${meta.bg}">${this.esc(meta.label)}</span>
+                        ${navBtn}
+                    </div>
+                    <strong class="rg-insp-title">${this.esc(this.nodeLabel(node))}</strong>
+                    <p class="rg-insp-desc">${this.esc(this.nodeSummary(node))}</p>
+                    ${rels ? `<div class="rg-insp-rels">${rels}</div>` : ''}
+                `;
+                const btn = inspector.querySelector('.rg-insp-btn');
+                if (btn) {
+                    btn.addEventListener('click', () => this.navigateToNode(node));
                 }
-                shapeEl.setAttribute('fill', meta.bg);
-                shapeEl.setAttribute('stroke', meta.color);
-                shapeEl.setAttribute('stroke-width', n.isSeed ? '2.2' : '1.5');
-                g.appendChild(shapeEl);
+            };
 
-                const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                txt.setAttribute('class', 'rg-node-label');
-                txt.setAttribute('y', meta.shape === 'rect' ? 21 : 22);
-                txt.setAttribute('text-anchor', 'middle');
-                const shortLabel = this.nodeLabel(n);
-                txt.textContent = shortLabel.length > 20 ? shortLabel.slice(0, 18) + '…' : shortLabel;
+            const applyHighlight = (activeId) => {
+                const connected = activeId ? new Set([activeId, ...(adj.get(activeId) || [])]) : null;
+                for (const { n, g } of nodeEls) {
+                    const isActive = n.id === activeId;
+                    const isDim = connected && !connected.has(n.id);
+                    g.classList.toggle('is-active', isActive);
+                    g.classList.toggle('is-dimmed', Boolean(isDim));
+                }
+                for (const { e, path } of edgeEls) {
+                    const isHit = activeId && (e.source === activeId || e.target === activeId);
+                    path.classList.toggle('is-active', Boolean(isHit));
+                    path.classList.toggle('is-dimmed', Boolean(activeId && !isHit));
+                    path.setAttribute('marker-end', isHit ? 'url(#rg-arrow-active)' : 'url(#rg-arrow)');
+                }
+            };
+
+            // Créer les pilules de nœuds
+            const nodeEls = prepared.map(n => {
+                const meta = TYPE_META[n.type] || TYPE_META.Concept;
+                const g = el('g', {
+                    class: `rg-node-pill ${n.hasNav ? 'clickable' : ''} ${n.isSeed ? 'seed' : ''}`,
+                    tabindex: '0',
+                    role: 'button',
+                    'aria-label': `${this.nodeLabel(n)} (${meta.label})`,
+                });
+
+                const rect = el('rect', {
+                    class: 'rg-pill-bg',
+                    x: -n.w / 2,
+                    y: -n.h / 2,
+                    width: n.w,
+                    height: n.h,
+                    rx: n.isSeed ? 10 : 8,
+                    fill: n.isSeed ? '#131927' : '#0f1420',
+                    stroke: n.isSeed ? meta.color : meta.stroke,
+                    'stroke-width': n.isSeed ? 1.8 : 1.15,
+                });
+                if (n.isSeed) rect.setAttribute('filter', 'url(#rg-glow)');
+                g.appendChild(rect);
+
+                // Icône géométrique compacte à gauche
+                const ix = -n.w / 2 + 13;
+                let icon;
+                if (meta.shape === 'rect') {
+                    icon = el('rect', { x: ix - 4, y: -4, width: 8, height: 8, rx: 2, fill: meta.color });
+                } else if (meta.shape === 'diamond') {
+                    icon = el('polygon', { points: `${ix},-5 ${ix + 5},0 ${ix},5 ${ix - 5},0`, fill: meta.color });
+                } else {
+                    icon = el('circle', { cx: ix, cy: 0, r: 4, fill: meta.color });
+                }
+                g.appendChild(icon);
+
+                const txt = el('text', {
+                    class: 'rg-pill-text',
+                    x: ix + 10,
+                    y: 3.5,
+                    'text-anchor': 'start',
+                });
+                txt.textContent = n.disp;
                 g.appendChild(txt);
 
-                const showTip = () => {
-                    if (!tooltip) return;
-                    const navBadge = n.navTarget
-                        ? `<span class="rg-tip-nav">${this.isEnglish() ? 'Click to open →' : 'Cliquer pour ouvrir →'}</span>`
-                        : '';
-                    tooltip.innerHTML = `
-                        <div class="rg-tip-head">
-                            <span class="rg-tip-type" style="color:${meta.color}">${this.esc(meta.label)}</span>
-                            ${navBadge}
-                        </div>
-                        <strong>${this.esc(this.nodeLabel(n))}</strong>
-                        <p>${this.esc(this.nodeSummary(n))}</p>
-                    `;
-                    tooltip.classList.add('visible');
-                };
-                const hideTip = () => {
-                    if (tooltip) tooltip.classList.remove('visible');
+                if (n.hasNav) {
+                    const ext = el('text', {
+                        class: 'rg-pill-nav',
+                        x: n.w / 2 - 11,
+                        y: 3.2,
+                        'text-anchor': 'middle',
+                    });
+                    ext.textContent = '↗';
+                    g.appendChild(ext);
+                }
+
+                const focusNode = () => {
+                    this._selectedNodeId = n.id;
+                    applyHighlight(n.id);
+                    renderInspector(n);
                 };
 
-                g.addEventListener('mouseenter', showTip);
-                g.addEventListener('focus', showTip);
-                g.addEventListener('mouseleave', hideTip);
-                g.addEventListener('blur', hideTip);
-                g.addEventListener('click', () => {
-                    showTip();
-                    if (n.navTarget) this.navigateToNode(n);
+                g.addEventListener('mouseenter', focusNode);
+                g.addEventListener('focus', focusNode);
+                g.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    focusNode();
+                });
+                g.addEventListener('dblclick', () => {
+                    if (n.hasNav) this.navigateToNode(n);
                 });
                 g.addEventListener('keydown', (ev) => {
-                    if ((ev.key === 'Enter' || ev.key === ' ') && n.navTarget) {
+                    if (ev.key === 'Enter' || ev.key === ' ') {
                         ev.preventDefault();
-                        this.navigateToNode(n);
+                        if (this._selectedNodeId === n.id && n.hasNav) this.navigateToNode(n);
+                        else focusNode();
                     }
                 });
 
@@ -248,81 +371,126 @@
                 return { n, g };
             });
 
-            const drawPositions = () => {
-                for (const { e, line, lbl } of edgeEls) {
-                    const a = byId.get(e.source);
-                    const b = byId.get(e.target);
-                    const dx = b.x - a.x;
-                    const dy = b.y - a.y;
-                    const dist = Math.hypot(dx, dy) || 1;
-                    const pad = 16;
-                    line.setAttribute('x1', a.x + (dx / dist) * pad);
-                    line.setAttribute('y1', a.y + (dy / dist) * pad);
-                    line.setAttribute('x2', b.x - (dx / dist) * pad);
-                    line.setAttribute('y2', b.y - (dy / dist) * pad);
-                    lbl.setAttribute('x', (a.x + b.x) / 2);
-                    lbl.setAttribute('y', (a.y + b.y) / 2 - 3);
-                }
-                for (const { n, g } of nodeEls) {
-                    g.setAttribute('transform', `translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);
-                }
-            };
-
-            const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            // 4. Physique avec résolution de collisions AABB (boîte à boîte) + ressorts
             const stepPhysics = () => {
-                // Répulsion entre paires
-                for (let i = 0; i < nodes.length; i++) {
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const a = nodes[i];
-                        const b = nodes[j];
-                        let dx = b.x - a.x;
-                        let dy = b.y - a.y;
-                        let d2 = dx * dx + dy * dy + 0.01;
-                        const d = Math.sqrt(d2);
-                        const rep = 3200 / d2;
-                        const fx = (dx / d) * rep;
-                        const fy = (dy / d) * rep;
-                        a.vx -= fx; a.vy -= fy;
-                        b.vx += fx; b.vy += fy;
-                    }
-                }
-                // Ressorts sur arêtes
+                // Ressorts doux sur les arêtes
                 for (const e of edges) {
                     const a = byId.get(e.source);
                     const b = byId.get(e.target);
                     const dx = b.x - a.x;
                     const dy = b.y - a.y;
-                    const d = Math.hypot(dx, dy) || 1;
-                    const targetLen = 112;
-                    const force = (d - targetLen) * 0.045;
-                    const fx = (dx / d) * force;
-                    const fy = (dy / d) * force;
-                    a.vx += fx; a.vy += fy;
-                    b.vx -= fx; b.vy -= fy;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const ideal = (a.w + b.w) * 0.44 + 66;
+                    const f = (dist - ideal) * 0.025;
+                    const fx = (dx / dist) * f;
+                    const fy = (dy / dist) * f;
+                    a.vx += fx * (a.isSeed ? 0.35 : 1);
+                    a.vy += fy * (a.isSeed ? 0.35 : 1);
+                    b.vx -= fx * (b.isSeed ? 0.35 : 1);
+                    b.vy -= fy * (b.isSeed ? 0.35 : 1);
                 }
-                // Gravité douce vers le centre + amortissement
-                for (const n of nodes) {
-                    n.vx += (cx - n.x) * 0.012;
-                    n.vy += (cy - n.y) * 0.012;
-                    n.vx *= 0.78;
-                    n.vy *= 0.78;
-                    n.x = Math.max(40, Math.min(W - 40, n.x + n.vx));
-                    n.y = Math.max(30, Math.min(H - 36, n.y + n.vy));
+
+                // Gravité très douce vers l'origine (maintient le graphe compact)
+                for (const n of prepared) {
+                    const pull = n.isSeed ? 0.035 : 0.012;
+                    n.vx -= n.x * pull;
+                    n.vy -= n.y * pull;
+                    n.vx *= 0.72;
+                    n.vy *= 0.72;
+                    n.x += n.vx;
+                    n.y += n.vy;
+                }
+
+                // Résolution stricte des collisions AABB (zéro chevauchement !)
+                const padX = 20;
+                const padY = 20;
+                for (let iter = 0; iter < 3; iter++) {
+                    for (let i = 0; i < prepared.length; i++) {
+                        for (let j = i + 1; j < prepared.length; j++) {
+                            const a = prepared[i];
+                            const b = prepared[j];
+                            const dx = b.x - a.x;
+                            const dy = b.y - a.y;
+                            const overlapX = (a.w + b.w) / 2 + padX - Math.abs(dx);
+                            const overlapY = (a.h + b.h) / 2 + padY - Math.abs(dy);
+                            if (overlapX > 0 && overlapY > 0) {
+                                if (overlapX < overlapY) {
+                                    const sign = dx >= 0 ? 1 : -1;
+                                    const shift = overlapX * 0.5;
+                                    a.x -= sign * shift;
+                                    b.x += sign * shift;
+                                } else {
+                                    const sign = dy >= 0 ? 1 : -1;
+                                    const shift = overlapY * 0.5;
+                                    a.y -= sign * shift;
+                                    b.y += sign * shift;
+                                }
+                            }
+                        }
+                    }
                 }
             };
 
-            if (reduced) {
-                for (let k = 0; k < 65; k++) stepPhysics();
-                drawPositions();
-                return;
+            const drawAll = () => {
+                // Bounding box dynamique -> zéro nœud coupé !
+                let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                for (const n of prepared) {
+                    minX = Math.min(minX, n.x - n.w / 2);
+                    maxX = Math.max(maxX, n.x + n.w / 2);
+                    minY = Math.min(minY, n.y - n.h / 2);
+                    maxY = Math.max(maxY, n.y + n.h / 2);
+                }
+                const margin = 26;
+                const vx = minX - margin;
+                const vy = minY - margin;
+                const vw = Math.max(300, maxX - minX + margin * 2);
+                const vh = Math.max(220, maxY - minY + margin * 2);
+                svg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+                bgRect.setAttribute('x', vx);
+                bgRect.setAttribute('y', vy);
+                bgRect.setAttribute('width', vw);
+                bgRect.setAttribute('height', vh);
+
+                // Courbes Bézier quadratiques entre centres des pilules
+                for (const { e, path } of edgeEls) {
+                    const a = byId.get(e.source);
+                    const b = byId.get(e.target);
+                    const dx = b.x - a.x;
+                    const dy = b.y - a.y;
+                    const len = Math.hypot(dx, dy) || 1;
+                    const curve = Math.min(20, len * 0.1);
+                    const nx = -dy / len;
+                    const ny = dx / len;
+                    const mx = (a.x + b.x) / 2 + nx * curve;
+                    const my = (a.y + b.y) / 2 + ny * curve;
+                    path.setAttribute('d', `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+                }
+
+                for (const { n, g } of nodeEls) {
+                    g.setAttribute('transform', `translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);
+                }
+            };
+
+            // Pré-sélectionner la graine principale dans l'inspecteur
+            const primarySeed = seeds[0] || prepared[0];
+            if (primarySeed) {
+                this._selectedNodeId = primarySeed.id;
+                renderInspector(primarySeed);
             }
 
-            // Convergence fluide limitée à ~1.5 seconde (90 frames max puis arrêt rAF)
+            // Pré-stabilisation rapide + animation courte (~1.2 s) puis arrêt rAF
+            const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            for (let k = 0; k < 55; k++) stepPhysics();
+            drawAll();
+            applyHighlight(primarySeed ? primarySeed.id : null);
+
+            if (reduced) return;
+
             const startedAt = performance.now();
             const tick = () => {
                 stepPhysics();
-                drawPositions();
-                if (performance.now() - startedAt < 1500) {
+                drawAll();
+                if (performance.now() - startedAt < 900) {
                     this._rafId = requestAnimationFrame(tick);
                 } else {
                     this._rafId = null;
