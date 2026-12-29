@@ -13,7 +13,7 @@
 - [PDF Reference Manual (8 languages)](https://www.iaops.fr/books/iaops-manuel-en.pdf): 80-page typeset manual with vector diagrams & KaTeX math.
 
 ## Field Notes
-- [Design GPU-as-a-Service multi-tenant sur Kubernetes / OpenShift](https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html): Retours d'ingénierie génériques sur le partage GPU en entreprise : arbitrage MIG vs time-slicing, quotas justes, stockage objet S3 on-prem et pièges d'observabilité DCGM/Prometheus.
+- [Partager un GPU sur Kubernetes : MIG, Time-Slicing et métriques DCGM](https://www.iaops.fr/notes/gpu-as-a-service-multitenant-k8s.html): Note technique personnelle sur le partage de GPU dans un cluster Kubernetes : arbitrage MIG vs time-slicing vs MPS, isolation VRAM et 3 métriques DCGM/Prometheus utiles pour dimensionner sa flotte.
 - [Anatomie de Mirza : budget latence < 200 ms d'un Voice Agent 100 % local](https://www.iaops.fr/notes/mirza-voice-agent-latency-budget.html): Découpage d'architecture d'un assistant vocal agentique 100 % local sur Apple Silicon : pipeline ASR → LLM quantifié → TTS, protocole bi-canal voix/code, mémoire RAG et 446 tests.
 - [Mistral 5 Nano (95B MoE) à 31,7 tok/s sur un laptop de 2021 (8 Go VRAM)](https://www.iaops.fr/notes/mistral-5-nano-95b-laptop-8gb.html): Comment faire tourner un modèle de 95,2 milliards de paramètres (53 Go en Q4) sur une RTX A4000 8 Go et 64 Go DDR4 via PolyStrata, et pourquoi l'accélérateur MTP est contre-productif sur 8 Go.
 

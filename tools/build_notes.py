@@ -170,7 +170,7 @@ def build() -> list[str]:
             {cta}
         </article>
         {pager_html}
-        <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="index.html">Field Notes</a> · <a href="../feed.xml">RSS</a> · <a href="../cours/index.html">Cours (26)</a></p></footer>
+        <footer class="seo-footer"><p>Avis personnels, tests et benchmarks indépendants — aucun lien avec mon activité professionnelle.</p><p style="margin-top:6px;"><a href="../">iaops.fr</a> · <a href="index.html">Field Notes</a> · <a href="../feed.xml">RSS</a> · <a href="../cours/index.html">Cours (26)</a></p></footer>
     </main>
     {NAV_SCRIPT}
 </body>
@@ -210,7 +210,7 @@ def build() -> list[str]:
         <header class="fn-header">
             <span class="fn-eyebrow">iaops.fr · Retours terrain &amp; mesures</span>
             <h1>Field Notes &amp; Benchmarks</h1>
-            <p class="fn-lead">Dossiers techniques chiffrés issus de mesures réelles : inférence locale, budgets latence et architectures MLOps de production.</p>
+            <p class="fn-lead">Avis personnels, tests et benchmarks indépendants réalisés sur matériel personnel — aucun lien avec mon activité professionnelle.</p>
         </header>
         <div class="fn-list">{cards}</div>
         <footer class="seo-footer"><p><a href="../">iaops.fr</a> · <a href="../feed.xml">Flux RSS</a> · <a href="../cours/index.html">Cours (26)</a> · <a href="../#llm-calculator">Sizing &amp; TCO</a></p></footer>
