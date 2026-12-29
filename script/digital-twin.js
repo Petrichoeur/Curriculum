@@ -51,8 +51,54 @@ const DigitalTwin = {
                 <em>(Posez-moi une question sur mon parcours, mes compétences ou mes projets...)</em>
             `, true);
 
+            // 4. Questions rapides cliquables
+            this.renderStarters();
+
+            // 5. Formater le nom du modèle affiché par défaut
+            this.updateModelDisplay(this.currentModel);
+
             this.isInitialized = true;
         }
+    },
+
+    formatModelName: function (rawModel) {
+        if (!rawModel) return '';
+        const stripped = String(rawModel).replace(/:free$/i, '');
+        const afterSlash = stripped.includes('/') ? stripped.split('/').pop() : stripped;
+        return afterSlash
+            .replace(/-a\d+b$/i, '')
+            .split('-')
+            .map(part => {
+                if (/^\d+b$/i.test(part)) return part.toUpperCase();
+                if (/^\d+$/.test(part)) return part;
+                return part.charAt(0).toUpperCase() + part.slice(1);
+            })
+            .join(' ')
+            .replace(/\s+(\d+)\s+/, '-$1 ');
+    },
+
+    renderStarters: function () {
+        const container = document.getElementById('chat-starters');
+        if (!container) return;
+        const starters = [
+            "Comment tu as conçu la plateforme GPU-as-a-Service chez CA-GIP ?",
+            "Pourquoi tu refuses les notebooks Jupyter en production ?",
+            "Explique-moi l'architecture vocale locale de Mirza",
+            "Cloud vs On-Prem pour des LLM : ton retour terrain ?"
+        ];
+        container.innerHTML = starters.map(q =>
+            `<button type="button" class="chat-starter-chip">${this.escapeHtml(q)}</button>`
+        ).join('');
+        container.querySelectorAll('.chat-starter-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (this.isLoading) return;
+                const q = btn.textContent.trim();
+                if (!q) return;
+                container.classList.add('hidden');
+                this.addMessage('user', q);
+                this.callAPI(q);
+            });
+        });
     },
 
     onActivate: function () {
@@ -78,7 +124,10 @@ const DigitalTwin = {
         if (!modelName) return;
         this.currentModel = modelName;
         const el = document.getElementById('active-model-display');
-        if (el) el.textContent = modelName;
+        if (el) {
+            el.textContent = this.formatModelName(modelName);
+            el.setAttribute('title', modelName);
+        }
     },
 
     /* ==========================================
@@ -127,29 +176,92 @@ const DigitalTwin = {
             `;
         }
 
-        // --- ANIMATION DES COMPÉTENCES & INTÉRÊTS (TICKERS) ---
-        const expertData = [...data.hard_skills.expert, ...(data.hard_skills.agentic_genai || [])];
-        const notionData = [...data.hard_skills.notions_hobbies, ...data.hard_skills.competent];
-        const interestData = [...data.interests.music, ...data.interests.reading];
-        if (data.interests.other) interestData.push(...data.interests.other);
+        // --- CHIPS DE COMPÉTENCES & INTÉRÊTS (lisibles instantanément) ---
+        const hs = data.hard_skills || {};
+        this.renderSkillChips('skills-core', [
+            ...(hs.god_tier || []),
+            ...(hs.expert || []).slice(0, 4)
+        ], 8);
+        this.renderSkillChips('skills-genai', [
+            ...(hs.agentic_genai || []),
+            ...(hs.expert || []).slice(4)
+        ], 8);
+        this.renderSkillChips('skills-infra', [
+            ...(hs.competent || []),
+            ...(hs.notions_hobbies || [])
+        ], 7);
+        const interests = data.interests || {};
+        this.renderSkillChips('skills-interests', [
+            ...(interests.music || []).slice(0, 2),
+            ...(interests.reading || []).slice(0, 2),
+            ...(interests.other || []).slice(0, 2)
+        ], 6);
 
-        this._tickerData = [
-            { id: 'ticker-god', items: data.hard_skills.god_tier, speed: 2000 },
-            { id: 'ticker-expert', items: expertData, speed: 2200 },
-            { id: 'ticker-notion', items: notionData, speed: 2500 },
-            { id: 'ticker-interests', items: interestData, speed: 2800 }
-        ];
-        this.syncTickers();
+        // --- PARCOURS & DISTINCTIONS SUR L'ACCUEIL (#home-career) ---
+        this.renderHomeCareer(data);
+    },
 
-        if (!this._tickerHooksBound) {
-            this._tickerHooksBound = true;
-            document.addEventListener('visibilitychange', () => this.syncTickers());
-            window.addEventListener('resize', () => this.syncTickers());
-            const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-            if (mq && typeof mq.addEventListener === 'function') {
-                mq.addEventListener('change', () => this.syncTickers());
-            }
+    cleanSkillLabel: function (raw) {
+        return String(raw ?? '').split('(')[0].trim();
+    },
+
+    renderSkillChips: function (containerId, items, limit) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const cleaned = Array.from(new Set((items || []).map(i => this.cleanSkillLabel(i)).filter(Boolean)));
+        if (cleaned.length === 0) {
+            container.innerHTML = '';
+            return;
         }
+        const render = (expanded) => {
+            const visible = expanded ? cleaned : cleaned.slice(0, limit);
+            const remaining = cleaned.length - visible.length;
+            container.innerHTML = visible.map(label =>
+                `<span class="skill-chip">${this.escapeHtml(label)}</span>`
+            ).join('') + (remaining > 0
+                ? `<button type="button" class="skill-chip-more">+${remaining}</button>`
+                : (expanded && cleaned.length > limit
+                    ? `<button type="button" class="skill-chip-more">−</button>`
+                    : ''));
+            const toggle = container.querySelector('.skill-chip-more');
+            if (toggle) {
+                toggle.addEventListener('click', () => render(!expanded));
+            }
+        };
+        render(false);
+    },
+
+    renderHomeCareer: function (data) {
+        const container = document.getElementById('home-career');
+        if (!container) return;
+        const timeline = data.career_timeline || [];
+        const achievements = data.achievements || [];
+        const formations = data.formations || [];
+
+        const timelineHtml = timeline.map(item => `
+            <article class="career-item">
+                <div class="career-period">${this.escapeHtml(item.period)}</div>
+                <div class="career-body">
+                    <h3 class="career-role">${this.escapeHtml(item.role)}</h3>
+                    <div class="career-company">${this.escapeHtml(item.company)} <span class="career-loc">· ${this.escapeHtml(item.location)}</span></div>
+                    <p class="career-details">${this.escapeHtml(item.details)}</p>
+                </div>
+            </article>
+        `).join('');
+
+        const badgesHtml = [
+            ...achievements.map(a => `<span class="career-badge achievement">${this.escapeHtml(a)}</span>`),
+            ...formations.map(f => `<span class="career-badge formation">${this.escapeHtml(f)}</span>`)
+        ].join('');
+
+        container.innerHTML = `
+            <div class="home-section-head">
+                <h2>Parcours &amp; Terrain</h2>
+                <p>De l'enseignement des mathématiques à l'industrialisation de plateformes IA à l'échelle bancaire.</p>
+            </div>
+            <div class="career-timeline">${timelineHtml}</div>
+            ${badgesHtml ? `<div class="career-badges-block"><h3>Distinctions &amp; Formations</h3><div class="career-badges">${badgesHtml}</div></div>` : ''}
+        `;
     },
 
     syncTickers: function () {
@@ -253,6 +365,8 @@ const DigitalTwin = {
             if (this.isLoading) return;
             const text = newInput.value.trim();
             if (!text) return;
+            const startersEl = document.getElementById('chat-starters');
+            if (startersEl) startersEl.classList.add('hidden');
             this.addMessage('user', text);
             newInput.value = '';
             this.callAPI(text);
@@ -337,8 +451,8 @@ const DigitalTwin = {
             if (displayModel) {
                 const badge = document.createElement('span');
                 badge.className = 'msg-model-badge';
-                badge.title = 'Modèle utilisé pour cette réponse';
-                badge.textContent = displayModel;
+                badge.title = displayModel;
+                badge.textContent = this.formatModelName(displayModel);
                 header.appendChild(badge);
             }
             div.appendChild(header);

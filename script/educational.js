@@ -11,6 +11,94 @@ const Educational = {
     courses: [],
     chapters: [],
     activeFilter: 'ALL',
+    searchQuery: '',
+    readStorageKey: 'iaops_read_courses',
+    readCourses: new Set(),
+
+    loadReadCourses: function() {
+        try {
+            const raw = localStorage.getItem(this.readStorageKey);
+            const arr = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(arr)) this.readCourses = new Set(arr);
+        } catch (_) {
+            this.readCourses = new Set();
+        }
+    },
+
+    markCourseRead: function(courseId) {
+        if (!courseId) return;
+        this.readCourses.add(courseId);
+        try {
+            localStorage.setItem(this.readStorageKey, JSON.stringify(Array.from(this.readCourses)));
+        } catch (_) {}
+        this.updateProgressUI();
+    },
+
+    updateProgressUI: function() {
+        const total = this.courses.length || 26;
+        const readCount = this.courses.filter(c => this.readCourses.has(c.id)).length;
+        const badge = document.getElementById('pedagogy-progress-badge');
+        if (badge) badge.textContent = `${readCount} / ${total} lus`;
+        this.courses.forEach(c => {
+            if (c.btnElement) {
+                c.btnElement.classList.toggle('is-read', this.readCourses.has(c.id));
+            }
+        });
+    },
+
+    estimateReadMinutes: function(htmlContent) {
+        const text = String(htmlContent || '')
+            .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        const words = text ? text.split(' ').length : 0;
+        return Math.max(2, Math.round(words / 200));
+    },
+
+    getPracticeBridge: function(courseId) {
+        if (['kv_cache', 'inference_servers', 'GreenAI', 'cpu_gpu'].includes(courseId)) {
+            return `
+                <aside class="edu-bridge-card bridge-teal">
+                    <span class="edu-bridge-badge">APPLICATION RÉELLE</span>
+                    <div class="edu-bridge-body">
+                        <strong>Voir ces notions mesurées sur du matériel réel</strong>
+                        <p>Mistral 5 Nano (95B) à 31,7 tok/s sur 8 Go de VRAM, avec simulateur matériel et estimation VRAM.</p>
+                    </div>
+                    <div class="edu-bridge-actions">
+                        <a href="#moe-on-premise" class="home-btn-primary">Ouvrir MoE On Premise →</a>
+                        <a href="https://github.com/Petrichoeur/Flop-o-Matic" target="_blank" rel="noopener noreferrer" class="home-btn-ghost">Flop-o-Matic</a>
+                    </div>
+                </aside>`;
+        }
+        if (['llm_harness', 'mcp', 'agentic'].includes(courseId)) {
+            return `
+                <aside class="edu-bridge-card bridge-green">
+                    <span class="edu-bridge-badge">EN PRODUCTION LOCALE</span>
+                    <div class="edu-bridge-body">
+                        <strong>Découvrir Mirza — Assistant vocal agentique</strong>
+                        <p>Pipeline 100 % local (ASR &lt; 200 ms, LLM 9B, TTS), mémoire RAG et agent outillé en ~9 Go de VRAM.</p>
+                    </div>
+                    <div class="edu-bridge-actions">
+                        <a href="#projects" class="home-btn-primary">Voir les projets →</a>
+                    </div>
+                </aside>`;
+        }
+        if (['mlp', 'perceptron', 'training'].includes(courseId)) {
+            return `
+                <aside class="edu-bridge-card bridge-violet">
+                    <span class="edu-bridge-badge">ATELIER INTERACTIF</span>
+                    <div class="edu-bridge-body">
+                        <strong>Expérimenter en direct dans MLP Studio</strong>
+                        <p>Construisez une fonction cible et observez l'entraînement, les poids synaptiques et la généralisation.</p>
+                    </div>
+                    <div class="edu-bridge-actions">
+                        <a href="#mlp-studio" class="home-btn-primary">Lancer MLP Studio →</a>
+                    </div>
+                </aside>`;
+        }
+        return '';
+    },
 
     // Table de correspondance legacy index -> id sémantique
     legacyIndexMap: {
@@ -85,8 +173,20 @@ const Educational = {
             });
             this.chapters = Array.from(chapterMap.values());
 
+            // Charger la progression de lecture sauvegardée
+            this.loadReadCourses();
+
             // Construction du Menu par Chapitres
             this.renderMenu();
+
+            // Brancher la recherche instantanée
+            const searchInput = document.getElementById('pedagogy-search');
+            if (searchInput && !searchInput._bound) {
+                searchInput._bound = true;
+                searchInput.addEventListener('input', (e) => {
+                    this.applySearch(e.target.value);
+                });
+            }
 
             // Charger le premier cours par défaut
             if (this.courses.length > 0) {
@@ -191,6 +291,56 @@ const Educational = {
             groupEl.appendChild(coursesUl);
             listContainer.appendChild(groupEl);
         });
+
+        // Message vide pour la recherche
+        const emptyEl = document.createElement('div');
+        emptyEl.id = 'pedagogy-search-empty';
+        emptyEl.className = 'pedagogy-search-empty';
+        emptyEl.style.display = 'none';
+        emptyEl.textContent = 'Aucun cours ne correspond à cette recherche.';
+        listContainer.appendChild(emptyEl);
+
+        this.updateProgressUI();
+    },
+
+    applySearch: function(rawQuery) {
+        const q = String(rawQuery || '').trim().toLowerCase();
+        this.searchQuery = q;
+        let totalVisible = 0;
+
+        this.chapters.forEach(ch => {
+            const group = document.getElementById(`chapter-group-${ch.id}`);
+            if (!group) return;
+            let chMatches = 0;
+            ch.courses.forEach(({ course }) => {
+                const li = course.btnElement ? course.btnElement.parentElement : null;
+                if (!li) return;
+                if (!q) {
+                    li.style.display = '';
+                    chMatches++;
+                    return;
+                }
+                const haystack = `${course.title || ''} ${course.desc || ''} ${course.id || ''} ${(course.content || '').replace(/<[^>]+>/g, ' ').slice(0, 1200)}`.toLowerCase();
+                const match = haystack.includes(q);
+                li.style.display = match ? '' : 'none';
+                if (match) chMatches++;
+            });
+
+            const domainOk = (this.activeFilter === 'ALL' || this.activeFilter === ch.id);
+            const showGroup = q ? chMatches > 0 : domainOk;
+            group.classList.toggle('hidden', !showGroup);
+            if (q && chMatches > 0) {
+                group.classList.remove('collapsed');
+                const header = group.querySelector('.pedagogy-chapter-header');
+                if (header) header.setAttribute('aria-expanded', 'true');
+            }
+            totalVisible += chMatches;
+        });
+
+        const emptyEl = document.getElementById('pedagogy-search-empty');
+        if (emptyEl) {
+            emptyEl.style.display = (q && totalVisible === 0) ? 'block' : 'none';
+        }
     },
 
     /**
@@ -341,7 +491,17 @@ const Educational = {
         }
 
         this.currentSlideIndex = 0;
-        let htmlContent = course.content;
+        const readMins = this.estimateReadMinutes(course.content);
+        const pdfHref = (window.I18n && typeof window.I18n.bookPdfUrl === 'function')
+            ? window.I18n.bookPdfUrl()
+            : 'books/iaops-manuel-fr.pdf';
+        let htmlContent = `
+            <div class="edu-course-meta-bar">
+                <span class="edu-meta-pill">${course.chapterNum || 'CH'}</span>
+                <span class="edu-meta-pill">~${readMins} min</span>
+                <a href="${pdfHref}" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="edu-meta-pdf-btn">Manuel PDF (82 p.)</a>
+            </div>
+        ` + course.content;
 
         // Slideshow si présent
         if (course.slides && course.slides.length > 0) {
@@ -378,12 +538,18 @@ const Educational = {
             `;
         }
 
+        // Ponts contextuels vers les labos / benchmarks réels
+        htmlContent += this.getPracticeBridge(course.id);
+
         // Permalien SEO vers la fiche de lecture statique dédiée
         if (course.id) {
             htmlContent += `
                 <p><a class="edu-permalink" href="cours/${encodeURIComponent(course.id)}.html">Fiche de lecture &amp; lien permanent →</a></p>
             `;
         }
+
+        // Enregistrer la progression de lecture
+        this.markCourseRead(course.id);
 
         // Injection et animation
         display.style.opacity = 0;
