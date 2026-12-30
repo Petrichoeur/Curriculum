@@ -3106,14 +3106,6 @@ a.tech-card:hover {
     filter:
         drop-shadow(0 0 26px rgba(34, 211, 238, 0.24))
         drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-}
-
-.home-logo-shadow-wrap:hover {
-    transform: scale(1.02);
-    filter:
-        drop-shadow(0 0 34px rgba(34, 211, 238, 0.38))
-        drop-shadow(0 16px 34px rgba(0, 0, 0, 0.6));
 }
 
 .home-animated-logo {
@@ -3122,8 +3114,8 @@ a.tech-card:hover {
     height: auto;
     aspect-ratio: 854 / 256;
     object-fit: fill;
-    -webkit-mask-image: url('../assets/iaops-logo-mask.png?v=2');
-    mask-image: url('../assets/iaops-logo-mask.png?v=2');
+    -webkit-mask-image: url('../assets/iaops-logo-mask.png?v=3');
+    mask-image: url('../assets/iaops-logo-mask.png?v=3');
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
