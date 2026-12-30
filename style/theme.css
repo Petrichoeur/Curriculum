@@ -3122,8 +3122,8 @@ a.tech-card:hover {
     height: auto;
     aspect-ratio: 854 / 256;
     object-fit: fill;
-    -webkit-mask-image: url('../assets/iaops-logo-mask.png?v=1');
-    mask-image: url('../assets/iaops-logo-mask.png?v=1');
+    -webkit-mask-image: url('../assets/iaops-logo-mask.png?v=2');
+    mask-image: url('../assets/iaops-logo-mask.png?v=2');
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
