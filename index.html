@@ -201,7 +201,11 @@
                 <div class="glass-panel home-panel home-dance-stage">
                     <div class="home-logo-stage-wrap">
                         <div class="home-logo-aura" aria-hidden="true"></div>
-                        <img id="home-animated-logo" class="home-animated-logo" src="assets/iaops-logo-animated.webp?v=1" alt="Logo animé iaops.fr" width="720" height="216" decoding="async" fetchpriority="high">
+                        <div class="home-logo-shadow-wrap">
+                            <video id="home-animated-logo" class="home-animated-logo" autoplay loop muted playsinline preload="auto" poster="assets/iaops-logo-poster.png" width="854" height="256" aria-label="Logo animé iaops.fr">
+                                <source src="assets/iaops-logo-animated.mp4?v=1" type="video/mp4">
+                            </video>
+                        </div>
                     </div>
                     <h1 class="home-dance-title">Bienvenue sur mon site</h1>
                     <div class="home-dance-actions">
