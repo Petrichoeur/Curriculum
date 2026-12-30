@@ -3051,3 +3051,69 @@ a.tech-card:hover {
         font-size: 0.7rem;
     }
 }
+
+/* ===== Home Pixel-Art Dance Stage ===== */
+.home-dance-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: min(68vh, 560px);
+    padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px);
+    gap: 18px;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.12), rgba(167, 139, 250, 0.06) 38%, transparent 70%);
+}
+
+.home-dance-canvas-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px;
+}
+
+#home-dance-canvas {
+    width: min(280px, 76vw);
+    height: auto;
+    aspect-ratio: 280 / 310;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.home-dance-title {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #e8eef7;
+}
+
+.home-dance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+    .home-dance-stage {
+        min-height: min(62vh, 500px);
+        gap: 14px;
+    }
+    .home-dance-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .home-dance-actions a {
+        justify-content: center;
+        text-align: center;
+    }
+}

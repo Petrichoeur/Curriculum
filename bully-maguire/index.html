@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080d">
+<title>Bully Maguire — Sprite Dance Lab</title>
+<meta name="description" content="Démo Canvas 2D : découpe, détourage flood-fill et chorégraphie pixel art de Bully Maguire sur Drive That Funky Soul.">
+<style>
+:root {
+  --bg: #08080d;
+  --panel: #12131c;
+  --panel-2: #171824;
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .17);
+  --text: #f5f1e8;
+  --muted: #a4a1b5;
+  --dim: #767489;
+  --red: #ff465b;
+  --red-deep: #d92d44;
+  --blue: #5a96ff;
+  --gold: #ffc857;
+  --mint: #2bd8ab;
+  --violet: #b777ff;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font-display: "Arial Black", "Arial Bold", Impact, "Helvetica Neue", sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --canvas-base: clamp(148px, 17vw, 224px);
+  --zoom: 2;
+  --custom-bg: #2b1745;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  background:
+    radial-gradient(1100px 650px at 88% -8%, rgba(255, 70, 91, .16), transparent 62%),
+    radial-gradient(900px 620px at -8% 16%, rgba(90, 150, 255, .12), transparent 58%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .026) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 74%);
+}
+button, input, label { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.page {
+  width: min(1380px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 22px 0 46px;
+}
+
+/* ---------- En-tête ---------- */
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+.brand { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  color: #14070b;
+  background: linear-gradient(145deg, #ff6a7b 0%, #ff465b 45%, #be2037 100%);
+  box-shadow: 0 12px 30px rgba(255, 70, 91, .3), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.brand-mark svg { width: 36px; height: 36px; display: block; }
+.brand-copy { min-width: 0; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 5px;
+  color: var(--gold);
+  font: 700 10.5px/1.3 var(--font-mono);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.eyebrow .sep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .65; }
+.eyebrow .eyebrow-sub { color: var(--muted); letter-spacing: .11em; }
+h1 {
+  font: 900 clamp(1.8rem, 3.3vw, 2.75rem)/.95 var(--font-display);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+h1 em {
+  display: inline-block;
+  margin-left: .14em;
+  color: var(--red);
+  font: italic 400 1.04em/1 var(--font-serif);
+  letter-spacing: -.02em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+.hero-stats { display: flex; gap: 8px; flex: none; }
+.hero-stat {
+  min-width: 86px;
+  padding: 8px 12px 7px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .035);
+}
+.hero-stat strong {
+  display: block;
+  font: 900 19px/1 var(--font-display);
+  letter-spacing: -.02em;
+}
+.hero-stat span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font: 600 9px/1.2 var(--font-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* ---------- Panneaux & boutons ---------- */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(158deg, rgba(25, 26, 40, .94) 0%, rgba(14, 15, 24, .96) 100%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+.panel-kicker {
+  color: var(--muted);
+  font: 700 10px/1.3 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.mono { font-family: var(--font-mono); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .055);
+  color: var(--text);
+  font: 700 12.5px/1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.btn:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .28); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+.btn svg { width: 15px; height: 15px; flex: none; fill: currentColor; }
+.btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff6072 0%, #f03b51 58%, #dc2d45 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(255, 70, 91, .25), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #ff7282 0%, #f6455a 58%, #e2334b 100%); border-color: transparent; }
+.btn-icon { width: 42px; padding: 0; flex: none; font-size: 17px; }
+.btn-icon svg { width: 17px; height: 17px; }
+.btn-upload { position: relative; flex: none; }
+.btn-upload:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.file-input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+.asset-copy b { color: #e5e1d9; font-weight: 600; }
+.play-icon, .pause-icon { display: inline-flex; align-items: center; }
+.pause-icon { display: none; }
+#playBtn.is-playing .play-icon { display: none; }
+#playBtn.is-playing .pause-icon { display: inline-flex; }
+
+:where(button, label, input):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Zone de dépôt ---------- */
+.asset-dock {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 13px 15px 11px;
+  border: 1px dashed rgba(255, 255, 255, .19);
+  border-radius: 17px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, .048), rgba(255, 255, 255, .015));
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.asset-dock.is-dragover {
+  border-color: var(--gold);
+  background: rgba(255, 200, 87, .085);
+  box-shadow: 0 0 0 4px rgba(255, 200, 87, .1), 0 18px 50px rgba(0, 0, 0, .25);
+}
+.asset-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.asset-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 200, 87, .26);
+  border-radius: 12px;
+  color: var(--gold);
+  background: rgba(255, 200, 87, .08);
+}
+.asset-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.asset-copy { flex: 1 1 230px; min-width: 0; }
+.asset-copy strong { display: block; font-size: 13px; letter-spacing: -.005em; }
+.asset-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
+.sheet-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.sheet-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 10px 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(0, 0, 0, .25);
+  transition: border-color .16s ease, background .16s ease;
+}
+.chip-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--dim); box-shadow: 0 0 0 3px rgba(255, 255, 255, .045); }
+.sheet-chip[data-state="ready"] { border-color: rgba(43, 216, 171, .26); background: rgba(43, 216, 171, .055); }
+.sheet-chip[data-state="ready"] .chip-dot { background: var(--mint); box-shadow: 0 0 0 3px rgba(43, 216, 171, .13); }
+.sheet-chip[data-state="loading"] .chip-dot { background: var(--gold); animation: blink 1s ease-in-out infinite; }
+.sheet-chip[data-state="error"] { border-color: rgba(255, 70, 91, .3); background: rgba(255, 70, 91, .055); }
+.sheet-chip[data-state="error"] .chip-dot { background: var(--red); box-shadow: 0 0 0 3px rgba(255, 70, 91, .13); }
+.chip-copy { display: flex; flex-direction: column; line-height: 1.25; }
+.chip-copy strong { font: 700 11px/1.25 var(--font-mono); letter-spacing: .015em; }
+.chip-copy small { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.drop-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, .065);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.drop-msg::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(90, 150, 255, .13);
+}
+.drop-msg[data-kind="good"] { color: #c8f5e8; }
+.drop-msg[data-kind="good"]::before { background: var(--mint); box-shadow: 0 0 0 3px rgba(43, 216, 171, .14); }
+.drop-msg[data-kind="warn"] { color: #ffe6ae; }
+.drop-msg[data-kind="warn"]::before { background: var(--gold); box-shadow: 0 0 0 3px rgba(255, 200, 87, .14); }
+.drop-msg[data-kind="error"] { color: #ffcbd1; }
+.drop-msg[data-kind="error"]::before { background: var(--red); box-shadow: 0 0 0 3px rgba(255, 70, 91, .14); }
+
+/* ---------- Espace de travail ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(340px, .86fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+.stage-panel { padding: 16px; min-width: 0; }
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.stage-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.stage-head-left .live-pip {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(255, 70, 91, .12);
+}
+.stage-head h2 { font-size: 13px; font-weight: 700; letter-spacing: -.005em; }
+.stage-head-right { color: var(--dim); font: 600 10px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: right; }
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .085);
+  border-radius: 16px;
+  background: #0b0c14;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+.stage-viewport {
+  position: relative;
+  display: flex;
+  min-height: 418px;
+  padding: 46px 26px 46px;
+  overflow: auto;
+  scrollbar-color: rgba(255, 255, 255, .2) transparent;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(90, 150, 255, .13), transparent 48%),
+    radial-gradient(circle at 50% 102%, rgba(255, 70, 91, .12), transparent 46%),
+    linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px),
+    #0b0c14;
+  background-size: auto, auto, 38px 38px, 38px 38px, auto;
+  background-position: center, center, center, center, center;
+}
+.stage-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, .55);
+}
+.canvas-shell {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: calc(var(--canvas-base) * var(--zoom));
+  aspect-ratio: 672 / 756;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #dfe2eb;
+  background-image: conic-gradient(#f5f6fa 25%, #c5c9d7 0 50%, #f5f6fa 0 75%, #c5c9d7 0);
+  background-size: 22px 22px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, .58), 0 0 0 1px rgba(255, 255, 255, .2), 0 0 0 7px rgba(255, 255, 255, .035);
+  transition: width .26s cubic-bezier(.2, .8, .2, 1);
+}
+.stage-viewport:not(.is-ready) .canvas-shell { visibility: hidden; }
+.stage[data-bg="dark"] .canvas-shell {
+  background-color: #0a0b12;
+  background-image: radial-gradient(circle at 50% 30%, #2d3152 0%, #121422 55%, #070810 100%);
+  background-size: auto;
+}
+.stage[data-bg="light"] .canvas-shell {
+  background-color: #f0ede6;
+  background-image: radial-gradient(circle at 50% 26%, #ffffff 0%, #f2efe7 58%, #dcd6c8 100%);
+  background-size: auto;
+}
+.stage[data-bg="custom"] .canvas-shell {
+  background-color: var(--custom-bg);
+  background-image: none;
+}
+#stageCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+.stage-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px;
+  text-align: center;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.stage-viewport.is-ready .stage-empty { opacity: 0; visibility: hidden; pointer-events: none; }
+.empty-glyph {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 4px;
+  border: 1px dashed rgba(255, 255, 255, .24);
+  border-radius: 16px;
+  color: var(--gold);
+  background: rgba(255, 255, 255, .035);
+}
+.empty-glyph svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stage-empty strong { max-width: 390px; font-size: 15px; line-height: 1.35; }
+.stage-empty p { max-width: 400px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.empty-format { color: var(--dim); font: 600 10px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+.stage-hud {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 999px;
+  background: rgba(8, 9, 15, .78);
+  color: #e9e7f2;
+  font: 700 9.5px/1.25 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.hud-tl { top: 12px; left: 12px; }
+.hud-tr { top: 12px; right: 12px; }
+.hud-bl { bottom: 12px; left: 12px; border-radius: 10px; padding: 6px 10px; }
+.hud-br { bottom: 12px; right: 12px; }
+.hud-bl .hud-title { overflow: hidden; text-overflow: ellipsis; max-width: min(42vw, 300px); }
+.hud-bl .hud-code { color: var(--gold); letter-spacing: .04em; }
+.hud-bl .hud-sep { width: 1px; height: 10px; background: rgba(255, 255, 255, .22); flex: none; }
+.status-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--gold); }
+.stage[data-mode="playing"] .status-dot { background: var(--mint); box-shadow: 0 0 0 3px rgba(43, 216, 171, .18); animation: soft-pulse 1.4s ease-in-out infinite; }
+.stage[data-mode="preview"] .status-dot { background: var(--blue); box-shadow: 0 0 0 3px rgba(90, 150, 255, .18); }
+.stage[data-mode="paused"] .status-dot { background: var(--gold); box-shadow: 0 0 0 3px rgba(255, 200, 87, .16); }
+
+.stage-foot {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 3px 1px;
+}
+.foot-copy { display: flex; flex-direction: column; min-width: 0; max-width: 46%; }
+.foot-copy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font: 700 9px/1.35 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.foot-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; font-size: 12.5px; }
+.foot-progress { flex: 1; height: 5px; overflow: hidden; border-radius: 99px; background: rgba(255, 255, 255, .085); }
+.foot-progress span { display: block; width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), #ff8b6b); transition: width .06s linear; }
+.foot-count { flex: none; color: var(--muted); font: 700 10px/1.3 var(--font-mono); letter-spacing: .04em; white-space: nowrap; }
+
+/* ---------- Colonne de contrôles ---------- */
+.side { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.control-card { padding: 16px 16px 15px; }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.card-head > :last-child:not(.panel-kicker) { color: var(--muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.transport { display: flex; gap: 8px; margin-bottom: 15px; }
+.transport-main { flex: 1.25; min-width: 0; }
+.transport .btn:not(.transport-main) { flex: 1; min-width: 0; padding-inline: 9px; }
+.transport .btn-icon { flex: 0 0 42px; }
+.field { margin-top: 14px; }
+.field + .field { margin-top: 15px; }
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.field-head label, .field-head > span:first-child { font-size: 12px; font-weight: 700; color: #e7e3db; }
+.field-head output { color: var(--gold); font: 700 12px/1 var(--font-mono); }
+.range-marks { display: flex; justify-content: space-between; margin-top: 1px; color: var(--dim); font: 600 9.5px/1.3 var(--font-mono); }
+
+input[type="range"] {
+  --pct: 33.33%;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--red) 0 var(--pct), rgba(255, 255, 255, .125) var(--pct) 100%);
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .125); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--red); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, .55);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, .55);
+}
+
+.phase-track { display: flex; gap: 3px; height: 31px; }
+.phase-seg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .07);
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.phase-seg:hover { background: rgba(255, 255, 255, .12); }
+.phase-seg:active { transform: translateY(1px); }
+.phase-seg i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--c, var(--red));
+  opacity: .26;
+  transition: width .06s linear, opacity .18s ease;
+}
+.phase-seg b {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: rgba(255, 255, 255, .76);
+  font: 700 10px/1 var(--font-mono);
+  letter-spacing: .03em;
+}
+.phase-seg.is-current { border-color: var(--c, var(--red)); background: rgba(255, 255, 255, .04); }
+.phase-seg.is-current i { opacity: .72; }
+.phase-seg.is-current b { color: #fff; }
+.phase-now {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  min-width: 0;
+}
+.phase-now .phase-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--red); }
+.phase-now #phaseNowText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phase-now #phasePct { margin-left: auto; color: var(--dim); font-size: 10px; flex: none; }
+
+.bg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.bg-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .035);
+  color: #dedbe7;
+  font: 700 11.5px/1 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+button.bg-opt:hover { background: rgba(255, 255, 255, .075); border-color: rgba(255, 255, 255, .2); }
+.bg-opt.is-active {
+  border-color: var(--red);
+  background: rgba(255, 70, 91, .09);
+  box-shadow: inset 0 0 0 1px rgba(255, 70, 91, .3);
+}
+.bg-swatch {
+  width: 25px;
+  height: 25px;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.sw-checker { background: conic-gradient(#f5f6fa 25%, #bfc4d3 0 50%, #f5f6fa 0 75%, #bfc4d3 0) 0 0 / 9px 9px; }
+.sw-dark { background: radial-gradient(circle at 50% 35%, #3a3f68, #0b0c15 80%); }
+.sw-light { background: linear-gradient(145deg, #fffef9, #dcd6c8); }
+.bg-custom input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 7px;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+.bg-custom input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.bg-custom input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 6px; }
+.bg-custom input[type="color"]::-moz-color-swatch { border: 0; border-radius: 6px; }
+
+.switch-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  cursor: pointer;
+}
+.switch-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.switch-copy strong { font-size: 12px; }
+.switch-copy small { color: var(--muted); font-size: 11px; line-height: 1.4; }
+.switch-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .1);
+  transition: background .18s ease, border-color .18s ease;
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1);
+}
+.switch-input:checked + .switch-track { border-color: transparent; background: linear-gradient(135deg, #ff5f71, #e6334b); }
+.switch-input:checked + .switch-track .switch-thumb { transform: translateX(18px); }
+.switch-input:focus-visible + .switch-track { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.phase-list { display: grid; gap: 4px; }
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 31px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.plan-item:hover { background: rgba(255, 255, 255, .055); }
+.plan-item.is-active { border-color: rgba(255, 255, 255, .11); background: rgba(255, 255, 255, .065); }
+.plan-num { flex: none; width: 19px; color: var(--c, var(--red)); font: 700 10px/1 var(--font-mono); }
+.plan-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: #dcd8e4; }
+.plan-item.is-active .plan-name { color: #fff; }
+.plan-meta { flex: none; margin-left: auto; color: var(--dim); font: 600 9.5px/1 var(--font-mono); white-space: nowrap; }
+
+/* ---------- Galerie des 24 vignettes ---------- */
+.gallery-panel { padding: 18px 20px 22px; }
+.gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.gallery-head h2 {
+  margin-top: 5px;
+  font: 800 clamp(1.15rem, 1.7vw, 1.45rem)/1.15 var(--font-display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.gallery-head p { max-width: 560px; color: var(--muted); font-size: 12px; line-height: 1.55; text-align: right; }
+.gallery-head p strong { color: #e4e0eb; font-weight: 600; }
+.sheet-row + .sheet-row { margin-top: 17px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, .065); }
+.sheet-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.sheet-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; font-weight: 700; }
+.sheet-flag {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 6px;
+  color: var(--c, var(--red));
+  background: rgba(255, 255, 255, .07);
+  font: 700 10px/1 var(--font-mono);
+}
+.sheet-file { color: var(--dim); font: 600 10.5px/1 var(--font-mono); font-weight: 500; }
+.sheet-note { color: var(--dim); font: 600 10px/1.3 var(--font-mono); letter-spacing: .02em; white-space: nowrap; }
+.sheet-note.is-ready { color: var(--mint); }
+.thumb-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.thumb:disabled { cursor: default; }
+.thumb-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  background-color: #dfe2eb;
+  background-image: conic-gradient(#f5f6fa 25%, #c5c9d7 0 50%, #f5f6fa 0 75%, #c5c9d7 0);
+  background-size: 14px 14px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .22);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.thumb:not(:disabled):hover .thumb-stage { transform: translateY(-2px); border-color: rgba(255, 255, 255, .42); box-shadow: 0 11px 24px rgba(0, 0, 0, .36); }
+.thumb-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+.thumb.is-empty .thumb-stage {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .025);
+  box-shadow: none;
+}
+.thumb.is-empty .thumb-stage canvas { display: none; }
+.thumb-frame {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 2;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: rgba(8, 9, 15, .8);
+  color: #fff;
+  font: 700 9px/1 var(--font-mono);
+  letter-spacing: .02em;
+}
+.thumb-live {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--red);
+  color: #fff;
+  font: 800 8px/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(255, 70, 91, .4);
+}
+.thumb-live::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 4px solid currentColor;
+}
+.thumb-off {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  z-index: 2;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: rgba(8, 9, 15, .78);
+  color: var(--gold);
+  font: 700 8px/1 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.thumb.is-current .thumb-stage {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px var(--red), 0 12px 28px rgba(255, 70, 91, .28);
+  transform: translateY(-2px);
+}
+.thumb.is-current .thumb-live { display: inline-flex; }
+.thumb-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 1px;
+  color: #d5d2df;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.thumb.is-current .thumb-name { color: #fff; }
+.thumb.is-unused .thumb-name { color: var(--dim); }
+.thumb.is-empty .thumb-name { color: var(--dim); }
+
+.page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  padding: 0 4px;
+  color: var(--dim);
+  font: 600 9.5px/1.5 var(--font-mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.page-foot span { display: inline-flex; align-items: center; gap: 8px; }
+.page-foot .foot-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .7; }
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes soft-pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(43, 216, 171, .16); } 50% { box-shadow: 0 0 0 5px rgba(43, 216, 171, .05); } }
+
+/* ---------- Adaptatif ---------- */
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .plan-card { grid-column: 1 / -1; }
+  .phase-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thumb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hud-bl .hud-title { max-width: 44vw; }
+}
+@media (max-width: 880px) {
+  .topbar { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .hero-stats { width: 100%; }
+  .hero-stat { flex: 1; }
+  h1 { white-space: normal; }
+  .gallery-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .gallery-head p { text-align: left; }
+}
+@media (max-width: 720px) {
+  .page { width: min(100% - 24px, 1380px); padding-top: 15px; }
+  .asset-main { align-items: flex-start; }
+  .asset-copy { flex-basis: calc(100% - 58px); }
+  .sheet-chips { width: 100%; }
+  .sheet-chip { flex: 1 1 150px; }
+  .asset-main > .btn { flex: 1 1 100%; }
+  .side { grid-template-columns: 1fr; }
+  .plan-card { grid-column: auto; }
+  .phase-list { grid-template-columns: 1fr; }
+  .stage-panel { padding: 11px; }
+  .control-card { padding: 14px; }
+  .gallery-panel { padding: 15px 13px 18px; }
+  .stage-viewport { min-height: 350px; padding: 42px 14px 42px; }
+  .stage-head-right { display: none; }
+  .hud-tr { display: none; }
+  .hud-bl .hud-title { max-width: 46vw; }
+  .stage-foot { flex-wrap: wrap; gap: 8px 11px; }
+  .foot-copy { max-width: 72%; }
+  .foot-progress { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 520px) {
+  .hide-sm { display: none; }
+  .brand-mark { width: 48px; height: 48px; border-radius: 14px; }
+  .brand-mark svg { width: 30px; height: 30px; }
+  .hero-stats { gap: 6px; }
+  .hero-stat { min-width: 0; padding: 7px 8px; }
+  .hero-stat strong { font-size: 15px; }
+  .hero-stat span { font-size: 7.5px; letter-spacing: .05em; }
+  .thumb-grid { gap: 7px; }
+  .thumb-name { font-size: 9.5px; }
+  .thumb-frame { top: 3px; left: 3px; padding: 2px 4px; font-size: 8px; }
+  .thumb-live { top: 3px; right: 3px; padding: 2px 4px; font-size: 7px; }
+  .thumb-off { right: 3px; bottom: 3px; padding: 2px 4px; font-size: 7px; }
+  .hud-bl { max-width: calc(100% - 24px); }
+  .hud-br { display: none; }
+  .hud-bl .hud-title { max-width: 52vw; }
+  .canvas-shell { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M20 15 10.5 8M20 15l9.5-7M20 19 7.5 16M20 19l12.5-3M20 24 8 28M20 24l12 4M20 28l-6.5 7M20 28l6.5 7"/>
+          </g>
+          <ellipse cx="20" cy="21.5" rx="4.4" ry="7.2" fill="currentColor"/>
+          <circle cx="20" cy="12.4" r="3.1" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="eyebrow">
+          <span>Sprite Dance Lab</span><span class="sep"></span><span class="eyebrow-sub">3 planches · 4 × 2 · 24 poses</span>
+        </div>
+        <h1>Bully Maguire <em>funky soul</em></h1>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Résumé de la démo">
+      <div class="hero-stat"><strong>24</strong><span>poses nettoyées</span></div>
+      <div class="hero-stat"><strong>7</strong><span>scènes dansées</span></div>
+      <div class="hero-stat"><strong id="heroSteps">67</strong><span>pas séquencés</span></div>
+      <div class="hero-stat"><strong id="heroDuration">15,1 s</strong><span>en boucle</span></div>
+    </div>
+  </header>
+
+  <section class="asset-dock" id="dropZone" aria-label="Chargement des planches de sprites">
+    <div class="asset-main">
+      <div class="asset-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+      </div>
+      <div class="asset-copy">
+        <strong>Planches sources — déposez ici, ou chargez automatiquement</strong>
+        <small>Glissez <b>frame1.png</b>, <b>frame2.png</b> et <b>frame3.png</b> (ou cliquez). Le détourage flood-fill et l'ancrage au sol sont appliqués à la volée.</small>
+      </div>
+      <div class="sheet-chips" aria-label="État des planches">
+        <div class="sheet-chip" id="chip0" data-state="loading">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span class="chip-copy"><strong>frame1.png</strong><small id="chipDetail0">Chargement auto…</small></span>
+        </div>
+        <div class="sheet-chip" id="chip1" data-state="loading">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span class="chip-copy"><strong>frame2.png</strong><small id="chipDetail1">Chargement auto…</small></span>
+        </div>
+        <div class="sheet-chip" id="chip2" data-state="loading">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span class="chip-copy"><strong>frame3.png</strong><small id="chipDetail2">Chargement auto…</small></span>
+        </div>
+      </div>
+      <label class="btn btn-upload">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Choisir les fichiers</span>
+        <input class="file-input" id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/*" multiple>
+      </label>
+    </div>
+    <div class="drop-msg" id="dropMessage" data-kind="info" role="status" aria-live="polite">Chargement automatique de frame1.png, frame2.png et frame3.png…</div>
+  </section>
+
+  <main>
+    <section class="workspace" aria-label="Scène et contrôles">
+      <div class="panel stage-panel">
+        <div class="stage-head">
+          <div class="stage-head-left">
+            <span class="live-pip" aria-hidden="true"></span>
+            <h2>Scène live</h2>
+            <span class="panel-kicker">Canvas 2D · 672 × 756</span>
+          </div>
+          <div class="stage-head-right">60 fps · transitions douces</div>
+        </div>
+
+        <div class="stage" id="stage" data-bg="checker" data-mode="waiting">
+          <div class="stage-hud hud-tl"><span class="status-dot" aria-hidden="true"></span><span id="playStateLabel">En attente</span></div>
+          <div class="stage-hud hud-tr" id="sceneHud">Scène 01 / 07</div>
+          <div class="stage-hud hud-bl">
+            <span class="hud-code" id="hudCode">F1[4]</span>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <span class="hud-title" id="hudTitle">Claquement de doigts</span>
+          </div>
+          <div class="stage-hud hud-br" id="zoomHud">Zoom 2×</div>
+
+          <div class="stage-viewport" id="stageViewport">
+            <div class="canvas-shell" id="canvasShell">
+              <canvas id="stageCanvas" width="672" height="756" role="img" aria-label="Aperçu animé de Bully Maguire dansant"></canvas>
+            </div>
+            <div class="stage-empty" id="stageEmpty">
+              <span class="empty-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>
+              </span>
+              <strong id="emptyTitle">Chargement des trois planches…</strong>
+              <p id="emptyCopy">Si le navigateur bloque la lecture des pixels en local, déposez frame1.png, frame2.png et frame3.png dans la zone ci-dessus.</p>
+              <span class="empty-format">Flood-fill · centre-bas · 8 poses / planche</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <div class="foot-copy">
+            <span id="footPhase">01 · Intro &amp; pistolets</span>
+            <strong id="footTitle">Claquement de doigts</strong>
+          </div>
+          <div class="foot-progress" role="progressbar" aria-label="Progression du pas en cours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="footProgress"><span id="footBar"></span></div>
+          <span class="foot-count" id="footCount">Pas 01 / 41</span>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Contrôles de la démo">
+        <section class="panel control-card" aria-labelledby="playbackTitle">
+          <div class="card-head">
+            <span class="panel-kicker" id="playbackTitle">Lecture</span>
+            <span class="mono" id="clockReadout">0,00 s / 7,29 s</span>
+          </div>
+          <div class="transport">
+            <button class="btn btn-primary transport-main" id="playBtn" type="button" disabled>
+              <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span>
+              <span id="playBtnLabel">Lecture</span>
+            </button>
+            <button class="btn" id="stepBtn" type="button" title="Avancer d'un pas et mettre en pause" disabled>
+              <span>Pas à pas</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5zM17 5h2.2v14H17z"/></svg>
+            </button>
+            <button class="btn btn-icon" id="restartBtn" type="button" title="Revenir au début" aria-label="Revenir au début" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.8A5 5 0 1 0 12 7v3L7 6l5-4z"/></svg>
+            </button>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="speedRange">Vitesse de lecture</label>
+              <output id="speedOut" for="speedRange">1×</output>
+            </div>
+            <input id="speedRange" type="range" min="0.5" max="2" step="0.05" value="1">
+            <div class="range-marks" aria-hidden="true"><span>0.5×</span><span>1×</span><span>1.5×</span><span>2×</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Timeline <span class="hide-sm">de la chorégraphie</span></span>
+              <span class="mono" id="trackHint">7 scènes · boucle ∞</span>
+            </div>
+            <div class="phase-track" id="phaseTrack" role="group" aria-label="Scènes de la chorégraphie (cliquer pour aller à la scène)"></div>
+            <div class="phase-now">
+              <span class="phase-dot" id="phaseDot" aria-hidden="true"></span>
+              <span id="phaseNowText">Intro &amp; pistolets</span>
+              <span class="mono" id="phasePct">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel control-card" aria-labelledby="lookTitle">
+          <div class="card-head">
+            <span class="panel-kicker" id="lookTitle">Scène &amp; rendu</span>
+            <span class="mono">prises de vue</span>
+          </div>
+
+          <div class="field" style="margin-top:0">
+            <div class="field-head">
+              <span id="bgGroupLabel">Fond du canvas</span>
+              <span class="mono" id="bgCurrent">Damier</span>
+            </div>
+            <div class="bg-grid" role="group" aria-labelledby="bgGroupLabel">
+              <button class="bg-opt is-active" type="button" data-bg="checker" aria-pressed="true"><span class="bg-swatch sw-checker" aria-hidden="true"></span><span>Damier</span></button>
+              <button class="bg-opt" type="button" data-bg="dark" aria-pressed="false"><span class="bg-swatch sw-dark" aria-hidden="true"></span><span>Sombre</span></button>
+              <button class="bg-opt" type="button" data-bg="light" aria-pressed="false"><span class="bg-swatch sw-light" aria-hidden="true"></span><span>Clair</span></button>
+              <label class="bg-opt bg-custom" id="customBgOpt">
+                <input id="customColor" type="color" value="#2b1745" aria-label="Couleur de fond personnalisée">
+                <span>Perso</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="zoomRange">Zoom pixel-art</label>
+              <output id="zoomOut" for="zoomRange">2×</output>
+            </div>
+            <input id="zoomRange" type="range" min="1" max="3" step="1" value="2">
+            <div class="range-marks" aria-hidden="true"><span>1×</span><span>2×</span><span>3×</span></div>
+          </div>
+
+          <label class="switch-row" for="swayToggle">
+            <span class="switch-copy">
+              <strong>Déplacement latéral</strong>
+              <small>Léger balancement gauche-droite pendant la moulinette</small>
+            </span>
+            <input class="switch-input" id="swayToggle" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </label>
+        </section>
+
+        <section class="panel control-card plan-card" aria-labelledby="planTitle">
+          <div class="card-head">
+            <span class="panel-kicker" id="planTitle">Plan de danse</span>
+            <span class="mono" id="planMeta">7 scènes · 41 pas</span>
+          </div>
+          <div class="phase-list" id="phaseList" role="group" aria-label="Aller à une scène"></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="panel gallery-panel" aria-labelledby="galleryTitle">
+      <div class="gallery-head">
+        <div>
+          <span class="panel-kicker">Éditeur visuel rapide</span>
+          <h2 id="galleryTitle">Les 24 vignettes découpées &amp; recentrées</h2>
+        </div>
+        <p><strong>Contrôle du détourage :</strong> chaque pose est nettoyée par flood-fill puis calée sur son centre-bas. Pendant la lecture, les poses s'enchaînent en douceur à 60 fps (mouvements légers, fondu enchaîné) ; cliquez une vignette pour lire la pose ou l'apercevoir librement.</p>
+      </div>
+      <div class="frame-gallery" id="frameGallery"></div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <span>Flood-fill RGB &gt; 240 <span class="foot-dot"></span> ancrage centre-bas <span class="foot-dot"></span> 672 × 756 px <span class="foot-dot"></span> transitions 60 fps</span>
+    <span>Canvas 2D natif <span class="foot-dot"></span> boucle infinie <span class="foot-dot"></span> zéro dépendance</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     1. CONFIGURATION — planches, grille 4×2, normalisation et chorégraphie
+     ===================================================================== */
+  const SHEET_FILES = ['frame1.png', 'frame2.png', 'frame3.png'];
+  const SHEETS_META = [
+    {
+      label: 'Planche 1',
+      color: '#ff5a6e',
+      labels: [
+        'Moulinette — bras 1', 'Moulinette — bras 2', 'Moulinette — bras 3', 'Moulinette — bras 4',
+        'Claquement de doigts', 'Pistolet — gauche', 'Double pistolet — face', 'Double pistolet — droite'
+      ]
+    },
+    {
+      label: 'Planche 2',
+      color: '#5a96ff',
+      labels: [
+        'Pointé disco — droite', 'Pointé disco — gauche', 'Manteau — hanche gauche', 'Manteau — hanche droite',
+        'Demi-tour de dos', 'Claps — phase 1', 'Claps — phase 2', 'Pose finale — droite'
+      ]
+    },
+    {
+      label: 'Planche 3',
+      color: '#ffc857',
+      labels: [
+        'Déhanché — gauche', 'Déhanché — droite', 'Main dans les cheveux', 'Col relevé',
+        'Pirouette — amorce', 'Pirouette — dos gauche', 'Pirouette — dos droite', 'Pirouette — arrivée'
+      ]
+    }
+  ];
+
+  const COLS = 4;
+  const ROWS = 2;
+  const FRAMES_PER_SHEET = COLS * ROWS;
+  const NORM_W = 672;          // 2688 / 4 : largeur d'une cellule normalisée
+  const NORM_H = 756;          // 1512 / 2 : hauteur d'une cellule normalisée
+  const ANCHOR_X = NORM_W / 2;
+  const BASELINE_Y = NORM_H - 12; // ligne de sol commune aux 24 poses
+  const WHITE_TOL = 240;       // fond quasi blanc : R, G et B > 240
+  const BG_ALPHA = 16;         // alpha considéré comme déjà transparent
+  const BBOX_ALPHA = 32;       // alpha minimal pour appartenir à la silhouette
+  const SWAY_AMPLITUDE = 18;   // amplitude maximale du balancement latéral (px normalisés)
+  const SWAY_TOUR_FACTORS = [0.7, 0.95, 1.15, 1.15, 0.95, 0.7];
+  const WALK_TOURS = SWAY_TOUR_FACTORS.length; // 6 tours de moulinette = 24 pas
+  const DISCO_POINT_PAIRS = 3; // 6 pas de pointés disco
+  const HIP_PAIRS = 4;         // 8 pas de déhanchés
+  const COAT_PAIRS = 3;        // 6 pas d'ouverture du manteau
+  const CLAP_PAIRS = 4;        // 8 claps
+  const MAX_REAL_DT = 100;     // borne anti-saut d'onglet (ms réelles)
+
+  const PHASES = {
+    intro:  { num: '01', name: 'Intro & pistolets',       short: 'Intro',      color: '#ff5a6e' },
+    walk:   { num: '02', name: 'La moulinette de bras',   short: 'Moulinette', color: '#ffb547' },
+    disco:  { num: '03', name: 'Groove disco & bassin',   short: 'Disco',      color: '#5a96ff' },
+    window: { num: '04', name: 'Devant la vitrine',       short: 'Vitrine',    color: '#b777ff' },
+    spin:   { num: '05', name: 'Pirouette 360°',          short: 'Pirouette',  color: '#2bd8ab' },
+    claps:  { num: '06', name: 'Claps en rythme',         short: 'Claps',      color: '#ffd166' },
+    final:  { num: '07', name: 'Pose finale',             short: 'Final',      color: '#ff8b6b' }
+  };
+  const PHASE_ORDER = ['intro', 'walk', 'disco', 'window', 'spin', 'claps', 'final'];
+
+  /* Timeline séquentielle modulable : chaque pas = { phase, sheet, index, durationMs, label }.
+     sheet 0/1/2 correspond à frame1.png / frame2.png / frame3.png ; index va de 0 à 7. */
+  const timeline = [];
+  function add(phase, sheet, index, durationMs, label, extra) {
+    timeline.push(Object.assign({ phase, sheet, index, durationMs, label }, extra || {}));
+  }
+
+  /* Chaque pas peut porter un profil de mouvement : motion, dir, sway, swayStart, swayAmp.
+     Le moteur d'animation (section 6) translate, incline, compresse et enchaîne les poses à 60 fps. */
+
+  // 1) Intro & pistolets aux passants, puis demi-tour de transition vers la moulinette
+  add('intro', 0, 4, 300, 'Claquement de doigts des deux mains', { motion: 'snap', dir: 0 });
+  add('intro', 0, 5, 320, 'Pistolet avec les doigts vers la gauche', { motion: 'snap', dir: -1 });
+  add('intro', 0, 6, 320, 'Double pistolet ouvert de face', { motion: 'snap', dir: 0 });
+  add('intro', 0, 7, 360, 'Double pistolet vers la droite', { motion: 'snap', dir: 1 });
+  add('intro', 2, 2, 420, 'Main passée dans les cheveux', { motion: 'hair', dir: -1 });
+  add('intro', 2, 3, 440, 'Col du manteau relevé', { motion: 'collar', dir: 0 });
+  add('intro', 1, 4, 320, 'Transition — demi-tour de dos, entrée en moulinette', { motion: 'turn', dir: -1 });
+
+  // 2) La moulinette de bras : 6 tours, balancement alterné et amplitude en vague
+  for (let tour = 0; tour < WALK_TOURS; tour++) {
+    for (let step = 0; step < 4; step++) {
+      // Un tour pair part vers la droite, un tour impair vers la gauche.
+      // La phase ne saute qu'au point neutre (sin = 0) : le déplacement reste continu.
+      add('walk', 0, step, 140, 'Moulinette des avant-bras — tour ' + (tour + 1) + '/' + WALK_TOURS, {
+        motion: 'walk',
+        sway: true,
+        swayStart: (tour % 2 === 0 ? 0 : Math.PI) + step * (Math.PI / 2),
+        swayAmp: SWAY_AMPLITUDE * SWAY_TOUR_FACTORS[tour]
+      });
+    }
+  }
+
+  // 3) Groove disco & bassin
+  for (let i = 0; i < DISCO_POINT_PAIRS; i++) {
+    add('disco', 1, 0, 250, 'Pointé disco — haut droite', { motion: 'point', dir: 1 });
+    add('disco', 1, 1, 250, 'Pointé disco — haut gauche', { motion: 'point', dir: -1 });
+  }
+  for (let i = 0; i < HIP_PAIRS; i++) {
+    add('disco', 2, 0, 225, 'Déhanché énergique — gauche', { motion: 'hip', dir: -1 });
+    add('disco', 2, 1, 225, 'Déhanché énergique — droite', { motion: 'hip', dir: 1 });
+  }
+
+  // 4) Scène devant la vitrine : ouverture des deux pans du manteau
+  for (let i = 0; i < COAT_PAIRS; i++) {
+    add('window', 1, 2, 220, 'Ouverture du manteau — coup de bassin gauche', { motion: 'coat', dir: -1 });
+    add('window', 1, 3, 220, 'Ouverture du manteau — coup de bassin droit', { motion: 'coat', dir: 1 });
+  }
+
+  // 5) Pirouette 360° : enchaînement rapide, atterrissage souple puis col relevé
+  add('spin', 2, 4, 160, 'Pirouette — amorce gauche', { motion: 'spin' });
+  add('spin', 2, 5, 140, 'Pirouette — dos gauche', { motion: 'spin' });
+  add('spin', 2, 6, 140, 'Pirouette — dos droite', { motion: 'spin' });
+  add('spin', 2, 7, 460, 'Pirouette — arrivée de face, bras ouverts', { motion: 'landing' });
+  add('spin', 2, 3, 420, 'Pirouette — atterrissage, col relevé', { motion: 'collar', dir: 0 });
+
+  // 6) Claps en rythme
+  for (let i = 0; i < CLAP_PAIRS; i++) {
+    add('claps', 1, 5, 205, 'Claps en rythme — phase 1', { motion: 'clap', dir: -1 });
+    add('claps', 1, 6, 205, 'Claps en rythme — phase 2', { motion: 'clap', dir: 1 });
+  }
+
+  // 7) Pose finale puis relance chorégraphiée pour une boucle sans rupture
+  add('final', 1, 7, 950, 'Pose finale — pistolet vers la droite & sourire', { motion: 'final', dir: 1 });
+  add('final', 1, 4, 380, 'Relance — demi-tour de dos', { motion: 'turn', dir: -1 });
+  add('final', 2, 2, 380, 'Relance — main dans les cheveux, retour au clap', { motion: 'hair', dir: -1 });
+
+  // Index temporels et résumé par scène (pour la timeline interactive)
+  const stepStartTimes = [];
+  let runningTime = 0;
+  timeline.forEach((step) => { stepStartTimes.push(runningTime); runningTime += step.durationMs; });
+  const totalDuration = runningTime;
+
+  const phaseSummaries = PHASE_ORDER.map((id) => {
+    const steps = [];
+    timeline.forEach((step, i) => { if (step.phase === id) steps.push(i); });
+    const total = steps.reduce((sum, i) => sum + timeline[i].durationMs, 0);
+    return Object.assign({ id, steps, total, firstStep: steps[0] }, PHASES[id]);
+  });
+  const phaseById = Object.fromEntries(phaseSummaries.map((p) => [p.id, p]));
+  const usedKeys = new Set(timeline.map((s) => s.sheet + ':' + s.index));
+
+  /* =====================================================================
+     2. ÉTAT & RACCOURCIS DOM
+     ===================================================================== */
+  const $ = (id) => document.getElementById(id);
+  const state = {
+    sheets: [null, null, null], // { frames:[{canvas,...}], source, fileName, sourceWidth, sourceHeight }
+    status: [0, 1, 2].map(() => ({ state: 'loading', detail: 'Chargement auto…', errorType: null })),
+    loadTokens: [0, 0, 0],
+    stepIndex: 0,
+    stepElapsed: 0,
+    prevStepIndex: -1,        // pas précédent pour le fondu enchaîné
+    playing: false,
+    hasAutoStarted: false,
+    preview: null,            // { sheet, index } pour l'aperçu libre d'une vignette
+    speed: 1,
+    zoom: 2,
+    bg: 'checker',
+    customColor: '#2b1745',
+    sway: true
+  };
+
+  const dom = {
+    stage: $('stage'),
+    stageViewport: $('stageViewport'),
+    stageCanvas: $('stageCanvas'),
+    emptyTitle: $('emptyTitle'),
+    emptyCopy: $('emptyCopy'),
+    playStateLabel: $('playStateLabel'),
+    sceneHud: $('sceneHud'),
+    hudCode: $('hudCode'),
+    hudTitle: $('hudTitle'),
+    zoomHud: $('zoomHud'),
+    footPhase: $('footPhase'),
+    footTitle: $('footTitle'),
+    footBar: $('footBar'),
+    footProgress: $('footProgress'),
+    footCount: $('footCount'),
+    playBtn: $('playBtn'),
+    playBtnLabel: $('playBtnLabel'),
+    stepBtn: $('stepBtn'),
+    restartBtn: $('restartBtn'),
+    speedRange: $('speedRange'),
+    speedOut: $('speedOut'),
+    clockReadout: $('clockReadout'),
+    phaseTrack: $('phaseTrack'),
+    phaseList: $('phaseList'),
+    phaseNowText: $('phaseNowText'),
+    phasePct: $('phasePct'),
+    phaseDot: $('phaseDot'),
+    bgCurrent: $('bgCurrent'),
+    customColor: $('customColor'),
+    zoomRange: $('zoomRange'),
+    zoomOut: $('zoomOut'),
+    swayToggle: $('swayToggle'),
+    dropZone: $('dropZone'),
+    dropMessage: $('dropMessage'),
+    fileInput: $('fileInput'),
+    frameGallery: $('frameGallery'),
+    planMeta: $('planMeta'),
+    heroSteps: $('heroSteps'),
+    heroDuration: $('heroDuration'),
+    trackHint: $('trackHint')
+  };
+  const ctx = dom.stageCanvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const formatSeconds = (ms, digits = 2) => (ms / 1000).toFixed(digits).replace('.', ',') + ' s';
+  const frameCode = (sheet, index) => 'F' + (sheet + 1) + '[' + index + ']';
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const allReady = () => state.sheets.every(Boolean);
+
+  function setMessage(kind, text) {
+    dom.dropMessage.dataset.kind = kind;
+    dom.dropMessage.textContent = text;
+  }
+
+  /* =====================================================================
+     3. CONSTRUCTION DES CONTRÔLES (timeline, plan, galerie)
+     ===================================================================== */
+  const phaseSegEls = new Map();
+  const planEls = new Map();
+  const thumbEls = [[], [], []];
+  const galleryNotes = [];
+
+  function buildTimelineUI() {
+    dom.planMeta.textContent = phaseSummaries.length + ' scènes · ' + timeline.length + ' pas';
+    if (dom.heroSteps) dom.heroSteps.textContent = String(timeline.length);
+    if (dom.heroDuration) dom.heroDuration.textContent = formatSeconds(totalDuration, 1);
+    if (dom.trackHint) dom.trackHint.textContent = phaseSummaries.length + ' scènes · boucle ∞';
+    phaseSummaries.forEach((phase) => {
+      const seg = document.createElement('button');
+      seg.type = 'button';
+      seg.className = 'phase-seg';
+      seg.dataset.phase = phase.id;
+      seg.style.setProperty('--c', phase.color);
+      seg.style.flexGrow = String(phase.total);
+      seg.title = phase.num + ' · ' + phase.name + ' — ' + phase.steps.length + ' pas, ' + formatSeconds(phase.total);
+      seg.setAttribute('aria-label', 'Aller à la scène ' + phase.num + ' : ' + phase.name);
+      const fill = document.createElement('i');
+      const num = document.createElement('b');
+      num.textContent = phase.num;
+      seg.append(fill, num);
+      dom.phaseTrack.appendChild(seg);
+      phaseSegEls.set(phase.id, { seg, fill });
+
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'plan-item';
+      item.dataset.phase = phase.id;
+      item.style.setProperty('--c', phase.color);
+      item.title = 'Aller à la scène ' + phase.num + ' : ' + phase.name;
+      const pNum = document.createElement('span');
+      pNum.className = 'plan-num';
+      pNum.textContent = phase.num;
+      const pName = document.createElement('span');
+      pName.className = 'plan-name';
+      pName.textContent = phase.name;
+      const pMeta = document.createElement('span');
+      pMeta.className = 'plan-meta';
+      pMeta.textContent = phase.steps.length + ' pas · ' + formatSeconds(phase.total);
+      item.append(pNum, pName, pMeta);
+      dom.phaseList.appendChild(item);
+      planEls.set(phase.id, item);
+    });
+  }
+
+  function buildGallery() {
+    SHEETS_META.forEach((meta, slot) => {
+      const row = document.createElement('div');
+      row.className = 'sheet-row';
+      row.dataset.sheet = String(slot);
+
+      const head = document.createElement('div');
+      head.className = 'sheet-row-head';
+      const title = document.createElement('span');
+      title.className = 'sheet-title';
+      const flag = document.createElement('span');
+      flag.className = 'sheet-flag';
+      flag.style.setProperty('--c', meta.color);
+      flag.textContent = String(slot + 1);
+      const file = document.createElement('span');
+      file.className = 'sheet-file';
+      file.textContent = SHEET_FILES[slot];
+      title.append(flag, meta.label, file);
+      const note = document.createElement('span');
+      note.className = 'sheet-note';
+      note.id = 'sheetNote' + slot;
+      note.textContent = 'En attente…';
+      head.append(title, note);
+      galleryNotes.push(note);
+
+      const grid = document.createElement('div');
+      grid.className = 'thumb-grid';
+      for (let index = 0; index < FRAMES_PER_SHEET; index++) {
+        const used = usedKeys.has(slot + ':' + index);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thumb is-empty' + (used ? '' : ' is-unused');
+        btn.dataset.sheet = String(slot);
+        btn.dataset.index = String(index);
+        btn.disabled = true;
+        btn.title = used
+          ? 'Lire cette pose dans la chorégraphie'
+          : 'Aperçu libre — pose non utilisée dans la chorégraphie';
+        btn.setAttribute('aria-label', meta.label + ', pose ' + index + ' : ' + meta.labels[index] + (used ? '' : ' — hors chorégraphie'));
+
+        const thumbStage = document.createElement('span');
+        thumbStage.className = 'thumb-stage';
+        const canvas = document.createElement('canvas');
+        canvas.width = 168;
+        canvas.height = 189;
+        canvas.setAttribute('aria-hidden', 'true');
+        const code = document.createElement('span');
+        code.className = 'thumb-frame';
+        code.textContent = frameCode(slot, index);
+        const live = document.createElement('span');
+        live.className = 'thumb-live';
+        live.textContent = 'live';
+        live.setAttribute('aria-hidden', 'true');
+        thumbStage.append(canvas, code, live);
+        if (!used) {
+          const off = document.createElement('span');
+          off.className = 'thumb-off';
+          off.textContent = 'hors timeline';
+          thumbStage.appendChild(off);
+        }
+        const name = document.createElement('span');
+        name.className = 'thumb-name';
+        name.textContent = meta.labels[index];
+        btn.append(thumbStage, name);
+        grid.appendChild(btn);
+        thumbEls[slot][index] = { button: btn, canvas };
+      }
+      row.append(head, grid);
+      dom.frameGallery.appendChild(row);
+    });
+  }
+
+  /* =====================================================================
+     4. TRAITEMENT DES SPRITES — flood-fill, détourage, ancrage centre-bas
+     ===================================================================== */
+  function makeCanvas(width, height) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    return canvas;
+  }
+
+  function isBackgroundPixel(data, offset) {
+    const alpha = data[offset + 3];
+    if (alpha <= BG_ALPHA) return true; // déjà transparent
+    // Fond blanc ou quasi blanc : les trois canaux doivent dépasser 240.
+    return data[offset] > WHITE_TOL && data[offset + 1] > WHITE_TOL && data[offset + 2] > WHITE_TOL;
+  }
+
+  /* Remplissage 4-connexe depuis TOUS les bords de la cellule.
+     Seuls les pixels connexes au bord sont effacés : la chemise blanche,
+     les dents ou les reflets internes au personnage restent intacts. */
+  function floodFillBackground(data, width, height) {
+    const total = width * height;
+    const enqueued = new Uint8Array(total);
+    const queue = new Int32Array(total);
+    let head = 0;
+    let tail = 0;
+
+    const tryEnqueue = (pixelIndex) => {
+      if (enqueued[pixelIndex]) return;
+      if (!isBackgroundPixel(data, pixelIndex * 4)) return;
+      enqueued[pixelIndex] = 1;
+      queue[tail++] = pixelIndex;
+    };
+
+    for (let x = 0; x < width; x++) {
+      tryEnqueue(x);
+      tryEnqueue((height - 1) * width + x);
+    }
+    for (let y = 1; y < height - 1; y++) {
+      tryEnqueue(y * width);
+      tryEnqueue(y * width + width - 1);
+    }
+
+    while (head < tail) {
+      const p = queue[head++];
+      const offset = p * 4;
+      data[offset] = 0;
+      data[offset + 1] = 0;
+      data[offset + 2] = 0;
+      data[offset + 3] = 0;
+
+      const x = p % width;
+      const y = (p - x) / width;
+      if (x > 0) tryEnqueue(p - 1);
+      if (x < width - 1) tryEnqueue(p + 1);
+      if (y > 0) tryEnqueue(p - width);
+      if (y < height - 1) tryEnqueue(p + width);
+    }
+  }
+
+  function processSheetImage(img) {
+    const naturalW = img.naturalWidth || img.width;
+    const naturalH = img.naturalHeight || img.height;
+    if (naturalW < COLS * 8 || naturalH < ROWS * 8) {
+      throw new Error('Image trop petite pour une grille 4 × 2');
+    }
+    const cellW = Math.floor(naturalW / COLS);
+    const cellH = Math.floor(naturalH / ROWS);
+
+    const source = makeCanvas(naturalW, naturalH);
+    const sourceCtx = source.getContext('2d', { willReadFrequently: true });
+    if (!sourceCtx) throw new Error('Canvas 2D indisponible');
+    sourceCtx.imageSmoothingEnabled = false;
+    sourceCtx.drawImage(img, 0, 0, naturalW, naturalH);
+
+    const frames = [];
+    for (let index = 0; index < FRAMES_PER_SHEET; index++) {
+      const col = index % COLS;
+      const row = Math.floor(index / COLS);
+      const sx = col * cellW;
+      const sy = row * cellH;
+
+      // Lève une SecurityError si l'image est tainted (chargement file:// sans FileReader).
+      const imageData = sourceCtx.getImageData(sx, sy, cellW, cellH);
+      const data = imageData.data;
+
+      floodFillBackground(data, cellW, cellH);
+
+      // Boîte englobante des pixels opaques (alpha > 32) après nettoyage.
+      let minX = cellW;
+      let minY = cellH;
+      let maxX = -1;
+      let maxY = -1;
+      for (let y = 0; y < cellH; y++) {
+        const rowOffset = y * cellW * 4;
+        for (let x = 0; x < cellW; x++) {
+          if (data[rowOffset + x * 4 + 3] > BBOX_ALPHA) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX || maxY < minY) {
+        throw new Error('Pose ' + index + ' vide après détourage');
+      }
+
+      const bboxW = maxX - minX + 1;
+      const bboxH = maxY - minY + 1;
+
+      // La cellule nettoyée sert de source : les zones effacées restent transparentes.
+      const cellCanvas = makeCanvas(cellW, cellH);
+      const cellCtx = cellCanvas.getContext('2d');
+      if (!cellCtx) throw new Error('Canvas 2D indisponible');
+      cellCtx.putImageData(imageData, 0, 0);
+
+      // Réduction uniquement si une planche externe dépasse de la cellule normalisée.
+      const fit = Math.min(1, (NORM_W - 20) / bboxW, (BASELINE_Y - 12) / bboxH);
+      const destW = Math.round(bboxW * fit);
+      const destH = Math.round(bboxH * fit);
+      const destX = Math.round(ANCHOR_X - destW / 2); // centre horizontal commun
+      const destY = BASELINE_Y - destH;               // bas des pieds sur la ligne de sol
+
+      const frameCanvas = makeCanvas(NORM_W, NORM_H);
+      const frameCtx = frameCanvas.getContext('2d');
+      if (!frameCtx) throw new Error('Canvas 2D indisponible');
+      frameCtx.imageSmoothingEnabled = false;
+      frameCtx.drawImage(cellCanvas, minX, minY, bboxW, bboxH, destX, destY, destW, destH);
+
+      frames.push({
+        canvas: frameCanvas,
+        bbox: { x: minX, y: minY, width: bboxW, height: bboxH },
+        anchor: { x: ANCHOR_X, y: BASELINE_Y },
+        dest: { x: destX, y: destY, width: destW, height: destH },
+        fit
+      });
+    }
+    return frames;
+  }
+
+  /* =====================================================================
+     5. CHARGEMENT — auto (URL relative) puis secours FileReader / drag & drop
+     ===================================================================== */
+  function refreshGalleryNote(slot) {
+    const note = galleryNotes[slot];
+    if (!note) return;
+    const sheet = state.sheets[slot];
+    const status = state.status[slot];
+    if (status.state === 'loading') {
+      note.textContent = sheet ? 'Mise à jour…' : 'Chargement…';
+      note.classList.remove('is-ready');
+    } else if (sheet) {
+      note.textContent = '8 poses · prêtes';
+      note.classList.add('is-ready');
+    } else if (status.errorType === 'cors') {
+      note.textContent = 'CORS — dépôt requis';
+      note.classList.remove('is-ready');
+    } else if (status.errorType === 'missing') {
+      note.textContent = 'Introuvable en auto';
+      note.classList.remove('is-ready');
+    } else if (status.errorType === 'upload') {
+      note.textContent = 'Fichier refusé';
+      note.classList.remove('is-ready');
+    } else {
+      note.textContent = 'Non chargée';
+      note.classList.remove('is-ready');
+    }
+  }
+
+  function refreshAssetUI() {
+    for (let slot = 0; slot < 3; slot++) {
+      const status = state.status[slot];
+      const chip = $('chip' + slot);
+      const detail = $('chipDetail' + slot);
+      if (chip) chip.dataset.state = status.state;
+      if (detail) detail.textContent = status.detail;
+      refreshGalleryNote(slot);
+    }
+  }
+
+  function refreshOverallMessage() {
+    const loading = state.status.some((s) => s.state === 'loading');
+    const missing = SHEET_FILES.filter((_, slot) => !state.sheets[slot]);
+    if (loading) {
+      setMessage('info', 'Chargement et nettoyage des planches en cours…');
+      return;
+    }
+    if (!missing.length) {
+      setMessage('good', 'Les 3 planches sont prêtes : 24 poses détourées, recentrées et calées au sol. La chorégraphie tourne.');
+      return;
+    }
+    if (state.status.some((s) => s.errorType === 'cors')) {
+      setMessage('warn', 'Lecture des pixels bloquée en file:// (CORS). Déposez frame1.png, frame2.png et frame3.png ci-dessus : le détourage se fera via FileReader.');
+      return;
+    }
+    if (missing.length === 3) {
+      setMessage('error', 'Aucune planche chargée. Déposez frame1.png, frame2.png et frame3.png dans la zone ci-dessus.');
+      return;
+    }
+    setMessage('warn', (3 - missing.length) + '/3 planche(s) prête(s). Il manque : ' + missing.join(', ') + '.');
+  }
+
+  function refreshGallerySheet(slot) {
+    const sheet = state.sheets[slot];
+    for (let index = 0; index < FRAMES_PER_SHEET; index++) {
+      const item = thumbEls[slot][index];
+      if (!item) continue;
+      const tctx = item.canvas.getContext('2d');
+      tctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
+      if (sheet && sheet.frames[index]) {
+        tctx.imageSmoothingEnabled = false;
+        tctx.drawImage(sheet.frames[index].canvas, 0, 0, item.canvas.width, item.canvas.height);
+        item.button.disabled = false;
+        item.button.classList.remove('is-empty');
+      } else {
+        item.button.disabled = true;
+        item.button.classList.add('is-empty');
+      }
+    }
+    refreshGalleryNote(slot);
+  }
+
+  function commitSheet(slot, frames, meta) {
+    state.sheets[slot] = Object.assign({ frames }, meta);
+    refreshAssetUI();
+    refreshGallerySheet(slot);
+
+    // Démarrage automatique dès que les trois planches sont disponibles.
+    if (allReady() && !state.hasAutoStarted) {
+      state.hasAutoStarted = true;
+      state.playing = true;
+      state.preview = null;
+      state.stepIndex = 0;
+      state.stepElapsed = 0;
+      state.prevStepIndex = -1;
+    }
+    refreshOverallMessage();
+    refreshAllUI();
+  }
+
+  function failSheet(slot, errorType, detail, message) {
+    state.sheets[slot] = null;
+    state.status[slot] = { state: 'error', detail, errorType, message: message || '' };
+    refreshAssetUI();
+    refreshGallerySheet(slot);
+    refreshOverallMessage();
+    refreshAllUI();
+  }
+
+  function autoLoadSheet(slot) {
+    const token = ++state.loadTokens[slot];
+    state.status[slot] = { state: 'loading', detail: 'Chargement auto…', errorType: null };
+    refreshAssetUI();
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      if (token !== state.loadTokens[slot]) return;
+      try {
+        const frames = processSheetImage(img);
+        state.status[slot] = {
+          state: 'ready',
+          detail: '8 poses · ' + img.naturalWidth + '×' + img.naturalHeight,
+          errorType: null
+        };
+        commitSheet(slot, frames, {
+          source: 'auto',
+          fileName: SHEET_FILES[slot],
+          sourceWidth: img.naturalWidth,
+          sourceHeight: img.naturalHeight
+        });
+      } catch (err) {
+        const raw = String((err && err.message) || err || '');
+        const isCors = !!err && (err.name === 'SecurityError' || /tainted|cross-origin|insecure|permission/i.test(raw));
+        if (isCors) {
+          failSheet(slot, 'cors', 'CORS — dépôt requis', raw);
+        } else {
+          failSheet(slot, 'processing', 'Nettoyage impossible', raw);
+        }
+      }
+    };
+    img.onerror = () => {
+      if (token !== state.loadTokens[slot]) return;
+      failSheet(slot, 'missing', 'Introuvable en auto', '');
+    };
+    img.src = SHEET_FILES[slot];
+  }
+
+  function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error || new Error('Lecture du fichier impossible'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadUploadedImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Image illisible ou format non pris en charge'));
+      img.src = src;
+    });
+  }
+
+  async function loadUploadedFile(slot, file) {
+    const token = ++state.loadTokens[slot];
+    state.status[slot] = { state: 'loading', detail: 'Lecture…', errorType: null };
+    refreshAssetUI();
+    try {
+      const dataUrl = await readFileAsDataURL(file);
+      if (token !== state.loadTokens[slot]) return false;
+      const img = await loadUploadedImage(dataUrl);
+      if (token !== state.loadTokens[slot]) return false;
+      const frames = processSheetImage(img);
+      if (token !== state.loadTokens[slot]) return false;
+      state.status[slot] = {
+        state: 'ready',
+        detail: '8 poses · ' + img.naturalWidth + '×' + img.naturalHeight,
+        errorType: null
+      };
+      commitSheet(slot, frames, {
+        source: 'upload',
+        fileName: file.name,
+        sourceWidth: img.naturalWidth,
+        sourceHeight: img.naturalHeight
+      });
+      return true;
+    } catch (err) {
+      if (token !== state.loadTokens[slot]) return false;
+      failSheet(slot, 'upload', 'Fichier refusé', (err && err.message) || 'Erreur inconnue');
+      return false;
+    }
+  }
+
+  function detectSlotFromName(name) {
+    const base = String(name || '').replace(/\.[^.]+$/, '');
+    const match = base.match(/(?:frame|planche|sheet|sprite)[\s_-]*([1-3])(?!\d)/i);
+    if (match) return Number(match[1]) - 1;
+    const simple = base.match(/^([1-3])$/);
+    return simple ? Number(simple[1]) - 1 : null;
+  }
+
+  function assignFilesToSlots(files) {
+    const assigned = new Array(files.length).fill(null);
+    const taken = new Set();
+    files.forEach((file, i) => {
+      const slot = detectSlotFromName(file.name);
+      if (slot !== null && !taken.has(slot)) {
+        assigned[i] = slot;
+        taken.add(slot);
+      }
+    });
+    const unknown = [];
+    files.forEach((_, i) => { if (assigned[i] === null) unknown.push(i); });
+    if (unknown.length) {
+      // Les fichiers non reconnus remplissent d'abord les planches manquantes, puis les slots libres.
+      const missing = [0, 1, 2].filter((slot) => !taken.has(slot) && state.sheets[slot] === null);
+      const rest = [0, 1, 2].filter((slot) => !taken.has(slot));
+      const pool = missing.concat(rest.filter((slot) => !missing.includes(slot)));
+      unknown.forEach((i) => {
+        if (!pool.length) return;
+        const slot = pool.shift();
+        assigned[i] = slot;
+        taken.add(slot);
+      });
+    }
+    return assigned;
+  }
+
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList || []).filter((file) => {
+      return file && (String(file.type || '').startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(file.name || ''));
+    });
+    if (!files.length) {
+      setMessage('warn', 'Aucune image reconnue. Déposez frame1.png, frame2.png et frame3.png (PNG, JPG ou WebP).');
+      return;
+    }
+    files.sort((a, b) => a.name.localeCompare(b.name, 'fr', { numeric: true, sensitivity: 'base' }));
+    const assignments = assignFilesToSlots(files);
+    const tasks = [];
+    files.forEach((file, i) => {
+      const slot = assignments[i];
+      if (slot !== null) tasks.push(loadUploadedFile(slot, file));
+    });
+    if (!tasks.length) {
+      setMessage('warn', 'Trop de fichiers pour trois planches. Ne déposez que frame1.png, frame2.png et frame3.png.');
+      return;
+    }
+    setMessage('info', 'Traitement de ' + tasks.length + ' fichier' + (tasks.length > 1 ? 's' : '') + ' : détourage flood-fill et ancrage centre-bas…');
+    const results = await Promise.allSettled(tasks);
+    const failed = results.filter((r) => r.status === 'rejected' || r.value === false).length;
+    if (failed > 0) {
+      setMessage(failed === tasks.length ? 'error' : 'warn',
+        (tasks.length - failed) + '/' + tasks.length + ' fichier(s) traité(s). ' + failed +
+        ' fichier(s) refusé(s) : vérifiez qu\'il s\'agit bien d\'images lisibles.' +
+        (allReady() ? ' La chorégraphie tourne.' : ''));
+    } else if (allReady()) {
+      setMessage('good', '3 planches prêtes : 24 poses détourées, recentrées et calées au sol. La chorégraphie tourne.');
+    } else {
+      const missing = SHEET_FILES.filter((_, slot) => !state.sheets[slot]);
+      setMessage('warn', (3 - missing.length) + '/3 planche(s) prête(s). Il manque : ' + missing.join(', ') + '.');
+    }
+  }
+
+  /* =====================================================================
+     6. RENDU ET PILOTAGE DE LA LECTURE
+     ===================================================================== */
+  function getDisplayItem() {
+    if (state.preview) {
+      const meta = SHEETS_META[state.preview.sheet];
+      return {
+        sheet: state.preview.sheet,
+        index: state.preview.index,
+        label: meta.labels[state.preview.index],
+        preview: true,
+        phase: null,
+        durationMs: 0
+      };
+    }
+    return timeline[state.stepIndex];
+  }
+
+  function getCurrentFrame() {
+    const item = getDisplayItem();
+    const sheet = state.sheets[item.sheet];
+    return (sheet && sheet.frames[item.index]) || null;
+  }
+
+  function updateTransportUI() {
+    const ready = allReady();
+    const showPause = ready && state.playing && !state.preview;
+    dom.playBtn.disabled = !ready;
+    dom.stepBtn.disabled = !ready;
+    dom.restartBtn.disabled = !ready;
+    dom.playBtn.classList.toggle('is-playing', showPause);
+    dom.playBtnLabel.textContent = showPause ? 'Pause' : 'Lecture';
+    dom.playBtn.title = showPause ? 'Mettre en pause (Espace)' : 'Lancer la lecture (Espace)';
+
+    let mode = 'waiting';
+    let label = 'En attente';
+    if (state.preview && getCurrentFrame()) {
+      mode = 'preview';
+      label = 'Aperçu libre';
+    } else if (ready && state.playing) {
+      mode = 'playing';
+      label = 'Lecture';
+    } else if (ready) {
+      mode = 'paused';
+      label = 'En pause';
+    }
+    dom.stage.dataset.mode = mode;
+    dom.playStateLabel.textContent = label;
+  }
+
+  function updateStageAvailability() {
+    const displayable = !!getCurrentFrame();
+    dom.stageViewport.classList.toggle('is-ready', displayable);
+    if (displayable) return;
+
+    if (state.status.some((s) => s.state === 'loading')) {
+      dom.emptyTitle.textContent = 'Chargement des trois planches…';
+      dom.emptyCopy.textContent = 'Détourage flood-fill et ancrage centre-bas en cours. Si le navigateur bloque file://, déposez les fichiers dans la zone ci-dessus.';
+      return;
+    }
+    const missingNums = [];
+    state.sheets.forEach((sheet, slot) => { if (!sheet) missingNums.push(slot + 1); });
+    const missingFiles = missingNums.map((n) => 'frame' + n + '.png').join(', ');
+    const cors = state.status.some((s) => s.errorType === 'cors');
+    if (missingNums.length === 3) {
+      dom.emptyTitle.textContent = 'Déposez vos 3 planches pour lancer la danse';
+    } else if (missingNums.length === 1) {
+      dom.emptyTitle.textContent = 'Planche ' + missingNums[0] + ' manquante';
+    } else {
+      dom.emptyTitle.textContent = 'Planches ' + missingNums.join(' et ') + ' manquantes';
+    }
+    if (cors) {
+      dom.emptyCopy.textContent = 'Le navigateur bloque la lecture des pixels en file:// (CORS). Déposez ' + missingFiles + ' dans la zone ci-dessus : le détourage se fera via FileReader.';
+    } else {
+      dom.emptyCopy.textContent = 'Le chargement automatique n\'a pas trouvé ' + missingFiles + '. Déposez ' + (missingNums.length === 1 ? 'le fichier' : 'les fichiers') + ' dans la zone ci-dessus ou utilisez « Choisir les fichiers ».';
+    }
+  }
+
+  function updateGalleryActive() {
+    const frame = getCurrentFrame();
+    const item = getDisplayItem();
+    const activeKey = frame ? (item.sheet + ':' + item.index) : null;
+    for (let slot = 0; slot < 3; slot++) {
+      for (let index = 0; index < FRAMES_PER_SHEET; index++) {
+        const entry = thumbEls[slot][index];
+        if (entry) entry.button.classList.toggle('is-current', activeKey === slot + ':' + index);
+      }
+    }
+  }
+
+  function updateStepUI() {
+    const item = getDisplayItem();
+    const code = frameCode(item.sheet, item.index);
+    const phase = item.preview ? null : phaseById[item.phase];
+    dom.hudCode.textContent = code;
+    dom.hudTitle.textContent = item.label;
+    dom.footTitle.textContent = item.label;
+
+    if (phase) {
+      dom.footPhase.textContent = phase.num + ' · ' + phase.name;
+      dom.sceneHud.textContent = 'Scène ' + phase.num + ' / ' + pad2(phaseSummaries.length);
+      dom.footCount.textContent = 'Pas ' + pad2(state.stepIndex + 1) + ' / ' + timeline.length;
+    } else {
+      dom.footPhase.textContent = 'Aperçu libre';
+      dom.sceneHud.textContent = 'Aperçu libre';
+      dom.footCount.textContent = 'Hors séquence';
+    }
+
+    phaseSegEls.forEach((entry, id) => {
+      entry.seg.classList.toggle('is-current', !item.preview && id === item.phase);
+    });
+    planEls.forEach((el, id) => {
+      el.classList.toggle('is-active', !item.preview && id === item.phase);
+      if (!item.preview && id === item.phase) el.setAttribute('aria-current', 'step');
+      else el.removeAttribute('aria-current');
+    });
+    updateGalleryActive();
+  }
+
+  function updateProgressUI() {
+    const isPreview = !!state.preview;
+    const step = timeline[state.stepIndex];
+    const progress = isPreview ? 0 : clamp(state.stepElapsed / step.durationMs, 0, 1);
+    const pct = progress * 100;
+
+    dom.footBar.style.width = pct.toFixed(2) + '%';
+    dom.footProgress.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+    if (isPreview) {
+      dom.clockReadout.textContent = 'Aperçu libre';
+    } else {
+      const globalMs = Math.min(totalDuration, stepStartTimes[state.stepIndex] + Math.max(0, state.stepElapsed));
+      dom.clockReadout.textContent = formatSeconds(globalMs, 2) + ' / ' + formatSeconds(totalDuration, 2);
+    }
+
+    const phase = isPreview ? null : phaseById[step.phase];
+    phaseSegEls.forEach((entry, id) => {
+      let fillPct = 0;
+      if (phase && id === phase.id) {
+        const phaseElapsed = (stepStartTimes[state.stepIndex] - stepStartTimes[phase.firstStep]) + state.stepElapsed;
+        fillPct = clamp(phaseElapsed / phase.total, 0, 1) * 100;
+      }
+      entry.fill.style.width = fillPct.toFixed(2) + '%';
+    });
+
+    if (phase) {
+      const phaseElapsed = (stepStartTimes[state.stepIndex] - stepStartTimes[phase.firstStep]) + state.stepElapsed;
+      const phasePct = clamp(phaseElapsed / phase.total, 0, 1);
+      dom.phaseNowText.textContent = phase.num + ' · ' + phase.name;
+      dom.phasePct.textContent = Math.round(phasePct * 100) + '%';
+      dom.phaseDot.style.background = phase.color;
+    } else {
+      dom.phaseNowText.textContent = 'Aperçu libre — hors lecture';
+      dom.phasePct.textContent = '—';
+      dom.phaseDot.style.background = 'var(--blue)';
+    }
+  }
+
+  /* ---- Moteur d'interpolation : easing, profils de mouvement, fondu enchaîné ---- */
+  const TAU = Math.PI * 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOutSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function crossfadeMsFor(step) {
+    const phase = phaseById[step.phase];
+    const isPhaseStart = !!phase && timeline[phase.firstStep] === step;
+    // Les pirouettes et demi-tours sont des moments de transition : fondu plus long.
+    if (step.motion === 'spin' || step.motion === 'landing' || step.motion === 'turn') {
+      return Math.min(180, step.durationMs * 0.68);
+    }
+    if (step.motion === 'final') return 160;
+    // Entrée de scène et relances : fondu généreux pour effacer toute coupure.
+    if (isPhaseStart) return clamp(step.durationMs * 0.65, 110, 190);
+    if (step.motion === 'hair' || step.motion === 'collar' || step.motion === 'snap') {
+      return clamp(step.durationMs * 0.42, 100, 140);
+    }
+    // Boucles rapides (moulinette, déhanchés, claps…) : fondu très court pour rester net.
+    return clamp(step.durationMs * 0.22, 26, 50);
+  }
+
+  /* Calcule la transformation appliquée à la pose à l'instant p (0 → 1 du pas).
+     Mouvements volontairement légers pour rester fluides et jamais tremblotants :
+     x/y en pixels normalisés, rot en radians (pivot aux pieds), sx/sy = squash & stretch. */
+  function computeMotion(step, progress) {
+    const p = clamp(progress, 0, 1);
+    const s = Math.sin(Math.PI * p);
+    const dir = step.dir || 0;
+    const m = { x: 0, y: 0, rot: 0, sx: 1, sy: 1 };
+
+    switch (step.motion) {
+      case 'walk': {
+        if (step.sway && state.sway) {
+          const amp = step.swayAmp || SWAY_AMPLITUDE;
+          const wave = Math.sin(step.swayStart + p * (Math.PI / 2));
+          m.x = wave * amp;
+          m.rot = wave * amp * 0.0008; // inclinaison à peine perceptible, solidaire du déplacement
+        }
+        m.y = -3.5 * s;
+        m.sx = 1 - 0.004 * s;
+        m.sy = 1 + 0.007 * s;
+        break;
+      }
+      case 'hip':
+        m.x = 7 * dir * s;
+        m.y = -3.5 * s;
+        m.rot = 0.024 * dir * s;
+        m.sx = 1 + 0.008 * s;
+        m.sy = 1 - 0.008 * s;
+        break;
+      case 'point':
+        m.x = 5 * dir * s;
+        m.y = -4.5 * s;
+        m.rot = 0.022 * dir * s;
+        m.sx = 1 - 0.004 * s;
+        m.sy = 1 + 0.008 * s;
+        break;
+      case 'coat':
+        m.x = 5 * dir * s;
+        m.y = -3.5 * s;
+        m.rot = 0.022 * dir * s;
+        m.sx = 1 + 0.010 * s;
+        m.sy = 1 - 0.006 * s;
+        break;
+      case 'clap':
+        m.x = 2 * dir * s;
+        m.y = -4.5 * s;
+        m.rot = 0.008 * dir * s;
+        m.sx = 1 + 0.007 * s;
+        m.sy = 1 - 0.005 * s;
+        break;
+      case 'hair':
+        m.x = 5 * dir * s;
+        m.y = -3 * s;
+        m.rot = 0.022 * dir * s;
+        m.sx = 1 - 0.003 * s;
+        m.sy = 1 + 0.006 * s;
+        break;
+      case 'collar':
+        m.x = 3 * dir * s;
+        m.y = -3.5 * s;
+        m.rot = 0.01 * dir * s;
+        m.sx = 1 - 0.005 * s;
+        m.sy = 1 + 0.010 * s;
+        break;
+      case 'snap':
+        m.x = 5 * dir * s;
+        m.y = -3.5 * s;
+        m.rot = 0.02 * dir * s;
+        m.sx = 1 - 0.004 * s;
+        m.sy = 1 + 0.007 * s;
+        break;
+      case 'spin': {
+        // Trajectoire en arc très légère : amorce à gauche, passage dans le dos, retour à droite.
+        let x0, x1, r0, r1;
+        if (step.index === 4) { x0 = 0; x1 = -10; r0 = -0.008; r1 = -0.03; }
+        else if (step.index === 5) { x0 = -10; x1 = -4; r0 = -0.03; r1 = -0.015; }
+        else { x0 = -4; x1 = 9; r0 = -0.015; r1 = 0.028; }
+        const q = easeInOutSine(p);
+        m.x = lerp(x0, x1, q);
+        m.rot = lerp(r0, r1, q);
+        m.y = -5 * s;
+        m.sx = 1 + 0.012 * s;
+        m.sy = 1 - 0.008 * s;
+        break;
+      }
+      case 'landing': {
+        // Ressort amorti et discret : l'arrivée de face se pose puis se stabilise.
+        const spring = Math.exp(-p * 5.2) * Math.cos(p * 11.5);
+        m.x = 8 * spring;
+        m.y = -4 * s;
+        m.rot = 0.03 * spring;
+        m.sx = 1 + 0.035 * spring;
+        m.sy = 1 - 0.028 * spring;
+        break;
+      }
+      case 'turn': {
+        const q = Math.cos(Math.PI * 0.5 * p);
+        m.x = 7 * q;
+        m.rot = 0.026 * q;
+        m.y = -3 * s;
+        m.sx = 1 + 0.006 * s;
+        m.sy = 1 + 0.004 * s;
+        break;
+      }
+      case 'final': {
+        // Entrée souple, petit rebond, puis tenue avec une respiration latérale à peine visible.
+        const enter = 1 - easeOutCubic(clamp(p / 0.35, 0, 1));
+        m.x = 7 * enter + 1.5 * Math.sin(TAU * p);
+        m.y = -3 * s - 5 * enter;
+        m.rot = 0.026 * enter + 0.005 * Math.sin(TAU * p);
+        m.sx = 1 - 0.015 * enter;
+        m.sy = 1 + 0.022 * enter;
+        break;
+      }
+      default:
+        m.y = -2 * s;
+    }
+    return m;
+  }
+
+  function drawShadow(motion, alpha) {
+    const lift = clamp(-motion.y / 28, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = 0.2 * alpha * (1 - lift * 0.45);
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    ctx.ellipse(
+      ANCHOR_X + motion.x * 0.85, BASELINE_Y - 5,
+      108 * (1 - lift * 0.16) * Math.abs(motion.sx),
+      16 * (1 - lift * 0.16), 0, 0, TAU
+    );
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAnimatedFrame(frame, motion, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(ANCHOR_X + motion.x, BASELINE_Y + motion.y);
+    ctx.rotate(motion.rot);
+    ctx.scale(motion.sx, motion.sy);
+    ctx.drawImage(frame.canvas, -ANCHOR_X, -BASELINE_Y);
+    ctx.restore();
+  }
+
+  function drawStage() {
+    ctx.clearRect(0, 0, NORM_W, NORM_H);
+    const item = getDisplayItem();
+    const frame = getCurrentFrame();
+    if (!frame) return;
+    ctx.imageSmoothingEnabled = false;
+
+    // À l'arrêt ou en aperçu : pose nette, sans transformation, pour l'inspection.
+    if (!state.playing || item.preview) {
+      drawShadow({ x: 0, y: 0, sx: 1 }, 1);
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.drawImage(frame.canvas, 0, 0);
+      ctx.restore();
+      return;
+    }
+
+    const progress = clamp(state.stepElapsed / item.durationMs, 0, 1);
+    const motion = computeMotion(item, progress);
+    drawShadow(motion, 1);
+
+    const prevIndex = state.prevStepIndex;
+    const hasPrevious = prevIndex >= 0 && prevIndex !== state.stepIndex;
+    const xfadeMs = crossfadeMsFor(item);
+    if (hasPrevious && state.stepElapsed < xfadeMs) {
+      const prevStep = timeline[prevIndex];
+      const prevSheet = state.sheets[prevStep.sheet];
+      const prevFrame = prevSheet && prevSheet.frames[prevStep.index];
+      const q = clamp(state.stepElapsed / xfadeMs, 0, 1);
+      const mix = q * q * (3 - 2 * q); // fondu enchaîné lissé
+      if (prevFrame) {
+        drawAnimatedFrame(prevFrame, computeMotion(prevStep, 1), 1 - mix);
+      }
+      drawAnimatedFrame(frame, motion, prevFrame ? mix : 1);
+    } else {
+      drawAnimatedFrame(frame, motion, 1);
+    }
+  }
+
+  function refreshAllUI() {
+    updateTransportUI();
+    updateStageAvailability();
+    updateStepUI();
+    updateProgressUI();
+    drawStage();
+  }
+
+  function setPlaying(play) {
+    if (play && !allReady()) return;
+    state.playing = !!play;
+    state.prevStepIndex = -1;
+    if (state.playing) state.preview = null;
+    refreshAllUI();
+  }
+
+  function stepForward() {
+    if (!allReady()) return;
+    state.playing = false;
+    state.preview = null;
+    state.prevStepIndex = -1;
+    state.stepIndex = (state.stepIndex + 1) % timeline.length;
+    state.stepElapsed = 0;
+    refreshAllUI();
+  }
+
+  function restartTimeline() {
+    if (!allReady()) return;
+    state.preview = null;
+    state.prevStepIndex = -1;
+    state.stepIndex = 0;
+    state.stepElapsed = 0;
+    refreshAllUI();
+  }
+
+  function jumpToStep(index) {
+    if (!allReady()) return;
+    state.preview = null;
+    state.prevStepIndex = -1;
+    state.stepIndex = clamp(index, 0, timeline.length - 1);
+    state.stepElapsed = 0;
+    refreshAllUI();
+  }
+
+  function jumpToPhase(phaseId) {
+    const phase = phaseById[phaseId];
+    if (phase) jumpToStep(phase.firstStep);
+  }
+
+  function previewFrame(slot, index) {
+    if (!state.sheets[slot]) return;
+    const firstStep = timeline.findIndex((step) => step.sheet === slot && step.index === index);
+    state.playing = false;
+    state.stepElapsed = 0;
+    state.prevStepIndex = -1;
+    // Tant que les 3 planches ne sont pas là, toute pose s'affiche en aperçu libre.
+    if (!allReady() || firstStep < 0) {
+      state.preview = { sheet: slot, index };
+    } else {
+      state.preview = null;
+      state.stepIndex = firstStep;
+    }
+    refreshAllUI();
+  }
+
+  let lastTimestamp = 0;
+  function tick(timestamp) {
+    requestAnimationFrame(tick);
+    if (!lastTimestamp) {
+      lastTimestamp = timestamp;
+      return;
+    }
+    const realDt = clamp(timestamp - lastTimestamp, 0, MAX_REAL_DT);
+    lastTimestamp = timestamp;
+    if (!state.playing || state.preview || !allReady()) return;
+
+    state.stepElapsed += realDt * state.speed;
+    let advanced = false;
+    let guard = 0;
+    while (state.stepElapsed >= timeline[state.stepIndex].durationMs && guard < timeline.length) {
+      const previous = state.stepIndex;
+      state.stepElapsed -= timeline[state.stepIndex].durationMs;
+      state.stepIndex = (state.stepIndex + 1) % timeline.length;
+      state.prevStepIndex = previous; // point de départ du fondu enchaîné
+      advanced = true;
+      guard++;
+    }
+    if (advanced) updateStepUI();
+    drawStage();
+    updateProgressUI();
+  }
+
+  /* =====================================================================
+     7. CONTRÔLES D'APPARENCE
+     ===================================================================== */
+  const BG_LABELS = { checker: 'Damier', dark: 'Sombre', light: 'Clair', custom: 'Couleur perso' };
+
+  function setBackground(bg) {
+    if (!Object.prototype.hasOwnProperty.call(BG_LABELS, bg)) return;
+    state.bg = bg;
+    dom.stage.dataset.bg = bg;
+    document.querySelectorAll('.bg-opt[data-bg]').forEach((btn) => {
+      const active = btn.dataset.bg === bg;
+      btn.classList.toggle('is-active', active);
+      if (btn.tagName === 'BUTTON') btn.setAttribute('aria-pressed', String(active));
+    });
+    $('customBgOpt').classList.toggle('is-active', bg === 'custom');
+    dom.bgCurrent.textContent = BG_LABELS[bg];
+  }
+
+  function setZoom(value) {
+    const zoom = clamp(Math.round(Number(value) || 2), 1, 3);
+    state.zoom = zoom;
+    document.documentElement.style.setProperty('--zoom', String(zoom));
+    dom.zoomOut.textContent = zoom + '×';
+    dom.zoomHud.textContent = 'Zoom ' + zoom + '×';
+    dom.zoomRange.value = String(zoom);
+    dom.zoomRange.style.setProperty('--pct', (((zoom - 1) / 2) * 100).toFixed(2) + '%');
+  }
+
+  function setSpeed(value) {
+    const speed = clamp(Math.round(Number(value) * 20) / 20, 0.5, 2);
+    state.speed = speed;
+    dom.speedRange.value = String(speed);
+    dom.speedRange.style.setProperty('--pct', (((speed - 0.5) / 1.5) * 100).toFixed(2) + '%');
+    dom.speedOut.textContent = parseFloat(speed.toFixed(2)) + '×';
+  }
+
+  /* =====================================================================
+     8. ÉVÉNEMENTS & DÉMARRAGE
+     ===================================================================== */
+  function bindEvents() {
+    dom.playBtn.addEventListener('click', () => {
+      if (!allReady()) return;
+      if (state.preview) setPlaying(true);
+      else setPlaying(!state.playing);
+    });
+    dom.stepBtn.addEventListener('click', stepForward);
+    dom.restartBtn.addEventListener('click', restartTimeline);
+    dom.speedRange.addEventListener('input', (event) => setSpeed(event.target.value));
+
+    dom.phaseTrack.addEventListener('click', (event) => {
+      const btn = event.target.closest('.phase-seg');
+      if (btn) jumpToPhase(btn.dataset.phase);
+    });
+    dom.phaseList.addEventListener('click', (event) => {
+      const btn = event.target.closest('.plan-item');
+      if (btn) jumpToPhase(btn.dataset.phase);
+    });
+
+    dom.frameGallery.addEventListener('click', (event) => {
+      const btn = event.target.closest('.thumb');
+      if (!btn || btn.disabled) return;
+      previewFrame(Number(btn.dataset.sheet), Number(btn.dataset.index));
+    });
+
+    document.querySelectorAll('.bg-opt[data-bg]').forEach((btn) => {
+      btn.addEventListener('click', () => setBackground(btn.dataset.bg));
+    });
+    dom.customColor.addEventListener('input', () => {
+      state.customColor = dom.customColor.value;
+      dom.stage.style.setProperty('--custom-bg', state.customColor);
+      setBackground('custom');
+    });
+    dom.customColor.addEventListener('click', () => setBackground('custom'));
+
+    dom.zoomRange.addEventListener('input', (event) => setZoom(event.target.value));
+    dom.swayToggle.addEventListener('change', () => {
+      state.sway = dom.swayToggle.checked;
+      drawStage();
+    });
+
+    dom.fileInput.addEventListener('change', (event) => {
+      const chosen = Array.from(event.target.files || []);
+      event.target.value = '';
+      handleFiles(chosen);
+    });
+
+    // Drag & Drop sur toute la page, avec surbrillance de la zone de dépôt.
+    const hasFiles = (event) => {
+      const dt = event.dataTransfer;
+      return !!dt && Array.from(dt.types || []).includes('Files');
+    };
+    window.addEventListener('dragenter', (event) => {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      dom.dropZone.classList.add('is-dragover');
+    });
+    window.addEventListener('dragover', (event) => {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+      dom.dropZone.classList.add('is-dragover');
+    });
+    window.addEventListener('dragleave', (event) => {
+      if (event.relatedTarget === null) dom.dropZone.classList.remove('is-dragover');
+    });
+    window.addEventListener('drop', (event) => {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      dom.dropZone.classList.remove('is-dragover');
+      const dropped = Array.from(event.dataTransfer.files || []);
+      if (dropped.length) handleFiles(dropped);
+    });
+
+    // Raccourcis clavier discrets : Espace = lecture/pause, → = pas à pas.
+    document.addEventListener('keydown', (event) => {
+      const target = event.target;
+      if (target && target.closest && target.closest('input, button, select, textarea, a, label, [contenteditable]')) return;
+      if (event.code === 'Space') {
+        event.preventDefault();
+        dom.playBtn.click();
+      } else if (event.code === 'ArrowRight') {
+        event.preventDefault();
+        dom.stepBtn.click();
+      }
+    });
+  }
+
+  function init() {
+    buildTimelineUI();
+    buildGallery();
+    bindEvents();
+    for (let slot = 0; slot < 3; slot++) {
+      refreshGallerySheet(slot);
+    }
+    setSpeed(state.speed);
+    setZoom(state.zoom);
+    setBackground(state.bg);
+    dom.stage.style.setProperty('--custom-bg', state.customColor);
+    refreshAssetUI();
+    refreshOverallMessage();
+    refreshAllUI();
+    requestAnimationFrame(tick);
+    SHEET_FILES.forEach((_, slot) => autoLoadSheet(slot));
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

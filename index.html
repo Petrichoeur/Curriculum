@@ -198,84 +198,14 @@
 
         <div class="content-wrapper">
             <section id="home" class="tab-content active">
-                <div class="glass-panel home-panel home-cockpit">
-                    <header class="hc-header">
-                        <div class="hc-eyebrow"><span class="hc-live-dot" aria-hidden="true"></span>iaops.fr · Laboratoire IA, GPU &amp; MLOps</div>
-                        <h1 class="hc-title">Comprendre, dimensionner et exécuter l'IA en local.</h1>
-                        <p class="hc-lead">Un portail technique interactif : simulez votre VRAM et votre TCO, testez des architectures neuronales et GPU en temps réel, parcourez 26 cours d'ingénierie ou interrogez le Jumeau IA.</p>
-                        <div class="hc-actions">
-                            <a href="#llm-calculator" class="ed-action-primary">Ouvrir le Sizing &amp; TCO <span aria-hidden="true">→</span></a>
-                            <a href="#digital-twin" class="hc-action-secondary">Interroger le Jumeau IA</a>
-                            <a href="#educational" class="ed-action-link">26 cours</a>
-                            <a href="books/iaops-manuel-fr.pdf" data-book-pdf="true" target="_blank" rel="noopener noreferrer" class="ed-action-link">Manuel PDF (82 p.)</a>
-                        </div>
-                    </header>
-
-                    <div class="home-telemetry-strip" aria-label="Vue d'ensemble de la plateforme">
-                        <div class="hts-item"><span>LABOS TEMPS RÉEL</span><strong>4 outils</strong></div>
-                        <div class="hts-item"><span>RÉFÉRENTIEL</span><strong>26 cours · 8 lang</strong></div>
-                        <div class="hts-item"><span>GRAPHRAG</span><strong>72 nœuds · 100 liens</strong></div>
-                        <div class="hts-item"><span>BENCHMARK LOCAL</span><strong>31,7 tok/s · 8 Go</strong></div>
+                <div class="glass-panel home-panel home-dance-stage">
+                    <div class="home-dance-canvas-wrap">
+                        <canvas id="home-dance-canvas" width="280" height="310" role="img" aria-label="Animation pixel art de Florian qui danse" title="Cliquer pour mettre en pause / relancer"></canvas>
                     </div>
-
-                    <div class="hc-section">
-                        <div class="hc-section-head">
-                            <h2>01 · Labos &amp; Simulateurs interactifs</h2>
-                            <span>Exécution directe dans le navigateur</span>
-                        </div>
-                        <div class="home-tech-grid">
-                            <a href="#llm-calculator" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">SIZING &amp; TCO</span><span class="tc-metric">19 modèles · 18 GPUs</span></div>
-                                <h3>Calculateur LLM, Roofline &amp; FinOps</h3>
-                                <p>Dimensionnez poids + KV-cache (FP16/FP8), visualisez la courbe Roofline multi-GPU (1× à 16×) et comparez API Cloud, GPU Cloud et On-Prem.</p>
-                                <span class="tc-cta">Lancer le calculateur →</span>
-                            </a>
-                            <a href="#moe-on-premise" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">BENCHMARK MOE</span><span class="tc-metric">31,7 tok/s · 8 Go VRAM</span></div>
-                                <h3>MoE On Premise (95B hors ligne)</h3>
-                                <p>Mistral 5 Nano 95B exécuté localement sur 8 Go de VRAM par offload d'experts froids sur RAM, avec simulateur matériel et mesures réelles.</p>
-                                <span class="tc-cta">Explorer les mesures →</span>
-                            </a>
-                            <a href="#hardware-lab" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">ARCHITECTURE</span><span class="tc-metric">SIMT vs Séquentiel</span></div>
-                                <h3>Hardware Lab : CPU vs GPU</h3>
-                                <p>Simulation visuelle temps réel comparant parallélisme matriciel GEMM, shaders 2D et divergence de warps sur branchements conditionnels.</p>
-                                <span class="tc-cta">Ouvrir le labo →</span>
-                            </a>
-                            <a href="#mlp-studio" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">DEEP LEARNING</span><span class="tc-metric">0 framework · Canvas</span></div>
-                                <h3>MLP Studio (from scratch)</h3>
-                                <p>Construisez et entraînez un réseau de neurones couche par couche en direct : frontières de décision, rétropropagation et courbes de perte.</p>
-                                <span class="tc-cta">Entraîner un modèle →</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="hc-section">
-                        <div class="hc-section-head">
-                            <h2>02 · Jumeau IA, Cours &amp; Projets</h2>
-                            <span>Connaissances structurées et code open source</span>
-                        </div>
-                        <div class="home-tech-grid cols-3">
-                            <a href="#digital-twin" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">GRAPHRAG + SSE</span><span class="tc-metric">Live</span></div>
-                                <h3>Jumeau IA</h3>
-                                <p>Chat temps réel ancré dans un graphe en RAM (&lt; 5 ms), Reasoning Graph et télémétrie TTFT / tok/s / mWh.</p>
-                                <span class="tc-cta">Ouvrir le chat →</span>
-                            </a>
-                            <a href="#educational" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">PÉDAGOGIE</span><span class="tc-metric">26 cours</span></div>
-                                <h3>Cours IA &amp; MLOps</h3>
-                                <p>Des probabilités et de la théorie VC jusqu'au KV-cache, aux agents LLM et à la physique GPU (18 quiz).</p>
-                                <span class="tc-cta">Parcourir les cours →</span>
-                            </a>
-                            <a href="#projects" class="tech-card">
-                                <div class="tc-top"><span class="tc-tag">OPEN SOURCE</span><span class="tc-metric">6 projets</span></div>
-                                <h3>Mirza &amp; Outils</h3>
-                                <p>Assistant vocal agentique 100 % local (&lt; 200 ms ASR), station headless Metal/Linux et outils CLI.</p>
-                                <span class="tc-cta">Voir les projets →</span>
-                            </a>
-                        </div>
+                    <h1 class="home-dance-title">Bienvenue sur mon site</h1>
+                    <div class="home-dance-actions">
+                        <a href="#digital-twin" class="ed-action-primary">Parler avec mon jumeau numérique</a>
+                        <a href="#educational" class="hc-action-secondary">Lire mes cours</a>
                     </div>
                 </div>
             </section>
@@ -1261,6 +1191,7 @@
     <script defer src="script/moe-on-premise.js?v=5.2"></script>
     <script type="module" src="script/mlp/app.js?v=5.0"></script>
     <script defer src="script/main.js?v=4.6"></script>
+    <script defer src="script/home-dance.js?v=5.0"></script>
     <script defer src="script/mirza-widget.js?v=4.0"></script>
 </body>
 
